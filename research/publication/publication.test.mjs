@@ -99,6 +99,42 @@ test('publishes every unordered full-profile pair regardless of reviewed overlap
   )
 })
 
+test('pair claim caches detach input arrays and refresh after input changes', () => {
+  const profiles = fixture(['conductor', 'orca', 'podium'])
+  const profile = profiles.find(product => product.id === 'conductor')
+  const claim = profile.claims.find(item =>
+    item.publication === 'public-reviewed' && item.support !== 'not-applicable')
+  assert.ok(claim)
+  makeCandidate(claim)
+  const original = structuredClone(profiles)
+  const build = () => buildPublicationFromProfiles(profiles, { date: fixtureDate })
+  const first = build()
+  const second = build()
+  const view = result => claimById(result.pairs.find(pair =>
+    pair.products.some(product => product.id === profile.id)), claim.id)
+  assert.notEqual(view(first), view(second))
+  const unchanged = structuredClone(view(second))
+  view(first).limitations.push('Output-only limitation.')
+  view(first).scope.os.push('Output-only scope.')
+  assert.deepEqual(profiles, original)
+  assert.deepEqual(view(second), unchanged)
+
+  claim.answer = 'Finding edited between publication calls.'
+  const revised = build()
+  assert.equal(view(revised).answer, claim.answer)
+  assert.equal(view(revised).verificationStatus, 'sourced')
+  assert.deepEqual(view(second), unchanged)
+  const source = profile.evidence.find(item => item.id === claim.evidenceIds[0])
+  source.finding = 'Source finding edited between publication calls.'
+  bindFixtureReviews(profile)
+  const rechecked = build()
+  assert.equal(rechecked.pairs.find(pair => pair.products.some(product => product.id === profile.id))
+    .sources.find(item => item.id === `${profile.id}:${source.id}`).finding, source.finding)
+  source.retrievedAt = '2026-06-16'
+  bindFixtureReviews(profile)
+  assert.equal(view(build()).verificationStatus, 'not-published')
+})
+
 test('keeps Podium commercial control explicit in every public pair', () => {
   assert.equal(publication.publisher.marketParticipant, true)
   assert.match(publication.publisher.disclosure, /vendor-authored research/)

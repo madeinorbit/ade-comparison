@@ -221,7 +221,7 @@ const unpublishedClaim = (productId, criterion) => ({
   evidence: [],
 })
 
-const makePair = (leftProfile, rightProfile, freshByProduct, date) => {
+const makePair = (leftProfile, rightProfile, freshByProduct, pairClaimsByProduct, date) => {
   const profiles = [leftProfile, rightProfile].sort(compareIds)
   const slug = `${profiles[0].id}-vs-${profiles[1].id}`
   const products = profiles.map((profile) => publicProduct(profile, freshByProduct.get(profile.id), date))
@@ -233,7 +233,7 @@ const makePair = (leftProfile, rightProfile, freshByProduct, date) => {
     questions: criterion.subquestions,
     products: profiles.map((profile) => {
       const claim = freshByProduct.get(profile.id).get(criterion.id)
-      return claim ?? unpublishedClaim(profile.id, criterion)
+      return claim ?? pairClaimsByProduct.get(profile.id).get(criterion.id)
     }),
   }))
   const crossCheckedClaims = rows
@@ -311,7 +311,7 @@ const makePair = (leftProfile, rightProfile, freshByProduct, date) => {
     },
     criteria: rows.map((row) => ({
       ...row,
-      products: row.products.map(({ evidence: _evidence, ...claim }) => claim),
+      products: row.products.map((claim) => pairClaimsByProduct.get(claim.productId).get(row.id)),
     })),
     sources,
   }
@@ -411,10 +411,20 @@ export function buildPublicationFromProfiles(profiles, { date = publicationDate(
     }
   }
   if (format !== 'pairs') throw new Error(`Unknown publication format: ${format}`)
+  // Share detached, evidence-free claim views within this build's pair graph.
+  // Rebuild them on every call: inputs and publication dates may have changed.
+  const pairClaimsByProduct = new Map(fullProfiles.map(profile => [
+    profile.id,
+    new Map(criteria.map(criterion => {
+      const { evidence: _evidence, ...claim } =
+        freshByProduct.get(profile.id).get(criterion.id) ?? unpublishedClaim(profile.id, criterion)
+      return [criterion.id, structuredClone(claim)]
+    })),
+  ]))
   const pairs = []
   for (let left = 0; left < fullProfiles.length; left += 1) {
     for (let right = left + 1; right < fullProfiles.length; right += 1) {
-      pairs.push(makePair(fullProfiles[left], fullProfiles[right], freshByProduct, date))
+      pairs.push(makePair(fullProfiles[left], fullProfiles[right], freshByProduct, pairClaimsByProduct, date))
     }
   }
 
