@@ -31,7 +31,7 @@ const rows = index.products.map(identity => {
     ...(stars ? { stars: [stars.value, shortDate(stars.observedAt)] as FinderCard['stars'] } : {}),
     ...(benchApp(identity.id) ? { bench: 1 as const } : {}),
   } : undefined
-  return { id: identity.id, name: identity.name, ...(identity.formerNames ? { former: identity.formerNames } : {}), ...(card ? { card } : {}) }
+  return { id: identity.id, name: identity.name, ...(identity.kind ? { kind: identity.kind } : {}), ...(identity.formerNames ? { former: identity.formerNames } : {}), ...(card ? { card } : {}) }
 })
 export const finderPayload = {
   ...clientPayload,

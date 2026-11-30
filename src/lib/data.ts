@@ -12,7 +12,11 @@ const productFiles = import.meta.glob<Product>('../../data/products/*.json', { e
 export const index = indexData as Index
 export const facets = facetData.facets as Facet[]
 export const requirements = requirementsFrom(facets)
-export const products = index.products.map(p => productFiles[`../../data/products/${p.id}.json`])
+// Classification belongs to the public index; canonical finding records stay unchanged.
+export const products = index.products.map(p => {
+  const product = productFiles[`../../data/products/${p.id}.json`]
+  return p.kind ? { ...product, kind: p.kind } : product
+})
 export const productById = new Map(products.map(p => [p.id, p]))
 export const notices = noticeData as LifecycleNotice[]
 export const statusLog = statusData as StatusEvent[]
@@ -93,6 +97,8 @@ const checkDates = covered.map(p => p.lastCheckedAt).filter((d): d is string => 
 export const stats = {
   names: index.products.length,
   researched: covered.length,
+  ades: covered.filter(p => p.kind !== 'adjacent').length,
+  adjacent: covered.filter(p => p.kind === 'adjacent').length,
   sources: covered.reduce((n, p) => n + (p.sources?.length || 0), 0),
   findings: covered.reduce((n, p) => n + (p.claims?.length || 0), 0),
   crossChecked: covered.reduce((n, p) => n + (p.claims || []).filter(c => c.verificationStatus === 'agent-cross-checked').length, 0),

@@ -1,5 +1,6 @@
 ---
 import Checked from './Checked.astro'
+import { adjacentLabel } from '../lib/classification'
 import { products, receiptHref, sunsetIds } from '../lib/data'
 import { shotFor } from '../lib/sheet'
 import { benchRows, benchValue, grouped, value } from '../lib/comparison'
@@ -25,10 +26,10 @@ const span = compare ? SLOTS + 1 : columns.length + 1
     <label class="cmp-diff"><input type="checkbox" id="differences" name="diff" /> Differences only</label>
     <p id="table-status" class="status-line cmp-status" role="status"></p>
     {!pairPage && <details class="cmp-pick">
-      <summary>{compare ? `All ${covered.length} researched ADEs` : `Choose products (${covered.length} shown)`}</summary>
+      <summary>{compare ? `All ${covered.length} researched products` : `Choose products (${covered.length} shown)`}</summary>
       <fieldset>
         <legend class="vh">{compare ? 'Choose 2 to 4 products' : 'Products in the matrix'}</legend>
-        <div class="pick-grid">{covered.map(p => <label><input type="checkbox" data-table-product={p.id} checked={current.includes(p.id)} /> {p.name}</label>)}</div>
+        <div class="pick-grid">{covered.map(p => <label><input type="checkbox" data-table-product={p.id} data-name={p.name} data-kind={p.kind} checked={current.includes(p.id)} /> {p.name}{p.kind === 'adjacent' && <span class="product-kind"> · {adjacentLabel}</span>}</label>)}</div>
       </fieldset>
       <button type="submit" class="btn-line">Update comparison</button>
     </details>}
@@ -39,9 +40,10 @@ const span = compare ? SLOTS + 1 : columns.length + 1
       <caption class="vh">Open any value for its finding, source, scope and check date.</caption>
       <thead><tr><th scope="col" class="corner">{compare ? <span>Open any value for its source</span> : 'Requirement'}</th>{columns.map(p => <th scope="col" data-column-id={p.id} hidden={!current.includes(p.id)}>
         <a class="cmp-name" href={`/ade/${p.id}/`}>{p.name}</a>
+        {p.kind === 'adjacent' && <p class="product-kind">{adjacentLabel}</p>}
         {sunsetIds.includes(p.id) && <a class="cmp-closing" href={`/ade/${p.id}/#lifecycle`} aria-label={`${p.name} shutdown notice`}>Shutdown notice</a>}
         {compare && <button type="button" class="cmp-remove needs-js" data-remove={p.id}>Remove<span class="vh"> {p.name}</span></button>}
-      </th>)}{compare && Array.from({ length: slotCount }, (_, i) => <th scope="col" data-slot={i} class="slot" hidden={i >= SLOTS - current.length}>{pairPage ? i === 0 ? <a class="slot-add" href={addHref}>Add an ADE<span class="vh"> to this comparison</span></a> : <span class="vh">Empty column</span> : <div class="cbx needs-js" data-add><label class="vh" for={`add-${i}`}>Add an ADE to compare</label><input id={`add-${i}`} type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls={`add-${i}-list`} autocomplete="off" spellcheck="false" placeholder="Add an ADE" /><ul id={`add-${i}-list`} role="listbox" class="cbx-list" hidden aria-label="Matching ADEs"></ul></div>}</th>)}</tr></thead>
+      </th>)}{compare && Array.from({ length: slotCount }, (_, i) => <th scope="col" data-slot={i} class="slot" hidden={i >= SLOTS - current.length}>{pairPage ? i === 0 ? <a class="slot-add" href={addHref}>Add a product<span class="vh"> to this comparison</span></a> : <span class="vh">Empty column</span> : <div class="cbx needs-js" data-add><label class="vh" for={`add-${i}`}>Add a product to compare</label><input id={`add-${i}`} type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls={`add-${i}-list`} autocomplete="off" spellcheck="false" placeholder="Add a product" /><ul id={`add-${i}-list`} role="listbox" class="cbx-list" hidden aria-label="Matching products"></ul></div>}</th>)}</tr></thead>
       {compare && <tbody class="cmp-shots"><tr><th scope="row">Screenshot</th>{columns.map(p => { const shot = shotFor(p.id); return <td data-column-id={p.id} hidden={!current.includes(p.id)}>{shot ? <img src={`/media/${shot.path}`} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={`${p.name} product interface`} /> : <span class="no-shot">No screenshot yet</span>}</td> })}{Array.from({ length: slotCount }, (_, i) => <td data-slot={i} class="slot" hidden={i >= SLOTS - current.length}></td>)}</tr></tbody>}
       {grouped.map(g => <tbody data-section>
         <tr class="sec"><th scope="colgroup" colspan={span}>{g.title}</th></tr>

@@ -1,6 +1,7 @@
 ---
 // The ADE sheet: the top of an ADE page, and the whole of the dialog that opens from the Finder.
 import type { Product } from '../lib/types'
+import { adjacentLabel } from '../lib/classification'
 import Screenshot from './Screenshot.astro'
 import Lifecycle from './Lifecycle.astro'
 import Checked from './Checked.astro'
@@ -57,6 +58,7 @@ const starSource = stars && product.sources?.find(s => s.id === stars.evidenceId
   {notice && <section id="lifecycle" class="sheet-close" aria-labelledby="lifecycle-title"><h2 id="lifecycle-title">Shutdown notice</h2><p class="sheet-when">{shutdownLine(notice)}</p><Lifecycle productId={product.id} compact /></section>}
   <header class="sheet-head">
     <h1 id={`sheet-title-${product.id}`} tabindex="-1">{product.name}</h1>
+    {product.kind === 'adjacent' && <p class="product-kind">{adjacentLabel}</p>}
     {researched && <p class="sheet-lead">{summary(product)}</p>}
     <div class="sheet-fit" data-sheet-fit hidden><p class="sheet-verdict" data-verdict></p><ul class="fit" data-fit></ul></div>
     <p class="sheet-act">
@@ -81,7 +83,7 @@ const starSource = stars && product.sources?.find(s => s.id === stars.evidenceId
       {stars && <div><dt>GitHub stars</dt><dd>{formatCount(stars.value)} on <time datetime={stars.observedAt}>{stars.observedAt}</time>{starSource && <> · <a href={starSource.url} rel="noopener noreferrer">{hostname(starSource.url)}</a></>} · repository attention, not users or capability</dd></div>}
       <div><dt>Screenshot</dt><dd>{shot ? <><a href={shot.sourcePage} rel="noopener noreferrer">{hostname(shot.sourcePage)}</a>, retrieved <time datetime={shot.retrievedAt}>{shot.retrievedAt}</time> · {shot.provenance.replace(/-/g, ' ')} · shows appearance, not capability</> : 'None accepted yet'}</dd></div>
       <div><dt>Data</dt><dd><a href={`/products/${product.id}.json`}>/products/{product.id}.json</a> · <a href={`/products/${product.id}.md`}>.md</a></dd></div>
-      <div><dt>Method</dt><dd>Same rules for all {stats.researched} researched ADEs. <a href="/method/">How we check</a>{links && <> · <a href={links.reportWrongData} rel="noopener noreferrer">Report wrong data</a></>}</dd></div>
+      <div><dt>Method</dt><dd>Same rules for all {stats.researched} researched products. <a href="/method/">How we check</a>{links && <> · <a href={links.reportWrongData} rel="noopener noreferrer">Report wrong data</a></>}</dd></div>
     </dl>
   </section>}
   {story.length > 0 && <section class="story" aria-labelledby={`story-${product.id}`}>

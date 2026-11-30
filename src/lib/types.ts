@@ -19,7 +19,7 @@ export interface Claim {
   questions: { id: string; question: string; support: string; answer: string; evidenceIds: string[] }[]
   limitations: string[]; checkedAt: string; crossCheckedAt: string | null; nextCheckAt: string; evidenceIds: string[]
 }
-export interface Identity { id: string; name: string; website: string | null; researchStatus: 'covered' | 'not-researched'; formerNames?: string[] }
+export interface Identity { id: string; name: string; website: string | null; researchStatus: 'covered' | 'not-researched'; formerNames?: string[]; kind?: 'adjacent' }
 export interface GithubStars { value: number; observedAt: string; evidenceIds: string[] }
 export interface Product extends Identity {
   repository?: string | null; githubStars?: GithubStars; facets?: Record<string, Cell | Record<string, Cell>>

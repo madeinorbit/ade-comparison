@@ -160,7 +160,7 @@ export function assertDirectoryShape(data) {
       sourcedClaimCount: Number, crossCheckedClaimCount: Number, oldestCheckedAt: textOrNull, lastCheckedAt: textOrNull,
       facets: object(facets), claims: list(claim), sources: list(source) }), path)
   check(data, object({
-    index: object({ schemaVersion: choice(1), generatedAt: String, products: list(object(searchIdentityFields)),
+    index: object({ schemaVersion: choice(1), generatedAt: String, products: list(object({ ...searchIdentityFields, kind: optional(choice('adjacent')) })),
       bitsets: object({ encoding: choice('base64'), bitOrder: choice('least-significant-bit-first'),
         rowOrder: choice('products'), unknown: choice('neither-yes-nor-no'), columns: object(columns) }) }),
     facets: object({ schemaVersion: choice(1), unknownValue: choice('unknown'), booleanValues: strings,

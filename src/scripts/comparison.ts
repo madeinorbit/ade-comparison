@@ -1,4 +1,5 @@
 import { answersDiffer } from '../lib/view'
+import { adjacentLabel } from '../lib/classification'
 import { markWanted, refreshAges } from '../lib/client'
 import { track } from '../lib/track'
 const root = document.querySelector<HTMLElement>('#comparison')!
@@ -16,11 +17,12 @@ const diffControl = root.querySelector<HTMLInputElement>('#differences')!
 const scroller = root.querySelector<HTMLElement>('#comparison-scroll')!
 const table = scroller.querySelector('table')!
 // A pair page has no product picker; its two names come from the column headings.
-const nameOf = new Map(inputs.length ? inputs.map(el => [el.dataset.tableProduct!, el.parentElement!.textContent!.trim()])
+const nameOf = new Map(inputs.length ? inputs.map(el => [el.dataset.tableProduct!, el.dataset.name!])
   : [...root.querySelectorAll<HTMLElement>('thead [data-column-id]')].map(el => [el.dataset.columnId!, el.querySelector('.cmp-name')!.textContent!.trim()]))
 // The add pickers are searchable comboboxes: type part of a name, pick with the arrow keys and Enter.
 // They work on any catalog size and need no library, so this page stays as light as the rest.
 const fold = (t: string) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+const adjacentIds = new Set(inputs.filter(el => el.dataset.kind === 'adjacent').map(el => el.dataset.tableProduct!))
 const catalog = [...nameOf].map(([id, name]) => ({ id, name, key: fold(name) })).sort((a, b) => a.name.localeCompare(b.name, 'en'))
 function picker(box: HTMLElement) {
   const input = box.querySelector('input')!, list = box.querySelector('ul')!
@@ -53,9 +55,10 @@ function picker(box: HTMLElement) {
     list.replaceChildren(...items.slice(0, 80).map((c, i) => {
       const li = document.createElement('li'); li.id = `${list.id}-${i}`; li.setAttribute('role', 'option'); li.dataset.id = c.id
       if (selected.includes(c.id)) { li.setAttribute('aria-disabled', 'true'); li.append(highlight(c.name, q), ' · added') } else li.append(highlight(c.name, q))
+      if (adjacentIds.has(c.id)) li.append(` · ${adjacentLabel}`)
       return li
     }))
-    if (!items.length) { const li = document.createElement('li'); li.className = 'cbx-empty'; li.textContent = 'No researched ADE by that name'; list.append(li) }
+    if (!items.length) { const li = document.createElement('li'); li.className = 'cbx-empty'; li.textContent = 'No researched product by that name'; list.append(li) }
     setActive(items.findIndex(c => !selected.includes(c.id)))
   }
   const open = () => { fill(); list.hidden = false; input.setAttribute('aria-expanded', 'true'); place() }
@@ -103,7 +106,7 @@ scroller.addEventListener('focusin', e => {
   })
 })
 // Compare renders its starting columns. Any other researched ADE is fetched when someone adds it.
-interface Column { id: string; name: string; closing: boolean; shot: { src: string; width: number; height: number } | null; cells: Record<string, [string, string, string, string]> }
+interface Column { id: string; name: string; kind?: 'adjacent'; closing: boolean; shot: { src: string; width: number; height: number } | null; cells: Record<string, [string, string, string, string]> }
 const loaded = new Set([...root.querySelectorAll<HTMLElement>('thead [data-column-id]')].map(el => el.dataset.columnId!))
 const pending = new Map<string, Promise<void>>()
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...children: (Node | string)[]) => {
@@ -118,6 +121,7 @@ function addColumn(c: Column) {
   const head = table.tHead!.rows[0]
   const th = el('th', { scope: 'col', hidden: true }, el('a', { className: 'cmp-name', href: `/ade/${c.id}/`, textContent: c.name }))
   th.dataset.columnId = c.id
+  if (c.kind === 'adjacent') th.append(el('p', { className: 'product-kind', textContent: adjacentLabel }))
   if (c.closing) { const notice = el('a', { className: 'cmp-closing', href: `/ade/${c.id}/#lifecycle`, textContent: 'Shutdown notice' }); notice.setAttribute('aria-label', `${c.name} shutdown notice`); th.append(notice) }
   const remove = el('button', { type: 'button', className: 'cmp-remove needs-js' }, 'Remove', el('span', { className: 'vh', textContent: ` ${c.name}` }))
   remove.dataset.remove = c.id
@@ -155,7 +159,7 @@ function show(announce = true): Promise<void> {
   return Promise.all(missing.map(load)).then(() => render(announce), () => {
     selected = selected.filter(id => loaded.has(id))
     render(false)
-    status.textContent = 'Could not load an ADE you chose. Check your connection and try again.'
+    status.textContent = 'Could not load a product you chose. Check your connection and try again.'
   })
 }
 function read() {

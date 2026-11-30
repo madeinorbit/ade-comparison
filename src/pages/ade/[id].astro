@@ -8,6 +8,7 @@ import Screenshot from '../../components/Screenshot.astro'
 import SubmissionActions from '../../components/SubmissionActions.astro'
 import Checked from '../../components/Checked.astro'
 import ProductLinks from '../../components/ProductLinks.astro'
+import { adjacentLabel } from '../../lib/classification'
 import { benchApp } from '../../lib/benchmarks'
 import { answerLabel, cellFor, claimAnchor, facetAnchor, hasPage, jsonScript, products, requirements, notices, screenshots } from '../../lib/data'
 import { shortLabel } from '../../lib/sheet'
@@ -30,6 +31,7 @@ const labels = Object.fromEntries(requirements.map(r => [r.key, shortLabel(r.key
   <article class="in adepage">
     <a class="back" href="/" data-back>Back to the Finder</a>
     {researched || notice || hasScreenshot || benchApp(product.id) ? <AdeSheet product={product} mode="page" /> : <div class="sheet sheet-page"><header class="sheet-head"><h1>{product.name}</h1>
+      {product.kind === 'adjacent' && <p class="product-kind">{adjacentLabel}</p>}
       <p class="sheet-lead">Listed in the directory. No findings are published for it yet.</p>
       <p class="sheet-act"><ProductLinks product={product} /></p></header></div>}
     <section class="agent-files" aria-label="For agents and corrections">

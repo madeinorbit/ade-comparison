@@ -1152,3 +1152,43 @@ test('GitHub stars publish only with a public source on the product repository',
     ['https://github.com/tool-org/tool', { observedAt: '2026-12-01' }],
   ]) assert.equal(starred(url, options).product.githubStars, undefined, `${url} ${JSON.stringify(options)}`)
 })
+
+test('directory-only adjacent metadata preserves canonical product records, receipts and private categories', () => {
+  const f = fixture()
+  const before = f.data()
+  for (const row of f.registry) row.category = 'D'
+  const publication = buildPublicationFromProfiles(f.profiles, { date, format: 'products', directory: true, registry: f.registry })
+  assert.ok(publication.listings.every(row => row.kind === 'adjacent'))
+  assert.ok(f.publish().listings.every(row => !Object.hasOwn(row, 'kind')))
+  assert.ok(publication.listings.every(row => !Object.hasOwn(row, 'category')))
+  const after = buildDirectoryFromPublication(publication, { mappings: f.mappings })
+  assert.equal(after.index.products.find(row => row.id === 'tool').kind, 'adjacent')
+  assert.equal(after.index.products.find(row => row.id === 'listing').kind, 'adjacent')
+  assert.equal(after.index.products.find(row => row.id === 'other').kind, undefined)
+  assert.deepEqual(after.products, before.products)
+  assert.deepEqual(after.index.bitsets, before.index.bitsets)
+  assert.deepEqual(after.lifecycleNotices, before.lifecycleNotices)
+  assert.deepEqual(after.statusLog, before.statusLog)
+  assertDirectoryShape(after)
+  const portable = data => ({ index: data.index, definitions: data.facets, products: data.products,
+    notices: data.lifecycleNotices, status: data.statusLog, methodology: data.methodology })
+  assert.equal(validatePackage(portable(after), date), true)
+  const safety = { date, directory: true, profiles: f.profiles, registry: f.registry,
+    privateRecords: Object.values(f.mappings), vocabulary: facetVocabulary(definitions) }
+  assertPublicationSafe(Object.fromEntries(packageFiles(after)), safety)
+  assert.throws(() => assertPublicationSafe({ category: 'D' }, safety), /Private field/)
+  for (const kind of ['A', 'B', 'C', 'D', 'ade', { category: 'D' }]) {
+    const forged = structuredClone(after)
+    forged.index.products[0].kind = kind
+    assert.throws(() => assertDirectoryShape(forged), /Invalid public value/)
+    assert.throws(() => validatePackage(portable(forged), date), /Invalid public value/)
+  }
+})
+
+test('real directory preserves every existing category-D identity as adjacent', () => {
+  const registry = JSON.parse(readFileSync(new URL('../registry.json', import.meta.url), 'utf8')).products
+  const expected = registry.filter(p => p.category === 'D').map(p => p.id).sort()
+  const data = catalogDirectory({ date: packageDate, format: 'products', directory: true })
+  assert.deepEqual(data.index.products.filter(p => p.kind === 'adjacent').map(p => p.id).sort(), expected)
+  assert.ok(data.products.every(p => !Object.hasOwn(p, 'kind') && !Object.hasOwn(p, 'category')))
+})

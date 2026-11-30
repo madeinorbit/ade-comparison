@@ -407,7 +407,8 @@ export function buildPublicationFromProfiles(profiles, { date = publicationDate(
       publisher: publicationConfig.publisher,
       products: fullProfiles.map(profile => publicProductRecord(profile, freshByProduct.get(profile.id), date, directory)),
       // Register entries are leads, not evidence. Keep the public identity only.
-      listings: registry.map(item => ({ id: item.id, name: item.name, website: item.sources?.[0] ?? null })),
+      listings: registry.map(item => ({ id: item.id, name: item.name, website: item.sources?.[0] ?? null,
+        ...(directory && item.category === 'D' ? { kind: 'adjacent' } : {}) })),
     }
   }
   if (format !== 'pairs') throw new Error(`Unknown publication format: ${format}`)

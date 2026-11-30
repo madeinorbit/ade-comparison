@@ -108,13 +108,13 @@ function title(s: string, maxWidth = 460) {
 const card = (body: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="${C.paper}"/>${mark(64, 56)}${body}</svg>`
 
 export function siteCard() {
-  const head = wrap(`Compare ${stats.researched} agent development environments`, 64, 214, 470, 54, 62, { font: 'display', tracking: -1.8 })
+  const head = wrap(`Compare ${stats.ades} agent development environments`, 64, 214, 470, 54, 62, { font: 'display', tracking: -1.8 })
   return card(head.svg + wrap('Feature by feature, with a source for every answer.', 64, Math.max(head.y + 74, 440), 400, 24, 34, { fill: C.ink2 }).svg
     + text('adecomparison.com', 64, 590, 22, { font: 'display' }) + matrix([]))
 }
 export function productCard(p: Product) {
   const head = title(p.name), closing = notices.some(n => n.productId === p.id)
-  const note = closing ? `Has a published shutdown notice. Compared with ${others()} other ADEs, with sources.` : `Compared with ${others()} other agent development environments, feature by feature.`
+  const note = p.kind === 'adjacent' ? 'Adjacent tool (category D). Public findings with sources.' : closing ? `Has a published shutdown notice. Compared with ${others()} other researched products, with sources.` : `Compared with ${others()} other researched products, feature by feature.`
   return card(head.svg + wrap(note, 64, head.y + 70, 420, 26, 36, { fill: C.ink2 }).svg + address(64, 556, `/ade/${p.id}`) + matrix([p.id]))
 }
 export function pairCard(slug: string, products: Product[]) {

@@ -31,6 +31,8 @@ Run `npm run test:lighthouse` for the mobile Lighthouse gate. It starts a tempor
 
 The content input is `data/`, generated from the research catalog in [`research/`](../research/README.md) by `npm run data:build` (`npm run data:check` verifies that the committed package matches the catalog). The site build never runs that builder and never reads catalog files. `scripts/validate-data.mjs` independently checks exact public field shapes, receipt ownership, bitsets, unknown semantics and valid check dates. Overdue receipts remain available with their original check dates. Refreshing the build does not refresh a finding.
 
+Index identities may carry `kind: "adjacent"` for category-D tools. The site carries that marker into views and agent exports, labels adjacent tools explicitly, and excludes them from counts called ADE counts. The canonical per-product data records and factual receipts keep their existing shape.
+
 There is one separate input for images: `media/`, containing still screenshots and `index.json`. The index permits only `productId`, `path`, `sourcePage`, `retrievedAt`, `provenance`, `visualStatus`, `width` and `height`. It supports covered products only. Build and tests reject extra metadata such as private manifest notes or reviewer identities. The data exporter can replace `data/` without erasing this bundle.
 
 The explicit preparation commands below run after a catalog change. They are not part of the portable site build:

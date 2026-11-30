@@ -81,7 +81,7 @@ test('former-name search finds Paradev in directory matches and filtered results
   await expect(page.locator('[data-product-id=superset] [data-product-name]')).toHaveText('Paradev')
 })
 async function addAde(page: import('@playwright/test').Page, name: string) {
-  const input = page.getByRole('combobox', { name: 'Add an ADE to compare' }).first()
+  const input = page.getByRole('combobox', { name: 'Add a product to compare' }).first()
   await input.fill(name)
   await page.getByRole('option', { name, exact: true }).click()
 }
@@ -93,7 +93,7 @@ test('leaving a pair page reaches the full comparison, with back restoring the p
   await page.getByRole('checkbox', { name: 'Differences only', exact: true }).check()
   await expect(page).toHaveURL(new RegExp(`${pair}\\?.*diff=1`))
   await expect(page.locator('thead [data-column-id]')).toHaveCount(2)
-  await page.getByRole('link', { name: 'Add an ADE to this comparison', exact: true }).click()
+  await page.getByRole('link', { name: 'Add a product to this comparison', exact: true }).click()
   await expect(page).toHaveURL(/\/compare\/\?products=[a-z0-9-]+,[a-z0-9-]+$/)
   await expect(page.locator('thead [data-column-id]:visible')).toHaveCount(2)
   // Compare fetches a column it did not render.
@@ -225,7 +225,8 @@ test('no JavaScript leaves the finder, product receipts and pair pages readable'
   await expect(page.locator('[data-index-row]')).toHaveCount(identities)
   await page.locator('#plain-listings summary').click()
   await expect(page.locator('li[data-index-row]').filter({ has: page.locator('a[href="/ade/openspec/"]') })).toBeVisible()
-  await expect(page.locator('#plain-listings')).toContainText(/Browse all \d+ ADEs/)
+  await expect(page.locator('#plain-listings')).toContainText(/Browse all \d+ products/)
+  await expect(page.locator('#plain-listings a[href="/ade/openspec/"]')).toContainText('Adjacent tool (category D)')
   // Without JavaScript the first cards of each group are in the page and the rest are in the plain list of every ADE.
   await expect(page.locator('[data-group=fits] a[data-product-name]')).not.toHaveCount(0)
   await expect(page.locator('#plain-listings a[href="/ade/conductor/"]')).toBeVisible()
@@ -351,7 +352,7 @@ test('a compare pick made in the ADE dialog survives closing it', async ({ page 
 })
 test('the compare picker filters by name and works by keyboard', async ({ page }) => {
   await page.goto('/compare/?products=capy,podium')
-  const input = page.getByRole('combobox', { name: 'Add an ADE to compare' }).first()
+  const input = page.getByRole('combobox', { name: 'Add a product to compare' }).first()
   await input.fill('cod')
   const options = page.getByRole('option')
   expect(await options.count()).toBeGreaterThan(1)
@@ -380,4 +381,18 @@ test('the ADEMark badge carries the Benchmarked by ADEMark pick instead of the f
   // Most cards are built when the Finder starts, which its first interaction does.
   await page.locator('[data-more=fits]').click()
   await expect(page.locator('[data-product-id=orca] a.e-bench')).not.toHaveAttribute('data-pick', /.+/)
+})
+
+test('adjacent labels survive fetched Finder cards, dialogs and comparison columns', async ({ page }) => {
+  await page.goto('/?q=OpenSpec')
+  const card = page.locator('[data-group] [data-product-id=openspec]')
+  await expect(card).toBeVisible()
+  await expect(card.locator('.product-kind')).toHaveText('Adjacent tool (category D)')
+  expect((await new AxeBuilder({ page }).include('[data-group] [data-product-id=openspec]').analyze()).violations).toEqual([])
+  await expect(page.locator('#directory-search-results')).toContainText('Adjacent tool (category D)')
+  await card.locator('h3 a').click()
+  await expect(page.getByRole('dialog').locator('.product-kind')).toHaveText('Adjacent tool (category D)')
+  await page.goto('/compare/?products=openspec,aider')
+  await expect(page.locator('thead [data-column-id=openspec] .product-kind')).toHaveText('Adjacent tool (category D)')
+  await expect(page.locator('thead [data-column-id=aider] .product-kind')).toHaveCount(0)
 })

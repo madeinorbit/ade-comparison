@@ -5,6 +5,7 @@ import type { Index } from '../lib/types'
 import { loadFinderData } from '../lib/finder-data-client'
 import type { FinderData } from '../lib/finder-data-client'
 import { track, debounced } from '../lib/track'
+import { adjacentLabel } from '../lib/classification'
 
 type Group = keyof typeof groupLabels
 const MAX_COMPARE = 4
@@ -25,6 +26,7 @@ function buildCard(p: FinderData['products'][number]) {
   const shot = node('a', { class: 'e-shot', href, tabindex: '-1', 'aria-hidden': 'true', 'data-open': '' },
     c.shot ? node('img', { src: `/media/${c.shot[0]}`, width: String(c.shot[1]), height: String(c.shot[2]), loading: 'lazy', decoding: 'async', alt: '' }) : node('span', { class: 'e-noshot' }, p.name))
   const text: Node[] = [node('h3', {}, node('a', { 'data-product-name': '', 'data-open': '', href }, p.name))]
+  if (p.kind === 'adjacent') text.push(node('p', { class: 'product-kind' }, adjacentLabel))
   if (c.when) text.push(node('p', { class: 'e-when' }, c.when), node('p', { class: 'e-sum' }, node('span', { class: 'e-note' }, `${c.sum} `), node('a', { href: `${href}#lifecycle` }, 'Shutdown notice', vh(` for ${p.name}`))))
   else text.push(node('p', { class: 'e-sum' }, c.sum))
   if (c.stars || c.bench) text.push(node('p', { class: 'e-stars' },
@@ -39,7 +41,7 @@ function initializeFinder(data: FinderData) {
   const { requirements, sunsetIds, baseUrl, shortLabels, shown, seed } = data
   // Row order is the bitset row order. The first rows of each group are already in the page; the rest are built now.
   const index: Index = { ...data.index, products: data.products.map(p => ({ id: p.id, name: p.name, website: null,
-    ...(p.former ? { formerNames: p.former } : {}), researchStatus: p.card ? 'covered' as const : 'not-researched' as const })) }
+    ...(p.kind ? { kind: p.kind } : {}), ...(p.former ? { formerNames: p.former } : {}), researchStatus: p.card ? 'covered' as const : 'not-researched' as const })) }
   const stars = Object.fromEntries(data.products.flatMap(p => p.card?.stars ? [[p.id, p.card.stars[0]]] : []))
   const filter = createFilter(index, requirements, sunsetIds, stars, seed)
   const label = (key: string) => shortLabels[key] || key
@@ -146,7 +148,7 @@ function initializeFinder(data: FinderData) {
     }
     tray.dataset.on = String(compared.length > 0)
     $('#compare-count .tray-n').textContent = `${compared.length} of ${MAX_COMPARE}`
-    $('#compare-names').textContent = compared.length ? list(compared.map(id => nameOf.get(id) || id)) : 'Pick up to 4 ADEs'
+    $('#compare-names').textContent = compared.length ? list(compared.map(id => nameOf.get(id) || id)) : 'Pick up to 4 products'
     const go = $<HTMLAnchorElement>('#compare-link')
     const p = selection(); p.set('products', compared.join(','))
     go.href = `/compare/?${p}`
@@ -181,7 +183,7 @@ function initializeFinder(data: FinderData) {
       more.setAttribute('aria-expanded', String(Boolean(all[key])))
       lists[key].toggleAttribute('data-all', Boolean(all[key]))
     }
-    $('[data-note=fits]').textContent = !state.must.length ? (picked ? 'No must-haves yet, so every ADE fits. Press a word twice to make it a nice-to-have, once for a must-have.' : 'Pick what you need above. Until then, every ADE fits.')
+    $('[data-note=fits]').textContent = !state.must.length ? (picked ? 'No must-haves yet, so every product fits. Press a word twice to make it a nice-to-have, once for a must-have.' : 'Pick what you need above. Until then, every product fits.')
       : `Has all ${state.must.length === 1 ? 'of your 1 must-have' : `${state.must.length} must-haves`}.`
     for (const w of words) {
       const key = w.dataset.word!
@@ -211,7 +213,7 @@ function initializeFinder(data: FinderData) {
     if (query.value !== state.query) query.value = state.query
     for (const radio of sort.querySelectorAll<HTMLInputElement>('input')) radio.checked = radio.value === state.sort
     sortPhone.value = state.sort
-    orderNote.textContent = state.sort === 'stars' ? `Most must-haves first, then most GitHub stars. ${starred} of ${comparable.length} ADEs have a public count; the rest follow by fit. Stars measure attention, not quality.`
+    orderNote.textContent = state.sort === 'stars' ? `Most must-haves first, then most GitHub stars. ${starred} of ${comparable.length} products have a public count; the rest follow by fit. Stars measure attention, not quality.`
       : state.sort === 'name' ? 'A to Z within each group.' : fitOrder
     const preset = presets.find(p => p.id === state.preset)
     $('#preset-note').textContent = preset?.note ?? ''
@@ -224,12 +226,13 @@ function initializeFinder(data: FinderData) {
     $('#directory-search-results').replaceChildren(...matches.map(p => {
       const item = document.createElement('li'), link = document.createElement('a')
       link.href = `/ade/${p.id}/`; link.textContent = p.name; item.append(link)
+      if (p.kind === 'adjacent') item.append(node('span', { class: 'product-kind' }, ` · ${adjacentLabel}`))
       if (sunsetIds.includes(p.id)) item.append(document.createTextNode(' · shutting down'))
       return item
     }))
     $('#name-empty').hidden = matches.length > 0
     $<HTMLTextAreaElement>('#agent-prompt').value = promptFor(state, requirements, baseUrl)
-    $('#prompt-picks').textContent = [state.must.length ? `must-have ${list(state.must.map(label))}` : '', state.nice.length ? `nice-to-have ${list(state.nice.map(label))}` : ''].filter(Boolean).join('; ') || 'nothing picked yet, so it asks about every ADE'
+    $('#prompt-picks').textContent = [state.must.length ? `must-have ${list(state.must.map(label))}` : '', state.nice.length ? `nice-to-have ${list(state.nice.map(label))}` : ''].filter(Boolean).join('; ') || 'nothing picked yet, so it asks about every product'
     // ADE links carry the selection, so the sheet can light up what you asked for.
     const sel = selection().toString()
     for (const a of document.querySelectorAll<HTMLAnchorElement>('.e a[data-open]')) {

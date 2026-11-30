@@ -4,7 +4,7 @@ import type { Index } from './types'
 export interface FinderData {
   index: Index; requirements: FilterRequirement[]; sunsetIds: string[]; baseUrl: string; shortLabels: Record<string, string>
   shown: number; seed: string
-  products: { id: string; name: string; former?: string[]; card?: FinderCard }[]
+  products: { id: string; name: string; kind?: 'adjacent'; former?: string[]; card?: FinderCard }[]
 }
 // The Finder's data is not in the page. It is fetched once, after load or on the first interaction, and cached.
 let pending: Promise<FinderData> | undefined

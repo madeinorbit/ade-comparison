@@ -120,7 +120,8 @@ export function buildDirectoryFromPublication(publication, {
   return {
     index: { schemaVersion: 1, generatedAt: date,
       products: products.map(({ id, name, website, researchStatus, formerNames }) =>
-        ({ id, name, website, researchStatus, ...(formerNames ? { formerNames } : {}) })),
+        ({ id, name, website, researchStatus, ...(formerNames ? { formerNames } : {}),
+          ...(register.get(id)?.kind === 'adjacent' ? { kind: 'adjacent' } : {}) })),
       bitsets: { encoding: 'base64', bitOrder: 'least-significant-bit-first',
         rowOrder: 'products', unknown: 'neither-yes-nor-no', columns: indexCells(products, definitions, lifecycleNotices) } },
     facets: definitions,
