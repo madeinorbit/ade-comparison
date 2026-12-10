@@ -33,9 +33,9 @@
     {
       "id": "termilly:ACC-01",
       "criterionId": "ACC-01",
-      "answer": "Termilly provides desktop clients, remote web access and a product-owned CLI/MCP surface.",
+      "answer": "Termilly has desktop clients and a product-owned CLI/MCP server. Its released remote browser client lets a phone or another computer work with the terminals and agents on a running Termilly host. Enable remote access, arrange network reachability and complete certificate setup and pairing. Terminal typing and management follow the host settings.",
       "support": "partial",
-      "availability": "source-only",
+      "availability": "generally-available",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
@@ -43,10 +43,13 @@
           "remote",
           "cli"
         ],
-        "version": "Source commit dae1587ab932c834c13699eb7a737300719f467d",
+        "version": "Remote browser access introduced in v1.6.0; current documentation and implementation inspected at bb95affe98ffd9da0b5fa84c4ddc6205aa305cef",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local desktop runtime",
+          "browser remote control of running user host"
+        ],
         "region": null,
         "harness": null
       },
@@ -65,16 +68,24 @@
           "evidenceIds": []
         },
         "browser": {
-          "support": "partial",
-          "answer": "The phone or another computer can connect to the running Termilly host. This is remote access to the user runtime, not a separately established vendor-hosted ADE or native phone-store app.",
+          "support": "supported",
+          "answer": "Released browser interface for a phone or another computer to inspect live workspaces, terminals and agent sessions on a reachable, running Termilly host. Pairing is required. Agent approvals/replies are available, and arbitrary typing and terminal management depend on host settings.",
           "evidenceIds": [
-            "readme"
+            "correction-20261210-release160",
+            "correction-20261210-phone-doc",
+            "correction-20261210-phone-server",
+            "correction-20261210-phone-terminal"
           ]
         },
         "mobile_browser": {
-          "support": "unknown",
-          "answer": "Mobile browser: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Phone browser access is a host-served web app that can be added to the Home Screen. It shows live terminals and agent approvals/replies, and permits typing when enabled. Setup requires trusting the host certificate and pairing. The Termilly host must remain running and reachable. Native phone-store distribution is not established by this route.",
+          "evidenceIds": [
+            "correction-20261210-release160",
+            "correction-20261210-phone-doc",
+            "correction-20261210-phone-server",
+            "correction-20261210-phone-terminal"
+          ]
         },
         "cli": {
           "support": "supported",
@@ -106,22 +117,27 @@
         }
       },
       "limitations": [
-        "This bounded pass inspects only the declared atomic questions in named public client/source scopes. All unselected atomic questions and selected facts not established by the inspected sources remain unknown. Documentation and source inspection are not execution tests, hosted parity or security containment proof."
+        "This correction establishes host-served remote browser access. It does not establish a native phone-store app, vendor-hosted agent execution, feature parity for every desktop panel, or survival of host sleep or shutdown. Unchanged desktop and CLI findings retain their earlier sources alongside the current README."
       ],
-      "unknownReason": "This bounded pass inspects only the declared atomic questions in named public client/source scopes. All unselected atomic questions and selected facts not established by the inspected sources remain unknown. Documentation and source inspection are not execution tests, hosted parity or security containment proof.",
+      "unknownReason": "Mobile app distribution, editor extensions and other unpatched client questions remain outside this correction.",
       "evidenceIds": [
         "readme",
         "releases",
-        "todo-agent"
+        "todo-agent",
+        "correction-20261210-release160",
+        "correction-20261210-phone-doc",
+        "correction-20261210-phone-server",
+        "correction-20261210-phone-terminal",
+        "correction-20261210-readme"
       ],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-05",
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-02-08",
+      "researcher": "agent:ADE-450",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-322-05",
-        "date": "2026-11-28",
-        "contentHash": "1a7b022d30d4fe5ebc2aaccfdef05475f3b1b77b0b94509a8b0011b762ba1474"
+        "reviewer": "reviewer:ADE-447",
+        "date": "2026-12-10",
+        "contentHash": "0c67387471b99ae5e7bf8a723576dd147e7a6eefaa1b53047c45f9494ae30728"
       },
       "contradictions": []
     },
@@ -4454,6 +4470,71 @@
       "retrievedAt": "2026-11-28",
       "finding": "The official site explicitly offers a free open-source desktop application and describes real coding-agent orchestration, code review and Git commit/push alongside terminals. Free application access does not include an established model subscription or compute credit.",
       "visibility": "public"
+    },
+    {
+      "id": "correction-20261210-release160",
+      "kind": "documented",
+      "url": "https://github.com/termilly/termilly/releases/tag/v1.6.0",
+      "title": "Termilly 1.6.0 release",
+      "locator": "Release body, Remote bullet; published_at; public release assets",
+      "sourceDate": "2026-11-01",
+      "retrievedAt": "2026-12-10",
+      "finding": "The public v1.6.0 release introduces remote access to workspaces, terminals and agent sessions from a phone or another computer.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "correction-20261210-phone-doc",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/termilly/termilly/bb95affe98ffd9da0b5fa84c4ddc6205aa305cef/docs/phone.md",
+      "title": "Termilly phone setup and operation",
+      "locator": "docs/phone.md lines 3-6, 10-22, 43-44, 61-82",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The running Termilly app serves its own browser client. Remote access is off by default and requires network reachability, certificate setup and pairing. It shows live terminals and agent approval/reply actions; arbitrary typing and terminal management require the host settings to allow them.",
+      "visibility": "public",
+      "commit": "bb95affe98ffd9da0b5fa84c4ddc6205aa305cef",
+      "path": "docs/phone.md"
+    },
+    {
+      "id": "correction-20261210-phone-server",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/termilly/termilly/bb95affe98ffd9da0b5fa84c4ddc6205aa305cef/src/Termilly.App/Phone/PhoneServer.cs",
+      "title": "Termilly browser-serving implementation",
+      "locator": "PhoneServer.Start; constructor lines 91-101; Dispose lines 136-140; RespondSecure/StaticFile lines 341-384",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "PhoneServer starts a listener on the host, serves wwwroot/phone and xterm assets over HTTPS, and attaches paired-device live WebSockets. Disposing the server stops the listener. This establishes a host-served browser client rather than independent hosted compute.",
+      "visibility": "public",
+      "commit": "bb95affe98ffd9da0b5fa84c4ddc6205aa305cef",
+      "path": "src/Termilly.App/Phone/PhoneServer.cs"
+    },
+    {
+      "id": "correction-20261210-phone-terminal",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/termilly/termilly/bb95affe98ffd9da0b5fa84c4ddc6205aa305cef/src/Termilly.Desktop/wwwroot/phone/terminal.js",
+      "title": "Termilly remote terminal browser controls",
+      "locator": "terminal.js lines 200-224, 300-306, 428-472, 516-520",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The browser terminal watches the selected host pane, sends terminal input when allowed, sends composed messages, and re-watches after reconnecting. This is interactive browser access, beyond status-only monitoring.",
+      "visibility": "public",
+      "commit": "bb95affe98ffd9da0b5fa84c4ddc6205aa305cef",
+      "path": "src/Termilly.Desktop/wwwroot/phone/terminal.js"
+    },
+    {
+      "id": "correction-20261210-readme",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/termilly/termilly/bb95affe98ffd9da0b5fa84c4ddc6205aa305cef/README.md",
+      "title": "Termilly current README",
+      "locator": "What it does, Remote and Scriptable; Download; How it is built",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The README documents Windows 10 1903+/11, macOS 15+ Apple silicon/Intel, Debian/Ubuntu 24.04+ amd64 downloads, a product-owned termilly CLI/MCP server, and remote phone/computer access.",
+      "visibility": "public",
+      "commit": "bb95affe98ffd9da0b5fa84c4ddc6205aa305cef",
+      "path": "README.md"
     }
   ],
   "changes": [
@@ -4501,6 +4582,32 @@
         "pricing-source",
         "license",
         "official-home"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "agent:ADE-450",
+      "type": "research-correction",
+      "summary": "Correct GitHub issue 17 with released host-served web and phone browser access; preserve unrelated findings and reviews.",
+      "claimIds": [
+        "termilly:ACC-01"
+      ],
+      "before": {
+        "answer": "Termilly provides desktop clients, remote web access and a product-owned CLI/MCP surface.",
+        "support": "partial",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "Termilly has desktop clients and a product-owned CLI/MCP server. Its released remote browser client lets a phone or another computer work with the terminals and agents on a running Termilly host. Enable remote access, arrange network reachability and complete certificate setup and pairing. Terminal typing and management follow the host settings.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "correction-20261210-release160",
+        "correction-20261210-phone-doc",
+        "correction-20261210-phone-server",
+        "correction-20261210-phone-terminal",
+        "correction-20261210-readme"
       ]
     }
   ],
@@ -4661,36 +4768,32 @@
       ]
     },
     "roadmapReview": {
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-10",
       "locations": [
         {
-          "url": "https://raw.githubusercontent.com/termilly/termilly/dae1587ab932c834c13699eb7a737300719f467d/README.md",
-          "result": "Read the pinned first-party README for current workflow and roadmap/future-work language."
+          "url": "https://github.com/termilly/termilly/releases/tag/v1.6.0",
+          "result": "Released remote browser access on 2026-11-01."
         },
         {
-          "url": "https://api.github.com/repos/termilly/termilly/git/trees/dae1587ab932c834c13699eb7a737300719f467d?recursive=1",
-          "result": "Checked the pinned path inventory for product roadmap/changelog/documentation locations. This is a bounded search, not proof that unlisted private plans do not exist."
+          "url": "https://github.com/termilly/termilly/releases",
+          "result": "Latest returned release v1.10.1 dated 2026-11-27; current README and phone implementation retain remote access."
         },
         {
-          "url": "https://api.github.com/repos/termilly/termilly/releases?per_page=30",
-          "result": "Published timestamps were ordered across all returned rows. Newest returned v1.10.1 published 2026-11-27T01:41:50Z on the non-prerelease channel. This bounded first page does not prove release/runtime parity with the inspected default-branch commit."
+          "url": "https://github.com/termilly/termilly/blob/bb95affe98ffd9da0b5fa84c4ddc6205aa305cef/CHANGELOG.md",
+          "result": "Reviewed the current changelog and remote introduction; no removal of phone/browser access found."
         },
         {
-          "url": "https://api.github.com/repos/termilly/termilly/issues?state=open&sort=updated&per_page=12",
-          "result": "Read the bounded open issue/PR sample. 12 issue rows; requests and bug reports are not treated as release announcements."
+          "url": "https://github.com/termilly/termilly/issues",
+          "result": "Checked ten recent open issues using the GitHub connector. Issue 107 proposes a headless SSH server with surviving sessions; that proposed route is not used as current execution evidence."
         },
         {
-          "url": "https://raw.githubusercontent.com/termilly/termilly/dae1587ab932c834c13699eb7a737300719f467d/CHANGELOG.md",
-          "result": "Read the pinned changelog alongside release metadata. No separate public roadmap appeared in the bounded source inventory; issue requests are not treated as delivery commitments."
-        },
-        {
-          "url": "https://termilly.com",
-          "result": "Checked the public official landing page/static visible text. Price/auth facts are dated as website snapshots and do not refresh older source/release facts."
+          "url": "https://github.com/termilly/termilly/blob/bb95affe98ffd9da0b5fa84c4ddc6205aa305cef/docs/phone.md",
+          "result": "Current host-served phone client, setup and controls documented."
         }
       ],
       "announced": [],
       "gaps": [
-        "Only public pinned documentation, the first30 release rows and at most12 updated open issue/PR rows were checked. Private plans and a complete historical issue audit remain outside this pass."
+        "No standalone formal roadmap file appeared in the inspected repository tree. The recent issue sample is bounded, not an exhaustive issue audit. No product execution or platform testing."
       ]
     },
     "publicWebsiteReview": [
@@ -4705,6 +4808,32 @@
           "Static source response and visible page text only. No product execution, private account or hosted parity test."
         ]
       }
-    ]
+    ],
+    "questionScope": [
+      "ACC-01 browser",
+      "ACC-01 mobile_browser"
+    ],
+    "repositories": [
+      {
+        "url": "https://github.com/termilly/termilly",
+        "commit": "bb95affe98ffd9da0b5fa84c4ddc6205aa305cef"
+      }
+    ],
+    "gaps": [
+      "No native iOS/Android distribution research was needed for this browser correction.",
+      "No RUN-01 update or laptop-independent mapping is proposed; browser access does not establish an independent remote executor."
+    ],
+    "reviewPreservation": {
+      "changedClaims": [
+        "ACC-01"
+      ],
+      "staleDependentMappings": [
+        "desktop-os:macos",
+        "desktop-os:windows",
+        "desktop-os:linux",
+        "cli"
+      ],
+      "preserve": "All other claims, evidence and facet reviews. Preserve the existing remote surface ID and all unpatched atomic answers."
+    }
   }
 }
