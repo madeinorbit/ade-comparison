@@ -335,14 +335,16 @@
     {
       "id": "easy-web-vibecoding:ACC-05",
       "criterionId": "ACC-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The pinned browser workspace uses FastAPI HTTP operations for session lifecycle, recovery/restart, context clone and completion receipts, plus a terminal WebSocket for live input/output. This establishes implemented application operations, without an external API stability or permission assurance.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit adf84f247c29bccc9b177b09338ad0c6157b1e43",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -355,9 +357,14 @@
           "evidenceIds": []
         },
         "api": {
-          "support": "unknown",
-          "answer": "Api: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "FastAPI registers the inspected HTTP routes and /ws/term/{sid}. The frontend calls them for session stop, recovery, clone and terminal connection. A stable public SDK/API contract is not established by these internal paths.",
+          "evidenceIds": [
+            "code481-easy-routes",
+            "code481-easy-ui",
+            "code481-easy-recovery-ui",
+            "code481-easy-clone-ui"
+          ]
         },
         "sdk": {
           "support": "unknown",
@@ -375,9 +382,14 @@
           "evidenceIds": []
         },
         "operations": {
-          "support": "unknown",
-          "answer": "Operations: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "HTTP operations list/create sessions, stop a tmux job while retaining the tab, start/recover the recorded conversation, inspect/bind/restart recovery, and clone context into a new target. The WebSocket transports input, resize and scroll messages for an attached terminal; completion endpoints read/acknowledge in-product signals.",
+          "evidenceIds": [
+            "code481-easy-routes",
+            "code481-easy-tmux",
+            "code481-easy-ui",
+            "code481-easy-clone-ui"
+          ]
         },
         "authentication": {
           "support": "unknown",
@@ -390,14 +402,26 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-easy-routes",
+        "code481-easy-ui",
+        "code481-easy-recovery-ui",
+        "code481-easy-clone-ui",
+        "code481-easy-tmux"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "2736dfae8a3c1ee05a45833bad2613755dc81c27b6357b916b5fe3a065203826"
+      },
       "contradictions": []
     },
     {
@@ -1490,14 +1514,16 @@
     {
       "id": "easy-web-vibecoding:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The browser sends live terminal input, explicitly stops a tmux session and can resume a recorded native conversation through the recovery/restart flow. Completion receipts drive unread markers in the product. Terminal input and native completion signals do not establish prompt interpretation, delivered work or a universal pause/resume capability.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit adf84f247c29bccc9b177b09338ad0c6157b1e43",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -1510,24 +1536,41 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "stopTab posts /api/sessions/{sid}/stop. The route disarms boot continuity, refreshes selected native state and issues tmux kill-session. The tab metadata remains. This is explicit termination of that tmux session, distinct from closing a browser pane.",
+          "evidenceIds": [
+            "code481-easy-ui",
+            "code481-easy-routes",
+            "code481-easy-tmux",
+            "code481-easy-store"
+          ]
         },
         "resume": {
-          "support": "unknown",
-          "answer": "Resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Existing native records can be inspected and restarted using their recorded session ID. Missing/legacy binding can require user selection from local history; a shell-only fallback is separate. resumed=true requires the restart path's process/session check, while a launched pane can remain resumePending.",
+          "evidenceIds": [
+            "code481-easy-routes",
+            "code481-easy-restart",
+            "code481-easy-recovery-ui"
+          ]
         },
         "steer": {
-          "support": "unknown",
-          "answer": "Steer: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "xterm input is sent through the WebSocket and written to the tmux attachment PTY. This lets a person type into the native CLI. Whether the text interrupts, queues or changes an active agent turn remains the CLI's behavior.",
+          "evidenceIds": [
+            "code481-easy-ui",
+            "code481-easy-routes"
+          ]
         },
         "notifications": {
-          "support": "unknown",
-          "answer": "Notifications: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Native completion receipts are polled and shown as unread markers on panes, screens and session rows, with acknowledgement controls. The inspected path establishes in-product indicators; OS push alerts and delivery while the document is hidden remain unestablished.",
+          "evidenceIds": [
+            "code481-easy-completion",
+            "code481-easy-unread",
+            "code481-easy-routes",
+            "code481-easy-script-registration"
+          ]
         },
         "pending_decisions": {
           "support": "unknown",
@@ -1555,14 +1598,30 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-easy-ui",
+        "code481-easy-routes",
+        "code481-easy-tmux",
+        "code481-easy-store",
+        "code481-easy-restart",
+        "code481-easy-recovery-ui",
+        "code481-easy-completion",
+        "code481-easy-unread",
+        "code481-easy-script-registration"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "12cfeb20391fb681abe12417999507670e5d5aa8ebd5f02a929eababf5d94fe8"
+      },
       "contradictions": []
     },
     {
@@ -1924,14 +1983,16 @@
     {
       "id": "easy-web-vibecoding:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The browser attaches to detached tmux jobs, so its connection can be replaced without recreating the job in this implementation. Backend-process restart differs from host reboot: persisted tabs/native records and an eligible old-boot recovery queue can launch the recorded conversation anew. No in-memory computation is restored.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit adf84f247c29bccc9b177b09338ad0c6157b1e43",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -1939,9 +2000,12 @@
       },
       "subanswers": {
         "client_disconnect": {
-          "support": "unknown",
-          "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "WebSocket cleanup closes its master FD and kills the forked tmux attach client. It does not call kill-session. The detached job remains available for a later attachment while the host/tmux session remains alive; same-host laptop sleep is not remote execution.",
+          "evidenceIds": [
+            "code481-easy-routes",
+            "code481-easy-tmux"
+          ]
         },
         "worker_crash": {
           "support": "unknown",
@@ -1949,9 +2013,14 @@
           "evidenceIds": []
         },
         "service_restart": {
-          "support": "unknown",
-          "answer": "Service restart: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The web backend treats connection PTYs as disposable attachments to detached tmux jobs. A new process inventories existing jobs and saved tabs; a host reboot instead requires eligible persisted continuity/native state and a new process launch. External service-manager or host termination behavior is not guaranteed by this path.",
+          "evidenceIds": [
+            "code481-easy-routes",
+            "code481-easy-tmux",
+            "code481-easy-store",
+            "code481-easy-continuity"
+          ]
         },
         "expiry": {
           "support": "unknown",
@@ -1964,19 +2033,32 @@
           "evidenceIds": []
         },
         "process_reconnect": {
-          "support": "unknown",
-          "answer": "Process reconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The browser opens /ws/term/{sid} with reconnect backoff. Each connection attaches a fresh tmux client to the existing session and repaints terminal state. If no live tmux session exists, this is no longer process reattachment and requires the separate recovery path.",
+          "evidenceIds": [
+            "code481-easy-ui",
+            "code481-easy-routes",
+            "code481-easy-tmux"
+          ]
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "A missing old-boot job is eligible only when its armed record/signature and saved artifact match. Visible panes enqueue recovery; the serial worker uses restart arguments naming the recorded native ID. The restart code distinguishes confirmed resume from an opened pane pending native prompts. Missing identity/transcript/artifact or interrupted restore can require attention.",
+          "evidenceIds": [
+            "code481-easy-continuity",
+            "code481-easy-restart",
+            "code481-easy-native-state",
+            "code481-easy-ui"
+          ]
         },
         "state_reconstruction": {
-          "support": "unknown",
-          "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Persistent tabs keep directory/type/name/identity metadata. Runtime records and saved native records use JSON files; same_process compares boot and start identity. The continuity queue records queued/restoring/ready/attention outcomes. These reconstruct routing and native resumption intent, not the agent's RAM or all pending computation.",
+          "evidenceIds": [
+            "code481-easy-store",
+            "code481-easy-native-state",
+            "code481-easy-continuity"
+          ]
         },
         "context_loss": {
           "support": "unknown",
@@ -1999,14 +2081,28 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-easy-routes",
+        "code481-easy-tmux",
+        "code481-easy-store",
+        "code481-easy-continuity",
+        "code481-easy-ui",
+        "code481-easy-restart",
+        "code481-easy-native-state"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "fe952c87f705cb5f4b8075d9bf58428eaf9b4235e27fe32c19e8d611128de8c4"
+      },
       "contradictions": []
     },
     {
@@ -2884,14 +2980,16 @@
     {
       "id": "easy-web-vibecoding:TEAM-06",
       "criterionId": "TEAM-06",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The Clone dialog can start a different agent/harness in the source directory with a Markdown context snapshot and provenance linking back to the source. It creates a new session and leaves the original process running. This is bounded context transfer, without establishing another person's takeover of the same runtime or permissions.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit adf84f247c29bccc9b177b09338ad0c6157b1e43",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -2909,9 +3007,11 @@
           "evidenceIds": []
         },
         "session_history": {
-          "support": "unknown",
-          "answer": "Session history: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The snapshot carries available extracted user/assistant turns and tool-call names, a recent terminal tail, source window/type/native ID/transcript path and export time. It is an artifact for a new conversation, without preserving the full native history/runtime state.",
+          "evidenceIds": [
+            "code481-easy-clone"
+          ]
         },
         "decisions": {
           "support": "unknown",
@@ -2949,24 +3049,40 @@
           "evidenceIds": []
         },
         "context_loss": {
-          "support": "unknown",
-          "answer": "Context loss: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "JSONL extraction reads up to the first 128 KiB and last 384 KiB, marks skipped middle rows, truncates long turns to 4000 characters and bounds the Markdown body at 160000 characters. The terminal supplement uses the last 250 captured lines and its own character cap. Missing source history produces a gap note; lossless transfer is not established.",
+          "evidenceIds": [
+            "code481-easy-clone"
+          ]
         },
         "harness_transfer": {
-          "support": "unknown",
-          "answer": "Harness transfer: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Clone offers installed Claude Code, Codex, OpenCode and Antigravity targets plus configured custom launchers. It creates a new tmux session/tab in the same directory and can pass a prompt to read the handoff file. The source identity is stored in clonedFrom; this is a new harness conversation, not migration of the same native session.",
+          "evidenceIds": [
+            "code481-easy-clone",
+            "code481-easy-clone-ui",
+            "code481-easy-script-registration"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-easy-clone",
+        "code481-easy-clone-ui",
+        "code481-easy-script-registration"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "e95287bac4b3ee8abb4486db7ab1a42824c12dc86c61ede5f08774b32f4c96b8"
+      },
       "contradictions": []
     },
     {
@@ -4378,6 +4494,175 @@
       "retrievedAt": "2026-11-28",
       "finding": "#7 chore(deps): bump the github-actions group with 3 updates [closed, created 2026-09-21T03:35:45Z]; #6 build(deps): update uvicorn requirement from >=0.29 to >=0.53.0 in /backend [closed, created 2026-09-21T03:33:33Z]; #5 build(deps): update fastapi requirement from >=0.110 to >=0.141.1 in /backend [closed, created 2026-09-21T03:33:28Z]; #4 build(deps): update python-multipart requirement from >=0.0.9 to >=0.0.32 in /backend [closed, created 2026-09-21T03:33:21Z]; #3 build(deps): bump actions/setup-node from 4 to 7 [closed, created 2026-09-21T03:33:13Z]; #2 build(deps): bump actions/checkout from 4 to 7 [closed, created 2026-09-21T03:33:07Z]; #1 build(deps): bump actions/setup-python from 5 to 7 [closed, created 2026-09-21T03:33:03Z]",
       "visibility": "public"
+    },
+    {
+      "id": "code481-easy-routes",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/backend/main.py",
+      "title": "backend/main.py",
+      "locator": "lines 647-654,822-834,941-1029,1047-1063,1147-1236,1420-1538",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "FastAPI registers session list/create/stop/start, recovery/restart/clone and completion-read operations. The terminal WebSocket forks a tmux attach client; final cleanup closes its PTY and kills that attachment child, without calling kill-session.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "backend/main.py"
+    },
+    {
+      "id": "code481-easy-tmux",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/backend/tmux_mgr.py",
+      "title": "backend/tmux_mgr.py",
+      "locator": "lines 35-101",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "start_session creates tmux new-session -d with stored options and a 10000-line history limit. list_sessions inventories live cc_ sessions. Explicit kill_session issues tmux kill-session; this differs from disposing a browser attachment.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "backend/tmux_mgr.py"
+    },
+    {
+      "id": "code481-easy-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/frontend/app.js",
+      "title": "frontend/app.js",
+      "locator": "lines 440-478,816-821,1309-1315,2429-2430,2480-2534",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Browser controls call the stop endpoint, send terminal input and reconnect WebSockets with backoff. Visible saved panes request restore for eligible continuity records and poll queued/restoring status.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "frontend/app.js"
+    },
+    {
+      "id": "code481-easy-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/backend/store.py",
+      "title": "backend/store.py",
+      "locator": "lines 15-64",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The tab store reads/writes persisted tab metadata and leaves tab records independently addressable after a tmux session stops. This is tab state, not a restored live process.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "backend/store.py"
+    },
+    {
+      "id": "code481-easy-native-state",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/backend/agent_sessions.py",
+      "title": "backend/agent_sessions.py",
+      "locator": "lines 20-46,82-127,261-283",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Native runtime records and saved records use JSON persistence. same_process checks current boot ID and process start identity. Claude/Codex transcript availability checks require a nonempty ID-named JSONL in the recorded harness directory; other harnesses delegate to their own helpers.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "backend/agent_sessions.py"
+    },
+    {
+      "id": "code481-easy-continuity",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/backend/terminal_continuity.py",
+      "title": "backend/terminal_continuity.py",
+      "locator": "lines 19-40,43-80,91-169",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Continuity records arm a matching observed run and saved executable artifact. Recovery eligibility requires a missing live session, old boot and matching armed record. An expected signature queues one job; a serial worker either reconnects an already-live tab, restores the recorded conversation or marks attention without repeating an interrupted restore.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "backend/terminal_continuity.py"
+    },
+    {
+      "id": "code481-easy-restart",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/backend/terminal_restart.py",
+      "title": "backend/terminal_restart.py",
+      "locator": "lines 75-114,212-227,418-435,562-617",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The restart path reconstructs resume arguments for the recorded native session ID and checks a new foreground process/session transcript before returning resumed=true. A background launch can return resumed=false/resumePending when the conversation is not confirmed, distinct from merely opening a pane.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "backend/terminal_restart.py"
+    },
+    {
+      "id": "code481-easy-recovery-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/frontend/recovery.js",
+      "title": "frontend/recovery.js",
+      "locator": "lines 78-106,118-148",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The recovery dialog binds a user-selected native history candidate before restart, or starts an existing ready record after confirmation. It can separately open an ordinary shell and does not automatically retry uncertain mutation outcomes.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "frontend/recovery.js"
+    },
+    {
+      "id": "code481-easy-clone",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/backend/session_clone.py",
+      "title": "backend/session_clone.py",
+      "locator": "lines 23-26,55-75,156-247,305-345,367-445,469-597",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Clone writes a bounded Markdown handoff from available native transcript turns and terminal tail, records source identity/path and launches a new target tmux session in the same directory. It supports installed built-in targets or configured custom launchers, optionally passing a prompt to read the snapshot. It creates a new tab ID rather than transferring the original native session.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "backend/session_clone.py"
+    },
+    {
+      "id": "code481-easy-clone-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/frontend/session-clone.js",
+      "title": "frontend/session-clone.js",
+      "locator": "lines 135-189,217-270,287-296",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The reachable Clone dialog previews source context, selects an available target and posts targetType/autoSync/note. It places the newly created session beside the source or in another screen.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "frontend/session-clone.js"
+    },
+    {
+      "id": "code481-easy-script-registration",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/frontend/index.html",
+      "title": "frontend/index.html",
+      "locator": "lines 434-443",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The application page loads recovery.js, unread.js and session-clone.js, making their controls part of the browser workflow.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "frontend/index.html"
+    },
+    {
+      "id": "code481-easy-completion",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/backend/completion_notifications.py",
+      "title": "backend/completion_notifications.py",
+      "locator": "lines 26-85,98-117",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The backend records completion receipts from scoped native events such as Codex task_complete and Claude Stop, with per-reader acknowledgement records. These are completion signals rather than test or delivery evidence.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "backend/completion_notifications.py"
+    },
+    {
+      "id": "code481-easy-unread",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/frontend/unread.js",
+      "title": "frontend/unread.js",
+      "locator": "lines 12-50,87-121",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The browser polls /api/completions, renders unread markers on screens/panes/session rows and acknowledges receipts. Polling is skipped while the document is hidden. This establishes in-product indicators, without native push notification behavior.",
+      "visibility": "public",
+      "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+      "path": "frontend/unread.js"
     }
   ],
   "changes": [
@@ -4419,6 +4704,114 @@
         "commit",
         "releases",
         "issues"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify session APIs, intervention controls, tmux/reboot recovery and bounded cross-agent context handoff at the existing source pin.",
+      "claimIds": [
+        "easy-web-vibecoding:ACC-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The pinned browser workspace uses FastAPI HTTP operations for session lifecycle, recovery/restart, context clone and completion receipts, plus a terminal WebSocket for live input/output. This establishes implemented application operations, without an external API stability or permission assurance.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-easy-routes",
+        "code481-easy-ui",
+        "code481-easy-recovery-ui",
+        "code481-easy-clone-ui",
+        "code481-easy-tmux"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify session APIs, intervention controls, tmux/reboot recovery and bounded cross-agent context handoff at the existing source pin.",
+      "claimIds": [
+        "easy-web-vibecoding:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The browser sends live terminal input, explicitly stops a tmux session and can resume a recorded native conversation through the recovery/restart flow. Completion receipts drive unread markers in the product. Terminal input and native completion signals do not establish prompt interpretation, delivered work or a universal pause/resume capability.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-easy-ui",
+        "code481-easy-routes",
+        "code481-easy-tmux",
+        "code481-easy-store",
+        "code481-easy-restart",
+        "code481-easy-recovery-ui",
+        "code481-easy-completion",
+        "code481-easy-unread",
+        "code481-easy-script-registration"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify session APIs, intervention controls, tmux/reboot recovery and bounded cross-agent context handoff at the existing source pin.",
+      "claimIds": [
+        "easy-web-vibecoding:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The browser attaches to detached tmux jobs, so its connection can be replaced without recreating the job in this implementation. Backend-process restart differs from host reboot: persisted tabs/native records and an eligible old-boot recovery queue can launch the recorded conversation anew. No in-memory computation is restored.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-easy-routes",
+        "code481-easy-tmux",
+        "code481-easy-store",
+        "code481-easy-continuity",
+        "code481-easy-ui",
+        "code481-easy-restart",
+        "code481-easy-native-state"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify session APIs, intervention controls, tmux/reboot recovery and bounded cross-agent context handoff at the existing source pin.",
+      "claimIds": [
+        "easy-web-vibecoding:TEAM-06"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The Clone dialog can start a different agent/harness in the source directory with a Markdown context snapshot and provenance linking back to the source. It creates a new session and leaves the original process running. This is bounded context transfer, without establishing another person's takeover of the same runtime or permissions.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-easy-clone",
+        "code481-easy-clone-ui",
+        "code481-easy-script-registration"
       ]
     }
   ],
@@ -4524,6 +4917,200 @@
       "gaps": [
         "The bounded public issue sample is not a complete backlog. No dated owner-announced future capability with a target release was established."
       ]
+    },
+    "codePass481": {
+      "checkedAt": "2026-12-11",
+      "researcher": "agent:ADE-481",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "sessionId": "47d78b8b-c88a-4830-be26-5e5295ed8909",
+        "verifiedBy": "podium agent status ADE-481 --json and podium session status ADE-481",
+        "verifiedAt": "2026-12-11"
+      },
+      "sourceIdentity": {
+        "repository": "https://github.com/DarranLiu/Easy-Web-Vibecoding",
+        "verifiedFullName": "DarranLiu/Easy-Web-Vibecoding",
+        "description": "Self-hosted web workspace for Claude Code, Codex, OpenCode and shell, with tmux persistence, split panes, file tools and GPU monitoring.",
+        "commit": "adf84f247c29bccc9b177b09338ad0c6157b1e43",
+        "commitDate": "2026-11-21T03:20:26Z",
+        "commitSubject": "feat: sync agent integrations and context handoff for v0.4.0",
+        "treeTruncated": false,
+        "pinReason": "Reuse the catalog implementation pin after verifying repository identity, commit object, README and complete tree. This pass resolves atomic gaps without a release refresh."
+      },
+      "questionScope": [
+        {
+          "criterionId": "ACC-05",
+          "atomicKeys": [
+            "api",
+            "operations"
+          ],
+          "selectionReason": "Trace the product UI request to its registered API handlers and enumerate implemented operations, without an authentication or API stability guarantee."
+        },
+        {
+          "criterionId": "COORD-05",
+          "atomicKeys": [
+            "stop",
+            "resume",
+            "steer",
+            "notifications"
+          ],
+          "selectionReason": "Trace visible intervention and notification actions to process controls; preserve uninspected permission/approval behavior."
+        },
+        {
+          "criterionId": "RUN-03",
+          "atomicKeys": [
+            "client_disconnect",
+            "service_restart",
+            "process_reconnect",
+            "task_resume",
+            "state_reconstruction"
+          ],
+          "selectionReason": "Separate persisted transcript/state reconstruction, process reconnection and harness resumption."
+        },
+        {
+          "criterionId": "TEAM-06",
+          "atomicKeys": [
+            "session_history",
+            "context_loss",
+            "harness_transfer"
+          ],
+          "selectionReason": "Inspect context/session transfer implementation; do not infer human takeover from transcript or context transfer."
+        }
+      ],
+      "callPaths": [
+        "Browser terminal -> /ws/term/<sid> -> forked tmux attach -> detached tmux session; disconnect disposes the attachment.",
+        "Stop/start/recovery UI -> FastAPI handlers -> persisted tab/native state -> terminal_restart or continuity queue -> recorded native resume ID.",
+        "Visible pane continuity eligibility -> /restore -> serial continuity worker -> ready or attention/resumePending.",
+        "Clone dialog -> clone API -> session_clone snapshot/extraction -> new target tmux session -> clonedFrom tab metadata.",
+        "Native completion collector -> completion API -> unread.js markers and acknowledgement."
+      ],
+      "findings": [
+        "Four criteria receive sparse source-only candidate patches. Existing client/harness/execution/license mappings remain untouched.",
+        "Connection reattachment retains a detached tmux job; native conversation restart and old-boot recovery launch new processes from recorded state.",
+        "Clone creates a new target conversation and a bounded handoff artifact. It is distinct from human takeover and lossless native-session migration.",
+        "Completion signals support in-product unread markers; no native push delivery or verified task-success claim is added."
+      ],
+      "gaps": [
+        "No service, tmux process or coding harness was executed. External process-manager behavior, host failures and native CLI compatibility remain untested.",
+        "Reboot restoration depends on retained state, transcript, executable artifact and accessible directory; it is not replay of RAM or an in-progress computation.",
+        "Full human takeover, permissions transfer, lossless transcript migration and guaranteed target-agent ingestion remain unestablished.",
+        "Recent release rows include a later desktop preview, outside this existing Linux-web implementation pin. No client, availability, pricing, license or policy refresh is proposed."
+      ],
+      "releaseContext": [
+        {
+          "tag_name": "desktop-v0.1.0-preview.9",
+          "published_at": "2026-12-02T08:29:13Z",
+          "html_url": "https://github.com/DarranLiu/Easy-Web-Vibecoding/releases/tag/desktop-v0.1.0-preview.9"
+        },
+        {
+          "tag_name": "desktop-v0.1.0-preview.8",
+          "published_at": "2026-12-02T07:38:43Z",
+          "html_url": "https://github.com/DarranLiu/Easy-Web-Vibecoding/releases/tag/desktop-v0.1.0-preview.8"
+        },
+        {
+          "tag_name": "desktop-v0.1.0-preview.7",
+          "published_at": "2026-12-02T05:47:13Z",
+          "html_url": "https://github.com/DarranLiu/Easy-Web-Vibecoding/releases/tag/desktop-v0.1.0-preview.7"
+        },
+        {
+          "tag_name": "desktop-v0.1.0-preview.6",
+          "published_at": "2026-12-02T03:55:43Z",
+          "html_url": "https://github.com/DarranLiu/Easy-Web-Vibecoding/releases/tag/desktop-v0.1.0-preview.6"
+        },
+        {
+          "tag_name": "desktop-v0.1.0-preview.12",
+          "published_at": "2026-12-02T15:50:26Z",
+          "html_url": "https://github.com/DarranLiu/Easy-Web-Vibecoding/releases/tag/desktop-v0.1.0-preview.12"
+        }
+      ],
+      "issueContext": [
+        {
+          "number": 9,
+          "title": "docs: surface the Windows desktop preview in both READMEs",
+          "html_url": "https://github.com/DarranLiu/Easy-Web-Vibecoding/pull/9",
+          "state": "open"
+        },
+        {
+          "number": 7,
+          "title": "chore(deps): bump the github-actions group with 3 updates",
+          "html_url": "https://github.com/DarranLiu/Easy-Web-Vibecoding/pull/7",
+          "state": "closed"
+        },
+        {
+          "number": 6,
+          "title": "build(deps): update uvicorn requirement from >=0.29 to >=0.53.0 in /backend",
+          "html_url": "https://github.com/DarranLiu/Easy-Web-Vibecoding/pull/6",
+          "state": "closed"
+        },
+        {
+          "number": 5,
+          "title": "build(deps): update fastapi requirement from >=0.110 to >=0.141.1 in /backend",
+          "html_url": "https://github.com/DarranLiu/Easy-Web-Vibecoding/pull/5",
+          "state": "closed"
+        },
+        {
+          "number": 4,
+          "title": "build(deps): update python-multipart requirement from >=0.0.9 to >=0.0.32 in /backend",
+          "html_url": "https://github.com/DarranLiu/Easy-Web-Vibecoding/pull/4",
+          "state": "closed"
+        }
+      ],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/README.md",
+            "result": "Read the pinned introduction and relevant workflow/documentation sections. Implementation answers below use the registered call paths."
+          },
+          {
+            "url": "https://api.github.com/repos/DarranLiu/Easy-Web-Vibecoding/git/trees/adf84f247c29bccc9b177b09338ad0c6157b1e43?recursive=1",
+            "result": "Inspected the complete untruncated path inventory. Roadmap/changelog/TODO-named paths: CHANGELOG.md. Filename inventory does not establish feature absence."
+          },
+          {
+            "url": "https://api.github.com/repos/DarranLiu/Easy-Web-Vibecoding/releases?per_page=5",
+            "result": "Read the 5 returned release rows. Source-to-binary parity was not checked."
+          },
+          {
+            "url": "https://api.github.com/repos/DarranLiu/Easy-Web-Vibecoding/issues?state=all&per_page=5&sort=updated&direction=desc",
+            "result": "Read the 5 returned recent issue/PR rows by update time. Proposals and bug reports are context, not proof of shipped behavior."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/CHANGELOG.md",
+            "result": "Read relevant entries and links for selected source paths. Unrelated dates and capability/license/policy findings are not refreshed."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/DarranLiu/Easy-Web-Vibecoding/adf84f247c29bccc9b177b09338ad0c6157b1e43/docs/releases/v0.4.0.md",
+            "result": "Read relevant entries and links for selected source paths. Unrelated dates and capability/license/policy findings are not refreshed."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Only five release rows and five updated issue/PR rows were requested. No full backlog or private roadmap audit.",
+          "No dated future announcement was selected as evidence for current capability answers."
+        ]
+      },
+      "preservation": {
+        "unselectedClaims": "Keep byte-equivalent factual objects, reviews and dates.",
+        "unselectedSubanswers": "Sparse per-key patches merge into the existing complete record. Do not replace the subanswer object.",
+        "selectedClaimReviews": {
+          "ACC-05": null,
+          "COORD-05": null,
+          "RUN-03": null,
+          "TEAM-06": null
+        },
+        "images": "Keep all existing original pixels, provenance and visual review.",
+        "licenseAndPolicy": "No license, pricing, privacy, security-containment or permission-enforcement finding is changed.",
+        "metadata": "Existing identity and surfaces stay unchanged."
+      },
+      "noExecution": true
+    },
+    "codePass481ContextIntegration": {
+      "author": "agent:ADE-447",
+      "date": "2026-12-11",
+      "sourceContextSHA256": "fde5eafc559a1225436d7e421325ea8e40b14f504ef51de0b1386defcbeb6d40",
+      "note": "Append the bounded source pass without replacing pre-existing context, roadmap announcements or caveats."
     }
   }
 }
