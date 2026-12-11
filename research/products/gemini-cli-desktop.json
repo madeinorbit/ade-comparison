@@ -389,24 +389,32 @@
     {
       "id": "gemini-cli-desktop:ACC-06",
       "criterionId": "ACC-06",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The desktop manages MCP server configuration in the underlying Gemini/Qwen settings files. The inspected ACP handshake does not itself pass configured MCP servers to the session. Actual server loading remains the selected CLI responsibility; independent desktop transport, runtime connectivity and LLxprt configuration parity remain unestablished.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Gemini CLI or Qwen Code ACP desktop route"
       },
       "subanswers": {
         "mcp_client": {
-          "support": "unknown",
-          "answer": "Mcp client: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The product supplies a read/edit/save interface for the CLI mcpServers configuration. It is an inherited CLI MCP route; the desktop handshake sends an empty ACP mcp_servers list. End-to-end MCP connectivity was not established.",
+          "evidenceIds": [
+            "code482-gemini-mcp-ui",
+            "code482-gemini-mcp-store",
+            "code482-gemini-session-new"
+          ]
         },
         "plugins": {
           "support": "unknown",
@@ -434,19 +442,33 @@
           "evidenceIds": []
         },
         "integration_owner": {
-          "support": "unknown",
-          "answer": "Integration owner: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Gemini CLI Desktop owns the settings editor and native file I/O. The chosen Gemini/Qwen CLI owns loading and using that settings configuration. The backend selector maps qwen to .qwen and other choices to .gemini in this native route.",
+          "evidenceIds": [
+            "code482-gemini-mcp-ui",
+            "code482-gemini-mcp-store",
+            "code482-gemini-session-new"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-06",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-gemini-mcp-ui",
+        "code482-gemini-mcp-store",
+        "code482-gemini-session-new"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "1f341f35f5086338a73b83f7d04b23cc47c53d771adf157e7579cc4a589d5747"
+      },
       "contradictions": []
     },
     {
@@ -1441,18 +1463,22 @@
     {
       "id": "gemini-cli-desktop:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The client displays per-tool ACP decisions and sends the selected outcome back to the CLI. Its stop action invokes a process handler and updates status, but the owned-child termination call is dropped without awaiting it; reliable stop behavior is not established. In-run steering semantics remain unknown.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Native desktop ACP sessions"
       },
       "subanswers": {
         "pause": {
@@ -1461,9 +1487,12 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The frontend requests kill_process. In the native owned-child route, the handler takes the child and calls drop(child.kill()), then sets not-alive state and clears transport fields. A PID-only route invokes an OS kill command. Effective termination of the owned child and descendants remains unestablished.",
+          "evidenceIds": [
+            "code482-gemini-stop-ui",
+            "code482-gemini-stop"
+          ]
         },
         "resume": {
           "support": "unknown",
@@ -1481,9 +1510,13 @@
           "evidenceIds": []
         },
         "pending_decisions": {
-          "support": "unknown",
-          "answer": "Pending decisions: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Incoming ACP request/session/tool identity, content and options populate the confirmation UI. Manual choices return a matching JSON-RPC permission response. Separate yolo handling can answer automatically, so this is not a universal approval requirement.",
+          "evidenceIds": [
+            "code482-gemini-pending",
+            "code482-gemini-confirm",
+            "code482-gemini-confirm-backend"
+          ]
         },
         "escalation": {
           "support": "unknown",
@@ -1506,14 +1539,26 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-06",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-gemini-pending",
+        "code482-gemini-confirm",
+        "code482-gemini-confirm-backend",
+        "code482-gemini-stop-ui",
+        "code482-gemini-stop"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "b363b3fa674a81ca9f2d6d5fa5c60bcd232c1d35fb071062c8819beb03a67ff4"
+      },
       "contradictions": []
     },
     {
@@ -1854,18 +1899,22 @@
     {
       "id": "gemini-cli-desktop:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Historical conversations reload from local RPC logs into the UI. A still-alive same-backend process can be reused. Opening old history and sending another message does not establish restored agent execution context after restart: the initialization path creates session/new and the send path supplies no conversation replay.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Native desktop ACP sessions"
       },
       "subanswers": {
         "client_disconnect": {
@@ -1889,9 +1938,12 @@
           "evidenceIds": []
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The backend reconstructs messages from .gemini-cli-desktop/projects RPC logs. The frontend maps them into a displayed inactive conversation and selects it. This proves transcript reconstruction rather than a running-process reconnect.",
+          "evidenceIds": [
+            "code482-gemini-history",
+            "code482-gemini-reload"
+          ]
         },
         "process_reconnect": {
           "support": "unknown",
@@ -1899,9 +1951,13 @@
           "evidenceIds": []
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "A live same-backend process is reused by session ID. When no live process exists, initialization sends session/new; the frontend passes an empty history string and the backend ignores that argument. Durable task/runtime-context resumption is not established by this route.",
+          "evidenceIds": [
+            "code482-gemini-send-ui",
+            "code482-gemini-send-backend",
+            "code482-gemini-session-new"
+          ]
         },
         "state_reconstruction": {
           "support": "unknown",
@@ -1929,14 +1985,26 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-06",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-gemini-history",
+        "code482-gemini-reload",
+        "code482-gemini-send-ui",
+        "code482-gemini-send-backend",
+        "code482-gemini-session-new"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "4149940c6a34fb04b5fe0f9ac8cf87de274e87b89571851785bd1510a390daed"
+      },
       "contradictions": []
     },
     {
@@ -2885,24 +2953,32 @@
     {
       "id": "gemini-cli-desktop:SHIP-01",
       "criterionId": "SHIP-01",
-      "answer": "This selected question was not established by the bounded source pass. Diff retention and exact displayed diff content were not established. File names and a vendor feature bullet are insufficient for the selected review-interface finding.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The conversation renders proposed or completed edit content in an expandable split code diff with line numbers. Artifact-gallery retrieval, task/revision binding and persistent reviewer evidence remain unestablished.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Conversation edit tool renderer"
       },
       "subanswers": {
         "diffs": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. Diff retention and exact displayed diff content were not established. File names and a vendor feature bullet are insufficient for the selected review-interface finding.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Write/replace/edit tool output reaches EditRenderer. Old/new text from confirmation payloads or tool parameters/results reaches a split ReactDiffViewer with line numbers and context. This establishes a code review view without a mandatory approval or merge gate.",
+          "evidenceIds": [
+            "code482-gemini-edit-route",
+            "code482-gemini-edit",
+            "code482-gemini-diff"
+          ]
         },
         "documents": {
           "support": "unknown",
@@ -2965,14 +3041,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "This selected question was not established by the bounded source pass. Diff retention and exact displayed diff content were not established. File names and a vendor feature bullet are insufficient for the selected review-interface finding.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-06",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-gemini-edit-route",
+        "code482-gemini-edit",
+        "code482-gemini-diff"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "fd235484c55fa864baa72399385d79df16d109525ecbae4fd6b98a0d6759a43e"
+      },
       "contradictions": []
     },
     {
@@ -4233,6 +4319,201 @@
       "retrievedAt": "2026-11-28",
       "finding": "Bounded source location search used the pinned path inventory. It is not an exhaustive code capability audit or proof of absent private plans.",
       "visibility": "public"
+    },
+    {
+      "id": "code482-gemini-mcp-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/frontend/src/pages/McpServersPage.tsx",
+      "title": "gemini-cli-desktop: frontend/src/pages/McpServersPage.tsx",
+      "locator": "lines 43-80,94-123",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The MCP settings page reads the selected backend settings, edits mcpServers and writes the merged configuration back through native commands.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "frontend/src/pages/McpServersPage.tsx"
+    },
+    {
+      "id": "code482-gemini-mcp-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/crates/tauri-app/src/commands/mod.rs",
+      "title": "gemini-cli-desktop: crates/tauri-app/src/commands/mod.rs",
+      "locator": "lines 447-520",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Native settings commands read/write ~/.qwen/settings.json for Qwen or ~/.gemini/settings.json otherwise. These configure the underlying CLI; they do not instantiate an independent desktop MCP transport.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "crates/tauri-app/src/commands/mod.rs"
+    },
+    {
+      "id": "code482-gemini-session-new",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/crates/backend/src/session/mod.rs",
+      "title": "gemini-cli-desktop: crates/backend/src/session/mod.rs",
+      "locator": "lines 1109-1132,1238-1258",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The launch handshake sends ACP session/new with an empty mcp_servers vector and retains a new ACP session ID with its child process. MCP settings are not injected as an ACP server list here.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "crates/backend/src/session/mod.rs"
+    },
+    {
+      "id": "code482-gemini-pending",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/frontend/src/hooks/useConversationEvents.ts",
+      "title": "gemini-cli-desktop: frontend/src/hooks/useConversationEvents.ts",
+      "locator": "lines 673-755,864-983",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "ACP permission requests become per-tool confirmation objects containing request/session/tool IDs, content and options. The hook stores manual pending requests; yolo mode has a separate automatic-response route.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "frontend/src/hooks/useConversationEvents.ts"
+    },
+    {
+      "id": "code482-gemini-confirm",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/frontend/src/hooks/useToolCallConfirmation.ts",
+      "title": "gemini-cli-desktop: frontend/src/hooks/useToolCallConfirmation.ts",
+      "locator": "lines 22-39,105-113",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "A manual tool decision calls send_tool_call_confirmation_response with the retained request identity and selected outcome, then removes the request from the local map after success.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "frontend/src/hooks/useToolCallConfirmation.ts"
+    },
+    {
+      "id": "code482-gemini-confirm-backend",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/crates/backend/src/lib.rs",
+      "title": "gemini-cli-desktop: crates/backend/src/lib.rs",
+      "locator": "lines 412-473",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The backend resolves the active ACP session, serializes the selected/cancelled permission outcome, and sends a JSON-RPC response to that CLI. This proves response routing, not that every tool or CLI action is permission-gated.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "crates/backend/src/lib.rs"
+    },
+    {
+      "id": "code482-gemini-stop-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/frontend/src/hooks/useProcessManager.ts",
+      "title": "gemini-cli-desktop: frontend/src/hooks/useProcessManager.ts",
+      "locator": "lines 44-55",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The stop action calls api.kill_process and refreshes process status.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "frontend/src/hooks/useProcessManager.ts"
+    },
+    {
+      "id": "code482-gemini-stop",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/crates/backend/src/session/mod.rs",
+      "title": "gemini-cli-desktop: crates/backend/src/session/mod.rs",
+      "locator": "lines 419-481",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "kill_process takes an owned child and evaluates drop(child.kill()); the PID-only fallback invokes taskkill or kill -9. It then marks the session not alive and clears PID/stdin/message sender. The owned-child branch is not awaited, so a reliable termination conclusion is not established by this path.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "crates/backend/src/session/mod.rs"
+    },
+    {
+      "id": "code482-gemini-history",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/crates/backend/src/search/mod.rs",
+      "title": "gemini-cli-desktop: crates/backend/src/search/mod.rs",
+      "locator": "lines 734-817,898-925",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Detailed conversation loading opens the local RPC log under .gemini-cli-desktop/projects and reconstructs messages and conversation context.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "crates/backend/src/search/mod.rs"
+    },
+    {
+      "id": "code482-gemini-reload",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/frontend/src/hooks/useConversationManager.ts",
+      "title": "gemini-cli-desktop: frontend/src/hooks/useConversationManager.ts",
+      "locator": "lines 64-112,164-199,232-243,293-302",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "History loading maps stored message entries into a displayed conversation with isStreaming=false and isActive=false. An already-loaded matching conversation can be selected instead.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "frontend/src/hooks/useConversationManager.ts"
+    },
+    {
+      "id": "code482-gemini-send-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/frontend/src/hooks/useMessageHandler.ts",
+      "title": "gemini-cli-desktop: frontend/src/hooks/useMessageHandler.ts",
+      "locator": "lines 83-128,220-237",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Sending from a conversation calls start_session, then send_message with conversationHistory set to an empty string. This is not a history replay into a restarted process.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "frontend/src/hooks/useMessageHandler.ts"
+    },
+    {
+      "id": "code482-gemini-send-backend",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/crates/backend/src/lib.rs",
+      "title": "gemini-cli-desktop: crates/backend/src/lib.rs",
+      "locator": "lines 194-253,256-328",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The backend reuses an existing alive same-backend process. Otherwise it initializes a process; send_message ignores its _conversation_history argument and sends the current prompt to the active ACP session.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "crates/backend/src/lib.rs"
+    },
+    {
+      "id": "code482-gemini-edit-route",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/frontend/src/components/common/ToolResultRenderer.tsx",
+      "title": "gemini-cli-desktop: frontend/src/components/common/ToolResultRenderer.tsx",
+      "locator": "lines 43-54,86-96",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Conversation tool output dispatches write/replace/edit names to EditRenderer, including pending and completed states.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "frontend/src/components/common/ToolResultRenderer.tsx"
+    },
+    {
+      "id": "code482-gemini-edit",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/frontend/src/components/renderers/EditRenderer.tsx",
+      "title": "gemini-cli-desktop: frontend/src/components/renderers/EditRenderer.tsx",
+      "locator": "lines 64-95,113-128,289-302",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "EditRenderer extracts oldText/newText from a diff confirmation payload or old/new tool strings and passes them to DiffViewer in the expandable tool card.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "frontend/src/components/renderers/EditRenderer.tsx"
+    },
+    {
+      "id": "code482-gemini-diff",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/frontend/src/components/common/DiffViewer.tsx",
+      "title": "gemini-cli-desktop: frontend/src/components/common/DiffViewer.tsx",
+      "locator": "lines 158-195",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The displayed ReactDiffViewer receives actual oldValue/newValue code strings, splitView=true, context lines and line numbers. It is not only a file-change counter.",
+      "visibility": "public",
+      "commit": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "path": "frontend/src/components/common/DiffViewer.tsx"
     }
   ],
   "changes": [
@@ -4690,6 +4971,106 @@
         "readme",
         "session-source"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify inherited MCP configuration, pending decisions, limited stop/recovery behavior and actual code diff display.",
+      "claimIds": [
+        "gemini-cli-desktop:ACC-06"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The desktop manages MCP server configuration in the underlying Gemini/Qwen settings files. The inspected ACP handshake does not itself pass configured MCP servers to the session. Actual server loading remains the selected CLI responsibility; independent desktop transport, runtime connectivity and LLxprt configuration parity remain unestablished.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-gemini-mcp-ui",
+        "code482-gemini-mcp-store",
+        "code482-gemini-session-new"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify inherited MCP configuration, pending decisions, limited stop/recovery behavior and actual code diff display.",
+      "claimIds": [
+        "gemini-cli-desktop:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The client displays per-tool ACP decisions and sends the selected outcome back to the CLI. Its stop action invokes a process handler and updates status, but the owned-child termination call is dropped without awaiting it; reliable stop behavior is not established. In-run steering semantics remain unknown.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-gemini-pending",
+        "code482-gemini-confirm",
+        "code482-gemini-confirm-backend",
+        "code482-gemini-stop-ui",
+        "code482-gemini-stop"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify inherited MCP configuration, pending decisions, limited stop/recovery behavior and actual code diff display.",
+      "claimIds": [
+        "gemini-cli-desktop:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "Historical conversations reload from local RPC logs into the UI. A still-alive same-backend process can be reused. Opening old history and sending another message does not establish restored agent execution context after restart: the initialization path creates session/new and the send path supplies no conversation replay.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-gemini-history",
+        "code482-gemini-reload",
+        "code482-gemini-send-ui",
+        "code482-gemini-send-backend",
+        "code482-gemini-session-new"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify inherited MCP configuration, pending decisions, limited stop/recovery behavior and actual code diff display.",
+      "claimIds": [
+        "gemini-cli-desktop:SHIP-01"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass. Diff retention and exact displayed diff content were not established. File names and a vendor feature bullet are insufficient for the selected review-interface finding.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The conversation renders proposed or completed edit content in an expandable split code diff with line numbers. Artifact-gallery retrieval, task/revision binding and persistent reviewer evidence remain unestablished.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-gemini-edit-route",
+        "code482-gemini-edit",
+        "code482-gemini-diff"
+      ]
     }
   ],
   "context": {
@@ -4993,6 +5374,204 @@
         "Gemini/Qwen process-global credential setup is a limitation, not security isolation evidence."
       ],
       "lifecycle": "No sourced product/service shutdown or acquisition notice was established in the bounded preserved documents, release and issue sample. Omission remains unknown, never active."
+    },
+    "codePass482": {
+      "checkedAt": "2026-12-11",
+      "researcher": "agent:ADE-482",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "sessionId": "c6814d53-6c84-4151-becb-db9a7bc0451c",
+        "verifiedBy": "podium session status c6814d53-6c84-4151-becb-db9a7bc0451c"
+      },
+      "repository": "https://github.com/Piebald-AI/gemini-cli-desktop",
+      "sourcePin": "857dfe4526836b65dfb3117a7a4b243a0f34c8e0",
+      "commitDate": "2026-12-07T16:08:10Z",
+      "identityScope": "Exact registered repository identity verified using repository metadata, pinned README and reachable application paths. No upstream/client/hosted/release/license parity inherited.",
+      "questions": {
+        "ACC-06": [
+          "mcp_client",
+          "integration_owner"
+        ],
+        "COORD-05": [
+          "stop",
+          "steer",
+          "pending_decisions"
+        ],
+        "RUN-03": [
+          "transcript_reload",
+          "task_resume"
+        ],
+        "SHIP-01": [
+          "diffs"
+        ]
+      },
+      "callPaths": [
+        "McpServersPage -> native read/write_settings_file -> selected CLI settings; ACP session/new passes an empty server list.",
+        "ACP permission event -> confirmation request map -> manual choice -> backend JSON-RPC response.",
+        "History search -> local RPC-log parser -> UI history conversation; message send -> alive-process reuse or new ACP session.",
+        "ToolResultRenderer -> EditRenderer -> DiffViewer/ReactDiffViewer."
+      ],
+      "findings": [
+        "MCP configuration belongs to the underlying CLI; desktop settings are not a separate MCP client transport.",
+        "Manual ACP decision routing is concrete; yolo mode remains a separate route.",
+        "History display is implemented, while runtime recovery is narrower. The owned-child stop path needs independent scrutiny before claiming effective termination.",
+        "The code review view renders old/new content and line numbers."
+      ],
+      "gaps": [
+        "COORD-05.steer stays unchanged and unknown; sending prompts does not establish interruption/queue semantics.",
+        "The owned-child stop call is dropped without awaiting it. No execution test or descendant termination guarantee is claimed.",
+        "No private/session security or permission-enforcement conclusion, binary/hosted parity, full runtime recovery, license, privacy or pricing refresh.",
+        "Qwen and Gemini settings paths were traced. Other backend/runtime MCP behavior remains unestablished.",
+        "README roadmap bullets for extensions and LLxprt are undated. They do not establish shipped features or change unselected model findings.",
+        "Two guessed filenames returned raw HTTP 404. Exact access receipts remain in sources.json; all cited implementation paths were retrieved successfully."
+      ],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/README.md",
+            "result": "Read the pinned README.md for selected-path documentation and future/release context. Only implementation establishes source-only claims; unrelated license, policy, price and client findings are preserved."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/Piebald-AI/gemini-cli-desktop/857dfe4526836b65dfb3117a7a4b243a0f34c8e0/CHANGELOG.md",
+            "result": "Read the pinned CHANGELOG.md for selected-path documentation and future/release context. Only implementation establishes source-only claims; unrelated license, policy, price and client findings are preserved."
+          },
+          {
+            "url": "https://api.github.com/repos/Piebald-AI/gemini-cli-desktop/git/trees/857dfe4526836b65dfb3117a7a4b243a0f34c8e0?recursive=1",
+            "result": "Pinned complete tree filename search found roadmap paths: none. This is a filename/access receipt, not proof of absent features."
+          },
+          {
+            "url": "https://api.github.com/repos/Piebald-AI/gemini-cli-desktop/releases?per_page=3",
+            "result": "Read 3 returned release records. Source pin is not a released-binary claim."
+          },
+          {
+            "url": "https://api.github.com/repos/Piebald-AI/gemini-cli-desktop/issues?state=all&sort=updated&per_page=5",
+            "result": "Read 5 returned recent issues/PRs. Reports and proposals are not treated as shipped behavior."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Bounded to the returned three release records and five recent issues/PRs, plus the named pinned documents. No exhaustive backlog or private roadmap search.",
+          "No dated future announcement was used to answer a current capability atom. Undated plans and unrelated announcements do not change current capability answers."
+        ]
+      },
+      "independentReview": null,
+      "execution": "No product, server, coding harness or benchmark executed.",
+      "changeImpact": {
+        "claimsPatched": [
+          "ACC-06",
+          "COORD-05",
+          "RUN-03",
+          "SHIP-01"
+        ],
+        "claimReviewsCleared": [],
+        "dependentMappings": [],
+        "newMappings": [
+          "review-ui"
+        ],
+        "rebind": [],
+        "preservation": "All unselected claims, atomic answers, evidence, dates, context, images and reviews remain unchanged. This context is an additive codePass482 record, not a replacement of prior context.",
+        "baselineFiles": {
+          "research/products/gemini-cli-desktop.json": "58e752cb47fe11ab11565182469a54e628226fcd9453c95f417db26a88c4e710",
+          "research/directory/products/gemini-cli-desktop.json": "a8f024d79bfb72221e1d90225a673115b9f2ba89e4f898524c31753080d4a179"
+        },
+        "unselectedClaimHashes": {
+          "ACC-01": "459b215e25fdce937d9618413dc2305c3709ea6e5634f94af449bfa8be2d719a",
+          "ACC-02": "bada03b8327261b258072b595279510138a125ce1390b70ea807df958f3c99ab",
+          "ACC-03": "79b3365fd03d8a0c325372abc4f2cb39c0ae15e6ee5cfebeab1989c89ad40882",
+          "ACC-04": "04f60884bd1033c79af2ca7aac2cbd034a02f3975030535709ae02fac6999ca5",
+          "ACC-05": "f06923b58b747d15217023608224b0aae4fe8afae2c0f74d3c4de79892182e73",
+          "ACC-07": "55e8859a843025854f0a8604ad38a2387a50bf89a8d20f83bbf5590425bf8bc0",
+          "PLAN-01": "4a20f3dbd99d6692fbc97d91f5b249265e43e40b0939c25871b35d421fc9793f",
+          "PLAN-02": "304c8147035963d1085ce81c15508e439715442f1681d397ac3b374f7be66471",
+          "PLAN-03": "a21c661b6936931ac9fb65d3d294e2c2e0b4c9f85509dc03a2f6e4a400090d98",
+          "PLAN-04": "7da1c1890b54b497a5b831253b632633e8d0172a3b41e53182707e2ae7246038",
+          "PLAN-05": "61746eff23d76eaf73708fd85ddf7a3b0a07617ac08f3b3be4d71d163d581864",
+          "PLAN-06": "811892151395230a8fc035dca8007298383c7e14c744677f01ad0ec6b9139ab3",
+          "PLAN-07": "6dec0563cd477f67c1f97d968b07b01474bd0a81107164b8815542c3e2c8c723",
+          "PLAN-08": "7a4c43fe8804b6cbae895bc80c16b432077cd593898c993869f4639c45e5588a",
+          "COORD-01": "cd94c2320c4b1ae0793e02c3c61b4affda273942b4125c2182c27adad89fd0d5",
+          "COORD-02": "63c644ee41b9ae409e14b2f783368639fbedc2b31f1c9b17ac82704e151e1878",
+          "COORD-03": "1cdcd6ceb0b530d948ec8208987c2628361e7e8e6624552cad4e3dc7c1d2ee8f",
+          "COORD-04": "9782cd6d679e909ab5c1bcc3ae3dd3b5da3cac15627b2a14654019b14d0ac68f",
+          "COORD-06": "bd1f13ed49f74f0a888b3ac97f8730eabf863d422198fe5aefe4cc47dec810de",
+          "COORD-07": "3888b4effe15c74797c2cb514373904b79ca015578be3259688feb1d199b788d",
+          "RUN-01": "6b1b02dbcddc5dd4d0aa0a83fef3b9fc1e5a1684f8390646edefe64107186496",
+          "RUN-02": "88d84023355f6e8452ab69c5654d4c7ba1cd150235fcb7d3f0cb562a41328b4f",
+          "RUN-04": "43fd52ea5b7ea2f0443d00388adcdf819747d6fa30c1df07669e14475129c89a",
+          "RUN-05": "1ceb1a995b7f0e3d86d78aacc4601649179299ba486e5c213991266d75726afb",
+          "RUN-06": "ac6c2796c1443fac087fc6a83f34db9fbd6fc275940476d1b20a7c331f09f436",
+          "RUN-07": "0d27297510eeae2d4d55aded17c784510c420d961fdae209cbaee7c761a8799c",
+          "RUN-08": "fa16af7265c3c35360fd30f01891b544ba6c16356f8e265c9b1cdb02089e2962",
+          "TEAM-01": "8886d69d353014b491d96aff628062bc881887da11eb0e1e42f89b4940cc02ad",
+          "TEAM-02": "e4b0241c04b30fa77728f7520775ad1cd8b43832feabbda16d778a4bdb10183b",
+          "TEAM-03": "24b8f993bf026e094cf0cbdae583501971598e5be0c0c7e1d2e882a16d3f0b7a",
+          "TEAM-04": "90ae6170bd07f0291a226fa71fa13a96e54ff8dee143545f71c8afcbd608dff4",
+          "TEAM-05": "43a4194f438f01cf60e24869cb9b568756bb2595a0015fd1fdf8272987d99df5",
+          "TEAM-06": "9755a48392f78d15b14015e034804539d89e430b1085150b785c0b101fcf202a",
+          "SHIP-02": "13ac2ab7346fea22f6869f97e1f9fe5490611030bdb3b5ed16c7acbcb727419d",
+          "SHIP-03": "24f0fa6e8ed36ac48bf61fc291c4d34e5a41f2baebc9889ab05bc04af9054eee",
+          "SHIP-04": "07d8b8948f5d5449c62a99d772166d5842428f09294d7695a19b9354c27c83b2",
+          "SHIP-05": "99e9e28c421195fad142fda0cdd581bb996a36e538984e9fac92993a5ead48d7",
+          "SHIP-06": "0723438824d248209d49fd11c76dd7d08b1753ff6d85748c50fe242a7bf74104",
+          "OWN-01": "340eaddb6c09614b134e303743b47d985f10d7d49820c531e2fdb46a8cc6ef85",
+          "OWN-02": "5f4fc70a1de9bd4c1ded7a767cd00290f979a0b86177883c8875cf82b6c99f25",
+          "OWN-03": "6e8e87976fc2149c07871614a71ffd412399697ec95e7b0ef3d773fb6a6c4249",
+          "OWN-04": "13d9ebaa89693d9f7b33ff7df49f67a8a806099590892f24a4dde3f519594b3c",
+          "OWN-05": "ed504fc653f895088c03971f00d14d567691a97c849f3c604ef11a85d9a88148",
+          "OWN-06": "fef065f02275bd91d3dab5c9734b2e5227e661bdd06cf374bb749e802e6a300f",
+          "OWN-07": "d2f72850e762e7c2ab09ac99be25dbd4ce2a84d4a9df141353931eb468fc1d7d",
+          "OWN-08": "ed29b8fa5895f4cda5b1e4962f557089116c9f01a599fed4c997b01f2530cc2b",
+          "OWN-09": "14039e4c081931a2aee821e8d5428a399cc2f6379ee88b836abcab7d25e03197"
+        },
+        "unselectedAtomicHashes": {
+          "ACC-06": {
+            "plugins": "c64654866812e65a03408afa858d5148c9748af50f210de9c8a63c55286a3018",
+            "custom_tools": "7de4aec8a5d069b616c0c8609565f23686fae1e5ae58da53cedc03524d0eb868",
+            "instructions_import": "f92a9cb99cd038e085f8954ca0b77106fd11d42c41db07001338b63102a6f028",
+            "authentication": "2b4c4c3a45a4dcab5b1376d2af5c4d62a97f9f92d53a7edc0f63345bdc30d96b",
+            "permission_scope": "6b164f43e89b4f416a675a8d6995d50ce1189481d989287647f366505aa3baeb"
+          },
+          "COORD-05": {
+            "pause": "2730fd7de0f8d2bb9074b0d05917367ca84dd4c73d1c58fa2468362e2d6c6f49",
+            "resume": "87a5d464352667641bc552d1cd43556714896bf859cffd1b2d1f8f7305a1e650",
+            "steer": "33a12bce464c1be4c3b3b64649f850feb42632ce3db1e2f8dddf16e6e581c683",
+            "notifications": "ea5f646f51cfefdf9e094150116726f34168f3238d5bf1853107f53df01fd7d2",
+            "escalation": "c3acd878fcdfc336a55c3e47672e81f42e3b6e246e9be376446979ecfa021318",
+            "visible_errors": "59456d25cd499fe0ba61d5ea7e83c23fc1820b59906b511ea8264cccc729d01f",
+            "chat_terminal_parity": "e48f99cc0bb419c88d5bf2824b527eb9037c2a8a3988449ec0836e7b4ada8f65",
+            "retained_history": "613a3199cf909a0eda8b67685fee0c5abb56feda2594b2965dedeeda1e801e64"
+          },
+          "RUN-03": {
+            "client_disconnect": "02f74fdf9de808cb100bff5435a7b3d648db19e8e90476a68817160868a46bb9",
+            "worker_crash": "0bca0bacbd8279c068c89d0d9a213f69c059b6ae587747fb0896544097b090e1",
+            "service_restart": "08da2cf01b971fba30acf6e608ebbdeaa8e9b395f1f28cd7c09134eaed038af4",
+            "expiry": "b2e23ee8f7a7fae1e23d705a26d7422c301c19b876e5a006de8aec2937bc844a",
+            "process_reconnect": "a1c8ca73dc8e9e8899b87a8daca97cab1e29e873b7c8ceb4fb1b696763bee923",
+            "state_reconstruction": "ad94f6cb5d152192ac6b50c6be919a7bce0efa586fff6eda9b7f092276caae99",
+            "context_loss": "d3c440318c661313db1a813beaf5015926063313b67a8c9a32f24f8b0dad200f",
+            "duplicate_actions": "c58cb1131dcb4b0c40305438d36ae8113a2f0d38ebc239b7c6ebc3ff2830c44e",
+            "manual_repair": "62331b0847b2a791996ee71d55dbf512f232ce529eb17d217807d711ae5de69d",
+            "multi_day_continuity": "29f3c52b523ca61fc0317fad755943a8eef1aae8bc4e64f1d67b7bf5fcfc73aa"
+          },
+          "SHIP-01": {
+            "documents": "eeb0d878bbc4efc600051a4ba45feb7b8d6f6a46cfda2b8ea575d68b5759bdb5",
+            "screenshots": "e4fa4c2a09dfc06417006064230484f00c2f00a7ad0130131548648d1b2b43e7",
+            "recordings": "6ea7a2c8193f7a64dee14c97bc90477e9ba4d2105e809787dcc549108b1a0678",
+            "previews": "9fb990d257368c8be24ca8fb23afde885a45a8e50a56afa4ab3ce9518b6b4a2a",
+            "test_outputs": "0d2167edf062c384d878fa140c30806481a449d33933bbd99ba65d9909c2990f",
+            "reviewer_outputs": "474ef6d9b0b52da2551d36efcde07cb9dead45c5d5336c88f1764a8c735a7928",
+            "gallery": "1647290ac7865fe1e08f0c431497bde09b864d40df3986e3f559bb73c54c3304",
+            "task_links": "5230d74b9d7e5d21ede9b8c5e370c034d4014d6d7ee6ce8a9ff5818f36ff0aca",
+            "revision_links": "cb0150e7abf53b112f0b8780247a521f0ce82534b0a6c49077b328236ea2e790",
+            "persistence": "969130a403f7d8c663e44bf8c33c6aefe8129b12674feda3f9d258ea1938d610",
+            "child_findings": "88090187684e76aa0ac8c80fc9cb4deb67e1944e7c171b7dd8fcd4098c9a20cb",
+            "prompt_leakage": "55d1bae4f43fcfc75f57a7d4448f60c087cb49686121047aa0ee842ed45522a5"
+          }
+        }
+      }
     }
   }
 }
