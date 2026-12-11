@@ -408,24 +408,34 @@
     {
       "id": "pi-agent-desktop:ACC-06",
       "criterionId": "ACC-06",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The Desktop has a host-owned MCP client service with settings, connection probes, reconnect/import and SDK-registered tools. Skill listing/editing uses the SDK resource loader for the selected project. Exact instruction injection semantics and every extension/provider configuration remain outside this pass.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 2b683d991567e9dff817666f0881e53686e4b03c",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Pi SDK session through local Desktop Agent Host"
       },
       "subanswers": {
         "mcp_client": {
-          "support": "unknown",
-          "answer": "Mcp client: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Settings MCP reaches host configuration/probe/reconnect handlers. McpService attaches each session, opens stdio or Streamable HTTP clients, discovers tools, registers them with Pi and sends calls through that connected client. This is an MCP client route, not a public MCP server exposing the product.",
+          "evidenceIds": [
+            "code482-pi-mcp-ui",
+            "code482-pi-mcp-handler",
+            "code482-pi-mcp-ext",
+            "code482-pi-mcp-service",
+            "code482-pi-mcp-connect"
+          ]
         },
         "plugins": {
           "support": "unknown",
@@ -438,9 +448,12 @@
           "evidenceIds": []
         },
         "instructions_import": {
-          "support": "unknown",
-          "answer": "Instructions import: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "For skills, the product reloads the SDK DefaultResourceLoader with project cwd and agent directory, lists the loaded skills and diagnostics, and can read/edit a selected loaded skill file. Session services preserve resource-loader options. Exact prompt insertion, precedence and instruction enforcement inside the SDK remain unestablished.",
+          "evidenceIds": [
+            "code482-pi-resource-handler",
+            "code482-pi-resource-services"
+          ]
         },
         "authentication": {
           "support": "unknown",
@@ -453,19 +466,41 @@
           "evidenceIds": []
         },
         "integration_owner": {
-          "support": "unknown",
-          "answer": "Integration owner: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The Desktop owns McpService, transports/configuration UI and its adapter factories; Pi provides the session/extension/resource-loader interfaces. Startup includes the app MCP extension list when building SDK services. No permission-enforcement or extension-containment guarantee is inferred.",
+          "evidenceIds": [
+            "code482-pi-mcp-ext",
+            "code482-pi-mcp-service",
+            "code482-pi-resource-services",
+            "code482-pi-resource-wire",
+            "code482-pi-session-open"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "ADE-294-A",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-pi-mcp-ui",
+        "code482-pi-mcp-handler",
+        "code482-pi-mcp-ext",
+        "code482-pi-mcp-service",
+        "code482-pi-mcp-connect",
+        "code482-pi-resource-handler",
+        "code482-pi-resource-services",
+        "code482-pi-resource-wire",
+        "code482-pi-session-open"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "0fc6df54820ae9466b3e2b502a72a482399c8c33f8af6f791177d7930ae1e4d1"
+      },
       "contradictions": []
     },
     {
@@ -1524,18 +1559,22 @@
     {
       "id": "pi-agent-desktop:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The desktop routes abort, steering and follow-up to its SDK session wrapper. Stop adds bounded response/tool/model waiting and records unknown outcomes when a tool outlasts cancellation grace. Saved branch history can still show aborted transcript entries. These paths do not guarantee that every external side effect stops or rolls back.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 2b683d991567e9dff817666f0881e53686e4b03c",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Local Pi SDK wrapper and conversation controls"
       },
       "subanswers": {
         "pause": {
@@ -1544,9 +1583,14 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The UI sends abort; the wrapper cancels dialogs and invokes SDK abort with a 2-second response budget. Tool/model wrappers bound waiting and return explicit aborted or unknown-outcome results. External process/network termination and rollback are unestablished.",
+          "evidenceIds": [
+            "code482-pi-control-ui",
+            "code482-pi-control-wrapper",
+            "code482-pi-stop-budget",
+            "code482-pi-stop-stream"
+          ]
         },
         "resume": {
           "support": "unknown",
@@ -1554,9 +1598,12 @@
           "evidenceIds": []
         },
         "steer": {
-          "support": "unknown",
-          "answer": "Steer: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The UI sends steer/follow_up or a prompt with streaming behavior; the wrapper calls SDK steer/followUp. Failed queue requests produce a user notice. Precise scheduling inside the SDK is outside this source scope.",
+          "evidenceIds": [
+            "code482-pi-control-ui",
+            "code482-pi-control-wrapper"
+          ]
         },
         "notifications": {
           "support": "unknown",
@@ -1584,19 +1631,35 @@
           "evidenceIds": []
         },
         "retained_history": {
-          "support": "unknown",
-          "answer": "Retained history: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "History is read from the saved session branch and includes displayable entries before compaction plus aborted-assistant annotations. Complete retention of every unfinished tool result and external side effect after stop/crash was not established.",
+          "evidenceIds": [
+            "code482-pi-history-api",
+            "code482-pi-history-retained"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "ADE-294-A",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-pi-control-ui",
+        "code482-pi-control-wrapper",
+        "code482-pi-stop-budget",
+        "code482-pi-stop-stream",
+        "code482-pi-history-api",
+        "code482-pi-history-retained"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "a7b0a5d09216108c15fb9956f1ccc5f9ff498e37fbbbb80fe7a5d063747a2f28"
+      },
       "contradictions": []
     },
     {
@@ -1967,18 +2030,22 @@
     {
       "id": "pi-agent-desktop:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "History loading reads a saved session file without starting an agent and presents branch history separately from live state. A later agent command can reopen an SDK session from that same file and reconstruct its desktop services/tools. Runtime process reattachment, interrupted-action idempotency and complete crash recovery remain unestablished.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 2b683d991567e9dff817666f0881e53686e4b03c",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Local saved Pi SDK session/Agent Host"
       },
       "subanswers": {
         "client_disconnect": {
@@ -2002,9 +2069,14 @@
           "evidenceIds": []
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "sessions.get reads a stable saved JSONL snapshot, projects its selected branch/tree/history and separately reports whether an existing wrapper is alive. This is transcript reload, not proof of process reconnection.",
+          "evidenceIds": [
+            "code482-pi-history-api",
+            "code482-pi-history-snapshot",
+            "code482-pi-history-read",
+            "code482-pi-history-retained"
+          ]
         },
         "process_reconnect": {
           "support": "unknown",
@@ -2012,9 +2084,12 @@
           "evidenceIds": []
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "If no wrapper is alive, agent.command resolves the session file and cwd, calls startRpcSession, opens SessionManager on that file and builds a new AgentSession from the saved manager and current services/tools before forwarding input. This is saved-session continuation; external work/process state, duplicate-action behavior and full tool recovery were not inspected.",
+          "evidenceIds": [
+            "code482-pi-session-command",
+            "code482-pi-session-open"
+          ]
         },
         "state_reconstruction": {
           "support": "unknown",
@@ -2042,14 +2117,27 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "ADE-294-A",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-pi-history-api",
+        "code482-pi-history-snapshot",
+        "code482-pi-history-read",
+        "code482-pi-history-retained",
+        "code482-pi-session-command",
+        "code482-pi-session-open"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "184ae7661c2c6a551198909632012e82b67f32b64a3404df71e98cf2ca373a71"
+      },
       "contradictions": []
     },
     {
@@ -2133,18 +2221,22 @@
     {
       "id": "pi-agent-desktop:RUN-05",
       "criterionId": "RUN-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The app exposes SDK auto-retry state and an optional Auto-routing fallback that can switch between two configured models on a retry. Retry attempts, failure text and model changes reach the composer; terminal prompt errors are emitted explicitly. SDK retry eligibility, default counts and timing remain unestablished.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 2b683d991567e9dff817666f0881e53686e4b03c",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Pi SDK events plus optional Desktop Auto routing"
       },
       "subanswers": {
         "time_limits": {
@@ -2173,14 +2265,24 @@
           "evidenceIds": []
         },
         "retries": {
-          "support": "unknown",
-          "answer": "Retries: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The wrapper exposes set_auto_retry to the SDK and projects auto_retry_start/end into attempt/maxAttempts/error state. With Auto and retryFallback enabled, the app route selects the other configured fast/strong model when the SDK requests a retry after failure. The SDK retry trigger/backoff/default limits were not inspected.",
+          "evidenceIds": [
+            "code482-pi-auto-retry",
+            "code482-pi-retry-projection",
+            "code482-pi-retry-wire"
+          ]
         },
         "provider_failures": {
-          "support": "unknown",
-          "answer": "Provider failures: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The wrapper emits prompt_error text for failed prompt work. RetryStatus displays attempt counts, actual model-switch identities when available, heuristic failure categories and expandable provider-response text in ChatInput. This establishes failure visibility and configured fallback routing, not recovery guarantees for every provider failure.",
+          "evidenceIds": [
+            "code482-pi-retry-wire",
+            "code482-pi-retry-projection",
+            "code482-pi-retry-ui",
+            "code482-pi-retry-view",
+            "code482-pi-auto-retry"
+          ]
         },
         "enforcement": {
           "support": "unknown",
@@ -2188,14 +2290,26 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "ADE-294-A",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-pi-auto-retry",
+        "code482-pi-retry-projection",
+        "code482-pi-retry-wire",
+        "code482-pi-retry-ui",
+        "code482-pi-retry-view"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "4fc44c820579166d59ef3f5a5a2348b7baa7b54c96cd24ce898ac3cda3488cf5"
+      },
       "contradictions": []
     },
     {
@@ -4435,6 +4549,305 @@
       "retrievedAt": "2026-11-28",
       "finding": "Bounded public issue check; 12 issue rows returned. This is not a complete issue history or proof of absent plans.",
       "visibility": "public"
+    },
+    {
+      "id": "code482-pi-mcp-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/renderer/components/mcp/McpConfig.tsx",
+      "title": "pi-agent-desktop: src/renderer/components/mcp/McpConfig.tsx",
+      "locator": "lines 64-80,154-170,422-446,612-634",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Settings MCP calls configuration, probe, reconnect and import handlers. This is a reachable setup/inspection UI for the host-owned MCP service.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/renderer/components/mcp/McpConfig.tsx"
+    },
+    {
+      "id": "code482-pi-mcp-handler",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/handlers/mcp.ts",
+      "title": "pi-agent-desktop: src/agent-host/handlers/mcp.ts",
+      "locator": "lines 10-74",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Host handlers expose MCP configuration get/upsert/remove/import and connection probe/reconnect through McpService.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/handlers/mcp.ts"
+    },
+    {
+      "id": "code482-pi-mcp-ext",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/mcp/extensions.ts",
+      "title": "pi-agent-desktop: src/agent-host/mcp/extensions.ts",
+      "locator": "lines 62-100,165-196",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The desktop MCP built-in extension attaches the session to McpService, reconciles server changes and detaches on shutdown. It registers through the SDK extension interface, while the Desktop service owns connections.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/mcp/extensions.ts"
+    },
+    {
+      "id": "code482-pi-mcp-service",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/mcp/service.ts",
+      "title": "pi-agent-desktop: src/agent-host/mcp/service.ts",
+      "locator": "lines 103-119,200-218,749-805,880-945",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "McpService keeps per-session connection bindings, registers discovered tool definitions through Pi, and executes tool calls via the connected client. It preserves structured results and marks timeout/closed/aborted outcomes unknown.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/mcp/service.ts"
+    },
+    {
+      "id": "code482-pi-mcp-connect",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/mcp/connection.ts",
+      "title": "pi-agent-desktop: src/agent-host/mcp/connection.ts",
+      "locator": "lines 125-180,183-196,274-300,331-343",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The connection path opens a configured transport/client and refreshes the tool catalog. URL configuration selects Streamable HTTP; command configuration selects the desktop stdio transport. No containment conclusion follows from transport class names.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/mcp/connection.ts"
+    },
+    {
+      "id": "code482-pi-resource-handler",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/handlers/resources.ts",
+      "title": "pi-agent-desktop: src/agent-host/handlers/resources.ts",
+      "locator": "lines 16-33,102-160",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Skills handlers reload the SDK DefaultResourceLoader for the selected project, list loaded skills/diagnostics and read or update a loaded skill file. Search/install calls use a separate service.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/handlers/resources.ts"
+    },
+    {
+      "id": "code482-pi-resource-services",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/desktop-session-services.ts",
+      "title": "pi-agent-desktop: src/agent-host/desktop-session-services.ts",
+      "locator": "lines 12-65",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Desktop session setup constructs SDK session services with project/agent paths and extension factories. Resource loading is inherited from the SDK; desktop factories add the app Auto model route and preserve supplied resource options.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/desktop-session-services.ts"
+    },
+    {
+      "id": "code482-pi-resource-wire",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/desktop-session-extensions.ts",
+      "title": "pi-agent-desktop: src/agent-host/desktop-session-extensions.ts",
+      "locator": "lines 11-25",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The session extension list includes the Desktop MCP adapter, history/settlement helpers and the desktop prompt extension. The RPC startup passes this list into SDK service construction.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/desktop-session-extensions.ts"
+    },
+    {
+      "id": "code482-pi-session-command",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/handlers/agent.ts",
+      "title": "pi-agent-desktop: src/agent-host/handlers/agent.ts",
+      "locator": "lines 84-105",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "A command uses an existing alive wrapper or resolves the saved session file/cwd, restarts an SDK session from it, binds events and sends the command.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/handlers/agent.ts"
+    },
+    {
+      "id": "code482-pi-session-open",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/rpc-manager.ts",
+      "title": "pi-agent-desktop: src/agent-host/rpc-manager.ts",
+      "locator": "lines 1390-1515",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Startup opens SessionManager on the existing file or creates a new manager, calls execution-history recovery, constructs resources/tools, builds AgentSession from those services and the same manager, and registers the wrapper by real session ID.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/rpc-manager.ts"
+    },
+    {
+      "id": "code482-pi-history-api",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/handlers/sessions.ts",
+      "title": "pi-agent-desktop: src/agent-host/handlers/sessions.ts",
+      "locator": "lines 147-223",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "sessions.get resolves the saved file, reads a content snapshot and its tree, projects a branch history page and reports live state separately. Reloading history does not itself imply an active agent.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/handlers/sessions.ts"
+    },
+    {
+      "id": "code482-pi-history-snapshot",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/session-content-cache.ts",
+      "title": "pi-agent-desktop: src/agent-host/session-content-cache.ts",
+      "locator": "lines 58-83",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "History snapshots read the file through the read-only reader and retry once if its before/after fingerprint changes. The UI gets entries only from a stable snapshot.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/session-content-cache.ts"
+    },
+    {
+      "id": "code482-pi-history-read",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/session-readonly.ts",
+      "title": "pi-agent-desktop: src/agent-host/session-readonly.ts",
+      "locator": "lines 57-98",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The read-only snapshot parser opens and parses the saved JSONL file rather than starting an agent. The reader bounds the read to the initial file length.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/session-readonly.ts"
+    },
+    {
+      "id": "code482-pi-history-retained",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/session-reader.ts",
+      "title": "pi-agent-desktop: src/agent-host/session-reader.ts",
+      "locator": "lines 199-255",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "UI history follows the saved root-to-leaf entry path, keeps displayable compacted history and annotates aborted assistant entries. This establishes retained transcript presentation, not complete recovery of every external tool effect.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/session-reader.ts"
+    },
+    {
+      "id": "code482-pi-control-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/renderer/hooks/useAgentSession.ts",
+      "title": "pi-agent-desktop: src/renderer/hooks/useAgentSession.ts",
+      "locator": "lines 865-873,1115-1203",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The desktop hook sends abort, steer and follow_up commands and reports steering/queue failures to the user rather than adding a successful-looking message.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/renderer/hooks/useAgentSession.ts"
+    },
+    {
+      "id": "code482-pi-control-wrapper",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/rpc-manager.ts",
+      "title": "pi-agent-desktop: src/agent-host/rpc-manager.ts",
+      "locator": "lines 159-178,600-650,775-790",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The wrapper installs tool cancellation, sends prompts to the SDK, cancels dialogs on abort and waits within the stop response budget. Steering/follow-up call the SDK session methods directly.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/rpc-manager.ts"
+    },
+    {
+      "id": "code482-pi-stop-budget",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/session-tool-cancellation.ts",
+      "title": "pi-agent-desktop: src/agent-host/session-tool-cancellation.ts",
+      "locator": "lines 17-52,55-95,140-180",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Defaults bound the stop RPC response to 2 seconds, outer tool waiting to 10 seconds, nested waiting to 8 seconds and model-stream grace to 1.5 seconds. Expired tool waits return an explicit unknown-outcome result; this is bounded waiting, not proof that external work physically stopped.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/session-tool-cancellation.ts"
+    },
+    {
+      "id": "code482-pi-stop-stream",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/session-stream-cancellation.ts",
+      "title": "pi-agent-desktop: src/agent-host/session-stream-cancellation.ts",
+      "locator": "lines 56-98,110-123",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The installed model stream wrapper ends a locally consumed response as aborted after the abort grace, including when an adapter hangs before returning a stream. It does not establish server-side network cancellation or rollback.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/session-stream-cancellation.ts"
+    },
+    {
+      "id": "code482-pi-auto-retry",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/auto-routing.ts",
+      "title": "pi-agent-desktop: src/agent-host/auto-routing.ts",
+      "locator": "lines 14-49,98-128",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "When Auto routing is enabled, it registers a virtual model route. If a retry request includes a failed model and retryFallback is enabled, it chooses the other configured fast/strong physical model and records the retry origin; otherwise non-user requests keep the prior model.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/auto-routing.ts"
+    },
+    {
+      "id": "code482-pi-retry-projection",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/session-retry.ts",
+      "title": "pi-agent-desktop: src/agent-host/session-retry.ts",
+      "locator": "lines 11-58",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The app projects SDK auto_retry events into attempt/maxAttempts/error fields and clears retry state on completion/error. A virtual-model retry entry can add actual from/to model identity.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/session-retry.ts"
+    },
+    {
+      "id": "code482-pi-retry-wire",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/agent-host/rpc-manager.ts",
+      "title": "pi-agent-desktop: src/agent-host/rpc-manager.ts",
+      "locator": "lines 418-429,630-637,868-870",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The wrapper attaches projected retry state to events, emits prompt_error with the failure message and exposes set_auto_retry by calling the SDK. It does not implement the SDK retry timing/count defaults in these files.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/agent-host/rpc-manager.ts"
+    },
+    {
+      "id": "code482-pi-retry-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/renderer/components/composer/RetryStatus.tsx",
+      "title": "pi-agent-desktop: src/renderer/components/composer/RetryStatus.tsx",
+      "locator": "lines 5-15,48-63",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Retry status renders attempt/maxAttempts, optional model-switch identity, a heuristic error category and expandable original provider-response text.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/renderer/components/composer/RetryStatus.tsx"
+    },
+    {
+      "id": "code482-pi-retry-view",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/src/renderer/components/ChatInput.tsx",
+      "title": "pi-agent-desktop: src/renderer/components/ChatInput.tsx",
+      "locator": "lines 2,24,768",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "ChatInput imports and renders RetryStatus when retryInfo exists, making the projected retry state visible in the conversation composer.",
+      "visibility": "public",
+      "commit": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "path": "src/renderer/components/ChatInput.tsx"
     }
   ],
   "changes": [
@@ -4610,6 +5023,116 @@
         "review": null
       },
       "evidenceIds": []
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify host-owned MCP integration, saved-session continuation, bounded stop/steering and retry visibility.",
+      "claimIds": [
+        "pi-agent-desktop:ACC-06"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The Desktop has a host-owned MCP client service with settings, connection probes, reconnect/import and SDK-registered tools. Skill listing/editing uses the SDK resource loader for the selected project. Exact instruction injection semantics and every extension/provider configuration remain outside this pass.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-pi-mcp-ui",
+        "code482-pi-mcp-handler",
+        "code482-pi-mcp-ext",
+        "code482-pi-mcp-service",
+        "code482-pi-mcp-connect",
+        "code482-pi-resource-handler",
+        "code482-pi-resource-services",
+        "code482-pi-resource-wire",
+        "code482-pi-session-open"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify host-owned MCP integration, saved-session continuation, bounded stop/steering and retry visibility.",
+      "claimIds": [
+        "pi-agent-desktop:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The desktop routes abort, steering and follow-up to its SDK session wrapper. Stop adds bounded response/tool/model waiting and records unknown outcomes when a tool outlasts cancellation grace. Saved branch history can still show aborted transcript entries. These paths do not guarantee that every external side effect stops or rolls back.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-pi-control-ui",
+        "code482-pi-control-wrapper",
+        "code482-pi-stop-budget",
+        "code482-pi-stop-stream",
+        "code482-pi-history-api",
+        "code482-pi-history-retained"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify host-owned MCP integration, saved-session continuation, bounded stop/steering and retry visibility.",
+      "claimIds": [
+        "pi-agent-desktop:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "History loading reads a saved session file without starting an agent and presents branch history separately from live state. A later agent command can reopen an SDK session from that same file and reconstruct its desktop services/tools. Runtime process reattachment, interrupted-action idempotency and complete crash recovery remain unestablished.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-pi-history-api",
+        "code482-pi-history-snapshot",
+        "code482-pi-history-read",
+        "code482-pi-history-retained",
+        "code482-pi-session-command",
+        "code482-pi-session-open"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify host-owned MCP integration, saved-session continuation, bounded stop/steering and retry visibility.",
+      "claimIds": [
+        "pi-agent-desktop:RUN-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The app exposes SDK auto-retry state and an optional Auto-routing fallback that can switch between two configured models on a retry. Retry attempts, failure text and model changes reach the composer; terminal prompt errors are emitted explicitly. SDK retry eligibility, default counts and timing remain unestablished.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-pi-auto-retry",
+        "code482-pi-retry-projection",
+        "code482-pi-retry-wire",
+        "code482-pi-retry-ui",
+        "code482-pi-retry-view"
+      ]
     }
   ],
   "context": {
@@ -4688,6 +5211,192 @@
       "authoredDisposition": "awaiting-independent-review; public-candidate; review:null. No third factual pass or coordinator factual signing required.",
       "benchmarkReview": "Independent identity metadata search against shared immutable ADEMark snapshot; see benchmark-identity-review.json.",
       "lifecycle": "No lifecycle notice authored or present in the expanded/source packet; repository archived:false is not a lifecycle claim."
+    },
+    "codePass482": {
+      "checkedAt": "2026-12-11",
+      "researcher": "agent:ADE-482",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "sessionId": "c6814d53-6c84-4151-becb-db9a7bc0451c",
+        "verifiedBy": "podium session status c6814d53-6c84-4151-becb-db9a7bc0451c"
+      },
+      "repository": "https://github.com/DLYZZT/pi-desktop",
+      "sourcePin": "2b683d991567e9dff817666f0881e53686e4b03c",
+      "commitDate": "2026-12-06T23:34:02Z",
+      "identityScope": "Exact registered repository identity verified using repository metadata, pinned README and reachable application paths. No upstream/client/hosted/release/license parity inherited.",
+      "questions": {
+        "ACC-06": [
+          "mcp_client",
+          "instructions_import",
+          "integration_owner"
+        ],
+        "COORD-05": [
+          "stop",
+          "steer",
+          "retained_history"
+        ],
+        "RUN-03": [
+          "transcript_reload",
+          "task_resume"
+        ],
+        "RUN-05": [
+          "retries",
+          "provider_failures"
+        ]
+      },
+      "callPaths": [
+        "Settings MCP -> host handlers -> McpService/session adapter -> McpConnection -> SDK-registered tool calls.",
+        "skills handlers -> DefaultResourceLoader(cwd, agentDir); startup -> desktop services/extensions -> createAgentSessionFromServices.",
+        "sessions.get -> read-only stable JSONL snapshot -> branch history; later agent.command -> saved SessionManager.open -> new SDK wrapper/services.",
+        "Composer abort/steer/follow-up -> AgentSessionWrapper -> SDK methods and bounded tool/model wait wrappers.",
+        "SDK retry events / Auto route callback -> wrapper retry projection -> ChatInput RetryStatus."
+      ],
+      "findings": [
+        "MCP clients are owned by the Desktop service, with a concrete settings-to-tool-call path.",
+        "Saved transcript presentation and live SDK reconstruction are separate operations.",
+        "Stop explicitly treats overdue tool outcomes as unknown and bounds local waiting without asserting that external effects are cancelled.",
+        "Auto routing implements an optional two-model retry fallback, while the SDK owns retry triggering and timing."
+      ],
+      "gaps": [
+        "No full SDK retry policy, default retry count/backoff, interrupted-action idempotency, external process reattachment or complete crash recovery claim.",
+        "Stop budgets govern response/waiting and locally consumed model output. They do not prove physical termination of every tool/network call or rollback.",
+        "Skill prompt insertion/precedence and all other instruction sources remain unestablished; no permission-enforcement, sandbox, privacy or pricing inference.",
+        "Existing runtime/version, architecture, license, local-execution, worktree and unattended-channel findings/maps/images remain unchanged.",
+        "Recent issue 67 reports stop failures. The inspected pin contains bounded cancellation code tied to that report; source inspection does not establish installed-release resolution or the reporter environment."
+      ],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://raw.githubusercontent.com/DLYZZT/pi-desktop/2b683d991567e9dff817666f0881e53686e4b03c/README.en.md",
+            "result": "Read the pinned README.en.md for selected-path documentation and future/release context. Only implementation establishes source-only claims; unrelated license, policy, price and client findings are preserved."
+          },
+          {
+            "url": "https://api.github.com/repos/DLYZZT/pi-desktop/git/trees/2b683d991567e9dff817666f0881e53686e4b03c?recursive=1",
+            "result": "Pinned complete tree filename search found roadmap paths: none. This is a filename/access receipt, not proof of absent features."
+          },
+          {
+            "url": "https://api.github.com/repos/DLYZZT/pi-desktop/releases?per_page=3",
+            "result": "Read 3 returned release records. Source pin is not a released-binary claim."
+          },
+          {
+            "url": "https://api.github.com/repos/DLYZZT/pi-desktop/issues?state=all&sort=updated&per_page=5",
+            "result": "Read 5 returned recent issues/PRs. Reports and proposals are not treated as shipped behavior."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Bounded to the returned three release records and five recent issues/PRs, plus the named pinned documents. No exhaustive backlog or private roadmap search.",
+          "No dated future announcement was used to answer a current capability atom. Undated plans and unrelated announcements do not change current capability answers."
+        ]
+      },
+      "independentReview": null,
+      "execution": "No product, server, coding harness or benchmark executed.",
+      "changeImpact": {
+        "claimsPatched": [
+          "ACC-06",
+          "COORD-05",
+          "RUN-03",
+          "RUN-05"
+        ],
+        "claimReviewsCleared": [],
+        "dependentMappings": [],
+        "newMappings": [],
+        "rebind": [],
+        "preservation": "All unselected claims, atomic answers, evidence, dates, context, images and reviews remain unchanged. This context is an additive codePass482 record, not a replacement of prior context.",
+        "baselineFiles": {
+          "research/products/pi-agent-desktop.json": "33c9df35660502ded42076ec86ab8b2743d0eeea11f8e389adf4e3bd6411c2e0",
+          "research/directory/products/pi-agent-desktop.json": "c0cb7242fb4ac157d8df6e2316fd991d9dc85bf79dce9b1dec0c9c39c2827836"
+        },
+        "unselectedClaimHashes": {
+          "ACC-01": "3d0cc2020cd824395aea08bcac909ad213e818314b8ffd4401bfccaf1e88e413",
+          "ACC-02": "ecf7f88eecae7ab04bcffbef9dcd51c32de8e11d305883d8e7902e79ef90ea88",
+          "ACC-03": "38fd2a8170f55c96e5fa89d51954c56608f835c402232924fc13ca381c3e39b3",
+          "ACC-04": "ee1b8c680e5e618f287f65fb3a0a30fbec43fbfc0cc631ae04e2d41264fe5d1a",
+          "ACC-05": "d4432bb21e15521f92eab6a69e3502ac0cfbe173d2b679cc9bfe8b061473206e",
+          "ACC-07": "d6ee765e29bdd29804a1fd9e5d83cf6c9d02882155cd8deed96d04c428240942",
+          "PLAN-01": "ca53fe430590d03aadfe24e3c750c3d203f7cc24bf8c9b604cefba5f9ab84760",
+          "PLAN-02": "ef0fc1d637b792308f6d48c1b76b31a16388ceeb8f3ed2548f69fe8d68377b80",
+          "PLAN-03": "9d8ac6147baa264168b0868f11fefecac75d22f6707b6ee2f66422f49db07286",
+          "PLAN-04": "d172f546017691ec970cdc673a2597145cce1428ced6b55797896069e4f62441",
+          "PLAN-05": "e6ca57fe1e3add0cccb7ac95a0e7accf3c2bec4dbb34a988eaac4ec91376481b",
+          "PLAN-06": "6e8072fc48844ffc9cdca1704fd3f0f85beb5db76b294720ca1b06b9fecab4b4",
+          "PLAN-07": "3cd991d6722222544eb5da76ad518ed7dbf9cdef963c3dd217b5c9467cb5aec7",
+          "PLAN-08": "f407785f79e75965c8bb078c8cfc7b086a5c605aecdd69e21e202c9e5ef4d28d",
+          "COORD-01": "b7fcdaac46ce26987a49a7a56cf0f52501e72d985610854e1c9ae6909d25967c",
+          "COORD-02": "0a0a09af53c8070333c9cf0a3473322663f5ddb4d64963af1b6a735442e0190e",
+          "COORD-03": "9137dc5011a99c3fa39500e26f56c69572857c1080bee3e78d58095a48e63650",
+          "COORD-04": "295b168f47ff3dd298d351065a742833c98445a385432501a467034e8a3013ab",
+          "COORD-06": "ce9109f1269ee1b475a089dff44c4fa6b65c215221ee34b97b2fd0578308c440",
+          "COORD-07": "e588306776593272aaf5b4599d405fc94b5bf96abb9f213e1a2752dc1b337060",
+          "RUN-01": "179242ca805454a9fe03558f6c3ad2be69329973ed6a340260f5dbaba5140eb0",
+          "RUN-02": "095e9e4589fc5b84bbe42135f1df2085b8dcad16e039521c242c61deb6fd9e59",
+          "RUN-04": "4e4cb8a292cc17f71ea4b07e7e182a9c2c1867f7a656c5687b70f25a74b4f611",
+          "RUN-06": "7b2bbe966f0e29a52dbe44ca3fed1ddb1e07679977ffd8cea478b35081ac0670",
+          "RUN-07": "ee065585896df5dc525fd84b6d3bd8e0b2a4f8da7b48799a17c38074ed172b35",
+          "RUN-08": "0c5117729506e7a15fb58da8231438217dfdd6d349da97c941547e92ec0aa60a",
+          "TEAM-01": "3e22a6d0ddfa75db63ebeb34b4613bd6dbacac5d8e57ece996c047ce04ae574c",
+          "TEAM-02": "c83ac7dc850fb4e31fa2f890dc171227e3d630ce3cd5f883a50ad55e2d230db6",
+          "TEAM-03": "8f1ccd598b72ec384c892ab499633d9a1de4e04b2db10d8b0c3f5b74f071e2e0",
+          "TEAM-04": "7b181b0854c43ea92f65b01e901302d6d3213fe10e3875381eabfaeeb1d98515",
+          "TEAM-05": "4612fa6c1bf1e68586c8898d7b605ca6ecb2812b36774540cfca03b8146bc901",
+          "TEAM-06": "87d6b0cb8134367a81874ca815892dedf29b4a7dc14a3439e085f5c8dce98010",
+          "SHIP-01": "858ddd4bd78dbdb61a2f20388a0888510cfed702bc44114a250dddbcd7d00bbc",
+          "SHIP-02": "9ff87699865b23a192f1b0852a975c89b50449242b405532b4059aa0a28afea8",
+          "SHIP-03": "662bdcb8b10cac80b3fb63a5d985224ab54397a8d8c8fd90c95b7d7a524309c1",
+          "SHIP-04": "6e4163849a5c08d4adb03ec0d6b577b727fdff08821b911a4919d5892a34157f",
+          "SHIP-05": "2ddba033848d50e6d32970ccb69fa91826d9c8f3206fb4a99674a832c4e3aea4",
+          "SHIP-06": "fb7b573aaa72e9a866ae0d2e5ea1aec780ff8a6c41fba8baac6ba0f5ffac11a9",
+          "OWN-01": "1be248ab244d61018fa0b94749c0b982971a18797f5a43455b61aff7a60cebf9",
+          "OWN-02": "a6804e09dd86401c7fb56fe3b4c02784b91b8d58060ac10bc41abd686cacc608",
+          "OWN-03": "1531a1c41ee40b940486223492f29883930c6d7dc8923d5e7fe021fe960bcd48",
+          "OWN-04": "a4ce10cf5094369ff717d23721203680d91ba7ee02a5c37ea5e4f756944ba66f",
+          "OWN-05": "a99adc4dfaae0b7e652c8b4ce10b1d72faa3f8759d7242210239984be480cd60",
+          "OWN-06": "a9fafff78c5984526c6f3b07d6ff39b987e9489fd60037388d2ea9149f65ea5a",
+          "OWN-07": "f2852125d076551327aa4c830631e1342eb916f5ec7c48b6772c56ca9c562470",
+          "OWN-08": "fdf796c41b2482578c20aae67c856aa3e67b24888fa0231b7d724a62030e2cb4",
+          "OWN-09": "6ccd3bc45282a95bc09ebd877292705d5f700673432037c2117c49100680181c"
+        },
+        "unselectedAtomicHashes": {
+          "ACC-06": {
+            "plugins": "c64654866812e65a03408afa858d5148c9748af50f210de9c8a63c55286a3018",
+            "custom_tools": "7de4aec8a5d069b616c0c8609565f23686fae1e5ae58da53cedc03524d0eb868",
+            "authentication": "2b4c4c3a45a4dcab5b1376d2af5c4d62a97f9f92d53a7edc0f63345bdc30d96b",
+            "permission_scope": "6b164f43e89b4f416a675a8d6995d50ce1189481d989287647f366505aa3baeb"
+          },
+          "COORD-05": {
+            "pause": "2730fd7de0f8d2bb9074b0d05917367ca84dd4c73d1c58fa2468362e2d6c6f49",
+            "resume": "87a5d464352667641bc552d1cd43556714896bf859cffd1b2d1f8f7305a1e650",
+            "notifications": "ea5f646f51cfefdf9e094150116726f34168f3238d5bf1853107f53df01fd7d2",
+            "pending_decisions": "15ad3d2b626f6a8473cf0b28126e4d4b102daa00f2cfa0809aba0d970a197f44",
+            "escalation": "c3acd878fcdfc336a55c3e47672e81f42e3b6e246e9be376446979ecfa021318",
+            "visible_errors": "59456d25cd499fe0ba61d5ea7e83c23fc1820b59906b511ea8264cccc729d01f",
+            "chat_terminal_parity": "e48f99cc0bb419c88d5bf2824b527eb9037c2a8a3988449ec0836e7b4ada8f65"
+          },
+          "RUN-03": {
+            "client_disconnect": "02f74fdf9de808cb100bff5435a7b3d648db19e8e90476a68817160868a46bb9",
+            "worker_crash": "0bca0bacbd8279c068c89d0d9a213f69c059b6ae587747fb0896544097b090e1",
+            "service_restart": "08da2cf01b971fba30acf6e608ebbdeaa8e9b395f1f28cd7c09134eaed038af4",
+            "expiry": "b2e23ee8f7a7fae1e23d705a26d7422c301c19b876e5a006de8aec2937bc844a",
+            "process_reconnect": "a1c8ca73dc8e9e8899b87a8daca97cab1e29e873b7c8ceb4fb1b696763bee923",
+            "state_reconstruction": "ad94f6cb5d152192ac6b50c6be919a7bce0efa586fff6eda9b7f092276caae99",
+            "context_loss": "d3c440318c661313db1a813beaf5015926063313b67a8c9a32f24f8b0dad200f",
+            "duplicate_actions": "c58cb1131dcb4b0c40305438d36ae8113a2f0d38ebc239b7c6ebc3ff2830c44e",
+            "manual_repair": "62331b0847b2a791996ee71d55dbf512f232ce529eb17d217807d711ae5de69d",
+            "multi_day_continuity": "29f3c52b523ca61fc0317fad755943a8eef1aae8bc4e64f1d67b7bf5fcfc73aa"
+          },
+          "RUN-05": {
+            "time_limits": "5daf45503e0e627a3ac8beab7309e84a2931b600329385bafe032209fd20158e",
+            "turn_limits": "32fc89ef128bc0b5ab319f330f6ace09ec85e9baed11e421c4477f2ce616fc4d",
+            "token_limits": "413c404b6e06cb598a34830a1697239e770628141265a468838112a2dfea7788",
+            "spend_limits": "78100a8a7227f87c16e463b435e141cec4083db3663c1931040760bdce26cfc6",
+            "timeouts": "e8d6bd620485fad94945e438df172d1ebe7053cedd2ce1b4796bbf152fb7af25",
+            "enforcement": "7a7bb8374b46a775aa435071318f0144154f5e058be6435828d32fef36afe918"
+          }
+        }
+      }
     }
   }
 }
