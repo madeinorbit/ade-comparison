@@ -1482,13 +1482,15 @@
     {
       "id": "agent-master:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The optional headless browser workflow has a connected process-stop action, new-prompt relaunch, permission decisions, stored event history and visible worker errors. Interruption sends a Claude control request; its provider-side effect was not executed.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "browser"
+        ],
+        "version": "7e92c81a08ca940c53dac9519e931d0e95544bf5",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -1502,14 +1504,26 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The visible Stop the process action sends agent_stop through /ws to AgentManager.stop. AgentRunner closes stdin, waits three seconds, then terminates and may kill the process after another timeout. It clears pending decisions while leaving committed event/history rows.",
+          "evidenceIds": [
+            "ade502-am-ui",
+            "ade502-am-app",
+            "ade502-am-worker",
+            "ade502-am-store",
+            "ade502-am-load"
+          ]
         },
         "resume": {
-          "support": "unknown",
-          "answer": "Resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "A new chat prompt relaunches a stopped headless runner and supplies its saved Claude session ID with --resume. This is a connected resume request, not a verified pause/resume primitive or underlying provider guarantee.",
+          "evidenceIds": [
+            "ade502-am-ui",
+            "ade502-am-app",
+            "ade502-am-worker",
+            "ade502-am-store",
+            "ade502-am-load"
+          ]
         },
         "steer": {
           "support": "unknown",
@@ -1522,9 +1536,15 @@
           "evidenceIds": []
         },
         "pending_decisions": {
-          "support": "unknown",
-          "answer": "Pending decisions: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Claude can_use_tool requests enter a pending request map and blocked status. The browser displays allow, allow-and-remember and deny cards; its selected response returns through the mounted /ws handler to the worker JSON control-response writer.",
+          "evidenceIds": [
+            "ade502-am-app",
+            "ade502-am-worker",
+            "ade502-am-ui",
+            "ade502-am-chat",
+            "ade502-am-load"
+          ]
         },
         "escalation": {
           "support": "unknown",
@@ -1532,9 +1552,15 @@
           "evidenceIds": []
         },
         "visible_errors": {
-          "support": "unknown",
-          "answer": "Visible errors: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The worker captures stderr on nonzero process exit and broadcasts the resulting summary. The connected chat status renders that error and the process-not-running state; turn-result errors are rendered as turn failed. This covers those specific errors only.",
+          "evidenceIds": [
+            "ade502-am-app",
+            "ade502-am-worker",
+            "ade502-am-ui",
+            "ade502-am-chat",
+            "ade502-am-load"
+          ]
         },
         "chat_terminal_parity": {
           "support": "unknown",
@@ -1542,19 +1568,39 @@
           "evidenceIds": []
         },
         "retained_history": {
-          "support": "unknown",
-          "answer": "Retained history: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Stop does not delete committed agent events. On reopening, Chat.show fetches and renders the ordered stored event stream through the mounted events API. Uncommitted stream fragments and pending requests are not durable history.",
+          "evidenceIds": [
+            "ade502-am-app",
+            "ade502-am-worker",
+            "ade502-am-store",
+            "ade502-am-chat",
+            "ade502-am-load"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-05",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Source inspection only. No product, dependency, server, client, agent or test was executed. Shipped binary, hosted service and underlying provider behavior are not established.",
+        "No pause primitive, steering semantics during an active turn, notification permission behavior, escalation policy, silent-wait completeness or chat/console parity is established."
+      ],
+      "unknownReason": "Unpatched atomic answers remain unknown and retain their original bytes; see codePass502 gaps.",
+      "evidenceIds": [
+        "ade502-am-app",
+        "ade502-am-worker",
+        "ade502-am-store",
+        "ade502-am-ui",
+        "ade502-am-chat",
+        "ade502-am-load"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "researcher-ADE-502",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "2ca14c47341d71afd5249a72a49f261ca2ec0838701077b54e8de6b6c035ec28"
+      },
       "contradictions": []
     },
     {
@@ -1909,13 +1955,15 @@
     {
       "id": "agent-master:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "In the pinned optional headless browser workflow, saved records and events can be reloaded and a later prompt relaunches Claude using its saved session ID. Browser disconnect, graceful server shutdown and worker EOF have separate source paths; this does not establish uninterrupted execution or provider-level recovery.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "browser"
+        ],
+        "version": "7e92c81a08ca940c53dac9519e931d0e95544bf5",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -1924,19 +1972,33 @@
       },
       "subanswers": {
         "client_disconnect": {
-          "support": "unknown",
-          "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "For an already running optional headless agent, browser /ws disconnect drops the browser connection and terminal attachments; it does not call headless stop. The runner belongs to the application hub, so browser reconnection and worker lifetime are separate in this inspected code.",
+          "evidenceIds": [
+            "ade502-am-app",
+            "ade502-am-worker",
+            "ade502-am-ui",
+            "ade502-am-load"
+          ]
         },
         "worker_crash": {
-          "support": "unknown",
-          "answer": "Worker crash: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Headless stdout EOF clears the process and pending decisions, records an exit error for a nonzero return code, and changes working/blocked status to idle. The next prompt may start a new process using the saved session ID; automatic crash replay and recovery of in-flight actions are not established.",
+          "evidenceIds": [
+            "ade502-am-worker",
+            "ade502-am-ui",
+            "ade502-am-chat"
+          ]
         },
         "service_restart": {
-          "support": "unknown",
-          "answer": "Service restart: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Graceful application shutdown stops headless processes. Startup reconstructs runner records from committed SQLite rows; a stopped runner starts only on a later prompt and passes --resume if a saved Claude session ID exists. This is record restoration and a resume request, not verified execution continuity.",
+          "evidenceIds": [
+            "ade502-am-app",
+            "ade502-am-worker",
+            "ade502-am-store",
+            "ade502-am-ui"
+          ]
         },
         "expiry": {
           "support": "unknown",
@@ -1944,9 +2006,15 @@
           "evidenceIds": []
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Reopening the headless chat fetches and renders stored agent events from SQLite through /api/agents/{id}/events. This establishes wrapper conversation/event reload, not recovery of every external Claude transcript or interrupted stream fragment.",
+          "evidenceIds": [
+            "ade502-am-app",
+            "ade502-am-worker",
+            "ade502-am-store",
+            "ade502-am-chat",
+            "ade502-am-load"
+          ]
         },
         "process_reconnect": {
           "support": "unknown",
@@ -1954,14 +2022,24 @@
           "evidenceIds": []
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The prompt control calls AgentRunner.prompt; if no process is running it starts Claude with --resume <saved session ID> before sending the new user message. The wrapper request is established; underlying Claude task continuation and exactly-once actions are not.",
+          "evidenceIds": [
+            "ade502-am-app",
+            "ade502-am-worker",
+            "ade502-am-store",
+            "ade502-am-ui",
+            "ade502-am-load"
+          ]
         },
         "state_reconstruction": {
-          "support": "unknown",
-          "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "AgentManager reconstructs each unarchived saved headless runner from SQLite rows. Constructor state maps non-idle/non-done statuses to idle and resets pending decisions, partial output and process handles. This reconstructs configuration and stored events, not in-flight worker state.",
+          "evidenceIds": [
+            "ade502-am-app",
+            "ade502-am-worker",
+            "ade502-am-store"
+          ]
         },
         "context_loss": {
           "support": "unknown",
@@ -1984,14 +2062,28 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-05",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Source inspection only. No product, dependency, server, client, agent or test was executed. Shipped binary, hosted service and underlying provider behavior are not established.",
+        "Scope is the optional headless workflow only. PTY/console resume, reexec adoption, external transcript importer and provider state are not promoted to equivalent recovery claims."
+      ],
+      "unknownReason": "Unpatched atomic answers remain unknown and retain their original bytes; see codePass502 gaps.",
+      "evidenceIds": [
+        "ade502-am-app",
+        "ade502-am-worker",
+        "ade502-am-store",
+        "ade502-am-ui",
+        "ade502-am-chat",
+        "ade502-am-load"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "researcher-ADE-502",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "fa0b9b76a70a4e0e8731ca19cb30dd7d9dd8d45443a119f39d001deb12c3be03"
+      },
       "contradictions": []
     },
     {
@@ -4324,6 +4416,84 @@
       "retrievedAt": "2026-11-28",
       "finding": "The main repository carries MIT. Component exceptions and any hosted-service terms are not inferred from that root grant.",
       "visibility": "public"
+    },
+    {
+      "id": "ade502-am-app",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/BreachSimRange/Agent-Master/7e92c81a08ca940c53dac9519e931d0e95544bf5/app.py",
+      "title": "agent-master app.py",
+      "locator": "imports 27-30; Hubs.start 88-94; lifespan/static mount 146-157; events 509-515; /ws 650-700, 758-765; main 853-857 and build_app/uvicorn at file end",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The application creates the SQLite Store and passes it through Hubs to AgentManager. Its websocket maps headless prompt/stop/answer actions into that manager; disconnect cleanup drops the browser, without stopping the headless runner. Lifespan shutdown explicitly stops headless runners. Events are read through a mounted API.",
+      "visibility": "public",
+      "commit": "7e92c81a08ca940c53dac9519e931d0e95544bf5",
+      "path": "app.py"
+    },
+    {
+      "id": "ade502-am-worker",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/BreachSimRange/Agent-Master/7e92c81a08ca940c53dac9519e931d0e95544bf5/agents.py",
+      "title": "agent-master agents.py",
+      "locator": "AgentRunner state 39-74; start/stop/prompt 139-199; permission answer 201-220; reader exit 255-292; saved session ID 300-308; pending requests 362-373; AgentManager restore/action/shutdown 391-402, 466-497",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Headless runners persist configuration and Claude session IDs. New prompts start a stopped runner with --resume when a saved ID exists. Stop closes stdin then terminates/kills on timeouts. EOF clears the process and pending requests, exposes a nonzero-exit error, and moves working/blocked status to idle. Permission requests are blocked pending allow/deny control responses. This inspects the wrapper, not Claude resume internals.",
+      "visibility": "public",
+      "commit": "7e92c81a08ca940c53dac9519e931d0e95544bf5",
+      "path": "agents.py"
+    },
+    {
+      "id": "ade502-am-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/BreachSimRange/Agent-Master/7e92c81a08ca940c53dac9519e931d0e95544bf5/store.py",
+      "title": "agent-master store.py",
+      "locator": "Store constructor 13-40; agents/agent_save 127-145; event commit/read 152-169",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Store opens an on-disk SQLite database. agent_save upserts configuration including session ID and commits. agent_event_add inserts user/tool/assistant/control event data and commits; agent_events returns ordered paginated rows. Existing records are selected when the manager starts.",
+      "visibility": "public",
+      "commit": "7e92c81a08ca940c53dac9519e931d0e95544bf5",
+      "path": "store.py"
+    },
+    {
+      "id": "ade502-am-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/BreachSimRange/Agent-Master/7e92c81a08ca940c53dac9519e931d0e95544bf5/static/app.js",
+      "title": "agent-master static/app.js",
+      "locator": "Chat init/actions 307-313; headless prompt 644; headless context menu 794-800; websocket setup and agent/error handling 994-1041",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The loaded browser client sends headless prompts, interruption, stop and permission decisions through /ws. It renders incoming agent status and errors via Chat, and reconnects the browser websocket with bounded backoff. Stop-process is a visible context-menu action.",
+      "visibility": "public",
+      "commit": "7e92c81a08ca940c53dac9519e931d0e95544bf5",
+      "path": "static/app.js"
+    },
+    {
+      "id": "ade502-am-chat",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/BreachSimRange/Agent-Master/7e92c81a08ca940c53dac9519e931d0e95544bf5/static/chat.js",
+      "title": "agent-master static/chat.js",
+      "locator": "permission controls 50-64; events/history reload 83-119; status 210-215; input submission/Escape 223-230",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The chat view loads persisted agent events through the API and renders them on reopening. It presents pending permission cards with allow, allow-and-remember and deny buttons, exposes process-not-running and error status, and submits prompts or interrupt controls.",
+      "visibility": "public",
+      "commit": "7e92c81a08ca940c53dac9519e931d0e95544bf5",
+      "path": "static/chat.js"
+    },
+    {
+      "id": "ade502-am-load",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/BreachSimRange/Agent-Master/7e92c81a08ca940c53dac9519e931d0e95544bf5/static/index.html",
+      "title": "agent-master static/index.html",
+      "locator": "script includes 250-257",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The actual HTML loads chat.js before app.js, closing the browser module reachability path. No inference is made from unmounted code.",
+      "visibility": "public",
+      "commit": "7e92c81a08ca940c53dac9519e931d0e95544bf5",
+      "path": "static/index.html"
     }
   ],
   "changes": [
@@ -4362,6 +4532,60 @@
         "requirements",
         "changelog",
         "license"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "researcher-ADE-502",
+      "type": "research-correction",
+      "summary": "Candidate source findings for optional headless reconnection, saved-session relaunch, intervention, pending decisions and event history; durable plans and delivery closure remain unknown.",
+      "claimIds": [
+        "agent-master:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "In the pinned optional headless browser workflow, saved records and events can be reloaded and a later prompt relaunches Claude using its saved session ID. Browser disconnect, graceful server shutdown and worker EOF have separate source paths; this does not establish uninterrupted execution or provider-level recovery.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade502-am-app",
+        "ade502-am-worker",
+        "ade502-am-store",
+        "ade502-am-ui",
+        "ade502-am-chat",
+        "ade502-am-load"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "researcher-ADE-502",
+      "type": "research-correction",
+      "summary": "Candidate source findings for optional headless reconnection, saved-session relaunch, intervention, pending decisions and event history; durable plans and delivery closure remain unknown.",
+      "claimIds": [
+        "agent-master:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The optional headless browser workflow has a connected process-stop action, new-prompt relaunch, permission decisions, stored event history and visible worker errors. Interruption sends a Claude control request; its provider-side effect was not executed.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade502-am-app",
+        "ade502-am-worker",
+        "ade502-am-store",
+        "ade502-am-ui",
+        "ade502-am-chat",
+        "ade502-am-load"
       ]
     }
   ],
@@ -4479,6 +4703,108 @@
       "gaps": [
         "Only public pinned documentation, the first30 release rows and at most12 updated open issue/PR rows were checked. Private plans and a complete historical issue audit remain outside this pass."
       ]
+    },
+    "codePass502": {
+      "checkedAt": "2026-12-11",
+      "researcher": "researcher-ADE-502",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "verifiedBy": "podium session status f77dba19-eafb-4163-b415-a6f4d5176d35"
+      },
+      "selectedCriteria": [
+        "RUN-03",
+        "COORD-05",
+        "PLAN-02",
+        "SHIP-05"
+      ],
+      "sourcePin": "7e92c81a08ca940c53dac9519e931d0e95544bf5",
+      "repository": "https://github.com/BreachSimRange/Agent-Master",
+      "execution": "Source inspection only. No product, dependency, server, client, agent or test was executed. Shipped binary, hosted service and underlying provider behavior are not established.",
+      "callPaths": [
+        "static/index.html:250-257 loads static/chat.js and static/app.js; app.py static mount exposes them.",
+        "app.py main creates Store(events.db) and Hubs; lifespan calls Hubs.start, which constructs AgentManager with that same Store. agents.py agent_save and agent_event_add close at SQLite commit in store.py.",
+        "Chat prompt/stop/answer controls and app.js context-menu stop send /ws messages; app.py dispatches to AgentManager.action, then AgentRunner.prompt/stop/answer writes process input or terminates the owned process.",
+        "AgentRunner._read handles provider messages and EOF; summaries/events broadcast back to app.js and Chat.status/render. Chat.show re-fetches committed events through the mounted API."
+      ],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://api.github.com/repos/BreachSimRange/Agent-Master/commits/HEAD",
+            "result": "Current public HEAD resolves to 7e92c81a08ca940c53dac9519e931d0e95544bf5.",
+            "receiptKey": "current-head"
+          },
+          {
+            "url": "https://api.github.com/repos/BreachSimRange/Agent-Master/git/trees/7e92c81a08ca940c53dac9519e931d0e95544bf5?recursive=1",
+            "result": "Pinned filename inventory, truncated=False. Roadmap/changelog leads: CHANGELOG.md. Missing paths do not establish feature absence.",
+            "receiptKey": "tree"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/BreachSimRange/Agent-Master/7e92c81a08ca940c53dac9519e931d0e95544bf5/README.md",
+            "result": "Read relevant pinned first-party documentation for selected criteria and roadmap/release language; see receipts and scoped findings.",
+            "receiptKey": "README.md"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/BreachSimRange/Agent-Master/7e92c81a08ca940c53dac9519e931d0e95544bf5/CHANGELOG.md",
+            "result": "Read relevant pinned first-party documentation for selected criteria and roadmap/release language; see receipts and scoped findings.",
+            "receiptKey": "CHANGELOG.md"
+          },
+          {
+            "url": "https://api.github.com/repos/BreachSimRange/Agent-Master/releases?per_page=5",
+            "result": "Bounded current public releases query returned 0 rows.  Reports and plans are leads, not verified execution.",
+            "receiptKey": "releases"
+          },
+          {
+            "url": "https://api.github.com/repos/BreachSimRange/Agent-Master/issues?state=all&sort=updated&per_page=10",
+            "result": "Bounded current public issues query returned 0 rows.  Reports and plans are leads, not verified execution.",
+            "receiptKey": "issues"
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Bounded public first-page release/issue queries and named pinned documentation only. No private roadmap or complete historical issue audit. An empty announced list records no selected dated announcement established in this pass."
+        ]
+      },
+      "gaps": [
+        "PLAN-02 no-op. Pinned tree, README/features and the bounded workspace/agent/state files did not establish a product-owned durable task-plan object, editor, revision log, amendment path or plan-to-code link. Missing search hits are not a no-feature finding.",
+        "SHIP-05 no-op. Worker result/done status alone is not delivery evidence. The inspected path does not establish task-linked commit/PR/build/deployment receipts, rollback/revert or stale approval invalidation.",
+        "RUN-03 expiry, actual process reconnection, context-loss bounds, duplicate-action safety, manual repair and multi-day continuity remain unknown. SQLite saves and --resume arguments do not close those questions.",
+        "COORD-05 pause, active-turn steering, notifications, escalation and chat-terminal parity remain unknown. Interrupt is a wrapper control request; provider completion was not tested."
+      ],
+      "outcomes": {
+        "RUN-03": {
+          "patchedAtoms": [
+            "client_disconnect",
+            "worker_crash",
+            "service_restart",
+            "transcript_reload",
+            "task_resume",
+            "state_reconstruction"
+          ],
+          "result": "candidate"
+        },
+        "COORD-05": {
+          "patchedAtoms": [
+            "stop",
+            "resume",
+            "pending_decisions",
+            "visible_errors",
+            "retained_history"
+          ],
+          "result": "candidate"
+        },
+        "PLAN-02": {
+          "patchedAtoms": [],
+          "result": "no-op: selected answer not established"
+        },
+        "SHIP-05": {
+          "patchedAtoms": [],
+          "result": "no-op: selected answer not established"
+        }
+      },
+      "preservation": "Add only context.codePass502. Keep canonical roadmapReview and every other context key; preserve all existing evidence, unpatched atoms and claims, identity, client facts, dates, reviews, mappings and images. No identity patch."
     }
   }
 }
