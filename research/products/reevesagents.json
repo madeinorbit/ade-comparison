@@ -637,13 +637,15 @@
     {
       "id": "reevesagents:PLAN-02",
       "criterionId": "PLAN-02",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Flow plans are durable run-scoped records imported from repository documents, with attached structured or unstructured briefs. They preserve item state across imports, can record accepted commit/notes references, and guard against replacing a brief during its in-flight round.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "cli"
+        ],
+        "version": "Public source commit 6eed4b5ae574f14d3911b045f46801bcce1c220d",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -652,19 +654,29 @@
       },
       "subanswers": {
         "plans": {
-          "support": "unknown",
-          "answer": "Plans: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "flow plan import creates or updates a run-scoped plan from a repository document. The stored record keeps source path/hash, import time, stable items, state and conflicts, and flow plan reads it later.",
+          "evidenceIds": [
+            "ade504-cli-plan",
+            "ade504-plan"
+          ]
         },
         "acceptance_criteria": {
-          "support": "unknown",
-          "answer": "Acceptance criteria: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "An attached structured JSON BlockSpec requires at least one requirement and one check, and can state required report contents. Markdown briefs are explicitly unstructured and can lack those criteria, so coverage depends on the chosen brief format.",
+          "evidenceIds": [
+            "ade504-cli-plan",
+            "ade504-plan",
+            "ade504-spec"
+          ]
         },
         "editors": {
-          "support": "unknown",
-          "answer": "Editors: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The inspected CLI offers repository-document import/re-import, brief attach and item-status commands. It validates source files and changes the saved plan through mutatePlan. A graphical or inline rich-text plan editor is not established.",
+          "evidenceIds": [
+            "ade504-cli-plan",
+            "ade504-plan"
+          ]
         },
         "revisions": {
           "support": "unknown",
@@ -672,29 +684,49 @@
           "evidenceIds": []
         },
         "implementation_links": {
-          "support": "unknown",
-          "answer": "Implementation links: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The accepted plan-item closure path stores a commit head, round count and notes_ref on the item. These are local implementation/evidence references, not proof of a merged PR or deployment.",
+          "evidenceIds": [
+            "ade504-flow-runner",
+            "ade504-plan"
+          ]
         },
         "amendment": {
-          "support": "unknown",
-          "answer": "Amendment: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Re-import can add items and update titles/positions while preserving existing state, briefs and recorded closure. Attaching a replacement brief refuses in_work or reviewing items so the current round retains its starting brief. Broader live-edit semantics are unestablished.",
+          "evidenceIds": [
+            "ade504-cli-plan",
+            "ade504-plan"
+          ]
         },
         "restart_persistence": {
-          "support": "unknown",
-          "answer": "Restart persistence: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Plans are serialized to plan.json through a temporary-file rename and read by later CLI invocations. The imported source path/hash and attached brief snapshot remain in that record; no product restart was executed.",
+          "evidenceIds": [
+            "ade504-cli-plan",
+            "ade504-plan"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2027-03-27",
-      "researcher": "source-278",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Complete revision-by-revision plan history remains unknown. Current source/spec hashes, updated times and bounded conflicts are not substituted for a revision archive. Only the inspected CLI flow/plan source is established. Flow scheduling controls are separate from stopping a worker process or resuming a native agent task. Unchanged atoms, native-harness recovery, source/binary parity and hosted behavior remain unestablished."
+      ],
+      "unknownReason": "Complete revision-by-revision plan history remains unknown. Current source/spec hashes, updated times and bounded conflicts are not substituted for a revision archive. Only the inspected CLI flow/plan source is established. Flow scheduling controls are separate from stopping a worker process or resuming a native agent task. Unchanged atoms, native-harness recovery, source/binary parity and hosted behavior remain unestablished.",
+      "evidenceIds": [
+        "ade504-cli-plan",
+        "ade504-flow-runner",
+        "ade504-plan",
+        "ade504-spec"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "5e59e88c420372533fb6ca8678955f1ee60098ee38c81d06b2d8783a49f657c4"
+      },
       "contradictions": []
     },
     {
@@ -1571,13 +1603,15 @@
     {
       "id": "reevesagents:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The CLI can pause, resume or permanently stop a flow. These operations control future orchestration and persist the flow state; they are distinct from interrupting or killing a running worker.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "cli"
+        ],
+        "version": "Public source commit 6eed4b5ae574f14d3911b045f46801bcce1c220d",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -1586,19 +1620,31 @@
       },
       "subanswers": {
         "pause": {
-          "support": "unknown",
-          "answer": "Pause: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "flow pause writes a paused state and records the previous phase. Parked flows are held by the runner. This pauses future flow actions; the inspected function does not suspend an agent process.",
+          "evidenceIds": [
+            "ade504-cli-flow",
+            "ade504-flow-control",
+            "ade504-flow-store",
+            "ade504-flow-runner"
+          ]
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "flow stop requires --yes, changes the flow to done with an operator-stop reason and retains bounded latest review notes. This permanently ends that flow scheduling path; worker execution termination is not established by stopFlow.",
+          "evidenceIds": [
+            "ade504-cli-flow",
+            "ade504-flow-control",
+            "ade504-flow-notes"
+          ]
         },
         "resume": {
-          "support": "unknown",
-          "answer": "Resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "flow resume returns a paused flow to its saved previous phase. An escalated flow resumes to idle with a fresh round budget. A stopped/done flow is not accepted by this resume path.",
+          "evidenceIds": [
+            "ade504-cli-flow",
+            "ade504-flow-control"
+          ]
         },
         "steer": {
           "support": "unknown",
@@ -1636,14 +1682,26 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2027-03-27",
-      "researcher": "source-278",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the inspected CLI flow/plan source is established. Flow scheduling controls are separate from stopping a worker process or resuming a native agent task. Unchanged atoms, native-harness recovery, source/binary parity and hosted behavior remain unestablished."
+      ],
+      "unknownReason": "Only the inspected CLI flow/plan source is established. Flow scheduling controls are separate from stopping a worker process or resuming a native agent task. Unchanged atoms, native-harness recovery, source/binary parity and hosted behavior remain unestablished.",
+      "evidenceIds": [
+        "ade504-cli-flow",
+        "ade504-flow-control",
+        "ade504-flow-notes",
+        "ade504-flow-runner",
+        "ade504-flow-store"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "a6c0fb1c085a5932550d6832e89cae78f1a9549f3f0cb285fd09ada78578085b"
+      },
       "contradictions": []
     },
     {
@@ -1993,13 +2051,15 @@
     {
       "id": "reevesagents:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The plan and flow readers reconstruct saved control records on later CLI calls. Plan mutations can repair a stale derived flow summary from the plan file; this does not restore lost agent execution.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "cli"
+        ],
+        "version": "Public source commit 6eed4b5ae574f14d3911b045f46801bcce1c220d",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -2043,9 +2103,13 @@
           "evidenceIds": []
         },
         "state_reconstruction": {
-          "support": "unknown",
-          "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Plan reads load plan.json from disk. mutatePlan uses the saved plan as the record and repairs the flow summary even on a no-op mutation; the flow-plan read command also calls ensurePlanSummary. This recovers control metadata, not worker memory or in-flight actions.",
+          "evidenceIds": [
+            "ade504-cli-plan",
+            "ade504-plan",
+            "ade504-flow-store"
+          ]
         },
         "context_loss": {
           "support": "unknown",
@@ -2068,14 +2132,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2027-03-27",
-      "researcher": "source-278",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the inspected CLI flow/plan source is established. Flow scheduling controls are separate from stopping a worker process or resuming a native agent task. Unchanged atoms, native-harness recovery, source/binary parity and hosted behavior remain unestablished."
+      ],
+      "unknownReason": "Only the inspected CLI flow/plan source is established. Flow scheduling controls are separate from stopping a worker process or resuming a native agent task. Unchanged atoms, native-harness recovery, source/binary parity and hosted behavior remain unestablished.",
+      "evidenceIds": [
+        "ade504-cli-plan",
+        "ade504-flow-store",
+        "ade504-plan"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "9835a273ad86262668478a43df2bdbb8c5fb17edd1aa03a9a3e94bd4c02207e3"
+      },
       "contradictions": []
     },
     {
@@ -3331,13 +3405,15 @@
     {
       "id": "reevesagents:SHIP-05",
       "criterionId": "SHIP-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "A flow plan can reference the commit and review notes that closed an item. The stored closure origin distinguishes engine acceptance, an initial document tick and manual operator completion. This is local review evidence, without proof of a passing build or deployment.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "cli"
+        ],
+        "version": "Public source commit 6eed4b5ae574f14d3911b045f46801bcce1c220d",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -3346,9 +3422,12 @@
       },
       "subanswers": {
         "commit_links": {
-          "support": "unknown",
-          "answer": "Commit links: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "When a flow decision closes a plan item, the runner passes the closing head and notes_ref to closeItemOnAccept, which stores them with the item and its review-round count. This is an exact commit reference in the local record.",
+          "evidenceIds": [
+            "ade504-flow-runner",
+            "ade504-plan"
+          ]
         },
         "pr_links": {
           "support": "unknown",
@@ -3366,14 +3445,21 @@
           "evidenceIds": []
         },
         "delivery_status": {
-          "support": "unknown",
-          "answer": "Delivery status: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Plan item closure records closed_by as accept, ticked_by_hand or operator. A first-import checked box can create done without an accepted commit, and manual done without a head requires --yes and a note. Done therefore needs its origin/evidence read alongside it.",
+          "evidenceIds": [
+            "ade504-plan",
+            "ade504-cli-plan"
+          ]
         },
         "retained_evidence": {
-          "support": "unknown",
-          "answer": "Retained evidence: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Review notes and pane captures use commit-and-round filenames; plan closure can retain a notes_ref. Notes publication requires a settled non-skipped round and refuses an unsubstantiated verdict, and closed-flow pruning keeps only bounded latest evidence. This includes valid review outcomes that request changes.",
+          "evidenceIds": [
+            "ade504-flow-runner",
+            "ade504-flow-notes",
+            "ade504-plan"
+          ]
         },
         "rollback": {
           "support": "unknown",
@@ -3391,14 +3477,25 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2027-03-27",
-      "researcher": "source-278",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "PR/build/deployment links, rollback/revert orchestration and invalidation of review after candidate-revision changes remain unknown. Commit-bound notes alone do not establish all approval-invalidation behavior."
+      ],
+      "unknownReason": "PR/build/deployment links, rollback/revert orchestration and invalidation of review after candidate-revision changes remain unknown. Commit-bound notes alone do not establish all approval-invalidation behavior.",
+      "evidenceIds": [
+        "ade504-cli-plan",
+        "ade504-flow-notes",
+        "ade504-flow-runner",
+        "ade504-plan"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "7e3dc74f6b8378b88c74d0e39d30b6cb27d53f2e17cf01e0c771e06e77b1dbae"
+      },
       "contradictions": []
     },
     {
@@ -4380,6 +4477,123 @@
       "retrievedAt": "2026-11-27",
       "finding": "The main application repository uses Apache-2.0.",
       "visibility": "public"
+    },
+    {
+      "id": "ade504-cli-index",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/mertkayacs/reevesagents/6eed4b5ae574f14d3911b045f46801bcce1c220d/src/surfaces/cli/index.ts",
+      "title": "reevesagents: src/surfaces/cli/index.ts",
+      "locator": "src/surfaces/cli/index.ts:14-26, 43-80",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The CLI imports and registers the flow command family alongside run, agent and history commands.",
+      "visibility": "public",
+      "commit": "6eed4b5ae574f14d3911b045f46801bcce1c220d",
+      "path": "src/surfaces/cli/index.ts"
+    },
+    {
+      "id": "ade504-cli-flow",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/mertkayacs/reevesagents/6eed4b5ae574f14d3911b045f46801bcce1c220d/src/surfaces/cli/flow.ts",
+      "title": "reevesagents: src/surfaces/cli/flow.ts",
+      "locator": "src/surfaces/cli/flow.ts:320-328, 449-463, 550-626",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The registered flow commands call stepFlow, pauseFlow, resumeFlow and stopFlow; stop requires --yes and is described as permanent flow closure.",
+      "visibility": "public",
+      "commit": "6eed4b5ae574f14d3911b045f46801bcce1c220d",
+      "path": "src/surfaces/cli/flow.ts"
+    },
+    {
+      "id": "ade504-cli-plan",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/mertkayacs/reevesagents/6eed4b5ae574f14d3911b045f46801bcce1c220d/src/surfaces/cli/plan.ts",
+      "title": "reevesagents: src/surfaces/cli/plan.ts",
+      "locator": "src/surfaces/cli/plan.ts:123-180, 276-282, 310-355, 369-405",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Flow plan supports reading/importing a repository document, attaching a JSON or Markdown brief and inspecting an item. Writes use mutatePlan, and manual done requires explicit confirmation.",
+      "visibility": "public",
+      "commit": "6eed4b5ae574f14d3911b045f46801bcce1c220d",
+      "path": "src/surfaces/cli/plan.ts"
+    },
+    {
+      "id": "ade504-plan",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/mertkayacs/reevesagents/6eed4b5ae574f14d3911b045f46801bcce1c220d/src/core/plan.ts",
+      "title": "reevesagents: src/core/plan.ts",
+      "locator": "src/core/plan.ts:173-205, 384-476, 585-650, 694-718, 742-780, 881-918, 977-1038",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Plans retain item state, current source/spec hashes, optional accepted commit and notes references. Re-import preserves existing item state and logs conflicts; attaching a brief refuses in-flight items. The plan is saved by temporary-file rename and read from disk.",
+      "visibility": "public",
+      "commit": "6eed4b5ae574f14d3911b045f46801bcce1c220d",
+      "path": "src/core/plan.ts"
+    },
+    {
+      "id": "ade504-spec",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/mertkayacs/reevesagents/6eed4b5ae574f14d3911b045f46801bcce1c220d/src/core/spec.ts",
+      "title": "reevesagents: src/core/spec.ts",
+      "locator": "src/core/spec.ts:13-30, 112-150, 167-182",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Structured specs include requirements, checks and report requirements, with nonempty requirements/checks unless an explicitly unstructured form is permitted. Markdown ingestion deliberately allows unstructured briefs.",
+      "visibility": "public",
+      "commit": "6eed4b5ae574f14d3911b045f46801bcce1c220d",
+      "path": "src/core/spec.ts"
+    },
+    {
+      "id": "ade504-flow-control",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/mertkayacs/reevesagents/6eed4b5ae574f14d3911b045f46801bcce1c220d/src/core/flow-control.ts",
+      "title": "reevesagents: src/core/flow-control.ts",
+      "locator": "src/core/flow-control.ts:67-83, 103-155, 224-241",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Flow control transitions are gated and persisted. Pause records the previous flow state; resume restores it or resets an escalated flow budget. Stop closes scheduling and prunes old review notes; this is not a worker-kill function.",
+      "visibility": "public",
+      "commit": "6eed4b5ae574f14d3911b045f46801bcce1c220d",
+      "path": "src/core/flow-control.ts"
+    },
+    {
+      "id": "ade504-flow-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/mertkayacs/reevesagents/6eed4b5ae574f14d3911b045f46801bcce1c220d/src/core/flow-store.ts",
+      "title": "reevesagents: src/core/flow-store.ts",
+      "locator": "src/core/flow-store.ts:57-63, 85-88, 166-174, 180-200",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Flow state lives under the flows directory, is read by run id and saved through a temporary file followed by rename.",
+      "visibility": "public",
+      "commit": "6eed4b5ae574f14d3911b045f46801bcce1c220d",
+      "path": "src/core/flow-store.ts"
+    },
+    {
+      "id": "ade504-flow-runner",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/mertkayacs/reevesagents/6eed4b5ae574f14d3911b045f46801bcce1c220d/src/core/flow-runner.ts",
+      "title": "reevesagents: src/core/flow-runner.ts",
+      "locator": "src/core/flow-runner.ts:567-602, 932-970, 1057-1075, 1151-1165",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The runner applies accepted closure data to a plan item, including commit and notes reference. It treats paused/orphaned flows as parked, writes pane captures during reviewing ticks and publishes round notes after a settled non-skipped round while refusing an unsubstantiated verdict.",
+      "visibility": "public",
+      "commit": "6eed4b5ae574f14d3911b045f46801bcce1c220d",
+      "path": "src/core/flow-runner.ts"
+    },
+    {
+      "id": "ade504-flow-notes",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/mertkayacs/reevesagents/6eed4b5ae574f14d3911b045f46801bcce1c220d/src/core/flow-notes.ts",
+      "title": "reevesagents: src/core/flow-notes.ts",
+      "locator": "src/core/flow-notes.ts:94-115, 374-427, 432-448, 597-650",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Review notes and pane captures are stored under commit-and-round filenames. Retention is bounded; closing a flow keeps the newest round for one head rather than indefinite history.",
+      "visibility": "public",
+      "commit": "6eed4b5ae574f14d3911b045f46801bcce1c220d",
+      "path": "src/core/flow-notes.ts"
     }
   ],
   "changes": [
@@ -4417,6 +4631,106 @@
         "mcp",
         "guide",
         "license"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates establish persistent CLI plans, flow-level intervention controls and commit-bound local review evidence, with execution recovery kept separate.",
+      "claimIds": [
+        "reevesagents:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-27"
+      },
+      "after": {
+        "answer": "The plan and flow readers reconstruct saved control records on later CLI calls. Plan mutations can repair a stale derived flow summary from the plan file; this does not restore lost agent execution.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-cli-plan",
+        "ade504-flow-store",
+        "ade504-plan"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates establish persistent CLI plans, flow-level intervention controls and commit-bound local review evidence, with execution recovery kept separate.",
+      "claimIds": [
+        "reevesagents:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-27"
+      },
+      "after": {
+        "answer": "The CLI can pause, resume or permanently stop a flow. These operations control future orchestration and persist the flow state; they are distinct from interrupting or killing a running worker.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-cli-flow",
+        "ade504-flow-control",
+        "ade504-flow-notes",
+        "ade504-flow-runner",
+        "ade504-flow-store"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates establish persistent CLI plans, flow-level intervention controls and commit-bound local review evidence, with execution recovery kept separate.",
+      "claimIds": [
+        "reevesagents:PLAN-02"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-27"
+      },
+      "after": {
+        "answer": "Flow plans are durable run-scoped records imported from repository documents, with attached structured or unstructured briefs. They preserve item state across imports, can record accepted commit/notes references, and guard against replacing a brief during its in-flight round.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-cli-plan",
+        "ade504-flow-runner",
+        "ade504-plan",
+        "ade504-spec"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates establish persistent CLI plans, flow-level intervention controls and commit-bound local review evidence, with execution recovery kept separate.",
+      "claimIds": [
+        "reevesagents:SHIP-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-27"
+      },
+      "after": {
+        "answer": "A flow plan can reference the commit and review notes that closed an item. The stored closure origin distinguishes engine acceptance, an initial document tick and manual operator completion. This is local review evidence, without proof of a passing build or deployment.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-cli-plan",
+        "ade504-flow-notes",
+        "ade504-flow-runner",
+        "ade504-plan"
       ]
     }
   ],
@@ -4489,6 +4803,179 @@
       "matchedAppIds": [],
       "result": "No name, former-name or website identity match in this snapshot.",
       "gap": "The shared snapshot provides app names and versions but no per-app website field; website strings were checked where present in app metadata. No measurements created or run."
+    },
+    "codePass504": {
+      "checkedAt": "2026-12-11",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "pin": {
+        "repository": "mertkayacs/reevesagents",
+        "commit": "6eed4b5ae574f14d3911b045f46801bcce1c220d",
+        "commitDate": "2026-12-10T18:04:26Z",
+        "commitURL": "https://github.com/EschatiaLabs/reevesagents/commit/6eed4b5ae574f14d3911b045f46801bcce1c220d"
+      },
+      "scope": [
+        "RUN-03",
+        "COORD-05",
+        "PLAN-02",
+        "SHIP-05"
+      ],
+      "sourceOnly": true,
+      "executedProduct": false,
+      "review": null,
+      "releaseParity": "Inspected source only. No binary, hosted-service, operating-system or upstream-harness parity is inferred.",
+      "roadmapSearch": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://api.github.com/repos/mertkayacs/reevesagents/git/trees/6eed4b5ae574f14d3911b045f46801bcce1c220d?recursive=1",
+            "result": "Pinned complete recursive path inventory, used to locate implementation and named roadmap/changelog documents."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/mertkayacs/reevesagents/6eed4b5ae574f14d3911b045f46801bcce1c220d/README.md",
+            "result": "Read the relevant workflow, documentation links and future-direction sections."
+          },
+          {
+            "url": "https://api.github.com/repos/mertkayacs/reevesagents/releases?per_page=5",
+            "result": "Read the first 5 returned releases; a bounded page, not an exhaustive release history."
+          },
+          {
+            "url": "https://api.github.com/repos/mertkayacs/reevesagents/issues?state=all&sort=updated&per_page=10",
+            "result": "Read the first 10 updated issue/PR rows; unresolved requests are not shipped capability evidence."
+          }
+        ],
+        "releaseRows": [
+          {
+            "tag": "v2.8.0",
+            "publishedAt": "2026-12-07T08:42:29Z",
+            "prerelease": false,
+            "url": "https://github.com/EschatiaLabs/reevesagents/releases/tag/v2.8.0"
+          },
+          {
+            "tag": "v2.7.0",
+            "publishedAt": "2026-12-06T17:58:02Z",
+            "prerelease": false,
+            "url": "https://github.com/EschatiaLabs/reevesagents/releases/tag/v2.7.0"
+          },
+          {
+            "tag": "v2.6.0",
+            "publishedAt": "2026-12-05T18:50:27Z",
+            "prerelease": false,
+            "url": "https://github.com/EschatiaLabs/reevesagents/releases/tag/v2.6.0"
+          },
+          {
+            "tag": "v2.5.0",
+            "publishedAt": "2026-12-05T07:51:05Z",
+            "prerelease": false,
+            "url": "https://github.com/EschatiaLabs/reevesagents/releases/tag/v2.5.0"
+          },
+          {
+            "tag": "v2.4.1",
+            "publishedAt": "2026-11-30T20:23:46Z",
+            "prerelease": false,
+            "url": "https://github.com/EschatiaLabs/reevesagents/releases/tag/v2.4.1"
+          }
+        ],
+        "issueRows": [
+          {
+            "number": 443,
+            "title": "fix(spec): give non-ASCII Markdown headings distinct stable ids",
+            "updatedAt": "2026-12-10T19:25:06Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/EschatiaLabs/reevesagents/pull/443"
+          },
+          {
+            "number": 442,
+            "title": "fix(plan): use node:path helpers for path containment checks",
+            "updatedAt": "2026-12-10T19:24:22Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/EschatiaLabs/reevesagents/pull/442"
+          },
+          {
+            "number": 441,
+            "title": "fix(tick-status): reject impossible calendar dates in systemd timestamps",
+            "updatedAt": "2026-12-10T19:09:38Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/EschatiaLabs/reevesagents/pull/441"
+          },
+          {
+            "number": 397,
+            "title": "chore(master): release 2.9.0",
+            "updatedAt": "2026-12-10T18:05:44Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/EschatiaLabs/reevesagents/pull/397"
+          },
+          {
+            "number": 432,
+            "title": "Keep the most recently active agents in the notification summary",
+            "updatedAt": "2026-12-10T18:04:29Z",
+            "state": "closed",
+            "pullRequest": false,
+            "url": "https://github.com/EschatiaLabs/reevesagents/issues/432"
+          },
+          {
+            "number": 439,
+            "title": "fix(core): keep the newest agents in the unread notification summary",
+            "updatedAt": "2026-12-10T18:04:28Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/EschatiaLabs/reevesagents/pull/439"
+          },
+          {
+            "number": 430,
+            "title": "Require search permission in the doctor directory checks",
+            "updatedAt": "2026-12-10T18:04:18Z",
+            "state": "closed",
+            "pullRequest": false,
+            "url": "https://github.com/EschatiaLabs/reevesagents/issues/430"
+          },
+          {
+            "number": 440,
+            "title": "fix(doctor): require search permission in directory checks",
+            "updatedAt": "2026-12-10T18:04:17Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/EschatiaLabs/reevesagents/pull/440"
+          },
+          {
+            "number": 434,
+            "title": "Expand `~\\project` working directories on Windows",
+            "updatedAt": "2026-12-10T18:04:10Z",
+            "state": "closed",
+            "pullRequest": false,
+            "url": "https://github.com/EschatiaLabs/reevesagents/issues/434"
+          },
+          {
+            "number": 436,
+            "title": "fix(core): expand ~\\project working directories on Windows",
+            "updatedAt": "2026-12-10T18:04:08Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/EschatiaLabs/reevesagents/pull/436"
+          }
+        ],
+        "result": "The pinned CHANGELOG, README, first five releases and ten recently updated issue/PR rows were checked. The API and source URLs redirect from mertkayacs to EschatiaLabs; this packet leaves canonical identity metadata untouched. Proposed fixes in issue/PR rows are not treated as shipped behavior. No selected dated future commitment is added.",
+        "announced": [],
+        "gaps": [
+          "Search is limited to the pinned tree/README, named linked documents inspected in this packet and returned release/issue pages. No separate uninspected roadmap is treated as checked."
+        ]
+      },
+      "criterionDisposition": {
+        "RUN-03": "candidate sparse patch",
+        "COORD-05": "candidate sparse patch",
+        "PLAN-02": "candidate sparse patch",
+        "SHIP-05": "candidate sparse patch"
+      },
+      "gaps": {
+        "RUN-03": "Only reconstruction of saved plan/control metadata changes. Disconnect survival, worker crash, service restart, expiry, transcript reload, process reconnection, task resumption, context loss, duplicated actions, manual repair and multi-day compute replacement remain unchanged unknown atoms.",
+        "COORD-05": "Only the inspected CLI flow/plan source is established. Flow scheduling controls are separate from stopping a worker process or resuming a native agent task. Unchanged atoms, native-harness recovery, source/binary parity and hosted behavior remain unestablished. Notifications, steering, pending decision handling, escalation, visible errors, chat/terminal parity and retained conversation history remain unchanged unknowns.",
+        "PLAN-02": "The revisions atom remains unchanged unknown. Attached snapshots and bounded conflict records do not establish a complete revision history.",
+        "SHIP-05": "Only commit references, closure status/origin and retained local review evidence change. Other delivery and rollback questions remain unknown."
+      },
+      "preservation": "Add only context.codePass504. Preserve all prior context, including roadmapReview; all unselected atoms, claims, evidence, reviews, dates, identities, names, surface labels and images remain unchanged."
     }
   }
 }
