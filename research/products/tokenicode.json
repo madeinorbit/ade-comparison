@@ -1159,7 +1159,7 @@
     {
       "id": "tokenicode:COORD-01",
       "criterionId": "COORD-01",
-      "answer": "The UI documents thinking, writing and tool-execution phases, a running-session filter and real-time Claude subagent activity. These states do not themselves establish product-owned coordination.",
+      "answer": "The desktop can run separately keyed Claude Code sessions concurrently, with independent process waiters and background-tab stream routing. This is established by the submission/backend/UI chain and the explicit multi-session changelog, beyond a running-session filter alone. Numeric quotas remain unknown.",
       "support": "partial",
       "availability": "source-only",
       "delivery": "native",
@@ -1168,22 +1168,33 @@
           "desktop"
         ],
         "version": "Source commit 63296efa611624bfed48676c7a00c0461b8b237a",
-        "plan": null,
+        "plan": "Public source desktop route; no release asset or runtime-version parity inferred.",
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local Claude Code CLI processes"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Claude Code"
       },
       "subanswers": {
         "concurrent_sessions": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. The manager is keyed by session and the UI has a running filter, but a bounded explicit simultaneous-work/concurrency contract or quota was not established. No parallel-runs proposal is made from those hints alone.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The selected-tab submit path creates a distinct process key, starts a separate CLI process and routes its output to its owning tab even when that tab is not selected. The changelog explicitly describes multiple sessions running simultaneously. This supports parallel independent sessions, without an observed concurrency measurement or numeric quota.",
+          "evidenceIds": [
+            "code467-input-path",
+            "code467-session-lifecycle",
+            "code467-process-owner",
+            "code467-process-spawn",
+            "code467-background-routing",
+            "code467-concurrency-changelog"
+          ]
         },
         "concurrent_tasks": {
           "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. The manager is keyed by session and the UI has a running filter, but a bounded explicit simultaneous-work/concurrency contract or quota was not established. No parallel-runs proposal is made from those hints alone.",
-          "evidenceIds": []
+          "answer": "Product-owned task scheduling is not established by this pass. Concurrent Claude CLI sessions are established separately; a displayed provider-native todo list is not proof of persistent native task execution.",
+          "evidenceIds": [
+            "code467-provider-todos"
+          ]
         },
         "quotas": {
           "support": "unknown",
@@ -1206,15 +1217,26 @@
       "limitations": [
         "This bounded pass inspects only the declared atomic questions in named public client/source scopes. All unselected atomic questions and selected facts not established by the inspected sources remain unknown. Documentation and source inspection are not execution tests, hosted parity or security containment proof."
       ],
-      "unknownReason": "The manager is keyed by session and the UI has a running filter, but a bounded explicit simultaneous-work/concurrency contract or quota was not established. No parallel-runs proposal is made from those hints alone.",
+      "unknownReason": "Only the named atomic questions are established by this bounded source pass. Other atomic questions and unverified release/hosted parity remain unknown.",
       "evidenceIds": [
-        "readme"
+        "readme",
+        "code467-input-path",
+        "code467-session-lifecycle",
+        "code467-process-owner",
+        "code467-process-spawn",
+        "code467-background-routing",
+        "code467-concurrency-changelog",
+        "code467-provider-todos"
       ],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "reviewer-322-06",
-      "publication": "public-candidate",
-      "review": null,
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "ADE-467 author; codex gpt-6.1-sol max",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "a431f53cbb2afdef73b3a146689667768b9037a26f1ffc815675d0c586d35aec"
+      },
       "contradictions": []
     },
     {
@@ -1779,24 +1801,31 @@
     {
       "id": "tokenicode:RUN-02",
       "criterionId": "RUN-02",
-      "answer": "This selected question was not established by the bounded source pass. Native process/session management and checkpointing do not establish worktree, container, OS sandbox or security containment behavior. Those selected isolation questions remain unresolved.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The inspected desktop route launches each local Claude process in the working directory supplied for that session. Process keys and independent waiters separate lifecycle routing; sessions targeting the same project directory still use that directory. Worktree/container/VM and hostile-code isolation remain unknown.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 63296efa611624bfed48676c7a00c0461b8b237a",
+        "plan": "Public source desktop route; no release asset or runtime-version parity inferred.",
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local Claude Code CLI processes"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Claude Code"
       },
       "subanswers": {
         "checkout": {
-          "support": "unknown",
-          "answer": "Checkout: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "InputBar passes the selected project directory as cwd and the Rust launcher applies current_dir(params.cwd) to the CLI process. This establishes use of the submitted project directory, not automatic creation of a separate Git checkout or worktree.",
+          "evidenceIds": [
+            "code467-input-path",
+            "code467-process-spawn"
+          ]
         },
         "branch": {
           "support": "unknown",
@@ -1829,9 +1858,12 @@
           "evidenceIds": []
         },
         "process": {
-          "support": "unknown",
-          "answer": "Process: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Each start gets a keyed stdin handle, ManagedProcess entry, independent waiter and kill/exit path. This is per-session process management and routing, not an OS security sandbox.",
+          "evidenceIds": [
+            "code467-process-owner",
+            "code467-process-spawn"
+          ]
         },
         "network": {
           "support": "unknown",
@@ -1854,14 +1886,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "This selected question was not established by the bounded source pass. Native process/session management and checkpointing do not establish worktree, container, OS sandbox or security containment behavior. Those selected isolation questions remain unresolved.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-06",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Process routing uses each submitted project directory; automatic separate Git checkouts, worktrees, containers, VMs and hostile-code isolation remain unverified."
+      ],
+      "unknownReason": "Only the named atomic questions are established by this bounded source pass. Other atomic questions and unverified release/hosted parity remain unknown.",
+      "evidenceIds": [
+        "code467-input-path",
+        "code467-process-spawn",
+        "code467-process-owner"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "agent:ADE-447-assembly",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "963504f86ce93026b779648d976986c7ef74170fae3e4662908de7cba251a90e"
+      },
       "contradictions": []
     },
     {
@@ -2898,24 +2940,30 @@
     {
       "id": "tokenicode:SHIP-01",
       "criterionId": "SHIP-01",
-      "answer": "This selected question was not established by the bounded source pass. The selected diffs answers were not established in the bounded pinned README, relevant client/runtime files and documentation named in this packet. No negative capability is inferred from silence.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The desktop chat interface displays code change previews from Edit and Write tool inputs. Expanding a tool row shows removed/added code for inspection. This does not establish retained artifacts tied to an exact resulting Git revision or successful application of the proposed edit.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 63296efa611624bfed48676c7a00c0461b8b237a",
+        "plan": "Public source desktop route; no release asset or runtime-version parity inferred.",
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local Claude Code CLI processes"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Claude Code"
       },
       "subanswers": {
         "diffs": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. The selected diffs answers were not established in the bounded pinned README, relevant client/runtime files and documentation named in this packet. No negative capability is inferred from silence.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The normal message renderer exposes expandable tool details. For Edit it displays old_string as removed lines and new_string as added lines; Write shows additions with a twenty-line display limit. This is an in-product change review view for tool proposals, not a mandatory approval gate or proof that the edit worked.",
+          "evidenceIds": [
+            "code467-message-diff"
+          ]
         },
         "documents": {
           "support": "unknown",
@@ -2978,14 +3026,22 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "This selected question was not established by the bounded source pass. The selected diffs answers were not established in the bounded pinned README, relevant client/runtime files and documentation named in this packet. No negative capability is inferred from silence.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-06",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Edit/Write inputs supply the displayed previews; successful application, exact resulting Git revision and a mandatory approval gate remain unverified. Write previews show at most twenty added lines."
+      ],
+      "unknownReason": "Only the named atomic questions are established by this bounded source pass. Other atomic questions and unverified release/hosted parity remain unknown.",
+      "evidenceIds": [
+        "code467-message-diff"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "agent:ADE-447-assembly",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "518232b903da5b7e7c4f12007da2e0aa6753e0a2a7c1b3935b09c2e6b3461792"
+      },
       "contradictions": []
     },
     {
@@ -4242,6 +4298,110 @@
       "retrievedAt": "2026-11-28",
       "finding": "Bounded source location search used the pinned path inventory. It is not an exhaustive code capability audit or proof of absent private plans.",
       "visibility": "public"
+    },
+    {
+      "id": "code467-input-path",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/src/components/chat/InputBar.tsx",
+      "title": "tokenicode: src/components/chat/InputBar.tsx",
+      "locator": "InputBar.tsx lines 739-805,1005-1038,1146-1221,1647-1650",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Submitting from a selected session tab creates a tab-specific process key and passes that tab, project directory and stream callback into spawnSession. Running-state checks and reuse address the selected tab, rather than a single global process.",
+      "visibility": "public",
+      "commit": "63296efa611624bfed48676c7a00c0461b8b237a",
+      "path": "src/components/chat/InputBar.tsx"
+    },
+    {
+      "id": "code467-session-lifecycle",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/src/lib/sessionLifecycle.ts",
+      "title": "tokenicode: src/lib/sessionLifecycle.ts",
+      "locator": "sessionLifecycle.ts lines 193-245,253-278,281-307",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "spawnSession registers process-key-to-tab routing, separate stream/exit listeners and per-tab metadata, then starts the CLI via the bridge. This is the accessible desktop submission route for independently managed sessions.",
+      "visibility": "public",
+      "commit": "63296efa611624bfed48676c7a00c0461b8b237a",
+      "path": "src/lib/sessionLifecycle.ts"
+    },
+    {
+      "id": "code467-process-owner",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/src-tauri/src/commands/claude_process.rs",
+      "title": "tokenicode: src-tauri/src/commands/claude_process.rs",
+      "locator": "claude_process.rs lines 23-46,94-151; ProcessManager and ManagedProcess",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The desktop process manager stores separately keyed ManagedProcess entries and kill/exit state. Per-process identity alone is not concurrency evidence; the independent spawn and background stream paths are cited with it.",
+      "visibility": "public",
+      "commit": "63296efa611624bfed48676c7a00c0461b8b237a",
+      "path": "src-tauri/src/commands/claude_process.rs"
+    },
+    {
+      "id": "code467-process-spawn",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/src-tauri/src/lib.rs",
+      "title": "tokenicode: src-tauri/src/lib.rs",
+      "locator": "lib.rs lines 1666-1687,1958-2042,2130-2206",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The start_claude_session command removes only an existing entry with the same process key, starts the CLI in params.cwd, gives it an independent waiter task and stores its stdin/process under that key. The frontend route can keep other differently keyed CLI runs alive.",
+      "visibility": "public",
+      "commit": "63296efa611624bfed48676c7a00c0461b8b237a",
+      "path": "src-tauri/src/lib.rs"
+    },
+    {
+      "id": "code467-background-routing",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/src/hooks/useStreamProcessor.ts",
+      "title": "tokenicode: src/hooks/useStreamProcessor.ts",
+      "locator": "useStreamProcessor.ts lines 1493-1535",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Incoming CLI messages carry a process key. The hook resolves its owning tab and routes messages for a non-active tab to handleBackgroundStreamMessage instead of replacing that tab with the active view. This connects ongoing background runs to the visible multi-session UI.",
+      "visibility": "public",
+      "commit": "63296efa611624bfed48676c7a00c0461b8b237a",
+      "path": "src/hooks/useStreamProcessor.ts"
+    },
+    {
+      "id": "code467-concurrency-changelog",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/CHANGELOG.md",
+      "title": "tokenicode: changelog",
+      "locator": "CHANGELOG.md lines 430-434; v0.8.6 dated 2026-03-07, multi-session stream fix",
+      "sourceDate": "2026-03-07",
+      "retrievedAt": "2026-12-10",
+      "finding": "The changelog explicitly describes multiple sessions running at once and a fix for stream output crossing between their windows. This supports concurrent-session intent alongside the inspected process and UI implementation; it is not an execution result.",
+      "visibility": "public",
+      "commit": "63296efa611624bfed48676c7a00c0461b8b237a",
+      "path": "CHANGELOG.md"
+    },
+    {
+      "id": "code467-message-diff",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/src/components/chat/MessageBubble.tsx",
+      "title": "tokenicode: src/components/chat/MessageBubble.tsx",
+      "locator": "MessageBubble.tsx lines 34-42,564-574,689-744,800-805,824-873",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The normal chat renderer dispatches tool_use messages into an expandable ToolUseMsg. Edit inputs render removed old_string lines and added new_string lines; Write previews show additions with a twenty-line display limit. This gives the desktop an in-product code change review view without proving that the proposed edit succeeded.",
+      "visibility": "public",
+      "commit": "63296efa611624bfed48676c7a00c0461b8b237a",
+      "path": "src/components/chat/MessageBubble.tsx"
+    },
+    {
+      "id": "code467-provider-todos",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/src/components/chat/MessageBubble.tsx",
+      "title": "tokenicode: src/components/chat/MessageBubble.tsx",
+      "locator": "MessageBubble.tsx lines 34-42,551-558,1014-1064",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The client displays todo messages and labels the Claude TodoWrite tool. That display path does not establish a product-owned issue database, task IDs or native state editing; the native issue-tracking filter remains unknown.",
+      "visibility": "public",
+      "commit": "63296efa611624bfed48676c7a00c0461b8b237a",
+      "path": "src/components/chat/MessageBubble.tsx"
     }
   ],
   "changes": [
@@ -4503,6 +4663,80 @@
         "cli-source",
         "readme"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "ADE-467 author; codex gpt-6.1-sol max",
+      "type": "research-correction",
+      "summary": "Resolve desktop simultaneous-session and code-preview questions from the actual submission, process and rendering paths.",
+      "claimIds": [
+        "tokenicode:COORD-01"
+      ],
+      "before": {
+        "answer": "The UI documents thinking, writing and tool-execution phases, a running-session filter and real-time Claude subagent activity. These states do not themselves establish product-owned coordination.",
+        "support": "partial",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The desktop can run separately keyed Claude Code sessions concurrently, with independent process waiters and background-tab stream routing. This is established by the submission/backend/UI chain and the explicit multi-session changelog, beyond a running-session filter alone. Numeric quotas remain unknown.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code467-input-path",
+        "code467-session-lifecycle",
+        "code467-process-owner",
+        "code467-process-spawn",
+        "code467-background-routing",
+        "code467-concurrency-changelog",
+        "code467-provider-todos"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "ADE-467 author; codex gpt-6.1-sol max",
+      "type": "research-correction",
+      "summary": "Resolve desktop simultaneous-session and code-preview questions from the actual submission, process and rendering paths.",
+      "claimIds": [
+        "tokenicode:RUN-02"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass. Native process/session management and checkpointing do not establish worktree, container, OS sandbox or security containment behavior. Those selected isolation questions remain unresolved.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The inspected desktop route launches each local Claude process in the working directory supplied for that session. Process keys and independent waiters separate lifecycle routing; sessions targeting the same project directory still use that directory. Worktree/container/VM and hostile-code isolation remain unknown.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code467-input-path",
+        "code467-process-spawn",
+        "code467-process-owner"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "ADE-467 author; codex gpt-6.1-sol max",
+      "type": "research-correction",
+      "summary": "Resolve desktop simultaneous-session and code-preview questions from the actual submission, process and rendering paths.",
+      "claimIds": [
+        "tokenicode:SHIP-01"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass. The selected diffs answers were not established in the bounded pinned README, relevant client/runtime files and documentation named in this packet. No negative capability is inferred from silence.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The desktop chat interface displays code change previews from Edit and Write tool inputs. Expanding a tool row shows removed/added code for inspection. This does not establish retained artifacts tied to an exact resulting Git revision or successful application of the proposed edit.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code467-message-diff"
+      ]
     }
   ],
   "context": {
@@ -4709,33 +4943,33 @@
       ]
     },
     "roadmapReview": {
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-12-10",
       "locations": [
         {
           "url": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/README.md",
-          "result": "Documents the native Claude CLI desktop workflow, API-key/endpoint configuration, typed permission replies, session operations and monitoring of provider-native Claude subagents. Desktop downloads are listed separately from provider billing."
+          "result": "Checked documented session management, streaming chat, file editor and native Claude integration."
         },
         {
           "url": "https://api.github.com/repos/yiliqi78/TOKENICODE/git/trees/63296efa611624bfed48676c7a00c0461b8b237a?recursive=1",
-          "result": "Checked pinned paths for official roadmap, release/changelog, relevant docs and first-party media locations."
-        },
-        {
-          "url": "https://api.github.com/repos/yiliqi78/TOKENICODE/releases?per_page=30",
-          "result": "Among the returned 30 release rows, the greatest published_at is v0.11.2 at 2026-11-09T06:02:51Z with GitHub prerelease=false. Rows were ordered by published_at, not API order. GitHub channel flags are metadata, not a guarantee of product maturity or source/binary parity."
-        },
-        {
-          "url": "https://api.github.com/repos/yiliqi78/TOKENICODE/issues?state=open&sort=updated&per_page=12",
-          "result": "Read the bounded open issue/PR sample. 12 rows. Requests and reports are not delivery commitments."
+          "result": "Complete pinned path inventory checked. No dedicated official roadmap file appears in this tree; a session grouping ADR is component design, not a commitment."
         },
         {
           "url": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/CHANGELOG.md",
-          "result": "Read the current changelog for dated maintenance and release boundaries. It is not used to assign new source features to older binary assets."
+          "result": "Read v0.11.2 dated 2026-11-09 and selected earlier multi-session/routing entries. Source records simultaneous-session behavior; no source-to-binary parity inferred."
+        },
+        {
+          "url": "https://api.github.com/repos/yiliqi78/TOKENICODE/releases?per_page=5",
+          "result": "Five release rows read. Greatest returned published_at is v0.11.2, 2026-11-09T06:02:51Z. Version sorting is not used to invent a newer delivery date."
+        },
+        {
+          "url": "https://api.github.com/repos/yiliqi78/TOKENICODE/issues?state=all&per_page=10&sort=updated&direction=desc",
+          "result": "Ten updated issue/PR rows across all states read, including locale requests, diagnostic log export, context usage and file/UI fixes. Request/PR titles are not shipped capabilities or dated roadmap commitments."
         }
       ],
       "announced": [],
       "gaps": [
-        "Only public selected documentation, at most30 release rows and at most12 updated open issue/PR rows were checked. Private plans and a complete historical issue audit are outside this pass.",
-        "No dedicated official roadmap file appeared in the bounded current source inventory/README. Open requests/PRs for progress, session grouping and context improvements remain requests, not delivery commitments. Evidence: readme, tree, issues, changelog."
+        "No dated dedicated roadmap announcement established in the inspected sources.",
+        "No product execution, binary checks, full issue history or Claude CLI runtime source audit."
       ]
     },
     "independentReview": {
@@ -4760,6 +4994,82 @@
         "No exact native-subscription entitlement, security boundary, telemetry default or paid-price inventory is established."
       ],
       "lifecycle": "No sourced product/service shutdown or acquisition notice was established in the bounded preserved documents, release and issue sample. Omission remains unknown, never active."
+    },
+    "product": "tokenicode",
+    "checkedAt": "2026-12-10",
+    "researcher": "ADE-467 author; codex gpt-6.1-sol max",
+    "runtime": {
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "max",
+      "sessionId": "255fce7c-5808-4e20-9c4f-9e2b572ef121",
+      "verifiedBy": "podium agent status and podium session status"
+    },
+    "noExecution": true,
+    "reviewState": "author-candidate; no self-review",
+    "questionScope": [
+      {
+        "criterionId": "COORD-01",
+        "facet": "parallel-runs",
+        "question": "Can independently running Claude sessions continue across selected-tab changes?",
+        "result": "candidate-supported"
+      },
+      {
+        "criterionId": "SHIP-01",
+        "facet": "review-ui",
+        "question": "Does the desktop display old/new code for review?",
+        "result": "candidate-supported"
+      },
+      {
+        "criterionId": "RUN-02",
+        "facet": "isolation:worktree",
+        "question": "Does per-session process routing establish isolated Git worktrees?",
+        "result": "unknown; cwd and process routing established"
+      },
+      {
+        "criterionId": "PLAN-01",
+        "facet": "issue-tracking",
+        "question": "Are displayed todos native persistent product-owned tasks?",
+        "result": "unknown; provider-native todo display is insufficient"
+      }
+    ],
+    "repositories": [
+      {
+        "url": "https://github.com/yiliqi78/TOKENICODE",
+        "commit": "63296efa611624bfed48676c7a00c0461b8b237a",
+        "access": "HTTP 200 public repository and pinned files",
+        "component": "TOKENICODE Tauri desktop frontend/Rust process owner; Claude Code CLI is an integrated separate runtime"
+      }
+    ],
+    "licenseReview": {
+      "classification": "open-source",
+      "spdx": "Apache-2.0",
+      "source": "https://raw.githubusercontent.com/yiliqi78/TOKENICODE/63296efa611624bfed48676c7a00c0461b8b237a/LICENSE",
+      "sha256": "6f845b7643f148aa95691760da6a288a1800826e26c31d0806eb53252726989e",
+      "scope": "Main application source. Separate Claude CLI, API endpoints, dependencies and binaries retain their component terms; no hosted parity inferred. Existing OWN-01/license mapping remains unchanged."
+    },
+    "gaps": [
+      "Process identity and background routing establish concurrency only after tracing the live submit/spawn path; they do not prove a global quota or isolation.",
+      "Worktrees, containers, VMs, filesystem/network/security containment and resource-aware scheduling stay unknown.",
+      "Provider-native todos do not establish native issue tracking; that claim is preserved unchanged.",
+      "No retained diff history, exact Git revision binding or enforcement gate is inferred.",
+      "Keep the existing original image and its limitations/review unchanged; no concrete replacement reason was found."
+    ],
+    "changeImpact": {
+      "claimReviewsInvalidated": [],
+      "claimsPatched": [
+        "COORD-01",
+        "RUN-02",
+        "SHIP-01"
+      ],
+      "dependentFacetActions": [],
+      "rebind": [],
+      "removals": [],
+      "preserved": "All other claims, evidence, dates, reviews, identity/surface labels and original image remain unchanged."
+    },
+    "baselineFiles": {
+      "research/products/tokenicode.json": "b1c964b05e463651f8c3b1f0e4685c514da618fddbc2e877e3ef90e318412948",
+      "research/directory/products/tokenicode.json": "1efbf7d8a779710685a878de101187db9733d337e66a650f121b0e59c19b9592"
     }
   }
 }
