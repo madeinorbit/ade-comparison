@@ -664,18 +664,22 @@
     {
       "id": "farcaster:PLAN-03",
       "criterionId": "PLAN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The source workgraph records directed task dependencies and computes blocked or ready status from predecessor completion. Agents can insert an ordered task chain into an existing graph. Arbitrary epic hierarchy and evolving-epic identity semantics remain unestablished.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 6975257779d9fff22ee92e8e43e776b95d68d965",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Optional local Farcaster MCP workgraph across configured coding sessions"
       },
       "subanswers": {
         "epics": {
@@ -689,14 +693,20 @@
           "evidenceIds": []
         },
         "blockers": {
-          "support": "unknown",
-          "answer": "Blockers: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Each task view lists incomplete predecessor tasks as blockers. Dependency edges connect persisted numeric task IDs.",
+          "evidenceIds": [
+            "code482-wg-api",
+            "code482-wg-chain"
+          ]
         },
         "readiness": {
-          "support": "unknown",
-          "answer": "Readiness: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The task view reports ready when an unfinished unclaimed task has no incomplete predecessors. Completion returns newlyReady successors. The inspected claim route rejects blocked tasks.",
+          "evidenceIds": [
+            "code482-wg-api",
+            "code482-wg-readiness"
+          ]
         },
         "enforcement": {
           "support": "unknown",
@@ -724,14 +734,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-05",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-wg-api",
+        "code482-wg-chain",
+        "code482-wg-readiness"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "105ca5a499be720a02385b538f0330d5cf2a473679df80caa6d322e840172795"
+      },
       "contradictions": []
     },
     {
@@ -1006,39 +1026,58 @@
     {
       "id": "farcaster:PLAN-07",
       "criterionId": "PLAN-07",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Agents use the optional local workgraph MCP tools to read and create the stored tasks shown by the desktop and to claim, release or complete them. Agent task creation can insert dependency chains. This route shares authoritative graph IDs with the desktop; field-level edit parity and external tracker sync remain unknown.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 6975257779d9fff22ee92e8e43e776b95d68d965",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Optional local Farcaster MCP workgraph"
       },
       "subanswers": {
         "shared_ids": {
-          "support": "unknown",
-          "answer": "Shared ids: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "MCP task IDs and desktop node numbers refer to the same project graph stored through the SQLite adapter. Human create/add helpers and agent task tools use that same WorkGraph implementation.",
+          "evidenceIds": [
+            "code482-wg-api",
+            "code482-wg-persistence",
+            "code482-wg-shared",
+            "code482-wg-view"
+          ]
         },
         "read": {
-          "support": "unknown",
-          "answer": "Read: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "workgraph_search lists active/all/ready/claimed/blocked/completed tasks, paginates results and retrieves details by task ID, including acceptance, dependencies and completion evidence.",
+          "evidenceIds": [
+            "code482-wg-tools",
+            "code482-wg-api"
+          ]
         },
         "create": {
-          "support": "unknown",
-          "answer": "Create: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "workgraph_patch creates title/acceptance task nodes and optional before/after dependency chains without automatically claiming them.",
+          "evidenceIds": [
+            "code482-wg-tools",
+            "code482-wg-api",
+            "code482-wg-chain"
+          ]
         },
         "update": {
-          "support": "unknown",
-          "answer": "Update: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The inspected MCP tools update claim/release/completion state. They do not establish an agent-facing title/acceptance edit operation for existing tasks.",
+          "evidenceIds": [
+            "code482-wg-tools",
+            "code482-wg-api"
+          ]
         },
         "claim": {
           "support": "unknown",
@@ -1056,9 +1095,12 @@
           "evidenceIds": []
         },
         "dependencies": {
-          "support": "unknown",
-          "answer": "Dependencies: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Agent workgraph_patch inserts new task chains at before/after points with stored edges. General arbitrary edge-edit parity through the MCP server is unestablished.",
+          "evidenceIds": [
+            "code482-wg-api",
+            "code482-wg-chain"
+          ]
         },
         "children": {
           "support": "unknown",
@@ -1071,9 +1113,14 @@
           "evidenceIds": []
         },
         "human_visibility": {
-          "support": "unknown",
-          "answer": "Human visibility: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The board loads stored node identities and prerequisites from the same database. MCP mutations signal workgraph updates; the desktop refresh reads the revised graph. No simultaneous-user conflict guarantee is inferred.",
+          "evidenceIds": [
+            "code482-wg-tools",
+            "code482-wg-human",
+            "code482-wg-shared",
+            "code482-wg-view"
+          ]
         },
         "attribution": {
           "support": "unknown",
@@ -1091,14 +1138,28 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-05",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-wg-api",
+        "code482-wg-persistence",
+        "code482-wg-shared",
+        "code482-wg-view",
+        "code482-wg-tools",
+        "code482-wg-chain",
+        "code482-wg-human"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "d0a149eb6deae0a563323ff959ede1a29970c2dc40d0343637793709bbbabf6a"
+      },
       "contradictions": []
     },
     {
@@ -1816,16 +1877,20 @@
     {
       "id": "farcaster:RUN-02",
       "criterionId": "RUN-02",
-      "answer": "This selected question was not established by the bounded source pass. Findings scope the inspected commit bbbda1d32a99de747eb222d4109b2f879db1e758. The release and hosted implementation may differ. No product execution or full release parity test was performed. Per-session editors/terminals and parent/child workers do not prove worktree/container/VM isolation, PR/commit creation, merge controls or enforced approval. Those selected atoms remain unknown in this bounded pass.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The desktop offers a new-directory launch mode that creates a managed Git worktree on a farcaster/<slug> branch before the first prompt runs. This separates checkout files and branch state. Containers, OS sandboxing and hostile-code containment remain unestablished.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 6975257779d9fff22ee92e8e43e776b95d68d965",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
         "harness": null
       },
@@ -1836,14 +1901,21 @@
           "evidenceIds": []
         },
         "branch": {
-          "support": "unknown",
-          "answer": "Branch: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The managed-worktree route records a base commit and a farcaster/<slug> branch and passes that branch to git worktree add.",
+          "evidenceIds": [
+            "code482-tree-create"
+          ]
         },
         "worktree": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. Findings scope the inspected commit bbbda1d32a99de747eb222d4109b2f879db1e758. The release and hosted implementation may differ. No product execution or full release parity test was performed. Per-session editors/terminals and parent/child workers do not prove worktree/container/VM isolation, PR/commit creation, merge controls or enforced approval. Those selected atoms remain unknown in this bounded pass.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Open in new directory selects the first-prompt path that reserves and creates a linked Git worktree under application data, then uses its project directory for the session.",
+          "evidenceIds": [
+            "code482-tree-ui",
+            "code482-tree-launch",
+            "code482-tree-route",
+            "code482-tree-create"
+          ]
         },
         "container": {
           "support": "unknown",
@@ -1881,9 +1953,12 @@
           "evidenceIds": []
         },
         "code_separation": {
-          "support": "unknown",
-          "answer": "Code separation: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The route returns a separate linked-checkout path, preserving the selected project subdirectory. This is file and branch separation within the same local Git repository; process/network/secret boundaries were not inspected.",
+          "evidenceIds": [
+            "code482-tree-create",
+            "code482-tree-launch"
+          ]
         },
         "security_boundary": {
           "support": "unknown",
@@ -1891,14 +1966,25 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "This selected question was not established by the bounded source pass. Findings scope the inspected commit bbbda1d32a99de747eb222d4109b2f879db1e758. The release and hosted implementation may differ. No product execution or full release parity test was performed. Per-session editors/terminals and parent/child workers do not prove worktree/container/VM isolation, PR/commit creation, merge controls or enforced approval. Those selected atoms remain unknown in this bounded pass.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-05",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-tree-create",
+        "code482-tree-ui",
+        "code482-tree-launch",
+        "code482-tree-route"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "f694e39ae14068e59a464a70c753ca9f3d596d378802ab9eb1ed00eaf00d0473"
+      },
       "contradictions": []
     },
     {
@@ -2935,16 +3021,20 @@
     {
       "id": "farcaster:SHIP-01",
       "criterionId": "SHIP-01",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "submit_review returns a structured advisory review card with file/line notes and editor navigation. The source also saves the review metadata against a session turn in SQLite. An immutable artifact gallery, exact-revision binding and long-term retention of referenced file bytes remain unknown.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 6975257779d9fff22ee92e8e43e776b95d68d965",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
         "harness": null
       },
@@ -2980,9 +3070,13 @@
           "evidenceIds": []
         },
         "reviewer_outputs": {
-          "support": "unknown",
-          "answer": "Reviewer outputs: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "An agent or reviewer can submit a title, paths, optional line bands and notes. The transcript card displays those entries and opens the complete list or a single location in the editor. It is an advisory review output.",
+          "evidenceIds": [
+            "code482-review-entry",
+            "code482-review-payload",
+            "code482-review-display"
+          ]
         },
         "gallery": {
           "support": "unknown",
@@ -3000,9 +3094,12 @@
           "evidenceIds": []
         },
         "persistence": {
-          "support": "unknown",
-          "answer": "Persistence: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The product saves review artifact JSON with session_id and turn_id. This establishes durable metadata storage for the inspected route; complete reopen/retrieval behavior, retention guarantees and snapshots of referenced content were not established.",
+          "evidenceIds": [
+            "code482-review-entry",
+            "code482-review-store"
+          ]
         },
         "child_findings": {
           "support": "unknown",
@@ -3015,14 +3112,25 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-05",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-review-entry",
+        "code482-review-payload",
+        "code482-review-display",
+        "code482-review-store"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "2f7d85220a4e99a74bc3affeae283dcc2c3920bcbf3e10816961bafe6e63102f"
+      },
       "contradictions": []
     },
     {
@@ -4269,6 +4377,214 @@
       "retrievedAt": "2026-11-28",
       "finding": "The main repository carries GPL-3.0-or-later. Component exceptions and any hosted-service terms are not inferred from that root grant.",
       "visibility": "public"
+    },
+    {
+      "id": "code482-wg-tools",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/crates/mcp-server/src/lib.rs",
+      "title": "farcaster: crates/mcp-server/src/lib.rs",
+      "locator": "lines 96-119,228-289",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Optional local MCP workgraph_search/patch/claim/release/complete call the stored workgraph operations and notify the desktop of mutations.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "crates/mcp-server/src/lib.rs"
+    },
+    {
+      "id": "code482-wg-api",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/crates/mcp-server/src/workgraph.rs",
+      "title": "farcaster: crates/mcp-server/src/workgraph.rs",
+      "locator": "lines 109-191,206-260,263-315,333-409",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The caller project selects the same SQLite graph. Task views expose stable numeric task IDs, acceptance, predecessor/successor lists and completion. Creation inserts task chains; claim/release/complete change task state and completion reports newly ready tasks.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "crates/mcp-server/src/workgraph.rs"
+    },
+    {
+      "id": "code482-wg-chain",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/workgraph/src/core/patch.rs",
+      "title": "farcaster: workgraph/src/core/patch.rs",
+      "locator": "lines 190-300,318-354",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Task chains can be inserted after/before an existing task. The source stores explicit directed dependency edges and preserves existing node numbers; this does not establish arbitrary epic/child hierarchy.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "workgraph/src/core/patch.rs"
+    },
+    {
+      "id": "code482-wg-readiness",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/workgraph/src/core.rs",
+      "title": "farcaster: workgraph/src/core.rs",
+      "locator": "lines 154-173,522-580",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "WorkGraph edits save the project in a transaction. The claim handler checks predecessor completion and returns TaskBlocked for an incomplete dependency. This is a bounded claim-route scheduling check, not a security or permission guarantee.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "workgraph/src/core.rs"
+    },
+    {
+      "id": "code482-wg-persistence",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/workgraph/src/adapter.rs",
+      "title": "farcaster: workgraph/src/adapter.rs",
+      "locator": "lines 142-171",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The SQLite adapter reloads project graph JSON from wg_plan_store and upserts edited project graphs into that same table.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "workgraph/src/adapter.rs"
+    },
+    {
+      "id": "code482-wg-human",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/src/app/views/workgraph/adapter.rs",
+      "title": "farcaster: src/app/views/workgraph/adapter.rs",
+      "locator": "lines 54-65,168-201,623-637",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Desktop WorkGraphBoardView loads and refreshes the selected graph through its shared StateStore connection.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "src/app/views/workgraph/adapter.rs"
+    },
+    {
+      "id": "code482-wg-shared",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/workgraph/src/application.rs",
+      "title": "farcaster: workgraph/src/application.rs",
+      "locator": "lines 9-35,38-67,100-176",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Human create-plan/add-node helpers and board loading use WorkGraph with SqliteAdapter and the canonical project key, matching the MCP path.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "workgraph/src/application.rs"
+    },
+    {
+      "id": "code482-wg-view",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/src/app/views/workgraph/core.rs",
+      "title": "farcaster: src/app/views/workgraph/core.rs",
+      "locator": "lines 7-49,71-83",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The desktop rows use stored node numbers, graph task state and predecessor numbers. Search includes task numbers, titles, acceptance text and files.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "src/app/views/workgraph/core.rs"
+    },
+    {
+      "id": "code482-tree-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/src/app/views/composer/start.rs",
+      "title": "farcaster: src/app/views/composer/start.rs",
+      "locator": "lines 110-126",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The project start menu offers Open in default or Open in new directory when the project supports worktrees.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "src/app/views/composer/start.rs"
+    },
+    {
+      "id": "code482-tree-launch",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/src/app/composer/submissions.rs",
+      "title": "farcaster: src/app/composer/submissions.rs",
+      "locator": "lines 127-188",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The first submission in new-directory mode asynchronously creates a worktree and changes the launch location before continuing submission.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "src/app/composer/submissions.rs"
+    },
+    {
+      "id": "code482-tree-route",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/src/app/project/locations.rs",
+      "title": "farcaster: src/app/project/locations.rs",
+      "locator": "lines 4-22",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The desktop worktree route opens its state store and calls reserve_session_worktree under the application worktrees directory.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "src/app/project/locations.rs"
+    },
+    {
+      "id": "code482-tree-create",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/crates/storage/src/worktrees.rs",
+      "title": "farcaster: crates/storage/src/worktrees.rs",
+      "locator": "lines 227-354",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "A source Git checkout is resolved, a managed path and farcaster/<slug> branch are recorded, and git worktree add creates or reuses the linked checkout. This establishes separate worktree files and branch state only.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "crates/storage/src/worktrees.rs"
+    },
+    {
+      "id": "code482-review-entry",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/crates/mcp-server/src/lib.rs",
+      "title": "farcaster: crates/mcp-server/src/lib.rs",
+      "locator": "lines 124-149",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "submit_review constructs a review artifact, saves it against the current registered execution, and returns it as a transcript card. The tool describes itself as advisory, not a verified changeset.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "crates/mcp-server/src/lib.rs"
+    },
+    {
+      "id": "code482-review-payload",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/crates/mcp-server/src/reviews.rs",
+      "title": "farcaster: crates/mcp-server/src/reviews.rs",
+      "locator": "lines 10-54",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Review submissions contain a title, project-relative paths, optional line ranges and notes; the result includes a generated identity and canonical project path.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "crates/mcp-server/src/reviews.rs"
+    },
+    {
+      "id": "code482-review-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/crates/storage/src/reviews.rs",
+      "title": "farcaster: crates/storage/src/reviews.rs",
+      "locator": "lines 48-88",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "save_review inserts structured artifact JSON with session and turn identity in session_reviews. It persists references and notes, not a copy of referenced file bytes or an exact Git revision.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "crates/storage/src/reviews.rs"
+    },
+    {
+      "id": "code482-review-display",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/src/app/views/transcript/render/review.rs",
+      "title": "farcaster: src/app/views/transcript/render/review.rs",
+      "locator": "lines 27-66,77-127",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Transcript review cards show the review title and file/line notes and let the user open the whole review or an individual location in the editor.",
+      "visibility": "public",
+      "commit": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "path": "src/app/views/transcript/render/review.rs"
     }
   ],
   "changes": [
@@ -4305,6 +4621,108 @@
         "worker-source",
         "ancestry",
         "license"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify workgraph dependencies and shared agent task operations, managed worktree launch, and advisory review storage from pinned source.",
+      "claimIds": [
+        "farcaster:PLAN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The source workgraph records directed task dependencies and computes blocked or ready status from predecessor completion. Agents can insert an ordered task chain into an existing graph. Arbitrary epic hierarchy and evolving-epic identity semantics remain unestablished.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-wg-api",
+        "code482-wg-chain",
+        "code482-wg-readiness"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify workgraph dependencies and shared agent task operations, managed worktree launch, and advisory review storage from pinned source.",
+      "claimIds": [
+        "farcaster:PLAN-07"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "Agents use the optional local workgraph MCP tools to read and create the stored tasks shown by the desktop and to claim, release or complete them. Agent task creation can insert dependency chains. This route shares authoritative graph IDs with the desktop; field-level edit parity and external tracker sync remain unknown.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-wg-api",
+        "code482-wg-persistence",
+        "code482-wg-shared",
+        "code482-wg-view",
+        "code482-wg-tools",
+        "code482-wg-chain",
+        "code482-wg-human"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify workgraph dependencies and shared agent task operations, managed worktree launch, and advisory review storage from pinned source.",
+      "claimIds": [
+        "farcaster:RUN-02"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass. Findings scope the inspected commit bbbda1d32a99de747eb222d4109b2f879db1e758. The release and hosted implementation may differ. No product execution or full release parity test was performed. Per-session editors/terminals and parent/child workers do not prove worktree/container/VM isolation, PR/commit creation, merge controls or enforced approval. Those selected atoms remain unknown in this bounded pass.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The desktop offers a new-directory launch mode that creates a managed Git worktree on a farcaster/<slug> branch before the first prompt runs. This separates checkout files and branch state. Containers, OS sandboxing and hostile-code containment remain unestablished.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-tree-create",
+        "code482-tree-ui",
+        "code482-tree-launch",
+        "code482-tree-route"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify workgraph dependencies and shared agent task operations, managed worktree launch, and advisory review storage from pinned source.",
+      "claimIds": [
+        "farcaster:SHIP-01"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "submit_review returns a structured advisory review card with file/line notes and editor navigation. The source also saves the review metadata against a session turn in SQLite. An immutable artifact gallery, exact-revision binding and long-term retention of referenced file bytes remain unknown.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-review-entry",
+        "code482-review-payload",
+        "code482-review-display",
+        "code482-review-store"
       ]
     }
   ],
@@ -4420,6 +4838,203 @@
       "gaps": [
         "Only public pinned documentation, the first30 release rows and at most12 updated open issue/PR rows were checked. Private plans and a complete historical issue audit remain outside this pass."
       ]
+    },
+    "codePass482": {
+      "checkedAt": "2026-12-11",
+      "researcher": "agent:ADE-482",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "sessionId": "c6814d53-6c84-4151-becb-db9a7bc0451c",
+        "verifiedBy": "podium session status c6814d53-6c84-4151-becb-db9a7bc0451c"
+      },
+      "repository": "https://github.com/behzade/farcaster",
+      "sourcePin": "6975257779d9fff22ee92e8e43e776b95d68d965",
+      "commitDate": "2026-12-09T10:39:30Z",
+      "identityScope": "Exact registered repository identity verified using repository metadata, pinned README and reachable application paths. No upstream/client/hosted/release/license parity inherited.",
+      "questions": {
+        "PLAN-03": [
+          "blockers",
+          "readiness"
+        ],
+        "PLAN-07": [
+          "shared_ids",
+          "read",
+          "create",
+          "update",
+          "dependencies",
+          "human_visibility"
+        ],
+        "RUN-02": [
+          "branch",
+          "worktree",
+          "code_separation"
+        ],
+        "SHIP-01": [
+          "reviewer_outputs",
+          "persistence"
+        ]
+      },
+      "callPaths": [
+        "Optional Settings MCP -> workgraph_* -> shared StateStore/WorkGraph/SqliteAdapter -> desktop WorkGraphBoardView.",
+        "Start menu Open in new directory -> submit_to_project -> project::locations::worktree -> reserve_session_worktree -> git worktree add.",
+        "MCP submit_review -> review payload/save_review -> transcript review card -> editor navigation."
+      ],
+      "findings": [
+        "Task dependencies, readiness and shared human/agent record identities are established for the optional local workgraph.",
+        "New-directory launch has a concrete managed worktree and branch creation path.",
+        "Review notes and locations have a structured card and SQLite metadata save; content snapshots and artifact-gallery retrieval are not established."
+      ],
+      "gaps": [
+        "Hierarchy remains unknown; directed task dependencies do not prove arbitrary parent/child epics.",
+        "Only the inspected task operations are established; agent title/acceptance edits and external tracker sync remain unknown.",
+        "No container, VM, OS sandbox, hostile-code containment, process/network/secret isolation or installed-release parity inference.",
+        "Review metadata storage does not prove complete restored review UX, long-term retention, copied file bytes or exact Git revision binding.",
+        "README has undated experimental mobile/pairing plans for v0.6. They are outside the selected questions and do not refresh client or security findings."
+      ],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://raw.githubusercontent.com/behzade/farcaster/6975257779d9fff22ee92e8e43e776b95d68d965/README.md",
+            "result": "Read the pinned README.md for selected-path documentation and future/release context. Only implementation establishes source-only claims; unrelated license, policy, price and client findings are preserved."
+          },
+          {
+            "url": "https://api.github.com/repos/behzade/farcaster/git/trees/6975257779d9fff22ee92e8e43e776b95d68d965?recursive=1",
+            "result": "Pinned complete tree filename search found roadmap paths: none. This is a filename/access receipt, not proof of absent features."
+          },
+          {
+            "url": "https://api.github.com/repos/behzade/farcaster/releases?per_page=3",
+            "result": "Read 3 returned release records. Source pin is not a released-binary claim."
+          },
+          {
+            "url": "https://api.github.com/repos/behzade/farcaster/issues?state=all&sort=updated&per_page=5",
+            "result": "Read 5 returned recent issues/PRs. Reports and proposals are not treated as shipped behavior."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Bounded to the returned three release records and five recent issues/PRs, plus the named pinned documents. No exhaustive backlog or private roadmap search.",
+          "No dated future announcement was used to answer a current capability atom. Undated plans and unrelated announcements do not change current capability answers."
+        ]
+      },
+      "independentReview": null,
+      "execution": "No product, server, coding harness or benchmark executed.",
+      "changeImpact": {
+        "claimsPatched": [
+          "PLAN-03",
+          "PLAN-07",
+          "RUN-02",
+          "SHIP-01"
+        ],
+        "claimReviewsCleared": [],
+        "dependentMappings": [],
+        "newMappings": [
+          "issue-tracking",
+          "isolation:worktree"
+        ],
+        "rebind": [],
+        "preservation": "All unselected claims, atomic answers, evidence, dates, context, images and reviews remain unchanged. This context is an additive codePass482 record, not a replacement of prior context.",
+        "baselineFiles": {
+          "research/products/farcaster.json": "60ba2ab5da5e96830e18148aec047d92f1bbdb6fd4c0eff6e5750574d7e264a9",
+          "research/directory/products/farcaster.json": "4e95c03c0e0b0f3db9d9d47400f011958723b25b7558fe7dd1c2a8d38e66c4e8"
+        },
+        "unselectedClaimHashes": {
+          "ACC-01": "e1b5aaef8e1363a913b06a0d42b401516b75bdab8dfe1375aeee91a4f7f71388",
+          "ACC-02": "9af018c72d98348e5e17c757094392fde56b99a35480472715afd6233a2bfbbc",
+          "ACC-03": "0b5c712968db1aae95b58d898362a7180ad19c4d6081f694371b8e12c87ee806",
+          "ACC-04": "664a8c8226c95e16e701bf283d10c0f6b160f1f701877c025ba1d13ea4894d3f",
+          "ACC-05": "281b9260ac2ab6c1085a99fecfe202e68be9943cd5a26139ef23043ae1ab4df2",
+          "ACC-06": "af2b13b64dd8a1d6eb8c3b561125f11688875cff4a30e7f4b450b77a8017b18c",
+          "ACC-07": "f2ad34e4d11f497796a39cd5544785d9ba48b5c3869da4b729382487e9245cfa",
+          "PLAN-01": "7699cf7aa8fd8804e29df1f33e9e6f30ceccdb933e71784f303519a5aab064e3",
+          "PLAN-02": "e555da5ea746af2cb252ba0cf63f1558d276dfc220faee4d4d8116a30e92d440",
+          "PLAN-04": "34139adf3fc52168469af3e46f6431b6d7033d03ff0ff2093d0691500515abb3",
+          "PLAN-05": "649a676b5daa42dc8dd214d457302258616aed88f3045f27457c46217ff88c15",
+          "PLAN-06": "a98a022bd496d4cec820c443ae646bf0350ae6cdba42ff21ffa317a937aa5430",
+          "PLAN-08": "39afcfb804155b841fab50701a813fa3d4a692ba1789d238105257cc206775d5",
+          "COORD-01": "06ece86a069b05c24e8709153a82387af264a149891516f53d08d3ba4f35bcd9",
+          "COORD-02": "b3d3bba461d24f4977b15d404b7e55994279bc32691193fa9beba5ba0b571f48",
+          "COORD-03": "35717937e3ddef68d25511ca381826f8da87194ea6218b1ae025cdd9e94db0f6",
+          "COORD-04": "aaf12fad2a913efb81350bffff278efea36a0bbb8f05df18f0558cf89398170e",
+          "COORD-05": "26d34a0af64dc7597777d56957ac7cc1fadc6006f9ff5b03ee813ca5518e8323",
+          "COORD-06": "40970e598a330ff263f685fec4c0e961729caa67d0e280839f6c6202601f5c9f",
+          "COORD-07": "cb40762d6f6be5f4e8c6eac0a0c743cadc2c2098cd577c13deb8258f5a34c5af",
+          "RUN-01": "b34e29a8e6cfc760f7c753fca9f60d55bbf914136f338a518ac8b3c55f7e1689",
+          "RUN-03": "0686bb76d6ae87bd26967ec7cd95592f69f3ec1cd9b2ff8f3186a5a1d0f833cd",
+          "RUN-04": "fc7b03fed3f6f30c98dfd1c6550c66b7796c4d644b356ab66cb0af660855610f",
+          "RUN-05": "f35e866ab36719deafb987482f923e0c0319551d3efa353defce2302ee568d44",
+          "RUN-06": "0cab0a8a673d3263cd4fb6fa1c7c5c07400bd003de326a00545ff09dad23d186",
+          "RUN-07": "1a17c7717c17781997b7b3c2193758e524d2c4ed543cd5460789466bf646d062",
+          "RUN-08": "a472fe567ce4c4d6cbc6fc625c2466224d6ec3b0c1c79589a54142bcf4372713",
+          "TEAM-01": "f36a90c777e630d5861a2215960e96bf7e8028ab6c32bb7b60ce43949dfae880",
+          "TEAM-02": "a9e3ab913d945655964b34553fe9ad2374b9683a76c772d30edc8daf2db1230e",
+          "TEAM-03": "0e154a993274a6029d4e28a299852c768b743821992b561eda06cc5f79ce644f",
+          "TEAM-04": "20b4e1a3e796c924d7c6a4699e818ef6fd47e2666e52b83f830058774004cbc9",
+          "TEAM-05": "f0b4fe16671d2affe7ca47db205b2f0a040fa75004b942c9eb6534c8df0d367f",
+          "TEAM-06": "6d634b988ba2119802915a7de32df023d9de622737d12ed5fad280f7d48043e7",
+          "SHIP-02": "f1f594efc95718e06d63890b68b4db661a4beac6cd794aa8e0876e14db8e0f2f",
+          "SHIP-03": "ed5be17d236d554011763db80e68628c18a9e1dbace9a4d499d55022b925fcd6",
+          "SHIP-04": "c84bd665168f3f89c003119c7fa5361db2ab20105c43991ab30f18851c78a6ee",
+          "SHIP-05": "17ca778cbd29345821179d087982edcbd56407fc5a2eaa3a159cbaedecceeb7a",
+          "SHIP-06": "450eb87802ff563aff503fa1a3c43db3ee792c9adbb675bc6a29f78fb4ed6f17",
+          "OWN-01": "369f43f6e17354c2ef628dc72b3bc8b50519f84d117b2ee83baa6f232eaeb19d",
+          "OWN-02": "8c7aab76461dc0e234694846dd8cb34217299864262d336c812d3492229a73d3",
+          "OWN-03": "cca9fb882aaeb523289a7ca73c85d7dd0556a4880ddc97c50fb0130d587b7b8d",
+          "OWN-04": "e1e7901fbf04547bec01277236130f99b6a71892cc7664bc79de86f8d8de4175",
+          "OWN-05": "f258e9d2f3ce0e59b70a707d81569610079830068f918f1ae81a178cc2db4c8e",
+          "OWN-06": "3cf6b75b4164a338884bb10be4264d2b643bcc4af4233234df239872729ac232",
+          "OWN-07": "9729a51b5fcc9e0e0f7c1ec3ce716975bc12831388ffb248c7d92b86c64b08ec",
+          "OWN-08": "ccb82ed5f762d07d00e6d5c048d8767f9301b3bfa29d6b7092fd6e94ab2b42d7",
+          "OWN-09": "b06e99daaeb2a5127acad513e7c3caa82d02e2eca4972a4798374cb56b4f932c"
+        },
+        "unselectedAtomicHashes": {
+          "PLAN-03": {
+            "epics": "788e4c3f1ce58286a474aec12f99e4d50572b67db885007bb89a257a7a39cbb6",
+            "hierarchy": "abae7e75d17fd436490019e4f04abecefec978c1372e3aea487d6b7a59f5dccb",
+            "enforcement": "7a7bb8374b46a775aa435071318f0144154f5e058be6435828d32fef36afe918",
+            "state_propagation": "0705e2a72116c13582ac72c32a0e9e53a6376559eaa7ea20dc6ada05dad4bfca",
+            "task_to_epic": "c36cff649fd21ce1541ef6910e54ef34cc3700c9725c8458031c61a792112ff3",
+            "identity_retention": "bf3049f1201a50795c3a06f0925b5cc1c0fc3b1d07f991b79348aeef41823f4f",
+            "workflow_constraints": "1f1f5a285fecd46cce88b285f8bd9163f82f088069709ba9b731e970563b47ac"
+          },
+          "PLAN-07": {
+            "claim": "5a2fdfb04ef3f8d1958214435113db78825682e8b041b55474a82d0b50804391",
+            "assign": "5fd385bc19e10445c2c408f34dc667bb8dfe1c3642a5f491b2d577170edab3b7",
+            "state_changes": "737bddd87753b3a5a0fbfd2c1e7d357dd40426fa18a45877f4878c1cd5124211",
+            "children": "ef1cf2369ab78123b5e7b1aa13a57e7d907f37f42f5257c908785ec2624595bf",
+            "results": "8baf1fb60e2204b9550374012c5cdf4b2cf5637fc5704001336ec0bc30b6a273",
+            "attribution": "a7af0c079572f01b37beb7b8c769a0b27a45a4b7c41dbd75f193e26d08621203",
+            "permissions": "e234abc38e801e01444478a171b9bd5dd06c9be9531d6a0c6523b55a6bd0d34d",
+            "conflicts": "1c88d5eb06912253deb12e6ae8a0bbbbe9136d1c42a66fcb9273c9274db0e811"
+          },
+          "RUN-02": {
+            "checkout": "80d5184ce1554e2da585ccb2c81cc14d6b5e9ff6e897dfcfdc0a61b0606b3df3",
+            "container": "2c9225a0080678d975205e40e4ae7e1f839456b70336b7583fefd339657bf98d",
+            "vm": "2c9225a0080678d975205e40e4ae7e1f839456b70336b7583fefd339657bf98d",
+            "os_sandbox": "1a3064bb8e4cedc65c50846e34e7d3742e70bc5b6f83505c321a442449e8d64d",
+            "filesystem": "5517dfe459831d877233483add1183e45c83b76bab7cf9874972c244fcda057d",
+            "process": "273f8868e65772ec60d0c8254d9870c398069e8de5d253a6cfba467e58b30427",
+            "network": "eee455fe52a1eebba1cffb3b64c532aba6522de1142dd4ab787f89bc76b842a4",
+            "secrets": "1757a78da1071257a4487ffd160fd13405ba2e68c1559303bd0f9e06dd34166c",
+            "security_boundary": "52724a1bb1cb534c7e5a739210c854d0d815de856aad315ab5b56237aa73d0ee"
+          },
+          "SHIP-01": {
+            "diffs": "5fe9c63fe6230b560c3de2ec6410925fe3dbcc9f73eeb53a694f03139eff5c27",
+            "documents": "eeb0d878bbc4efc600051a4ba45feb7b8d6f6a46cfda2b8ea575d68b5759bdb5",
+            "screenshots": "e4fa4c2a09dfc06417006064230484f00c2f00a7ad0130131548648d1b2b43e7",
+            "recordings": "6ea7a2c8193f7a64dee14c97bc90477e9ba4d2105e809787dcc549108b1a0678",
+            "previews": "9fb990d257368c8be24ca8fb23afde885a45a8e50a56afa4ab3ce9518b6b4a2a",
+            "test_outputs": "0d2167edf062c384d878fa140c30806481a449d33933bbd99ba65d9909c2990f",
+            "gallery": "1647290ac7865fe1e08f0c431497bde09b864d40df3986e3f559bb73c54c3304",
+            "task_links": "5230d74b9d7e5d21ede9b8c5e370c034d4014d6d7ee6ce8a9ff5818f36ff0aca",
+            "revision_links": "cb0150e7abf53b112f0b8780247a521f0ce82534b0a6c49077b328236ea2e790",
+            "child_findings": "88090187684e76aa0ac8c80fc9cb4deb67e1944e7c171b7dd8fcd4098c9a20cb",
+            "prompt_leakage": "55d1bae4f43fcfc75f57a7d4448f60c087cb49686121047aa0ee842ed45522a5"
+          }
+        }
+      }
     }
   }
 }
