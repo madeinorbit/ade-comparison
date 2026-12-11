@@ -530,7 +530,7 @@
     {
       "id": "tkcode:PLAN-01",
       "criterionId": "PLAN-01",
-      "answer": "A project/session composer accepts prompts, file mentions, commands and image attachments for coding work.",
+      "answer": "A project/session composer accepts prompts, file mentions, commands and image attachments for coding work. In built-in agent sessions, task_create/get/list/update manage a persistent session task list with IDs, editable state, owners and dependency links.",
       "support": "partial",
       "availability": "source-only",
       "delivery": "native",
@@ -571,14 +571,21 @@
           "evidenceIds": []
         },
         "authoritative_tracker": {
-          "support": "unknown",
-          "answer": "Authoritative tracker: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "For this scoped built-in route, TKCode owns the session task list and saves its snapshots in the session JSONL. External tracker import/sync remains unestablished.",
+          "evidenceIds": [
+            "code467-task-model",
+            "code467-task-store"
+          ]
         },
         "stable_ids": {
-          "support": "unknown",
-          "answer": "Stable ids: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "TaskList assigns numeric IDs within the session list. The session store retains the IDs, and restoring a saved list resumes the counter after its largest ID. These are session-local IDs, not global project issue IDs.",
+          "evidenceIds": [
+            "code467-task-model",
+            "code467-task-persistence",
+            "code467-task-store"
+          ]
         },
         "sync": {
           "support": "unknown",
@@ -586,9 +593,13 @@
           "evidenceIds": []
         },
         "supported_edits": {
-          "support": "unknown",
-          "answer": "Supported edits: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The built-in task tools create/get/list tasks and edit subject, description, active form, owner, status and dependency links; deletion removes the task and its dependency references. A blocked in_progress update produces a warning, not an exclusive ownership or scheduling gate.",
+          "evidenceIds": [
+            "code467-task-tools",
+            "code467-task-model",
+            "code467-tool-registration"
+          ]
         },
         "external_roundtrips": {
           "support": "unknown",
@@ -600,18 +611,23 @@
         "This bounded source pass addresses only the atomic keys declared in these eight questions. Unselected keys, inaccessible implementation, hosted parity, uninspected adapters, authentication routes, security boundaries, telemetry defaults and unestablished shipping authority remain unknown. Documentation and source inspection establish scoped public claims, not hands-on behavior or measurements.",
         "Only the cited selected atomic answers are established; other parts of this criterion remain unknown."
       ],
-      "unknownReason": "Only the cited selected atomic answers are established; other parts of this criterion remain unknown.",
+      "unknownReason": "Only the named atomic questions are established by this bounded source pass. Other atomic questions and unverified release/hosted parity remain unknown.",
       "evidenceIds": [
-        "readme"
+        "readme",
+        "code467-task-model",
+        "code467-task-store",
+        "code467-task-persistence",
+        "code467-task-tools",
+        "code467-tool-registration"
       ],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-02",
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "ADE-467 author; codex gpt-6.1-sol max",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-322-02",
-        "date": "2026-11-28",
-        "contentHash": "dc5efe6e446b7315a1db5c9d05b37ee3b68e19a815e640fa5b29b3b8467b874c"
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "8a49a36edc41350d2f7d8191ef65d9f88da3eddc57ae796de9a71e6e834ca9ef"
       },
       "contradictions": []
     },
@@ -1194,7 +1210,7 @@
     {
       "id": "tkcode:COORD-01",
       "criterionId": "COORD-01",
-      "answer": "The client keeps project sessions and streams child transcript events keyed by parent/tool invocation. Independent concurrency quotas were not established.",
+      "answer": "Built-in agent sessions can start named child runs in the background and continue while each child produces its own result. Child progress and terminal states are available through tool details and list_agents. This establishes concurrent runs in this source route; a global concurrency quota remains unknown.",
       "support": "partial",
       "availability": "source-only",
       "delivery": "native",
@@ -1213,9 +1229,13 @@
       },
       "subanswers": {
         "concurrent_sessions": {
-          "support": "unknown",
-          "answer": "This selected question remains unknown in the bounded pass. Only the cited selected atomic answers are established; other parts of this criterion remain unknown.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The agent tool starts an independent built-in child AgentSession and can return before its completion. Multiple background children can therefore work concurrently while the parent continues; this is more than several idle tabs.",
+          "evidenceIds": [
+            "code467-agent-tools",
+            "code467-coordinator",
+            "code467-task-persistence"
+          ]
         },
         "concurrent_tasks": {
           "support": "unknown",
@@ -1245,19 +1265,22 @@
         "This bounded source pass addresses only the atomic keys declared in these eight questions. Unselected keys, inaccessible implementation, hosted parity, uninspected adapters, authentication routes, security boundaries, telemetry defaults and unestablished shipping authority remain unknown. Documentation and source inspection establish scoped public claims, not hands-on behavior or measurements.",
         "Only the cited selected atomic answers are established; other parts of this criterion remain unknown."
       ],
-      "unknownReason": "Only the cited selected atomic answers are established; other parts of this criterion remain unknown.",
+      "unknownReason": "Only the named atomic questions are established by this bounded source pass. Other atomic questions and unverified release/hosted parity remain unknown.",
       "evidenceIds": [
         "readme",
-        "subagent-source"
+        "subagent-source",
+        "code467-agent-tools",
+        "code467-coordinator",
+        "code467-task-persistence"
       ],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-02",
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "ADE-467 author; codex gpt-6.1-sol max",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-322-02",
-        "date": "2026-11-28",
-        "contentHash": "d14031c136fa132bb194f5567caab860dd90308bf65c188071fefc4c008d3bd9"
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "3d2a02546d959665c641e03b676300bd1226f87c945ce8cab7c4e4561f9d1984"
       },
       "contradictions": []
     },
@@ -1327,7 +1350,7 @@
     {
       "id": "tkcode:COORD-03",
       "criterionId": "COORD-03",
-      "answer": "README lists subagent tools for the built-in agent; SubagentHub attaches owned built-in sessions and separately records Claude/Codex-native children. The full launch/dispatch contract was not inspected. Child event notifications and retained transcript links reach the UI from SubagentHub. Built-in and external-child identities are kept distinct.",
+      "answer": "TKCode owns one-level delegation for its built-in agent through agent, send_message and list_agents. It creates child sessions, streams progress, returns reports and accepts follow-up messages after completion until the parent closes. External Claude/Codex child reporting remains a separate runtime route.",
       "support": "partial",
       "availability": "source-only",
       "delivery": "native",
@@ -1346,9 +1369,12 @@
       },
       "subanswers": {
         "roles": {
-          "support": "unknown",
-          "answer": "Roles: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Built-in children can be general-purpose, explore or plan. The selected role filters their tools; the coordinator rejects a child attempting to spawn another child. This does not establish a cross-harness child team.",
+          "evidenceIds": [
+            "code467-agent-tools",
+            "code467-coordinator"
+          ]
         },
         "model_harness_effort": {
           "support": "unknown",
@@ -1356,14 +1382,20 @@
           "evidenceIds": []
         },
         "messages": {
-          "support": "unknown",
-          "answer": "Messages: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "send_message delivers addressed text to a child or parent; the parent can list child identities and statuses. Idle recipients start processing and busy recipients receive the input through their session queue.",
+          "evidenceIds": [
+            "code467-agent-tools",
+            "code467-coordinator"
+          ]
         },
         "results_return": {
-          "support": "unknown",
-          "answer": "Results return: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The initial call receives a SubagentOutcome containing status, report, tool count and tokens. Background completion and later message runs deliver a task notification with the child report to the parent.",
+          "evidenceIds": [
+            "code467-agent-tools",
+            "code467-coordinator"
+          ]
         },
         "cross_harness": {
           "support": "unknown",
@@ -1371,17 +1403,21 @@
           "evidenceIds": []
         },
         "orchestration_owner": {
-          "support": "partial",
-          "answer": "README lists subagent tools for the built-in agent; SubagentHub attaches owned built-in sessions and separately records Claude/Codex-native children. The full launch/dispatch contract was not inspected.",
+          "support": "supported",
+          "answer": "AgentCoordinator creates and starts TKCode built-in AgentSessions with the parent workspace, tasks and approval policy. It is product-owned delegation. External Claude/Codex-native subagent events do not establish this route.",
           "evidenceIds": [
-            "readme",
-            "subagent-source"
+            "code467-coordinator",
+            "code467-tool-registration"
           ]
         },
         "activation": {
-          "support": "unknown",
-          "answer": "Activation: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The full built-in tool set exposes agent when the host supplies agent services; send_message and list_agents are registered with the same service. Spawn explicitly refuses a parent without built-in tools.",
+          "evidenceIds": [
+            "code467-tool-registration",
+            "code467-coordinator",
+            "code467-host-registration"
+          ]
         },
         "authentication": {
           "support": "unknown",
@@ -1401,33 +1437,43 @@
           "evidenceIds": []
         },
         "followup": {
-          "support": "unknown",
-          "answer": "Followup: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "A completed child remains addressable by send_message while the parent remains open. Closing the parent disposes its children, so this is not a claim of reopening child processes after a host restart.",
+          "evidenceIds": [
+            "code467-agent-tools",
+            "code467-coordinator"
+          ]
         },
         "invocation": {
-          "support": "unknown",
-          "answer": "This selected question remains unknown in the bounded pass. Only the cited selected atomic answers are established; other parts of this criterion remain unknown.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The built-in agent invokes agent with prompt, description, optional role/model/name and run_in_background. The handler calls SpawnAsync and connects progress, result return and cancellation to that child.",
+          "evidenceIds": [
+            "code467-agent-tools",
+            "code467-coordinator"
+          ]
         }
       },
       "limitations": [
         "This bounded source pass addresses only the atomic keys declared in these eight questions. Unselected keys, inaccessible implementation, hosted parity, uninspected adapters, authentication routes, security boundaries, telemetry defaults and unestablished shipping authority remain unknown. Documentation and source inspection establish scoped public claims, not hands-on behavior or measurements.",
         "Only the cited selected atomic answers are established; other parts of this criterion remain unknown."
       ],
-      "unknownReason": "Only the cited selected atomic answers are established; other parts of this criterion remain unknown.",
+      "unknownReason": "Only the named atomic questions are established by this bounded source pass. Other atomic questions and unverified release/hosted parity remain unknown.",
       "evidenceIds": [
         "readme",
-        "subagent-source"
+        "subagent-source",
+        "code467-agent-tools",
+        "code467-coordinator",
+        "code467-tool-registration",
+        "code467-host-registration"
       ],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-02",
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "ADE-467 author; codex gpt-6.1-sol max",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-322-02",
-        "date": "2026-11-28",
-        "contentHash": "5b813ced77325b1add8aa47a8fca5819d7ce31b4bd2e23c860d8e121171f890c"
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "a413c633fe8962e8b08134d0ee0a93099f3e31355d433a82640b932460f23a1e"
       },
       "contradictions": []
     },
@@ -2950,24 +2996,33 @@
     {
       "id": "tkcode:SHIP-01",
       "criterionId": "SHIP-01",
-      "answer": "This selected question was not established by the bounded source pass.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The desktop can show added/removed code from built-in edit results in an expandable, colored diff view. The inspected path establishes a review interface; a cross-task artifact gallery and exact Git revision binding remain unknown.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "commit 643478445e385aee6159dbbfce375f17926fc98e",
+        "plan": "Public source snapshot; no released binary or hosted parity inferred.",
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local Agent Host"
+        ],
         "region": null,
-        "harness": null
+        "harness": "TKCode built-in coding agent"
       },
       "subanswers": {
         "diffs": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "EditTool computes unified before/after text after applying an edit. The desktop parses that DiffDetails payload and displays it in the expanded tool step with colored rows and change counts. This is review of applied agent edits, without an inferred approval or merge gate.",
+          "evidenceIds": [
+            "code467-edit-diff",
+            "code467-diff-parser",
+            "code467-diff-ui",
+            "code467-changelog"
+          ]
         },
         "documents": {
           "support": "unknown",
@@ -3030,14 +3085,25 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "This selected question was not established by the bounded source pass.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-02",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "The inspected interface renders diffs from applied built-in edits. A cross-task artifact gallery, exact Git revision binding and a mandatory approval or merge gate remain unverified."
+      ],
+      "unknownReason": "Only the named atomic questions are established by this bounded source pass. Other atomic questions and unverified release/hosted parity remain unknown.",
+      "evidenceIds": [
+        "code467-edit-diff",
+        "code467-diff-parser",
+        "code467-diff-ui",
+        "code467-changelog"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "agent:ADE-447-assembly",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "2acb2b49390c870bb8109fa33fe1f1d2a408b1446ce3717fd9fffc547469b84f"
+      },
       "contradictions": []
     },
     {
@@ -4349,6 +4415,162 @@
       "retrievedAt": "2026-11-28",
       "finding": "Registers built-in child sessions and separately keyed external-runtime children, stores parent/tool linkage and emits child events to the UI. This distinguishes owned built-in children from provider-native ones.",
       "visibility": "public"
+    },
+    {
+      "id": "code467-task-model",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.Agent.Coding/Tools/Tasks/TaskList.cs",
+      "title": "tkcode: src/TKCode.Agent.Coding/Tools/Tasks/TaskList.cs",
+      "locator": "TaskList.cs lines 9-15,28-39,50-91; per-session IDs and mutable state",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "TaskList owns pending/in_progress/completed items with numeric IDs, restore and state updates. These are product-owned task objects used by the built-in agent, not labels on a chat session.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.Agent.Coding/Tools/Tasks/TaskList.cs"
+    },
+    {
+      "id": "code467-task-tools",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.Agent.Coding/Tools/Tasks/TaskTools.cs",
+      "title": "tkcode: src/TKCode.Agent.Coding/Tools/Tasks/TaskTools.cs",
+      "locator": "TaskTools.cs lines 33-58,94-107,110-180",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The built-in agent can call task_create/get/list/update. Results carry the full list for UI rendering; update changes title, description, owner, state and dependency links. A blocked task moved in_progress receives a warning rather than an enforced refusal.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.Agent.Coding/Tools/Tasks/TaskTools.cs"
+    },
+    {
+      "id": "code467-task-persistence",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.Agent.Coding/AgentSession.cs",
+      "title": "tkcode: src/TKCode.Agent.Coding/AgentSession.cs",
+      "locator": "AgentSession.cs lines 59-63,230-238,377-404,443-444",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "A built-in session subscribes to task changes and appends task snapshots to its store; reopening restores snapshot.Tasks. Prompt starts the selected session asynchronously, allowing independently created children to work while the caller continues.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.Agent.Coding/AgentSession.cs"
+    },
+    {
+      "id": "code467-task-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.Agent.Coding/Sessions/SessionStore.cs",
+      "title": "tkcode: src/TKCode.Agent.Coding/Sessions/SessionStore.cs",
+      "locator": "SessionStore.cs lines 163-170,202-205,228-229",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Task snapshots are concrete TasksEntry records in the append-only session store, and snapshot reconstruction selects the latest task state. This gives task_* operations persisted state rather than only a transient display.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.Agent.Coding/Sessions/SessionStore.cs"
+    },
+    {
+      "id": "code467-tool-registration",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.Agent.Coding/Tools/BuiltinTools.cs",
+      "title": "tkcode: src/TKCode.Agent.Coding/Tools/BuiltinTools.cs",
+      "locator": "BuiltinTools.cs lines 24-41",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The built-in coding tool set registers the task_* tools. When agent services are supplied it registers agent, send_message and list_agents, making the inspected handlers reachable to the agent in the desktop workflow.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.Agent.Coding/Tools/BuiltinTools.cs"
+    },
+    {
+      "id": "code467-agent-tools",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.Agent.Coding/Tools/Agents/AgentTools.cs",
+      "title": "tkcode: src/TKCode.Agent.Coding/Tools/Agents/AgentTools.cs",
+      "locator": "AgentTools.cs lines 15-32,48-117,123-163,177-215",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The accessible agent tool starts child work, can return immediately with run_in_background, sends completion notifications and progress, and returns a final report. send_message and list_agents let the parent communicate with and inspect those children.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.Agent.Coding/Tools/Agents/AgentTools.cs"
+    },
+    {
+      "id": "code467-coordinator",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.AgentHost/AgentCoordinator.cs",
+      "title": "tkcode: src/TKCode.AgentHost/AgentCoordinator.cs",
+      "locator": "AgentCoordinator.cs lines 41-101,104-163,166-190,192-258,275-286",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The product creates a separate built-in AgentSession for a child, starts its prompt without awaiting completion, exposes status/results and delivers later messages. Children share parent workspace/tasks/approvals; a child cannot launch further children. This is product-owned coordination, distinct from external Claude/Codex subagent event display.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.AgentHost/AgentCoordinator.cs"
+    },
+    {
+      "id": "code467-edit-diff",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.Agent.Coding/Tools/Files/EditTool.cs",
+      "title": "tkcode: src/TKCode.Agent.Coding/Tools/Files/EditTool.cs",
+      "locator": "EditTool.cs lines 146-164",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "After the built-in edit tool writes a change, it computes a unified before/after diff and emits DiffDetails with line counts and file identity. The desktop tool-result view consumes those details for change review.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.Agent.Coding/Tools/Files/EditTool.cs"
+    },
+    {
+      "id": "code467-diff-parser",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.Desktop/ViewModels/ToolDetailsViewModels.cs",
+      "title": "tkcode: src/TKCode.Desktop/ViewModels/ToolDetailsViewModels.cs",
+      "locator": "ToolDetailsViewModels.cs lines 98-110,142-144",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The desktop parser reads kind=diff and converts unified diff text into added/removed/context rows with a 400-line parser cap. It connects edit-tool DiffDetails to the visible review component.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.Desktop/ViewModels/ToolDetailsViewModels.cs"
+    },
+    {
+      "id": "code467-diff-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.Desktop/Views/ToolCallDetailView.axaml",
+      "title": "tkcode: src/TKCode.Desktop/Views/ToolCallDetailView.axaml",
+      "locator": "ToolCallDetailView.axaml lines 23-26",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Expanding a tool step displays colored DiffView rows and added/removed counts when HasDiff is true. This is an in-product review interface for edit results, not a claim that changes wait for a mandatory review gate.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.Desktop/Views/ToolCallDetailView.axaml"
+    },
+    {
+      "id": "code467-changelog",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/CHANGELOG.md",
+      "title": "tkcode: changelog",
+      "locator": "CHANGELOG.md lines 239-260; README Roadmap reconciled with implemented change view",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The pinned changelog describes change tracking, a Changes tab and per-file diff views. Its implemented entries prevent treating the older undated README diff roadmap bullet as proof that no diff interface exists.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "CHANGELOG.md"
+    },
+    {
+      "id": "code467-host-registration",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/src/TKCode.AgentHost/SessionManager.cs",
+      "title": "tkcode: src/TKCode.AgentHost/SessionManager.cs",
+      "locator": "SessionManager.cs lines 59-63,108-115,180-191",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The desktop Agent Host constructs AgentCoordinator and supplies it as ServicesFor(...).Agents when creating built-in session options. This completes the reachable UI-to-tool registration path for the inspected agent/send/list handlers.",
+      "visibility": "public",
+      "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+      "path": "src/TKCode.AgentHost/SessionManager.cs"
     }
   ],
   "changes": [
@@ -4390,6 +4612,106 @@
         "desktop-project",
         "subagent-source"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "ADE-467 author; codex gpt-6.1-sol max",
+      "type": "research-correction",
+      "summary": "Resolve four built-in task, concurrent-run, coordinator and diff-interface gaps from pinned implementation.",
+      "claimIds": [
+        "tkcode:PLAN-01"
+      ],
+      "before": {
+        "answer": "A project/session composer accepts prompts, file mentions, commands and image attachments for coding work.",
+        "support": "partial",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "A project/session composer accepts prompts, file mentions, commands and image attachments for coding work. In built-in agent sessions, task_create/get/list/update manage a persistent session task list with IDs, editable state, owners and dependency links.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code467-task-model",
+        "code467-task-store",
+        "code467-task-persistence",
+        "code467-task-tools",
+        "code467-tool-registration"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "ADE-467 author; codex gpt-6.1-sol max",
+      "type": "research-correction",
+      "summary": "Resolve four built-in task, concurrent-run, coordinator and diff-interface gaps from pinned implementation.",
+      "claimIds": [
+        "tkcode:COORD-01"
+      ],
+      "before": {
+        "answer": "The client keeps project sessions and streams child transcript events keyed by parent/tool invocation. Independent concurrency quotas were not established.",
+        "support": "partial",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "Built-in agent sessions can start named child runs in the background and continue while each child produces its own result. Child progress and terminal states are available through tool details and list_agents. This establishes concurrent runs in this source route; a global concurrency quota remains unknown.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code467-agent-tools",
+        "code467-coordinator",
+        "code467-task-persistence"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "ADE-467 author; codex gpt-6.1-sol max",
+      "type": "research-correction",
+      "summary": "Resolve four built-in task, concurrent-run, coordinator and diff-interface gaps from pinned implementation.",
+      "claimIds": [
+        "tkcode:COORD-03"
+      ],
+      "before": {
+        "answer": "README lists subagent tools for the built-in agent; SubagentHub attaches owned built-in sessions and separately records Claude/Codex-native children. The full launch/dispatch contract was not inspected. Child event notifications and retained transcript links reach the UI from SubagentHub. Built-in and external-child identities are kept distinct.",
+        "support": "partial",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "TKCode owns one-level delegation for its built-in agent through agent, send_message and list_agents. It creates child sessions, streams progress, returns reports and accepts follow-up messages after completion until the parent closes. External Claude/Codex child reporting remains a separate runtime route.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code467-agent-tools",
+        "code467-coordinator",
+        "code467-tool-registration",
+        "code467-host-registration"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "ADE-467 author; codex gpt-6.1-sol max",
+      "type": "research-correction",
+      "summary": "Resolve four built-in task, concurrent-run, coordinator and diff-interface gaps from pinned implementation.",
+      "claimIds": [
+        "tkcode:SHIP-01"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The desktop can show added/removed code from built-in edit results in an expandable, colored diff view. The inspected path establishes a review interface; a cross-task artifact gallery and exact Git revision binding remain unknown.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code467-edit-diff",
+        "code467-diff-parser",
+        "code467-diff-ui",
+        "code467-changelog"
+      ]
     }
   ],
   "context": {
@@ -4401,28 +4723,33 @@
       "execution": "No product, server or benchmark was executed."
     },
     "roadmapReview": {
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-10",
       "locations": [
         {
-          "url": "https://api.github.com/repos/AtomUICommunity/TKCode/releases?per_page=20",
-          "result": "Read 9 release rows; ordered published_at timestamps rather than API position. Components/channels retained."
-        },
-        {
-          "url": "https://api.github.com/repos/AtomUICommunity/TKCode/issues?state=all&per_page=10&sort=updated&direction=desc",
-          "result": "Read 10 issue/PR rows sorted by updated time. Bounded sample, not a complete bug or roadmap audit."
-        },
-        {
           "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/README.md",
-          "result": "README Roadmap lists protocol hardening, context compaction/fork/diff work, terminal/SSH expansion and signed builds, without dated commitments. Changelog contains later implemented Changes/subagent features, so the older undated roadmap is not used as proof of missing current capabilities."
+          "result": "Read workflow/tool entry points and Roadmap. Undated compaction/fork/diff bullets overlap implemented changelog/source and do not establish current absence."
         },
         {
           "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/CHANGELOG.md",
-          "result": "Read pinned changelog. README Roadmap lists protocol hardening, context compaction/fork/diff work, terminal/SSH expansion and signed builds, without dated commitments. Changelog contains later implemented Changes/subagent features, so the older undated roadmap is not used as proof of missing current capabilities."
+          "result": "Read selected source changelog entries, including implemented change tracking and diff views. Source includes 0.1.10 heading; no binary parity assigned."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/docs/terminal/13-roadmap.md",
+          "result": "Inspected terminal roadmap headings/statuses. It is a component plan, not evidence that uninspected SSH or terminal stages shipped."
+        },
+        {
+          "url": "https://api.github.com/repos/AtomUICommunity/TKCode/releases?per_page=5",
+          "result": "Five release rows read. Greatest returned published_at is v0.1.9, 2026-10-31T03:02:55Z. No source-to-binary capability parity inferred."
+        },
+        {
+          "url": "https://api.github.com/repos/AtomUICommunity/TKCode/issues?state=all&per_page=10&sort=updated&direction=desc",
+          "result": "Ten most recently updated issue/PR rows across all states read, including window chrome/tray changes, input and platform reports. Requests/closed rows do not prove the selected features work."
         }
       ],
       "announced": [],
       "gaps": [
-        "README Roadmap lists protocol hardening, context compaction/fork/diff work, terminal/SSH expansion and signed builds, without dated commitments. Changelog contains later implemented Changes/subagent features, so the older undated roadmap is not used as proof of missing current capabilities."
+        "Undated roadmap bullets are not entered as dated announcements.",
+        "No product execution, binary inspection or complete issue history."
       ]
     },
     "maintenanceSnapshot": {
@@ -4522,6 +4849,86 @@
       "gaps": [
         "App records expose names/IDs but no website identity field, so website matching is not directly possible. No measurements were created."
       ]
+    },
+    "product": "tkcode",
+    "checkedAt": "2026-12-10",
+    "researcher": "ADE-467 author; codex gpt-6.1-sol max",
+    "runtime": {
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "max",
+      "sessionId": "255fce7c-5808-4e20-9c4f-9e2b572ef121",
+      "verifiedBy": "podium agent status and podium session status"
+    },
+    "noExecution": true,
+    "reviewState": "author-candidate; no self-review",
+    "questionScope": [
+      {
+        "criterionId": "PLAN-01",
+        "facet": "issue-tracking",
+        "question": "Are product-owned tasks persistent and editable?",
+        "result": "candidate-supported"
+      },
+      {
+        "criterionId": "COORD-01",
+        "facet": "parallel-runs",
+        "question": "Can built-in child runs work concurrently?",
+        "result": "candidate-supported"
+      },
+      {
+        "criterionId": "COORD-03",
+        "facet": "coordinator",
+        "question": "Does product-owned delegation include status, messages and result return?",
+        "result": "candidate-supported"
+      },
+      {
+        "criterionId": "SHIP-01",
+        "facet": "review-ui",
+        "question": "Can the user inspect code diffs inside the product?",
+        "result": "candidate-supported"
+      }
+    ],
+    "repositories": [
+      {
+        "url": "https://github.com/AtomUICommunity/TKCode",
+        "commit": "643478445e385aee6159dbbfce375f17926fc98e",
+        "access": "HTTP 200 public repository and pinned files",
+        "component": "TKCode application source; findings scoped to built-in coding agent and desktop"
+      }
+    ],
+    "licenseReview": {
+      "classification": "open-source",
+      "spdx": "Apache-2.0",
+      "source": "https://raw.githubusercontent.com/AtomUICommunity/TKCode/643478445e385aee6159dbbfce375f17926fc98e/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "scope": "Main TKCode application source under the root Apache-2.0 text. External coding CLIs and dependencies retain their own terms. Existing OWN-01/license mapping stay untouched."
+    },
+    "gaps": [
+      "Other atomic questions remain unknown.",
+      "Built-in children share the workspace; no worktree, container or security isolation is inferred.",
+      "Nested built-in delegation is explicitly refused. External-runtime parity and global concurrency quotas remain unknown.",
+      "No original image replacement. Existing image and visual receipt stay unchanged."
+    ],
+    "changeImpact": {
+      "claimReviewsInvalidated": [
+        "PLAN-01",
+        "COORD-01",
+        "COORD-03"
+      ],
+      "claimsPatched": [
+        "PLAN-01",
+        "COORD-01",
+        "COORD-03",
+        "SHIP-01"
+      ],
+      "dependentFacetActions": [],
+      "rebind": [],
+      "removals": [],
+      "preserved": "All other claims, evidence, dates, reviews, identity/surface labels and original image remain unchanged."
+    },
+    "baselineFiles": {
+      "research/products/tkcode.json": "df211a4e89e682259e848d966d451e905b621a27ba1ddc56fa303b682b855a07",
+      "research/directory/products/tkcode.json": "065f632c83d14e032ff05422bdcac0a4bfb737ab416dc7c27bffa2228ca85010"
     }
   }
 }
