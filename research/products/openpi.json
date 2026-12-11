@@ -1491,18 +1491,22 @@
     {
       "id": "openpi:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The current local durable path routes steering and follow-up through distinct runtime queue modes and routes abort to an awaited conversation abort call. This establishes product control plumbing without a claim about every tool process or external side effect stopping.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 3a1fb28b70fc1f1da557bdd56944a240ec826117",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Local pi-durable runtime in Electron main"
       },
       "subanswers": {
         "pause": {
@@ -1511,9 +1515,13 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "SESSION_ABORT dispatches an abort command; the durable command awaits harness.abort, whose product wrapper sets abortRequested and awaits conversation.abort. Child-process termination, tool cancellation coverage and rollback are not established by these files.",
+          "evidenceIds": [
+            "code482-openpi-session-control",
+            "code482-openpi-control-dispatch",
+            "code482-openpi-abort-wrapper"
+          ]
         },
         "resume": {
           "support": "unknown",
@@ -1521,9 +1529,13 @@
           "evidenceIds": []
         },
         "steer": {
-          "support": "unknown",
-          "answer": "Steer: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "SESSION_STEER and SESSION_FOLLOW_UP create distinct commands. The dispatcher calls queue with steer/followUp and the runtime wrapper submits input with the corresponding whenBusy mode. Timing and execution semantics inside the external runtime remain outside this inspection.",
+          "evidenceIds": [
+            "code482-openpi-session-control",
+            "code482-openpi-control-dispatch",
+            "code482-openpi-harness-open"
+          ]
         },
         "notifications": {
           "support": "unknown",
@@ -1556,14 +1568,25 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-openpi-session-control",
+        "code482-openpi-control-dispatch",
+        "code482-openpi-abort-wrapper",
+        "code482-openpi-harness-open"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "3a66ee37b3df0179b7914459b67529786d610dd67f21c4015b350e3c2c12fec9"
+      },
       "contradictions": []
     },
     {
@@ -1819,18 +1842,22 @@
     {
       "id": "openpi:RUN-02",
       "criterionId": "RUN-02",
-      "answer": "This selected question was not established by the bounded source pass. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:security_boundary. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:container. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:worktree.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The inspected local new-session route can create a managed Git worktree on a named openpi branch, execute the conversation in that checkout and remember its root/worktree relationship for reopening. This is file and branch separation; it does not establish a container or security sandbox.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 3a1fb28b70fc1f1da557bdd56944a240ec826117",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Local durable conversation path"
       },
       "subanswers": {
         "checkout": {
@@ -1839,14 +1866,23 @@
           "evidenceIds": []
         },
         "branch": {
-          "support": "unknown",
-          "answer": "Branch: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "createWorktree first runs git worktree add -b with the supplied branch name or its openpi/<shortId> default, based on the selected/current branch. On an already-exists error it retries once with a two-byte random hexadecimal suffix; other initial errors propagate.",
+          "evidenceIds": [
+            "code482-openpi-tree-create",
+            "code482-openpi-tree-session"
+          ]
         },
         "worktree": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:worktree.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The New worktree UI/bridge reaches the local NEW_SESSION handler, which creates the linked checkout before starting the durable session there. Session metadata records the worktree path and branch for reopening.",
+          "evidenceIds": [
+            "code482-openpi-ui-wire",
+            "code482-openpi-tree-ui",
+            "code482-openpi-tree-bridge",
+            "code482-openpi-tree-session",
+            "code482-openpi-start"
+          ]
         },
         "container": {
           "support": "unknown",
@@ -1884,9 +1920,13 @@
           "evidenceIds": []
         },
         "code_separation": {
-          "support": "unknown",
-          "answer": "Code separation: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The durable session receives the new checkout cwd while retaining its root workspace identity. Linked worktrees share the Git repository; process/network/secret separation is unestablished. Remote SSH worktrees are explicitly rejected in this route.",
+          "evidenceIds": [
+            "code482-openpi-tree-session",
+            "code482-openpi-tree-create",
+            "code482-openpi-start"
+          ]
         },
         "security_boundary": {
           "support": "unknown",
@@ -1895,34 +1935,47 @@
         }
       },
       "limitations": [
-        "Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:security_boundary.",
-        "Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:container.",
-        "Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:worktree."
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
       ],
-      "unknownReason": "This selected question was not established by the bounded source pass. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:security_boundary. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:container. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:worktree.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-openpi-tree-create",
+        "code482-openpi-tree-session",
+        "code482-openpi-ui-wire",
+        "code482-openpi-tree-ui",
+        "code482-openpi-tree-bridge",
+        "code482-openpi-start"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-447-openpi-correction",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "dd6c74d6ca5e7bd83aaa23c00d4ed0380286b6c7e110f0f1dee59a56c83fcac0"
+      },
       "contradictions": []
     },
     {
       "id": "openpi:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The current local durable path reloads a stored conversation by ID, hydrates branch references and calls the runtime resume method. Its history API returns projected stored entries with pagination. This establishes reopen plumbing; crash-loss, interrupted-tool recovery and duplicate-action behavior remain unverified.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 3a1fb28b70fc1f1da557bdd56944a240ec826117",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Local pi-durable runtime in Electron main"
       },
       "subanswers": {
         "client_disconnect": {
@@ -1946,9 +1999,14 @@
           "evidenceIds": []
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "History IPC resolves the selected durable conversation and returns a projected snapshot or older stored entries using before-entry pagination. The application opens the same durable conversation when necessary.",
+          "evidenceIds": [
+            "code482-openpi-history-ipc",
+            "code482-openpi-history-view",
+            "code482-openpi-history-entries",
+            "code482-openpi-harness-open"
+          ]
         },
         "process_reconnect": {
           "support": "unknown",
@@ -1956,9 +2014,14 @@
           "evidenceIds": []
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "OPEN_SESSION resolves the saved session/worktree identity. The durable path opens existing conversation and branch IDs from unified storage and calls harness.resume, then permits input to that conversation. Internal interrupted-tool recovery, compute replacement and duplicate-action guarantees were not established.",
+          "evidenceIds": [
+            "code482-openpi-tree-session",
+            "code482-openpi-start",
+            "code482-openpi-reopen",
+            "code482-openpi-harness-open"
+          ]
         },
         "state_reconstruction": {
           "support": "unknown",
@@ -1986,14 +2049,28 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
+      ],
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-openpi-history-ipc",
+        "code482-openpi-history-view",
+        "code482-openpi-history-entries",
+        "code482-openpi-harness-open",
+        "code482-openpi-tree-session",
+        "code482-openpi-start",
+        "code482-openpi-reopen"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "9bf39c7d8bf158c00d3cbd8b6d09261137f7ad2352d6542e1c754139e49ce09d"
+      },
       "contradictions": []
     },
     {
@@ -3142,24 +3219,33 @@
     {
       "id": "openpi:SHIP-03",
       "criterionId": "SHIP-03",
-      "answer": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The local Git panel has a product-owned selected-file commit path with optional amend, signoff and push. Main IPC also exposes local branch creation and checkout. PR creation, review comments, CI response and conflict handling remain outside this pass.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 3a1fb28b70fc1f1da557bdd56944a240ec826117",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Local Git panel in Electron main"
       },
       "subanswers": {
         "branches": {
-          "support": "unknown",
-          "answer": "Branches: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Main-process Git handlers expose branch creation and checkout. Creating a branch invokes git branch; worktree mode separately creates a named branch while allocating its linked checkout.",
+          "evidenceIds": [
+            "code482-openpi-branch-ui",
+            "code482-openpi-git-ipc",
+            "code482-openpi-git-mutate",
+            "code482-openpi-tree-create"
+          ]
         },
         "worktrees": {
           "support": "unknown",
@@ -3167,9 +3253,13 @@
           "evidenceIds": []
         },
         "commits": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The Git panel passes staged paths and message/options to the main commit handler. It explicitly stages those paths, runs git commit, optionally pushes and refreshes UI status. This is integrated product state, not only an agent shell instruction.",
+          "evidenceIds": [
+            "code482-openpi-git-ui",
+            "code482-openpi-git-ipc",
+            "code482-openpi-git-mutate"
+          ]
         },
         "pull_requests": {
           "support": "unknown",
@@ -3203,16 +3293,25 @@
         }
       },
       "limitations": [
-        "Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits.",
-        "Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests."
+        "Only the selected implementation paths were inspected. No product execution, installed-release or hosted-service parity is established."
       ],
-      "unknownReason": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "unknownReason": "Unselected atomic answers remain unchanged. Other parts of this criterion were not established by this bounded source pass.",
+      "evidenceIds": [
+        "code482-openpi-branch-ui",
+        "code482-openpi-git-ipc",
+        "code482-openpi-git-mutate",
+        "code482-openpi-tree-create",
+        "code482-openpi-git-ui"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-482",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "58b3e880ac08ca5a63762949d0ff28568757d7e33eae9d6eabf77d6fe4747b12"
+      },
       "contradictions": []
     },
     {
@@ -4365,6 +4464,240 @@
       "retrievedAt": "2026-11-29",
       "finding": "Gate cards render hunk.diff in a pre element and send a scoped approve/reject decision with gate token and approved hunk indexes.",
       "visibility": "public"
+    },
+    {
+      "id": "code482-openpi-ui-wire",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/src/App.tsx",
+      "title": "openpi: src/App.tsx",
+      "locator": "lines 136-140,184-189",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The main application supplies a New worktree callback for local workspaces and routes session selection to the open-session controller.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "src/App.tsx"
+    },
+    {
+      "id": "code482-openpi-branch-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/src/components/git/RefsPickerPanel.tsx",
+      "title": "openpi: src/components/git/RefsPickerPanel.tsx",
+      "locator": "lines 67-91,222-238",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The branch picker directly invokes local checkoutBranch/createBranch bridge operations and reloads refs after success.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "src/components/git/RefsPickerPanel.tsx"
+    },
+    {
+      "id": "code482-openpi-tree-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/src/components/Homescreen.tsx",
+      "title": "openpi: src/components/Homescreen.tsx",
+      "locator": "lines 143-156",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The Homescreen exposes a New worktree button when the new-worktree callback is supplied.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "src/components/Homescreen.tsx"
+    },
+    {
+      "id": "code482-openpi-tree-bridge",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/preload/session.ts",
+      "title": "openpi: electron/preload/session.ts",
+      "locator": "lines 75-76,97-98",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The renderer bridge exposes openSession and newSession with local/worktree mode and an optional base branch.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/preload/session.ts"
+    },
+    {
+      "id": "code482-openpi-tree-session",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/session/lifecycleIpc.ts",
+      "title": "openpi: electron/session/lifecycleIpc.ts",
+      "locator": "lines 68-98,100-143",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "NEW_SESSION in local worktree mode creates a named worktree, starts the session in its path and removes the unused worktree if startup fails. OPEN_SESSION reads stored worktree metadata and reuses an existing linked checkout, falling back to the root when the checkout is missing. This mode explicitly rejects remote SSH workspaces.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/session/lifecycleIpc.ts"
+    },
+    {
+      "id": "code482-openpi-tree-create",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/git/worktree.ts",
+      "title": "openpi: electron/git/worktree.ts",
+      "locator": "lines 34-63,128-145",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "createWorktree calls git worktree add -b. Only an already-exists error triggers one retry with a suffix made from two random bytes encoded as hexadecimal; other first errors propagate. Managed worktree paths live under ~/.openpi/worktrees.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/git/worktree.ts"
+    },
+    {
+      "id": "code482-openpi-start",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/session/sessionHost.ts",
+      "title": "openpi: electron/session/sessionHost.ts",
+      "locator": "lines 153-182,192-230",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Current startup calls DurableMainHost directly, uses the worktree cwd for execution and stores session/root/worktree/branch identity in session_worktrees. This is the selected current local path, distinct from older SDK-sidecar catalog scope.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/session/sessionHost.ts"
+    },
+    {
+      "id": "code482-openpi-git-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/src/hooks/useGitPanelActions.ts",
+      "title": "openpi: src/hooks/useGitPanelActions.ts",
+      "locator": "lines 166-196",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The Git panel takes staged paths, commit message and amend/signoff options, calls window.openpi.git.commit, and refreshes displayed status after completion.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "src/hooks/useGitPanelActions.ts"
+    },
+    {
+      "id": "code482-openpi-git-ipc",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/git/ipc.ts",
+      "title": "openpi: electron/git/ipc.ts",
+      "locator": "lines 142-153,221-230,265-274",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Main-process Git IPC handles local commit, branch creation and checkout operations for the active workspace.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/git/ipc.ts"
+    },
+    {
+      "id": "code482-openpi-git-mutate",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/git/gitMutations.ts",
+      "title": "openpi: electron/git/gitMutations.ts",
+      "locator": "lines 60-98,137-156",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The commit handler explicitly stages selected files, invokes git commit with optional amend/signoff, and optionally pushes. Branch creation invokes git branch with the supplied name.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/git/gitMutations.ts"
+    },
+    {
+      "id": "code482-openpi-history-ipc",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/session/inspectionIpc.ts",
+      "title": "openpi: electron/session/inspectionIpc.ts",
+      "locator": "lines 45-77",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "History-page IPC resolves a durable conversation ID and calls DurableMainHost.getSessionHistoryPage; legacy file paths use a separate indexed read route.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/session/inspectionIpc.ts"
+    },
+    {
+      "id": "code482-openpi-history-view",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/session/durableMainViews.ts",
+      "title": "openpi: electron/session/durableMainViews.ts",
+      "locator": "lines 92-120",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "History retrieval opens the conversation as needed and returns a projected snapshot or an older paginated entry page.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/session/durableMainViews.ts"
+    },
+    {
+      "id": "code482-openpi-history-entries",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/pi/durable/multiHarnessView.ts",
+      "title": "openpi: electron/pi/durable/multiHarnessView.ts",
+      "locator": "lines 32-57,60-88",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The durable view requests persisted conversation entries, projects them for the UI, and paginates older records with before-entry IDs.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/pi/durable/multiHarnessView.ts"
+    },
+    {
+      "id": "code482-openpi-reopen",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/session/durableMainLifecycle.ts",
+      "title": "openpi: electron/session/durableMainLifecycle.ts",
+      "locator": "lines 44-75,212-299",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The main durable composition receives unified database storage. Opening a durable session resolves its conversation and branch IDs; a legacy JSONL can be imported and indexed. New conversations are created only when no session reference is supplied.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/session/durableMainLifecycle.ts"
+    },
+    {
+      "id": "code482-openpi-harness-open",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/pi/durable/multiHarnessOps.ts",
+      "title": "openpi: electron/pi/durable/multiHarnessOps.ts",
+      "locator": "lines 52-78,207-238",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Opening an untracked saved conversation calls harness.conversation for that existing ID, hydrates its branches and invokes harness.resume. Prompting submits new input to the reopened conversation. Queue submission sets whenBusy to steer or followUp.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/pi/durable/multiHarnessOps.ts"
+    },
+    {
+      "id": "code482-openpi-session-control",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/session/ipc.ts",
+      "title": "openpi: electron/session/ipc.ts",
+      "locator": "lines 132-159,197-200",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The main IPC handlers turn renderer prompt/steer/follow-up and abort requests into commands for the active session.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/session/ipc.ts"
+    },
+    {
+      "id": "code482-openpi-control-dispatch",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/session/durableMainCommands.ts",
+      "title": "openpi: electron/session/durableMainCommands.ts",
+      "locator": "lines 74-132",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Durable commands call the conversation queue with distinct steer/followUp modes and await harness.abort for abort. The prompt path starts work without waiting for completion in the command chain.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/session/durableMainCommands.ts"
+    },
+    {
+      "id": "code482-openpi-abort-wrapper",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/electron/pi/durable/multiHarness.ts",
+      "title": "openpi: electron/pi/durable/multiHarness.ts",
+      "locator": "lines 66-86,158-181",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The application opens pi-durable against supplied storage, opens existing conversations through the tracked-conversation helper, and implements abort by setting abortRequested and awaiting conversation.abort. Internal dependency cancellation details were not inspected.",
+      "visibility": "public",
+      "commit": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "path": "electron/pi/durable/multiHarness.ts"
     }
   ],
   "changes": [
@@ -4406,6 +4739,112 @@
         "image-roadmap",
         "pwa-client",
         "pwa-gates"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-447-openpi-correction",
+      "type": "research-correction",
+      "summary": "Clarify local managed worktrees, integrated Git commits, durable conversation reopening and steering/abort routing.",
+      "claimIds": [
+        "openpi:RUN-02"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:security_boundary. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:container. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:worktree.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The inspected local new-session route can create a managed Git worktree on a named openpi branch, execute the conversation in that checkout and remember its root/worktree relationship for reopening. This is file and branch separation; it does not establish a container or security sandbox.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-openpi-tree-create",
+        "code482-openpi-tree-session",
+        "code482-openpi-ui-wire",
+        "code482-openpi-tree-ui",
+        "code482-openpi-tree-bridge",
+        "code482-openpi-start"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify local managed worktrees, integrated Git commits, durable conversation reopening and steering/abort routing.",
+      "claimIds": [
+        "openpi:SHIP-03"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The local Git panel has a product-owned selected-file commit path with optional amend, signoff and push. Main IPC also exposes local branch creation and checkout. PR creation, review comments, CI response and conflict handling remain outside this pass.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-openpi-branch-ui",
+        "code482-openpi-git-ipc",
+        "code482-openpi-git-mutate",
+        "code482-openpi-tree-create",
+        "code482-openpi-git-ui"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify local managed worktrees, integrated Git commits, durable conversation reopening and steering/abort routing.",
+      "claimIds": [
+        "openpi:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The current local durable path reloads a stored conversation by ID, hydrates branch references and calls the runtime resume method. Its history API returns projected stored entries with pagination. This establishes reopen plumbing; crash-loss, interrupted-tool recovery and duplicate-action behavior remain unverified.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-openpi-history-ipc",
+        "code482-openpi-history-view",
+        "code482-openpi-history-entries",
+        "code482-openpi-harness-open",
+        "code482-openpi-tree-session",
+        "code482-openpi-start",
+        "code482-openpi-reopen"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-482",
+      "type": "research-correction",
+      "summary": "Clarify local managed worktrees, integrated Git commits, durable conversation reopening and steering/abort routing.",
+      "claimIds": [
+        "openpi:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The current local durable path routes steering and follow-up through distinct runtime queue modes and routes abort to an awaited conversation abort call. This establishes product control plumbing without a claim about every tool process or external side effect stopping.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code482-openpi-session-control",
+        "code482-openpi-control-dispatch",
+        "code482-openpi-abort-wrapper",
+        "code482-openpi-harness-open"
       ]
     }
   ],
@@ -4673,6 +5112,207 @@
         "Original benchmark source retrieval/check date is preserved separately from this later identity analysis.",
         "No new measurement or engine/client/version parity is inferred. Vendor demo timing, token and spend values are not ADEMark data."
       ]
+    },
+    "codePass482": {
+      "checkedAt": "2026-12-11",
+      "researcher": "agent:ADE-482",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "sessionId": "c6814d53-6c84-4151-becb-db9a7bc0451c",
+        "verifiedBy": "podium session status c6814d53-6c84-4151-becb-db9a7bc0451c"
+      },
+      "repository": "https://github.com/heyhuynhgiabuu/openpi",
+      "sourcePin": "3a1fb28b70fc1f1da557bdd56944a240ec826117",
+      "commitDate": "2026-12-10T17:57:11Z",
+      "identityScope": "Exact registered repository identity verified using repository metadata, pinned README and reachable application paths. No upstream/client/hosted/release/license parity inherited.",
+      "questions": {
+        "RUN-02": [
+          "branch",
+          "worktree",
+          "code_separation"
+        ],
+        "SHIP-03": [
+          "branches",
+          "commits"
+        ],
+        "RUN-03": [
+          "transcript_reload",
+          "task_resume"
+        ],
+        "COORD-05": [
+          "stop",
+          "steer"
+        ]
+      },
+      "callPaths": [
+        "Homescreen New worktree -> preload newSession(worktree) -> lifecycle NEW_SESSION -> createWorktree -> startSession(worktree cwd) -> persisted session_worktrees metadata.",
+        "Git panel staged-file commit -> local main Git IPC -> commitFiles -> git stage/commit/optional push -> UI status refresh.",
+        "OPEN_SESSION/history IPC -> DurableMainHost -> resolveAndAttachDurableSession/openTrackedConversation -> existing storage conversation + harness.resume/projected entries.",
+        "Session steering/abort IPC -> durable command dispatch -> queue(whenBusy) or awaited conversation.abort."
+      ],
+      "findings": [
+        "Local managed worktree launch and persisted workspace identity have a concrete call path.",
+        "Local commits and branches are product operations with state refresh.",
+        "Durable session reopen reaches stored conversation IDs and resume plumbing; exact crash/tool recovery remains unknown.",
+        "New source uses durable runtime directly. Older SDK-sidecar description is preserved in unselected catalog claims and tracked separately in ADE-485."
+      ],
+      "gaps": [
+        "Scope is the local durable source route, not every Pi SDK version, installed release, remote host or hosted service.",
+        "No container, VM, OS sandbox, process/network/secret containment or permission-enforcement guarantee is inferred.",
+        "Runtime dependency internals, interrupted-tool recovery, duplicate actions and recovery after compute replacement were not inspected.",
+        "README SDK-sidecar wording conflicts with newer pinned main paths and the dated ROADMAP durable cutover. ADE-485 is a separate proposed refresh for unselected architecture/delegation atoms and dependent mappings.",
+        "No changes to ACC-01, ACC-02, COORD-03, RUN-01, client images, license, privacy or pricing findings."
+      ],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/README.md",
+            "result": "Read the pinned README.md for selected-path documentation and future/release context. Only implementation establishes source-only claims; unrelated license, policy, price and client findings are preserved."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/ROADMAP.md",
+            "result": "Read the pinned ROADMAP.md for selected-path documentation and future/release context. Only implementation establishes source-only claims; unrelated license, policy, price and client findings are preserved."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/heyhuynhgiabuu/openpi/3a1fb28b70fc1f1da557bdd56944a240ec826117/CHANGELOG.md",
+            "result": "Read the pinned CHANGELOG.md for selected-path documentation and future/release context. Only implementation establishes source-only claims; unrelated license, policy, price and client findings are preserved."
+          },
+          {
+            "url": "https://api.github.com/repos/heyhuynhgiabuu/openpi/git/trees/3a1fb28b70fc1f1da557bdd56944a240ec826117?recursive=1",
+            "result": "Pinned complete tree filename search found roadmap paths: ROADMAP.md. This is a filename/access receipt, not proof of absent features."
+          },
+          {
+            "url": "https://api.github.com/repos/heyhuynhgiabuu/openpi/releases?per_page=3",
+            "result": "Read 3 returned release records. Source pin is not a released-binary claim."
+          },
+          {
+            "url": "https://api.github.com/repos/heyhuynhgiabuu/openpi/issues?state=all&sort=updated&per_page=5",
+            "result": "Read 5 returned recent issues/PRs. Reports and proposals are not treated as shipped behavior."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Bounded to the returned three release records and five recent issues/PRs, plus the named pinned documents. No exhaustive backlog or private roadmap search.",
+          "No dated future announcement was used to answer a current capability atom. Undated plans and unrelated announcements do not change current capability answers."
+        ]
+      },
+      "independentReview": null,
+      "execution": "No product, server, coding harness or benchmark executed.",
+      "changeImpact": {
+        "claimsPatched": [
+          "RUN-02",
+          "SHIP-03",
+          "RUN-03",
+          "COORD-05"
+        ],
+        "claimReviewsCleared": [],
+        "dependentMappings": [],
+        "newMappings": [
+          "isolation:worktree"
+        ],
+        "rebind": [],
+        "preservation": "All unselected claims, atomic answers, evidence, dates, context, images and reviews remain unchanged. This context is an additive codePass482 record, not a replacement of prior context.",
+        "baselineFiles": {
+          "research/products/openpi.json": "48379a7d89df53cb70a1f3eebee327c8c2cd3436a4d0ff1e3c5ce19a0e85bed7",
+          "research/directory/products/openpi.json": "50523caa8d306cb2ffd89fdcf88089c9a8d0005d9ceebb2ce96790581af0b038"
+        },
+        "unselectedClaimHashes": {
+          "ACC-01": "736a94a2a80ea79edc7d5c73f6146c22e3c4cc3415b717050bdf86fbe973ce04",
+          "ACC-02": "46ef851ee9d3a1b659ee45cab074ed5dd15cf173b0a4cac49d5cdbd843f24db5",
+          "ACC-03": "c2f600da2eedac85b2b5e4667d80845c6ec484476e4257da09afcb0735398e5a",
+          "ACC-04": "595b13589903190eed853726c83f3c6cec5c317a4a50323998ccbdebdd8735ef",
+          "ACC-05": "72e347619858de2d7d732feff83ab726e6049be82b450ba87ac9b84283f5629a",
+          "ACC-06": "2269022f144ab811423795de6cd871eb931dde5a04d7a654358e0e0a58333300",
+          "ACC-07": "66075f7cf2cafdb6a1916357de875bd105d5ef686c0da65990387efe428299c1",
+          "PLAN-01": "2dc19efb217441616768ea87f5082dbc0dd05940b58a7acbf8859f3055db823a",
+          "PLAN-02": "251b7c46dc1f715d6139bd85419bf5400f0abd501a334599341467bd51eab855",
+          "PLAN-03": "d0e973b350a8c98cf114e73f884c062c983d24c418a9f5893b964d4bc22a7070",
+          "PLAN-04": "698dbdb993176f93781a50a0f972fe2d8804e98827ea2e0bd374b90ee182f254",
+          "PLAN-05": "a44515d73c731f1eb7fbd3b0fbe9ee606604b703a679e1ed252dfae2a2099025",
+          "PLAN-06": "0947c85aa64369d67091325ac08fda762ddb4e962b0d9396a6bd5de917e12507",
+          "PLAN-07": "39d1765ac201ed26c455f6c7f5b051b3665cf82e142e4541380740c9dce723bf",
+          "PLAN-08": "a81ac7629c13023ac8417e5050ca7ac9ba20d1478610bc6e310bb048567488a8",
+          "COORD-01": "7e8664575edd57450ec95b7907bc54f64c6319d21ce8ba7d2680cff58091b751",
+          "COORD-02": "0e1b98812e4e83cada6fea3de3d87226cc2edf262eb6f401549ff9ab0087e063",
+          "COORD-03": "e4e562b538b8313e399a0099e9fa2e31920d23b0a70fd8c6d24e654f44c24c17",
+          "COORD-04": "795c2cf45acf88c3dd426554b8feb52f7df2ac284ef9c14524cdef6e0b6a2f4b",
+          "COORD-06": "ce044d830393cc32059e44636ad4fe5d826fd805cf3e807cd801419e90b6630c",
+          "COORD-07": "3c16a7bbe7559ff49686565f81ec78103cc12a5feb51af1a7efca448775e473b",
+          "RUN-01": "f79e66f0a9fce741a30989cd2c618aa5d1e755ffb60eafba338f8311d0c79885",
+          "RUN-04": "d1c99af87475f730e2c8c0dd58bec0fb1d7edd3823eca05ee74972fc1ec398fd",
+          "RUN-05": "dff361f23f664af81924b65ac37e7053f5b02bf67f453146544c9eecda61994c",
+          "RUN-06": "5a59df8ad5b01776fe4f7b8870308fe36c9079bb43869a3a2dbd12f59622a6fe",
+          "RUN-07": "8377f86fcf4679da3143c466fba5cfbb8e53b1b2379f9f11b522c10fa9774ef1",
+          "RUN-08": "f2c1fe5506e86abdb9a8a13509fa02bd89543f967a2a08982f4fc18d19f891df",
+          "TEAM-01": "4a0f21aac91db59659e7998066d79b406dca33e1d423802e6fd033a2093ba84f",
+          "TEAM-02": "c586cb013c356f3a68d6da5be61b996e38b41fb0d0220e3873637e0ec2420963",
+          "TEAM-03": "8ed883ae3d7783813483f6225d7b8c8fb3a2f7a9232d7bde8104f37f9ca8484d",
+          "TEAM-04": "8a5febbb82db6bd7affc94ef4fdc986b6c6793551f4e9d41be0f00f28b26bce6",
+          "TEAM-05": "53cd664a29e28cce956879aefe7feca56cf493a6c6671be71e873a3b0583c5e6",
+          "TEAM-06": "e87f3e97c1479a7f8aa947666352ec0ee797d1b4762171ffffacda2ae04d15c8",
+          "SHIP-01": "9795e5cdff87bd12a835abea3766fdfbb60e2b4a57b0fae79fac754538987036",
+          "SHIP-02": "111bbab7e1429639caeb8340d3757c55384fb901bd08b460b028ceded7b8e8a2",
+          "SHIP-04": "98029d67f58b03c062b1ce10940060de4172371cd190461b4786287d9273fe27",
+          "SHIP-05": "ed4e021efb4854164ca28092e9dcea9a7352750893dab6a2edbda5f85b08ac26",
+          "SHIP-06": "494066e2621306f8f3e58cdf57fbf44c1952078d190bb9151fbed8a672717c50",
+          "OWN-01": "bd5bc43ff6c38dcd30f0abee65f4d2cb3231b74acd8d77dc45abc95510854b27",
+          "OWN-02": "23e7899331936606895ceffbc68496801bf08947207ecf0db0eb5c2429ce6f13",
+          "OWN-03": "e0ea29c863492b193700a132be1256e64ae7a82a6c2490b716b12e241863eb44",
+          "OWN-04": "84cd8373378d785b22e3830f7cafb8bbf52124246b24405e5227017423a12752",
+          "OWN-05": "6dc5dc43d0a2bda48e3499c1b3278e6d8e4be41e95b11939494f8c4bea43571f",
+          "OWN-06": "bac9307816cd6e7cabc6c12e5427b832f60897bec101a960b2b14961b8985c18",
+          "OWN-07": "4b458128e8f4e892f5854d31b6b4ba4017da911098f7992e5998c3f2b9c6cb3b",
+          "OWN-08": "d7cde1d1fb39bd66fccfa62404a5e8cfc47e72cb479968d9b546277aa33fe23f",
+          "OWN-09": "8030689a95e4049a13cc45c499ccabd37f448a05e1c5172b07a0aa610761770e"
+        },
+        "unselectedAtomicHashes": {
+          "COORD-05": {
+            "pause": "2730fd7de0f8d2bb9074b0d05917367ca84dd4c73d1c58fa2468362e2d6c6f49",
+            "resume": "87a5d464352667641bc552d1cd43556714896bf859cffd1b2d1f8f7305a1e650",
+            "notifications": "ea5f646f51cfefdf9e094150116726f34168f3238d5bf1853107f53df01fd7d2",
+            "pending_decisions": "15ad3d2b626f6a8473cf0b28126e4d4b102daa00f2cfa0809aba0d970a197f44",
+            "escalation": "c3acd878fcdfc336a55c3e47672e81f42e3b6e246e9be376446979ecfa021318",
+            "visible_errors": "59456d25cd499fe0ba61d5ea7e83c23fc1820b59906b511ea8264cccc729d01f",
+            "chat_terminal_parity": "e48f99cc0bb419c88d5bf2824b527eb9037c2a8a3988449ec0836e7b4ada8f65",
+            "retained_history": "613a3199cf909a0eda8b67685fee0c5abb56feda2594b2965dedeeda1e801e64"
+          },
+          "RUN-02": {
+            "checkout": "80d5184ce1554e2da585ccb2c81cc14d6b5e9ff6e897dfcfdc0a61b0606b3df3",
+            "container": "40e01be7268ece94fe4c9705602e9e782e7e99f41aa3ffe30f998b20c289a555",
+            "vm": "6cdb443ddb7428017d53de5e8b1ca87664d8bf244b8af4e815c95471e3579f89",
+            "os_sandbox": "1a3064bb8e4cedc65c50846e34e7d3742e70bc5b6f83505c321a442449e8d64d",
+            "filesystem": "5517dfe459831d877233483add1183e45c83b76bab7cf9874972c244fcda057d",
+            "process": "273f8868e65772ec60d0c8254d9870c398069e8de5d253a6cfba467e58b30427",
+            "network": "eee455fe52a1eebba1cffb3b64c532aba6522de1142dd4ab787f89bc76b842a4",
+            "secrets": "1757a78da1071257a4487ffd160fd13405ba2e68c1559303bd0f9e06dd34166c",
+            "security_boundary": "a10c5a235a47680102bf01c01f40fe388eb43f27466daf16e3e260a7f578c169"
+          },
+          "RUN-03": {
+            "client_disconnect": "02f74fdf9de808cb100bff5435a7b3d648db19e8e90476a68817160868a46bb9",
+            "worker_crash": "0bca0bacbd8279c068c89d0d9a213f69c059b6ae587747fb0896544097b090e1",
+            "service_restart": "08da2cf01b971fba30acf6e608ebbdeaa8e9b395f1f28cd7c09134eaed038af4",
+            "expiry": "b2e23ee8f7a7fae1e23d705a26d7422c301c19b876e5a006de8aec2937bc844a",
+            "process_reconnect": "a1c8ca73dc8e9e8899b87a8daca97cab1e29e873b7c8ceb4fb1b696763bee923",
+            "state_reconstruction": "ad94f6cb5d152192ac6b50c6be919a7bce0efa586fff6eda9b7f092276caae99",
+            "context_loss": "d3c440318c661313db1a813beaf5015926063313b67a8c9a32f24f8b0dad200f",
+            "duplicate_actions": "c58cb1131dcb4b0c40305438d36ae8113a2f0d38ebc239b7c6ebc3ff2830c44e",
+            "manual_repair": "62331b0847b2a791996ee71d55dbf512f232ce529eb17d217807d711ae5de69d",
+            "multi_day_continuity": "29f3c52b523ca61fc0317fad755943a8eef1aae8bc4e64f1d67b7bf5fcfc73aa"
+          },
+          "SHIP-03": {
+            "worktrees": "8543c157806cdd7b2fcd61e3ea8ecdc15b525acdeabf397973487898a9d05407",
+            "pull_requests": "7d39fe18f66458222358fddb1993d7913bbaaadeba3444a9640d7c8474c0683c",
+            "comments": "d87b67e1b9e5e265cfc01cac4119e559db8cee8351d0f3ddbce670b5fdcfc67d",
+            "ci_response": "a0df55a8f6cbcfd0b0d4962e1c68b9cda0883702ea1f65fb62590d4139964376",
+            "rebase": "fca5cbdebb95902811c02fc938a72685dd979d3d65ef68b9b8256eeee6ba8c68",
+            "conflicts": "1c88d5eb06912253deb12e6ae8a0bbbbe9136d1c42a66fcb9273c9274db0e811",
+            "product_state": "c73a4bfbb1c4092a24ec01cb9976081472ec63a49843c8d2d551db4d1fcd3415"
+          }
+        }
+      }
     }
   }
 }
