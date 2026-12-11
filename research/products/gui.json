@@ -1470,16 +1470,20 @@
     {
       "id": "gui:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Gui provides Stop and queued-message steering. Stop sends ACP cancellation and can stop an agent that ignores cancellation. Send now injects a message only when the adapter supports mid-turn steering; otherwise the message remains queued or is scheduled next.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
         "harness": null
       },
@@ -1490,9 +1494,14 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The composer Stop action calls the desktop cancel route. ChatController requests adapter cancellation, resolves pending permissions and can stop an agent that fails to settle.",
+          "evidenceIds": [
+            "code468-stop-ui",
+            "code468-desktop-routes",
+            "code468-chat",
+            "code468-agent-protocol"
+          ]
         },
         "resume": {
           "support": "unknown",
@@ -1500,9 +1509,13 @@
           "evidenceIds": []
         },
         "steer": {
-          "support": "unknown",
-          "answer": "Steer: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The queue offers Send now when canSteer is true. The controller checks supportsSteering and calls the ACP steering extension; unaccepted input stays queued. Send next changes queue order for other adapters.",
+          "evidenceIds": [
+            "code468-queue-ui",
+            "code468-chat",
+            "code468-agent-protocol"
+          ]
         },
         "notifications": {
           "support": "unknown",
@@ -1510,9 +1523,12 @@
           "evidenceIds": []
         },
         "pending_decisions": {
-          "support": "unknown",
-          "answer": "Pending decisions: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The permission controller creates a visible pending card and emits attention; the live card records the adapter-provided options and routes an answer back.",
+          "evidenceIds": [
+            "code468-chat",
+            "code468-permission-ui"
+          ]
         },
         "escalation": {
           "support": "unknown",
@@ -1535,14 +1551,28 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "A stop request is not a measured kill-time or a guarantee about external side effects.",
+        "Mid-turn injection is adapter-dependent and is not generalized to every advertised agent."
+      ],
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-stop-ui",
+        "code468-desktop-routes",
+        "code468-chat",
+        "code468-agent-protocol",
+        "code468-queue-ui",
+        "code468-permission-ui"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "851a0fa1c1ffb859b95182067b30b7098fb2d4832b540575f75c85e598000699"
+      },
       "contradictions": []
     },
     {
@@ -1890,16 +1920,20 @@
     {
       "id": "gui:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Gui saves conversations and reloads their turns, checkpoint links and session IDs. Waiting messages return paused. Starting the installed agent tries ACP resume/load where offered and may fall back to a new session; transcript persistence does not guarantee uninterrupted agent context.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
         "harness": null
       },
@@ -1925,9 +1959,13 @@
           "evidenceIds": []
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The saved-chat file contains turns, agent/session identities and checkpoint links. History loading and ChatController.load reconstruct the conversation, independent of successful agent resume.",
+          "evidenceIds": [
+            "code468-history",
+            "code468-history-writer",
+            "code468-chat"
+          ]
         },
         "process_reconnect": {
           "support": "unknown",
@@ -1935,9 +1973,12 @@
           "evidenceIds": []
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "AgentSession.start attempts the adapter-supported ACP resume/load methods for a saved session ID. If none succeeds, it opens a new session. This is a conditional continuation path, not universal session continuity.",
+          "evidenceIds": [
+            "code468-agent-protocol",
+            "code468-chat"
+          ]
         },
         "state_reconstruction": {
           "support": "unknown",
@@ -1950,9 +1991,11 @@
           "evidenceIds": []
         },
         "duplicate_actions": {
-          "support": "unknown",
-          "answer": "Duplicate actions: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Restored queued messages are marked queuePaused with reason restored, so they wait for user dispatch after reopening. This avoids automatic resend of that queue; exactly-once external actions were not established.",
+          "evidenceIds": [
+            "code468-chat"
+          ]
         },
         "manual_repair": {
           "support": "unknown",
@@ -1965,14 +2008,26 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "No app crash, worker reconnect or cross-device task continuation was tested.",
+        "Local transcripts do not guarantee that the installed coding harness retains its own session."
+      ],
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-history",
+        "code468-history-writer",
+        "code468-chat",
+        "code468-agent-protocol"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "bc3d50b321042b6b738aa5b61cd4c64400900a143a2a16fcb6004f65b14535c1"
+      },
       "contradictions": []
     },
     {
@@ -2559,18 +2614,22 @@
     {
       "id": "gui:TEAM-03",
       "criterionId": "TEAM-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Gui shows unresolved agent permission requests as cards with the choices supplied by the ACP adapter. Selecting a choice resolves the pending request back to that agent. Ask/Auto modes depend on controls the agent actually offers; this is not a universal sandbox or organization-approval system.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "ACP adapters; capability-dependent behavior"
       },
       "subanswers": {
         "command": {
@@ -2579,9 +2638,13 @@
           "evidenceIds": []
         },
         "tool": {
-          "support": "unknown",
-          "answer": "Tool: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "An ACP requestPermission becomes a visible card containing request context and adapter-provided choices unless the current Gui policy answers it automatically. The live card returns the selected option ID.",
+          "evidenceIds": [
+            "code468-agent-protocol",
+            "code468-chat",
+            "code468-permission-ui"
+          ]
         },
         "network": {
           "support": "unknown",
@@ -2634,24 +2697,40 @@
           "evidenceIds": []
         },
         "safer_modes": {
-          "support": "unknown",
-          "answer": "Safer modes: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "applyPermissions maps Ask/Auto into supported agent modes or config options. An agent owning its own permission settings can retain them. Ask still auto-answers ordinary project edits in the inspected controller, so it is not an ask-for-every-action guarantee.",
+          "evidenceIds": [
+            "code468-agent-protocol",
+            "code468-chat"
+          ]
         },
         "enforcement": {
-          "support": "unknown",
-          "answer": "Enforcement: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Gui keeps pending request resolvers by turn/item, removes the resolver on response and forwards the selected option through ACP. Actual command/tool enforcement remains with the installed agent.",
+          "evidenceIds": [
+            "code468-chat",
+            "code468-agent-protocol"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the pinned ACP/product path is established. Specific permission lifetimes, organization approver identity and network/secret revocation were not audited."
+      ],
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-agent-protocol",
+        "code468-chat",
+        "code468-permission-ui"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "f7617387157b1926dc623c4fa9b9667f48a42af7b9829bce9c37a0671d0e18a2"
+      },
       "contradictions": []
     },
     {
@@ -3101,16 +3180,20 @@
     {
       "id": "gui:SHIP-03",
       "criterionId": "SHIP-03",
-      "answer": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Gui has an integrated Git commit action for a trusted canvas stored inside an existing repository. The transcript offers an editable commit message, and the product commits only that canvas folder and displays the result. This canvas-specific route does not establish a general pull-request workflow.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
         "harness": null
       },
@@ -3126,9 +3209,13 @@
           "evidenceIds": []
         },
         "commits": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "CanvasCommitLine calls the desktop commit route. CanvasGit stages the canvas path and uses git commit --only, preserving other staged paths and ordinary hooks. The product reports the resulting SHA and branch or a failure.",
+          "evidenceIds": [
+            "code468-canvas-commit-ui",
+            "code468-desktop-routes",
+            "code468-canvas-commit"
+          ]
         },
         "pull_requests": {
           "support": "unknown",
@@ -3156,22 +3243,33 @@
           "evidenceIds": []
         },
         "product_state": {
-          "support": "unknown",
-          "answer": "Product state: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The canvas commit offer has offered/committing/committed/clean/failed states and user-facing result details, with an optional commit-after-each-turn preference.",
+          "evidenceIds": [
+            "code468-desktop-routes",
+            "code468-canvas-commit-ui"
+          ]
         }
       },
       "limitations": [
-        "Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits.",
-        "Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests."
+        "Scope is trusted user-owned canvases in an existing Git repository. The component explicitly does not create a repo, push, create a branch or amend.",
+        "PR creation, CI response, general coding-project Git operations and merge authority remain unknown."
       ],
-      "unknownReason": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-canvas-commit-ui",
+        "code468-desktop-routes",
+        "code468-canvas-commit"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "de26d536a82318c23c0380103c5477c5df50e47117a2c12bcd3dd0610e892b7e"
+      },
       "contradictions": []
     },
     {
@@ -4369,6 +4467,136 @@
       "retrievedAt": "2026-11-29",
       "finding": "Pinned website changelog records alpha additions/fixes; open public issue/PR proposals are not automatically treated as released.",
       "visibility": "public"
+    },
+    {
+      "id": "code468-agent-protocol",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/src/main/agent.ts",
+      "title": "src/main/agent.ts",
+      "locator": "ACP permission request 425-435; resume/load/new 543-584; applyPermissions 668-698; steer/cancel 718-757",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The agent connection forwards permission choices through ACP, attempts session resume/load before falling back to a new session, maps Ask/Auto settings where the adapter offers them, and supports protocol steering/cancellation.",
+      "visibility": "public",
+      "commit": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "path": "src/main/agent.ts"
+    },
+    {
+      "id": "code468-chat",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/src/main/chat.ts",
+      "title": "src/main/chat.ts",
+      "locator": "load/restoreQueue 620-687; sendQueued/steer/cancel 1169-1380; onPermission/askPermission 2642-2733",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Saved turns and session IDs are reloaded. Restored queued messages pause for the user. Steering depends on the active adapter, cancellation requests stop work, and unresolved permission requests become visible cards unless the product automatically answers them.",
+      "visibility": "public",
+      "commit": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "path": "src/main/chat.ts"
+    },
+    {
+      "id": "code468-history",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/src/main/history.ts",
+      "title": "src/main/history.ts",
+      "locator": "SavedChat 33-69; historyFile 84-89; loadHistory 123-131; archive/loadArchived 297-319",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The local saved-chat format retains turns, agent/session identities, checkpoint links and queued-message payloads. History is stored under the application user-data directory and can be loaded or archived.",
+      "visibility": "public",
+      "commit": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "path": "src/main/history.ts"
+    },
+    {
+      "id": "code468-history-writer",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/src/main/history-writer.ts",
+      "title": "src/main/history-writer.ts",
+      "locator": "persistSnapshot 31-68; HistoryWriter.save/close/saveSync 100-156",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "History saves stream a snapshot to a temporary file before renaming it into place; close/quit paths also attempt to write pending history.",
+      "visibility": "public",
+      "commit": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "path": "src/main/history-writer.ts"
+    },
+    {
+      "id": "code468-permission-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/src/renderer/src/chat/turn-view.tsx",
+      "title": "src/renderer/src/chat/turn-view.tsx",
+      "locator": "Permission, lines 1126-1220",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "An unresolved live permission card renders the adapter-provided choices and returns the selected option ID through gui.respondPermission. Resolved or historical cards render the outcome instead.",
+      "visibility": "public",
+      "commit": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "path": "src/renderer/src/chat/turn-view.tsx"
+    },
+    {
+      "id": "code468-stop-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/src/renderer/src/chat/composer.tsx",
+      "title": "src/renderer/src/chat/composer.tsx",
+      "locator": "lines 489-503",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The active-run composer has a Stop action that calls gui.cancel.",
+      "visibility": "public",
+      "commit": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "path": "src/renderer/src/chat/composer.tsx"
+    },
+    {
+      "id": "code468-queue-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/src/renderer/src/chat/queue.tsx",
+      "title": "src/renderer/src/chat/queue.tsx",
+      "locator": "queued-message action, lines 311-336",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The queue exposes Send now for adapters that can steer, and Send next otherwise, forwarding the selected queued-message ID.",
+      "visibility": "public",
+      "commit": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "path": "src/renderer/src/chat/queue.tsx"
+    },
+    {
+      "id": "code468-desktop-routes",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/src/main/tab.ts",
+      "title": "src/main/tab.ts",
+      "locator": "canvasRepo/offerCanvasCommit/commitCanvas 1280-1357; sendQueued/cancel 4047-4052; respondPermission 4095-4096",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Desktop routes connect chat controls to the controller. A trusted user-owned canvas inside an existing Git repository can offer or automatically perform a canvas-folder commit and report success or failure.",
+      "visibility": "public",
+      "commit": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "path": "src/main/tab.ts"
+    },
+    {
+      "id": "code468-canvas-commit",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/src/main/canvas-git.ts",
+      "title": "src/main/canvas-git.ts",
+      "locator": "component contract 5-12; addArgs/commitArgs 47-63; busy/commit 128-152",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The canvas Git route stages and commits only the canvas path, keeps normal hooks, rejects in-progress merge/rebase/cherry-pick/revert states and returns the commit SHA/branch. It does not create a repository or expose push/branch/amend operations in this component.",
+      "visibility": "public",
+      "commit": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "path": "src/main/canvas-git.ts"
+    },
+    {
+      "id": "code468-canvas-commit-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/src/renderer/src/chat/transcript.tsx",
+      "title": "src/renderer/src/chat/transcript.tsx",
+      "locator": "CanvasCommitLine, lines 82-131; placement at 376",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The transcript displays an editable commit message and Commit to git button for a canvas commit offer, with result/error details after submission.",
+      "visibility": "public",
+      "commit": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "path": "src/renderer/src/chat/transcript.tsx"
     }
   ],
   "changes": [
@@ -4410,6 +4638,106 @@
         "crash-source",
         "official-build",
         "changelog"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "gui:TEAM-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "Gui shows unresolved agent permission requests as cards with the choices supplied by the ACP adapter. Selecting a choice resolves the pending request back to that agent. Ask/Auto modes depend on controls the agent actually offers; this is not a universal sandbox or organization-approval system.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-agent-protocol",
+        "code468-chat",
+        "code468-permission-ui"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "gui:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "Gui saves conversations and reloads their turns, checkpoint links and session IDs. Waiting messages return paused. Starting the installed agent tries ACP resume/load where offered and may fall back to a new session; transcript persistence does not guarantee uninterrupted agent context.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-history",
+        "code468-history-writer",
+        "code468-chat",
+        "code468-agent-protocol"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "gui:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "Gui provides Stop and queued-message steering. Stop sends ACP cancellation and can stop an agent that ignores cancellation. Send now injects a message only when the adapter supports mid-turn steering; otherwise the message remains queued or is scheduled next.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-stop-ui",
+        "code468-desktop-routes",
+        "code468-chat",
+        "code468-agent-protocol",
+        "code468-queue-ui",
+        "code468-permission-ui"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "gui:SHIP-03"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "Gui has an integrated Git commit action for a trusted canvas stored inside an existing repository. The transcript offers an editable commit message, and the product commits only that canvas folder and displays the result. This canvas-specific route does not establish a general pull-request workflow.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-canvas-commit-ui",
+        "code468-desktop-routes",
+        "code468-canvas-commit"
       ]
     }
   ],
@@ -4532,33 +4860,33 @@
       ]
     },
     "roadmapReview": {
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-12-10",
       "locations": [
         {
           "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/README.md",
-          "result": "Pinned README checked for current workflow, documentation links, limits and any explicit future-work section."
-        },
-        {
-          "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/www/src/changelog.ts",
-          "result": "Pinned changelog/release-history source inspected. Component scope and future items are separated from current capability findings."
-        },
-        {
-          "url": "https://api.github.com/repos/brijr/gui/releases?per_page=30",
-          "result": "Among the 18 returned rows, ordered by published_at rather than response order: v0.1.0-alpha.32 published 2026-11-26T06:12:51Z, prerelease:true; v0.1.0-alpha.31 published 2026-11-25T19:17:24Z, prerelease:true; v0.1.0-alpha.30 published 2026-11-25T17:56:16Z, prerelease:true. Tags, assets and component/channel differences are retained in maintenance context; mutable release metadata is not used as every claim’s source version."
-        },
-        {
-          "url": "https://api.github.com/repos/brijr/gui/issues?state=all&sort=updated&direction=desc&per_page=8",
-          "result": "Read the bounded returned issue/PR set, sorted by update time. Recent reports/proposals are retained as context, not current capability proof."
+          "result": "Read the pinned project introduction and its documentation/release links. Claims here rely on implementation files, not roadmap intentions."
         },
         {
           "url": "https://api.github.com/repos/brijr/gui/git/trees/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7?recursive=1",
-          "result": "No dedicated roadmap file was identified in the pinned tree by a bounded roadmap-name search. README/release/issue context was checked separately."
+          "result": "Bounded filename search for roadmap returned no dedicated roadmap-named file. This is a path-name receipt, not a feature-absence search."
+        },
+        {
+          "url": "https://api.github.com/repos/brijr/gui/releases?per_page=5",
+          "result": "Read the 5 returned release rows. Newest returned publication: v0.1.0-alpha.39. No source-to-binary parity is assumed."
+        },
+        {
+          "url": "https://api.github.com/repos/brijr/gui/issues?state=all&sort=updated&direction=desc&per_page=5",
+          "result": "Read the 5 returned recent issue/PR rows by update time. Open proposals, bug reports and closed PRs are not used as current capability proof."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/brijr/gui/346148c07c0e3df86c8bb0d7a8a8105b9eca47c7/www/src/changelog.ts",
+          "result": "Read the pinned in-product changelog entries for release context; not used to convert a source finding to a released guarantee."
         }
       ],
       "announced": [],
       "gaps": [
-        "Public issues are a bounded eight-row updated search, not the complete backlog. Undated intentions and unresolved comparison classification remain roadmap gaps rather than invented announced capability IDs.",
-        "Open #31/#29 propose style-kit project/canvas work and #30 proposes canvas exports. They are unmerged/public proposals in this bounded set, not evidence those capabilities shipped. No dated official future delivery commitment established."
+        "Only the five returned releases and five updated issues/PRs were checked. No full issue backlog or hosted/private roadmap audit.",
+        "No dated developer announcement was selected for capability answers. Open proposals remain context."
       ]
     },
     "benchmarkReview": {
@@ -4581,6 +4909,113 @@
         "Original benchmark source retrieval/check date is preserved separately from this later identity analysis.",
         "No new measurement or engine/client/version parity is inferred. Vendor demo timing, token and spend values are not ADEMark data."
       ]
+    },
+    "codePass468": {
+      "checkedAt": "2026-12-10",
+      "sourceRepository": "https://github.com/brijr/gui",
+      "sourcePin": "346148c07c0e3df86c8bb0d7a8a8105b9eca47c7",
+      "sourceScope": "Existing catalog source pin, not a claim about latest default branch or every binary release.",
+      "questions": [
+        "What agent permission choices can the user answer?",
+        "How do conversations reload and resume?",
+        "Which integrated Git actions are reachable?",
+        "How does a user stop or steer an active run?"
+      ],
+      "callPaths": [
+        "ACP requestPermission -> ChatController.askPermission -> Permission card -> tab.respondPermission -> ACP selected option",
+        "HistoryWriter snapshot -> local history file -> loadHistory -> ChatController.load -> conditional ACP resume/load/new",
+        "Composer Stop -> tab.cancel -> ChatController.cancel -> AgentSession.cancel",
+        "Queue Send now -> ChatController.steer -> AgentSession steering extension",
+        "CanvasCommitLine -> tab.commitCanvas -> CanvasGit.commit -> git add scoped path -> git commit --only"
+      ],
+      "findings": [
+        "Permission cards render adapter-supplied choices, with Ask/Auto mapping constrained by the agent.",
+        "Saved transcripts reload independently of conditional ACP resume/load; queued messages return paused.",
+        "Stop and mid-turn steering are product controls with adapter-specific behavior.",
+        "Integrated commits exist for trusted canvases in an existing repository, with scoped path staging and visible outcomes."
+      ],
+      "licenseScope": "Apache-2.0 covers the inspected desktop code. The pinned README excludes the Gui name/logo from the license and keeps agent logos separately owned. This local desktop pass does not establish hosted account-service parity, operational control or third-party adapter/provider license scope.",
+      "releaseContext": [
+        {
+          "tag_name": "v0.1.0-alpha.39",
+          "published_at": "2026-12-10T04:32:22Z",
+          "prerelease": true,
+          "html_url": "https://github.com/brijr/gui/releases/tag/v0.1.0-alpha.39"
+        },
+        {
+          "tag_name": "v0.1.0-alpha.38",
+          "published_at": "2026-12-08T22:21:42Z",
+          "prerelease": true,
+          "html_url": "https://github.com/brijr/gui/releases/tag/v0.1.0-alpha.38"
+        },
+        {
+          "tag_name": "v0.1.0-alpha.37",
+          "published_at": "2026-12-08T04:48:38Z",
+          "prerelease": true,
+          "html_url": "https://github.com/brijr/gui/releases/tag/v0.1.0-alpha.37"
+        },
+        {
+          "tag_name": "v0.1.0-alpha.36",
+          "published_at": "2026-12-08T04:04:08Z",
+          "prerelease": true,
+          "html_url": "https://github.com/brijr/gui/releases/tag/v0.1.0-alpha.36"
+        },
+        {
+          "tag_name": "v0.1.0-alpha.35",
+          "published_at": "2026-12-01T21:19:16Z",
+          "prerelease": true,
+          "html_url": "https://github.com/brijr/gui/releases/tag/v0.1.0-alpha.35"
+        }
+      ],
+      "issueContext": [
+        {
+          "number": 36,
+          "title": "fix: navigator.clipboard cannot put text on the clipboard from the renderer",
+          "html_url": "https://github.com/brijr/gui/pull/36",
+          "state": "open"
+        },
+        {
+          "number": 35,
+          "title": "fix: a child's stdin is closed through endInput, so an early exit is not an uncaught EPIPE",
+          "html_url": "https://github.com/brijr/gui/pull/35",
+          "state": "open"
+        },
+        {
+          "number": 34,
+          "title": "fix: wording and keys follow the computer Gui is running on",
+          "html_url": "https://github.com/brijr/gui/pull/34",
+          "state": "open"
+        },
+        {
+          "number": 33,
+          "title": "fix: file renames retry when Windows briefly holds the file",
+          "html_url": "https://github.com/brijr/gui/pull/33",
+          "state": "open"
+        },
+        {
+          "number": 32,
+          "title": "feat: steady AI preview presence and preview/overlay flash fixes",
+          "html_url": "https://github.com/brijr/gui/pull/32",
+          "state": "closed"
+        }
+      ],
+      "gaps": [
+        "The source pin and pinned changelog are at alpha.33 context; newer returned alpha.39 release metadata is not used to assign binary parity.",
+        "No product or ACP agent was executed. External-side-effect cancellation and process survival were not measured.",
+        "Hosted account-service deployment behavior was not inspected. The repository has account-service/website code, but this pass follows desktop paths only.",
+        "General coding-project PR/merge workflows and organization roles remain unestablished."
+      ],
+      "execution": "No product, server, coding harness or benchmark executed.",
+      "runtime": {
+        "session": "e264f2de-0fdf-4f5c-8548-556e75d40ec4",
+        "command": "podium agent status e264f2de-0fdf-4f5c-8548-556e75d40ec4",
+        "driver": "generic-pty",
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "verifiedAt": "2026-12-10",
+        "nativeSubagentCount": 0
+      }
     }
   }
 }
