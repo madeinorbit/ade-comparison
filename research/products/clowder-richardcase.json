@@ -1460,13 +1460,15 @@
     {
       "id": "clowder-richardcase:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The connected local CLI exposes control-request errors/timeouts and can reattach to capped terminal output retained by a live daemon. Task-level stop, pause, steering, decisions and complete historical retention remain unestablished in this bounded pass.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "cli"
+        ],
+        "version": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -1510,9 +1512,12 @@
           "evidenceIds": []
         },
         "visible_errors": {
-          "support": "unknown",
-          "answer": "Visible errors: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The clowder spawn path propagates ControlEvent::Error or closed-socket errors. Its control line reader applies a ten-second timeout with an explicit timed-out-waiting-for-daemon error. This covers those CLI requests, not every worker or native UI error.",
+          "evidenceIds": [
+            "ade502-cl-cli",
+            "ade502-cl-client"
+          ]
         },
         "chat_terminal_parity": {
           "support": "unknown",
@@ -1520,19 +1525,41 @@
           "evidenceIds": []
         },
         "retained_history": {
-          "support": "unknown",
-          "answer": "Retained history: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Reattaching the CLI replays the daemon pane output backlog. That backlog is a capped in-memory byte buffer which drops older bytes beyond its cap; this establishes retained terminal output during the pane lifetime, not a durable semantic task history across daemon replacement.",
+          "evidenceIds": [
+            "ade502-cl-cli",
+            "ade502-cl-client",
+            "ade502-cl-daemon",
+            "ade502-cl-pane"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-04",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Source inspection only. No product, dependency, server, client, agent or test was executed. Shipped binary, hosted service and underlying provider behavior are not established.",
+        "No generalized task stop/pause/resume, native notification behavior, escalation, decision queue, active-turn steering or chat-terminal parity is claimed."
+      ],
+      "unknownReason": "Unpatched atomic answers remain unknown and retain their original bytes; see codePass502 gaps.",
+      "evidenceIds": [
+        "ade502-cl-cli",
+        "ade502-cl-client",
+        "ade502-cl-main",
+        "ade502-cl-daemon",
+        "ade502-cl-pane",
+        "ade502-cl-registry",
+        "ade502-cl-store",
+        "ade502-cl-adapter",
+        "ade502-cl-readme"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "researcher-ADE-502",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "ab828d8bf13ccd419926bf52423f4ec16fb4a394f5f07c32432426d4b1b6fc41"
+      },
       "contradictions": []
     },
     {
@@ -1898,13 +1925,15 @@
     {
       "id": "clowder-richardcase:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The pinned local daemon separates client reattachment to a live PTY from daemon-start replacement of saved agents. Registry reconstruction is implemented, but continuation differs by adapter and does not establish process survival or complete conversation recovery.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "cli"
+        ],
+        "version": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -1913,19 +1942,36 @@
       },
       "subanswers": {
         "client_disconnect": {
-          "support": "unknown",
-          "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "CLI EOF sends Detach. The daemon ends only that connection handler, retaining its separately owned PTY; a later attach can target the same pane while the daemon and process remain live.",
+          "evidenceIds": [
+            "ade502-cl-cli",
+            "ade502-cl-client",
+            "ade502-cl-daemon",
+            "ade502-cl-pane"
+          ]
         },
         "worker_crash": {
-          "support": "unknown",
-          "answer": "Worker crash: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The PTY wait result reaches a daemon-side exit watcher that marks the agent Exited; an attached client receives final buffered output and PaneExited. That establishes termination reporting, not automatic restart or recovery of interrupted actions.",
+          "evidenceIds": [
+            "ade502-cl-main",
+            "ade502-cl-daemon",
+            "ade502-cl-pane",
+            "ade502-cl-client"
+          ]
         },
         "service_restart": {
-          "support": "unknown",
-          "answer": "Service restart: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Daemon startup loads saved registry records and starts replacement PTYs before serving clients. Missing worktrees or failed adapter restoration cause that registry record to be pruned. Claude receives --continue; default adapter resume can be a fresh launch. This is reconstruction rather than uninterrupted process survival.",
+          "evidenceIds": [
+            "ade502-cl-main",
+            "ade502-cl-daemon",
+            "ade502-cl-registry",
+            "ade502-cl-store",
+            "ade502-cl-adapter",
+            "ade502-cl-readme"
+          ]
         },
         "expiry": {
           "support": "unknown",
@@ -1938,19 +1984,34 @@
           "evidenceIds": []
         },
         "process_reconnect": {
-          "support": "unknown",
-          "answer": "Process reconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "clowder attach <pane-id> opens the configured socket and attaches to an existing daemon-owned pane. The daemon sends current attention and a backlog snapshot followed by live output. This reconnects to a surviving process, not a process that died with the daemon.",
+          "evidenceIds": [
+            "ade502-cl-cli",
+            "ade502-cl-client",
+            "ade502-cl-daemon",
+            "ade502-cl-pane"
+          ]
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "During startup reconciliation, the Claude adapter requests claude --continue in the existing worktree. Other adapters may use the trait default fresh launch, so this is a Claude-specific continuation request, not established task recovery across all adapters.",
+          "evidenceIds": [
+            "ade502-cl-main",
+            "ade502-cl-daemon",
+            "ade502-cl-adapter",
+            "ade502-cl-registry"
+          ]
         },
         "state_reconstruction": {
-          "support": "unknown",
-          "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Registry records reconstruct task name, project/worktree/branch, original pane ID, adapter arguments, grid and split layout. Corrupt registry JSON loads as empty; failed resume records are removed. A complete transcript or in-flight action state is not reconstructed by these fields.",
+          "evidenceIds": [
+            "ade502-cl-main",
+            "ade502-cl-daemon",
+            "ade502-cl-registry",
+            "ade502-cl-store"
+          ]
         },
         "context_loss": {
           "support": "unknown",
@@ -1973,14 +2034,31 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-04",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Source inspection only. No product, dependency, server, client, agent or test was executed. Shipped binary, hosted service and underlying provider behavior are not established.",
+        "Source-only local CLI/daemon path. README marks restart survival unfinished; code reconstruction and new worker launch do not contradict that limitation. No shipped-native-client or remote-provider parity inferred."
+      ],
+      "unknownReason": "Unpatched atomic answers remain unknown and retain their original bytes; see codePass502 gaps.",
+      "evidenceIds": [
+        "ade502-cl-cli",
+        "ade502-cl-client",
+        "ade502-cl-main",
+        "ade502-cl-daemon",
+        "ade502-cl-pane",
+        "ade502-cl-registry",
+        "ade502-cl-store",
+        "ade502-cl-adapter",
+        "ade502-cl-readme"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "researcher-ADE-502",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "ac81a774898853c9f6741b56ddde34d84fcd646ef7e069435eede5e0060c7d72"
+      },
       "contradictions": []
     },
     {
@@ -4304,6 +4382,123 @@
       "retrievedAt": "2026-11-28",
       "finding": "Apache-2.0 covers the checked application source at the inspected commit; component or hosted-service parity is not assumed.",
       "visibility": "public"
+    },
+    {
+      "id": "ade502-cl-cli",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/richardcase/clowder/17a761c1c85d5f9f248f951b6fefe733cad6412b/crates/clowder-client/src/main.rs",
+      "title": "clowder-richardcase crates/clowder-client/src/main.rs",
+      "locator": "main 3-19, 45-49",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The clowder CLI imports and invokes attach and spawn_via_control with configured local daemon sockets.",
+      "visibility": "public",
+      "commit": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
+      "path": "crates/clowder-client/src/main.rs"
+    },
+    {
+      "id": "ade502-cl-client",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/richardcase/clowder/17a761c1c85d5f9f248f951b6fefe733cad6412b/crates/clowder-client/src/lib.rs",
+      "title": "clowder-richardcase crates/clowder-client/src/lib.rs",
+      "locator": "control timeout 12-24; attach 67-101; spawn 104-135; pump 277-321",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "CLI attach opens the daemon socket, sends Attach, writes received output to stdout and sends terminal input back. Input EOF sends Detach. Control replies are bounded by ten seconds and errors propagate from the spawn helper.",
+      "visibility": "public",
+      "commit": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
+      "path": "crates/clowder-client/src/lib.rs"
+    },
+    {
+      "id": "ade502-cl-main",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/richardcase/clowder/17a761c1c85d5f9f248f951b6fefe733cad6412b/crates/clowder-daemon/src/main.rs",
+      "title": "clowder-richardcase crates/clowder-daemon/src/main.rs",
+      "locator": "socket bindings 47-51; daemon construction/reconcile 67-77; hook/control/client listeners 113-138",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The running daemon owns the socket listeners and calls reconcile before serving clients. Shutdown calls daemon.shutdown, while startup reloads the durable agent registry and requests replacement processes.",
+      "visibility": "public",
+      "commit": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
+      "path": "crates/clowder-daemon/src/main.rs"
+    },
+    {
+      "id": "ade502-cl-daemon",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/richardcase/clowder/17a761c1c85d5f9f248f951b6fefe733cad6412b/crates/clowder-daemon/src/server.rs",
+      "title": "clowder-richardcase crates/clowder-daemon/src/server.rs",
+      "locator": "reconcile/resume 496-543; spawn registry 690-704; exit watcher 791-798; shutdown 895-913; attach/output/input/detach 1238-1331",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Reconcile loads registry records, prunes failed restores, requests each adapter resume command in the recorded worktree and registers replacement PTYs. Exited workers are marked Exited. Attach targets a daemon-owned pane, replays its memory backlog and then live output; detach ends the client handler without killing the pane.",
+      "visibility": "public",
+      "commit": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
+      "path": "crates/clowder-daemon/src/server.rs"
+    },
+    {
+      "id": "ade502-cl-pane",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/richardcase/clowder/17a761c1c85d5f9f248f951b6fefe733cad6412b/crates/clowder-daemon/src/pane.rs",
+      "title": "clowder-richardcase crates/clowder-daemon/src/pane.rs",
+      "locator": "process creation 36-75; reader/backlog/exit 77-105; snapshot-and-subscribe 151-161; wait_exit 169-178",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Pane owns the PTY child. Output is retained in a capped in-memory byte backlog. An atomic snapshot/subscription boundary supplies existing output and subsequent chunks to attaching clients. The child wait result is published to the daemon.",
+      "visibility": "public",
+      "commit": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
+      "path": "crates/clowder-daemon/src/pane.rs"
+    },
+    {
+      "id": "ade502-cl-registry",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/richardcase/clowder/17a761c1c85d5f9f248f951b6fefe733cad6412b/crates/clowder-daemon/src/registry.rs",
+      "title": "clowder-richardcase crates/clowder-daemon/src/registry.rs",
+      "locator": "AgentRecord 8-28; Registry 31-64",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Agent records persist pane ID, project, task name, adapter, worktree, branch, grid, layout and substituted arguments through JsonStore. These fields reconstruct workspace configuration rather than complete task transcripts.",
+      "visibility": "public",
+      "commit": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
+      "path": "crates/clowder-daemon/src/registry.rs"
+    },
+    {
+      "id": "ade502-cl-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/richardcase/clowder/17a761c1c85d5f9f248f951b6fefe733cad6412b/crates/clowder-daemon/src/store.rs",
+      "title": "clowder-richardcase crates/clowder-daemon/src/store.rs",
+      "locator": "JsonStore load 30-39; mutate 42-63; try_write 79-93",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The registry store serializes load/modify/write with a mutex and atomically renames a temporary JSON file. Missing or corrupt data loads as empty, with a warning for corrupt JSON; mutation write failures may be logged rather than returned.",
+      "visibility": "public",
+      "commit": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
+      "path": "crates/clowder-daemon/src/store.rs"
+    },
+    {
+      "id": "ade502-cl-adapter",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/richardcase/clowder/17a761c1c85d5f9f248f951b6fefe733cad6412b/crates/clowder-daemon/src/agent.rs",
+      "title": "clowder-richardcase crates/clowder-daemon/src/agent.rs",
+      "locator": "AgentAdapter default resume 8-18; Claude resume 98-108; Codex launch 128-138",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Claude resume requests claude --continue in the recorded worktree. The trait default resume is a fresh launch, and the inspected Codex adapter does not override it. Provider task-recovery parity is not established.",
+      "visibility": "public",
+      "commit": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
+      "path": "crates/clowder-daemon/src/agent.rs"
+    },
+    {
+      "id": "ade502-cl-readme",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/richardcase/clowder/17a761c1c85d5f9f248f951b6fefe733cad6412b/README.md",
+      "title": "clowder-richardcase README.md",
+      "locator": "Status 163-171",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The README calls agent survival across a daemon restart unfinished. The inspected daemon code implements replacement-process reconstruction, which must not be presented as uninterrupted agent survival.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
     }
   ],
   "changes": [
@@ -4340,6 +4535,66 @@
         "security",
         "rename-history",
         "license"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "researcher-ADE-502",
+      "type": "research-correction",
+      "summary": "Candidate local CLI/daemon reconnection, bounded output retention and adapter-specific restart reconstruction. Durable task plans and delivery closure remain no-op unknown.",
+      "claimIds": [
+        "clowder-richardcase:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The pinned local daemon separates client reattachment to a live PTY from daemon-start replacement of saved agents. Registry reconstruction is implemented, but continuation differs by adapter and does not establish process survival or complete conversation recovery.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade502-cl-cli",
+        "ade502-cl-client",
+        "ade502-cl-main",
+        "ade502-cl-daemon",
+        "ade502-cl-pane",
+        "ade502-cl-registry",
+        "ade502-cl-store",
+        "ade502-cl-adapter",
+        "ade502-cl-readme"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "researcher-ADE-502",
+      "type": "research-correction",
+      "summary": "Candidate local CLI/daemon reconnection, bounded output retention and adapter-specific restart reconstruction. Durable task plans and delivery closure remain no-op unknown.",
+      "claimIds": [
+        "clowder-richardcase:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The connected local CLI exposes control-request errors/timeouts and can reattach to capped terminal output retained by a live daemon. Task-level stop, pause, steering, decisions and complete historical retention remain unestablished in this bounded pass.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade502-cl-cli",
+        "ade502-cl-client",
+        "ade502-cl-main",
+        "ade502-cl-daemon",
+        "ade502-cl-pane",
+        "ade502-cl-registry",
+        "ade502-cl-store",
+        "ade502-cl-adapter",
+        "ade502-cl-readme"
       ]
     }
   ],
@@ -4634,6 +4889,100 @@
         "No current populated work screenshot in preserved candidates.",
         "Daemon-restart survival remains unestablished."
       ]
+    },
+    "codePass502": {
+      "checkedAt": "2026-12-11",
+      "researcher": "researcher-ADE-502",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "verifiedBy": "podium session status f77dba19-eafb-4163-b415-a6f4d5176d35"
+      },
+      "selectedCriteria": [
+        "RUN-03",
+        "COORD-05",
+        "PLAN-02",
+        "SHIP-05"
+      ],
+      "sourcePin": "17a761c1c85d5f9f248f951b6fefe733cad6412b",
+      "repository": "https://github.com/richardcase/clowder",
+      "execution": "Source inspection only. No product, dependency, server, client, agent or test was executed. Shipped binary, hosted service and underlying provider behavior are not established.",
+      "callPaths": [
+        "clowder-client main imports attach/spawn_via_control; lib attaches through the configured socket, forwards bytes and sends Detach. Daemon main mounts both PTY and JSON-control listeners.",
+        "Daemon.handle_conn selects an owned Pane, snapshots/subscribes to its capped output, and ends only the connection on Detach/EOF. Pane reader/wait threads publish output and process termination.",
+        "Daemon main calls reconcile -> Registry.load -> JsonStore; resume_agent builds a concrete adapter command, sets worktree cwd and spawns a replacement PTY. Claude overrides resume to --continue; Codex inherits fresh launch.",
+        "spawn_agent writes Registry.upsert, which reaches mutex-protected JSON serialization and atomic rename. Restart restoration reads these exact records; graceful shutdown kills children without landing or discarding their worktrees."
+      ],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://api.github.com/repos/richardcase/clowder/commits/HEAD",
+            "result": "Current public HEAD resolves to 17a761c1c85d5f9f248f951b6fefe733cad6412b.",
+            "receiptKey": "current-head"
+          },
+          {
+            "url": "https://api.github.com/repos/richardcase/clowder/git/trees/17a761c1c85d5f9f248f951b6fefe733cad6412b?recursive=1",
+            "result": "Pinned filename inventory, truncated=False. Roadmap/changelog leads: docs/superpowers/plans/2026-08-15-release-notes-channel.md, scripts/check-release-notes.sh, scripts/collect-release-notes.sh. Missing paths do not establish feature absence.",
+            "receiptKey": "tree"
+          },
+          {
+            "url": "https://raw.githubusercontent.com/richardcase/clowder/17a761c1c85d5f9f248f951b6fefe733cad6412b/README.md",
+            "result": "Read pinned README workflow and Status. It says daemon-restart agent survival is unfinished; code reconstruction is therefore scoped to replacement PTYs and adapter resume requests, without claiming uninterrupted survival.",
+            "receiptKey": "README.md"
+          },
+          {
+            "url": "https://api.github.com/repos/richardcase/clowder/releases?per_page=5",
+            "result": "Bounded current public releases query returned 5 rows. v0.9.0 published 2026-09-01T08:47:10Z; v0.8.1 published 2026-08-30T21:07:11Z; v0.8.0 published 2026-08-30T12:23:40Z; v0.7.0 published 2026-08-16T06:35:52Z; v0.7.0-rc1 published 2026-08-16T06:05:20Z Reports and plans are leads, not verified execution.",
+            "receiptKey": "releases"
+          },
+          {
+            "url": "https://api.github.com/repos/richardcase/clowder/issues?state=all&sort=updated&per_page=10",
+            "result": "Current first ten updated all-state rows are dependency pull requests, distinguished from product issue rows. No selected feature absence or shipment date is inferred from this sample.",
+            "receiptKey": "issues"
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Bounded public first-page release/issue queries and named pinned documentation only. No private roadmap or complete historical issue audit. An empty announced list records no selected dated announcement established in this pass."
+        ]
+      },
+      "gaps": [
+        "PLAN-02 no-op. The source task field is a task name and the repository docs/superpowers/plans files are development artifacts. Neither establishes a user task-plan editor, acceptance criteria, history, implementation links or live amendments.",
+        "SHIP-05 no-op. Land/Discard names and exited/completed attention states are insufficient task-to-commit/PR/build/deployment evidence. Workspace-driver transaction and retained delivery receipts were not closed in this pass; rollback/revert and stale-approval invalidation remain unknown.",
+        "RUN-03 expiry, transcript reload beyond capped PTY output, exact context loss, duplicate-action safety, manual repair and multi-day continuity remain unknown. No source-to-binary or adapter/provider parity.",
+        "COORD-05 task pause/stop/resume/steering, notifications, pending decisions, escalation and chat-terminal parity remain unknown. A control transport and NeedsInput badge alone do not establish those semantics."
+      ],
+      "outcomes": {
+        "RUN-03": {
+          "patchedAtoms": [
+            "client_disconnect",
+            "process_reconnect",
+            "worker_crash",
+            "service_restart",
+            "state_reconstruction",
+            "task_resume"
+          ],
+          "result": "candidate"
+        },
+        "COORD-05": {
+          "patchedAtoms": [
+            "visible_errors",
+            "retained_history"
+          ],
+          "result": "candidate"
+        },
+        "PLAN-02": {
+          "patchedAtoms": [],
+          "result": "no-op: selected answer not established"
+        },
+        "SHIP-05": {
+          "patchedAtoms": [],
+          "result": "no-op: selected answer not established"
+        }
+      },
+      "preservation": "Add only context.codePass502. Keep canonical roadmapReview and every other context key; preserve all existing evidence, unpatched atoms and claims, identity, client facts, dates, reviews, mappings and images. No identity patch."
     }
   }
 }
