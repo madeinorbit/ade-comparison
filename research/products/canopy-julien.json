@@ -1473,14 +1473,16 @@
     {
       "id": "canopy-julien:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The session UI can close a tab and terminate its terminal child. Saved tabs can launch Claude with a retained transcript ID on the supported resume routes. Native notifications distinguish finish from needs-input signals, but the PTY silence fallback can only estimate activity.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -1493,14 +1495,22 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Sidebar/tab close calls AppState.closeSession and TerminalSession.stop, which invokes terminalView.terminate and removes the terminal and tab metadata. This is a close/terminate operation, not a persisted pause.",
+          "evidenceIds": [
+            "code481-canopy-sidebar",
+            "code481-canopy-state",
+            "code481-canopy-terminal"
+          ]
         },
         "resume": {
-          "support": "unknown",
-          "answer": "Resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "On a saved tab launch, a valid existing Claude transcript ID produces --resume. Otherwise the app assigns a new ID. dockerSbx is excluded by supportsResume. This establishes fresh-launch conversation resumption, not restoration of the same running process.",
+          "evidenceIds": [
+            "code481-canopy-state",
+            "code481-canopy-launch",
+            "code481-canopy-backends"
+          ]
         },
         "steer": {
           "support": "unknown",
@@ -1508,9 +1518,14 @@
           "evidenceIds": []
         },
         "notifications": {
-          "support": "unknown",
-          "answer": "Notifications: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "AppState can send native finish and needs-input notifications, subject to settings, app/tab focus and OS authorization. The notification carries the tab UUID for navigation. Registry status is used on eligible host routes; the fallback finish signal follows terminal silence and is not proof of success.",
+          "evidenceIds": [
+            "code481-canopy-state",
+            "code481-canopy-notify",
+            "code481-canopy-terminal",
+            "code481-canopy-backends"
+          ]
         },
         "pending_decisions": {
           "support": "unknown",
@@ -1533,19 +1548,39 @@
           "evidenceIds": []
         },
         "retained_history": {
-          "support": "unknown",
-          "answer": "Retained history: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Show Transcript reads the selected saved Claude JSONL when available. Raw terminal capture is in memory and capped at 500000 bytes. Closing removes the tab record; this path does not delete the underlying Claude JSONL or promise a retained closed-tab index.",
+          "evidenceIds": [
+            "code481-canopy-transcript",
+            "code481-canopy-loader",
+            "code481-canopy-terminal",
+            "code481-canopy-state"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-10",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-canopy-sidebar",
+        "code481-canopy-state",
+        "code481-canopy-terminal",
+        "code481-canopy-launch",
+        "code481-canopy-backends",
+        "code481-canopy-notify",
+        "code481-canopy-transcript",
+        "code481-canopy-loader"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "657350d5b86b87b779a5aee2211c75b5012171123c3806e52ef53cf0a8a57121"
+      },
       "contradictions": []
     },
     {
@@ -1909,14 +1944,16 @@
     {
       "id": "canopy-julien:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Canopy saves tab/session metadata and relaunches local terminals after app restart. When a supported route retains the identified Claude JSONL, the launch command resumes that conversation. This reconstructs tabs and conversation selection rather than reconnecting to a surviving process.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -1934,9 +1971,14 @@
           "evidenceIds": []
         },
         "service_restart": {
-          "support": "unknown",
-          "answer": "Service restart: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Startup calls loadSessions; shutdown saves metadata before stopAllSessions. The restored tab later starts a new terminal shell. An app restart therefore has a metadata-and-relaunch path, without a same-process continuity guarantee.",
+          "evidenceIds": [
+            "code481-canopy-lifecycle",
+            "code481-canopy-state",
+            "code481-canopy-terminal",
+            "code481-canopy-launch"
+          ]
         },
         "expiry": {
           "support": "unknown",
@@ -1944,9 +1986,12 @@
           "evidenceIds": []
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "TranscriptSheet resolves the tab's Claude ID to a file and polls its mtime every 500ms while open, then reads/parses changed JSONL. It falls back to in-memory terminal output when no structured file is available.",
+          "evidenceIds": [
+            "code481-canopy-transcript",
+            "code481-canopy-loader"
+          ]
         },
         "process_reconnect": {
           "support": "unknown",
@@ -1954,14 +1999,20 @@
           "evidenceIds": []
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The auto-start path uses --resume only when the saved UUID names an existing transcript and the selected backend supportsResume. Missing/unusable IDs produce a fresh --session-id; dockerSbx has no resume branch in this implementation. Task effects are not replayed or independently checked here.",
+          "evidenceIds": [
+            "code481-canopy-state",
+            "code481-canopy-launch",
+            "code481-canopy-backends"
+          ]
         },
         "state_reconstruction": {
-          "support": "unknown",
-          "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "sessions.json stores session metadata through atomic writes. loadSessions makes a backup before decoding, retains existing Claude IDs and only searches for a latest directory session for legacy entries without an ID. A decode failure keeps the backup but does not reconstruct the lost tabs automatically.",
+          "evidenceIds": [
+            "code481-canopy-state"
+          ]
         },
         "context_loss": {
           "support": "unknown",
@@ -1984,14 +2035,28 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-10",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-canopy-lifecycle",
+        "code481-canopy-state",
+        "code481-canopy-terminal",
+        "code481-canopy-launch",
+        "code481-canopy-transcript",
+        "code481-canopy-loader",
+        "code481-canopy-backends"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "6b76fc7020761f16cd06df8ddd85c954b7922f3a3e609faabe5d07299559a6b6"
+      },
       "contradictions": []
     },
     {
@@ -2143,14 +2208,16 @@
     {
       "id": "canopy-julien:RUN-06",
       "criterionId": "RUN-06",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The transcript view exposes selected Claude conversation output, and activity indicators combine eligible Claude registry reports with a terminal-output fallback. A finish signal can follow two idle registry polls or five seconds of terminal silence; neither proves delivered or verified work.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -2158,9 +2225,13 @@
       },
       "subanswers": {
         "logs": {
-          "support": "unknown",
-          "answer": "Logs: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Show Transcript reads user/assistant turns and compact tool blocks from the identified Claude JSONL; when unavailable it shows captured terminal text. Tool-result previews and the raw terminal buffer are bounded, so complete output retention is not established.",
+          "evidenceIds": [
+            "code481-canopy-transcript",
+            "code481-canopy-loader",
+            "code481-canopy-terminal"
+          ]
         },
         "traces": {
           "support": "unknown",
@@ -2208,9 +2279,13 @@
           "evidenceIds": []
         },
         "reconnect_consistency": {
-          "support": "unknown",
-          "answer": "Reconnect consistency: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "AppState matches saved session identity to eligible registry reports. It requires two consecutive idle observations before changing a previously working/needs-input session to justFinished. After three failed registry fetches it resets imposed states and falls back to PTY activity; sandbox routes can have only the heuristic. This does not resolve every silent wait or establish task success.",
+          "evidenceIds": [
+            "code481-canopy-state",
+            "code481-canopy-terminal",
+            "code481-canopy-backends"
+          ]
         },
         "performance_method": {
           "support": "unknown",
@@ -2223,14 +2298,26 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-10",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-canopy-transcript",
+        "code481-canopy-loader",
+        "code481-canopy-terminal",
+        "code481-canopy-state",
+        "code481-canopy-backends"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "ba9e75bb7280bbd0e2a988d9d1f83b50e309118bf5398b2870669ee6f99b9a59"
+      },
       "contradictions": []
     },
     {
@@ -2940,14 +3027,16 @@
     {
       "id": "canopy-julien:SHIP-01",
       "criterionId": "SHIP-01",
-      "answer": "This selected question was not established by the bounded source pass. Pinned README documents diff statistics, terminal/transcript and PR metadata; official roadmap104 announces a native diff panel. Actual current product code-hunk rendering was not established by the selected source pass, so counts or the Claude CLI /diff do not establish a product-owned review UI.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The inspected project view exposes current worktree diff counts and changed-file names, plus open PR links. Show Transcript retrieves conversation output from the selected Claude JSONL. A retained line-level patch gallery or task/revision-bound artifact store is not established by these paths.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -2955,9 +3044,12 @@
       },
       "subanswers": {
         "diffs": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. Pinned README documents diff statistics, terminal/transcript and PR metadata; official roadmap104 announces a native diff panel. Actual current product code-hunk rendering was not established by the selected source pass, so counts or the Claude CLI /diff do not establish a product-owned review UI.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "GitService requests git diff --shortstat HEAD and --name-only HEAD. ProjectDetailView renders counts and filename tooltips. This establishes diff metadata only; it does not establish an in-product before/after code-diff review interface.",
+          "evidenceIds": [
+            "code481-canopy-git",
+            "code481-canopy-project"
+          ]
         },
         "documents": {
           "support": "unknown",
@@ -3005,9 +3097,13 @@
           "evidenceIds": []
         },
         "persistence": {
-          "support": "unknown",
-          "answer": "Persistence: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Conversation output can be reloaded from the selected Claude JSONL file; tool-result previews are capped. Current Git summaries and open PR lists are queried again rather than persisted as immutable per-task evidence in the inspected route.",
+          "evidenceIds": [
+            "code481-canopy-transcript",
+            "code481-canopy-loader",
+            "code481-canopy-git"
+          ]
         },
         "child_findings": {
           "support": "unknown",
@@ -3021,15 +3117,24 @@
         }
       },
       "limitations": [
-        "Pinned README documents diff statistics, terminal/transcript and PR metadata; official roadmap104 announces a native diff panel. Actual current product code-hunk rendering was not established by the selected source pass, so counts or the Claude CLI /diff do not establish a product-owned review UI."
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
       ],
-      "unknownReason": "This selected question was not established by the bounded source pass. Pinned README documents diff statistics, terminal/transcript and PR metadata; official roadmap104 announces a native diff panel. Actual current product code-hunk rendering was not established by the selected source pass, so counts or the Claude CLI /diff do not establish a product-owned review UI.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-10",
-      "publication": "internal-only",
-      "review": null,
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-canopy-git",
+        "code481-canopy-project",
+        "code481-canopy-transcript",
+        "code481-canopy-loader"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "86dcf20a6b42b1c7bf7d99cedfd53e451bb0fd1ce56b7ddfa2402547f705494b"
+      },
       "contradictions": []
     },
     {
@@ -3278,14 +3383,16 @@
     {
       "id": "canopy-julien:SHIP-05",
       "criterionId": "SHIP-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The project view can open current GitHub PR URLs. Merge & Finish displays conflicts and attempts to abort a conflicted in-progress merge and restore the prior branch. This is limited merge-error recovery, without establishing rollback of a successful merge or deployed release.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -3298,9 +3405,12 @@
           "evidenceIds": []
         },
         "pr_links": {
-          "support": "unknown",
-          "answer": "Pr links: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "GitService queries open PRs with number/title/url/headRefName through gh pr list, up to ten rows. ProjectDetailView opens the returned URL. These are project/branch PR links, not immutable task-to-PR completion records.",
+          "evidenceIds": [
+            "code481-canopy-git",
+            "code481-canopy-project"
+          ]
         },
         "build_links": {
           "support": "unknown",
@@ -3323,9 +3433,12 @@
           "evidenceIds": []
         },
         "rollback": {
-          "support": "unknown",
-          "answer": "Rollback: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "If mergeInto detects conflicted files after git merge fails, it attempts git merge --abort and restores the original checked-out branch. MergeWorktreeSheet shows the conflict filenames. Abort failures are ignored by try?, and post-success revert/deployment rollback is unestablished.",
+          "evidenceIds": [
+            "code481-canopy-git",
+            "code481-canopy-merge"
+          ]
         },
         "revert": {
           "support": "unknown",
@@ -3338,14 +3451,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-10",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-canopy-git",
+        "code481-canopy-project",
+        "code481-canopy-merge"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "5e0c90ef11f2b5bf01c916980eb48f329b2434ffadac474844219c7cf071a0f8"
+      },
       "contradictions": []
     },
     {
@@ -4345,6 +4468,162 @@
       "retrievedAt": "2026-11-29",
       "finding": "The official roadmap proposes review-from-PR worktrees, a native diff side panel and cross-session message targeting. It explicitly freezes Apple container expansion and distinguishes plans from existing behavior.",
       "visibility": "public"
+    },
+    {
+      "id": "code481-canopy-state",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/App/AppState.swift",
+      "title": "Canopy/App/AppState.swift",
+      "locator": "lines 215-265,369-474,929-978,1103-1131,1307-1352",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "AppState creates terminal sessions, routes finish/needs-input notifications, reconciles registry activity with a PTY fallback, persists tab metadata atomically and restores Claude IDs. A valid retained transcript selects --resume; otherwise a new session ID is assigned. Closing a tab stops its terminal and removes its saved tab record.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/App/AppState.swift"
+    },
+    {
+      "id": "code481-canopy-launch",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/Views/MainWindow.swift",
+      "title": "Canopy/Views/MainWindow.swift",
+      "locator": "lines 177-229",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The visible session view wires terminal exit to tab close, chooses the auto-start launch command, persists an assigned Claude ID before sending it, and submits the launch through the terminal after preflight.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/Views/MainWindow.swift"
+    },
+    {
+      "id": "code481-canopy-terminal",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/Services/TerminalSession.swift",
+      "title": "Canopy/Services/TerminalSession.swift",
+      "locator": "lines 20-22,56-99,135-138,182-218,259-280,300-305",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "TerminalSession starts a fresh local shell, caps raw captured output at 500000 bytes, terminates the child on stop and records exit code. Visible bytes drive working; the fallback marks justFinished after five seconds of silence. This heuristic does not establish task success.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/Services/TerminalSession.swift"
+    },
+    {
+      "id": "code481-canopy-lifecycle",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/App/CanopyApp.swift",
+      "title": "Canopy/App/CanopyApp.swift",
+      "locator": "lines 33-59",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Application startup loads projects, sessions and prompts. Application termination saves session metadata before stopping live terminal sessions. Relaunch restoration is not reconnection to the same process.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/App/CanopyApp.swift"
+    },
+    {
+      "id": "code481-canopy-transcript",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/Views/TranscriptSheet.swift",
+      "title": "Canopy/Views/TranscriptSheet.swift",
+      "locator": "lines 41-52,94-114,242-307",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The transcript sheet resolves the saved Claude session ID to its JSONL file, reloads it when mtime changes while visible, and provides structured conversation output with a raw-terminal fallback. It does not choose an unrelated newest transcript in this view.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/Views/TranscriptSheet.swift"
+    },
+    {
+      "id": "code481-canopy-loader",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/Services/ClaudeTranscriptLoader.swift",
+      "title": "Canopy/Services/ClaudeTranscriptLoader.swift",
+      "locator": "lines 53-68,89-102",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The loader reads Claude Code JSONL files into user/assistant turns and tool blocks. Tool-result previews are capped at 600 characters, so this is not a full child-findings or artifact-retention guarantee.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/Services/ClaudeTranscriptLoader.swift"
+    },
+    {
+      "id": "code481-canopy-sidebar",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/Views/Sidebar.swift",
+      "title": "Canopy/Views/Sidebar.swift",
+      "locator": "lines 97-102,169-176,197-198,271-272",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Sidebar controls expose Show Transcript and Close for a selected session and connect them to TranscriptSheet and AppState.closeSession.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/Views/Sidebar.swift"
+    },
+    {
+      "id": "code481-canopy-notify",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/Services/NotificationService.swift",
+      "title": "Canopy/Services/NotificationService.swift",
+      "locator": "lines 15-43,58-75,85-107",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The native notification service requests alert/sound authorization, posts finish and needs-input messages with a session UUID, and routes notification selection back to that session.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/Services/NotificationService.swift"
+    },
+    {
+      "id": "code481-canopy-git",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/Services/GitService.swift",
+      "title": "Canopy/Services/GitService.swift",
+      "locator": "lines 278-321,369-408",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "GitService returns diff shortstat/name-only data and up to ten open PRs with URLs. A failed merge with conflicts attempts git merge --abort and restores the original branch. This does not establish post-merge rollback or a line-level diff renderer.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/Services/GitService.swift"
+    },
+    {
+      "id": "code481-canopy-project",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/Views/ProjectDetailView.swift",
+      "title": "Canopy/Views/ProjectDetailView.swift",
+      "locator": "lines 219-266,389-410,559-589",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The project view displays open PR links and worktree insertion/deletion counts with changed-file tooltips. These are current repository summaries, not persisted per-task patch artifacts or a code-diff viewer.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/Views/ProjectDetailView.swift"
+    },
+    {
+      "id": "code481-canopy-merge",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/Views/MergeWorktreeSheet.swift",
+      "title": "Canopy/Views/MergeWorktreeSheet.swift",
+      "locator": "lines 302-361",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Merge & Finish invokes GitService.mergeInto after dirty-state checks, displays merged commit count on success, and shows conflict filenames or exception text on failure.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/Views/MergeWorktreeSheet.swift"
+    },
+    {
+      "id": "code481-canopy-backends",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/Canopy/Models/Settings.swift",
+      "title": "Canopy/Models/Settings.swift",
+      "locator": "lines 63-89",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "supportsResume excludes dockerSbx. Host-registry activity is limited to off and claudeNative; appleContainer can provide identity but not host-registry activity. These are route selection limits, without a containment judgment.",
+      "visibility": "public",
+      "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+      "path": "Canopy/Models/Settings.swift"
     }
   ],
   "changes": [
@@ -4439,6 +4718,138 @@
         "launch-command",
         "readme",
         "guide"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify conversation recovery, intervention controls, output limits, Git links and activity-status boundaries from pinned Canopy source.",
+      "claimIds": [
+        "canopy-julien:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The session UI can close a tab and terminate its terminal child. Saved tabs can launch Claude with a retained transcript ID on the supported resume routes. Native notifications distinguish finish from needs-input signals, but the PTY silence fallback can only estimate activity.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-canopy-sidebar",
+        "code481-canopy-state",
+        "code481-canopy-terminal",
+        "code481-canopy-launch",
+        "code481-canopy-backends",
+        "code481-canopy-notify",
+        "code481-canopy-transcript",
+        "code481-canopy-loader"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify conversation recovery, intervention controls, output limits, Git links and activity-status boundaries from pinned Canopy source.",
+      "claimIds": [
+        "canopy-julien:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "Canopy saves tab/session metadata and relaunches local terminals after app restart. When a supported route retains the identified Claude JSONL, the launch command resumes that conversation. This reconstructs tabs and conversation selection rather than reconnecting to a surviving process.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-canopy-lifecycle",
+        "code481-canopy-state",
+        "code481-canopy-terminal",
+        "code481-canopy-launch",
+        "code481-canopy-transcript",
+        "code481-canopy-loader",
+        "code481-canopy-backends"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify conversation recovery, intervention controls, output limits, Git links and activity-status boundaries from pinned Canopy source.",
+      "claimIds": [
+        "canopy-julien:SHIP-01"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass. Pinned README documents diff statistics, terminal/transcript and PR metadata; official roadmap104 announces a native diff panel. Actual current product code-hunk rendering was not established by the selected source pass, so counts or the Claude CLI /diff do not establish a product-owned review UI.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The inspected project view exposes current worktree diff counts and changed-file names, plus open PR links. Show Transcript retrieves conversation output from the selected Claude JSONL. A retained line-level patch gallery or task/revision-bound artifact store is not established by these paths.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-canopy-git",
+        "code481-canopy-project",
+        "code481-canopy-transcript",
+        "code481-canopy-loader"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify conversation recovery, intervention controls, output limits, Git links and activity-status boundaries from pinned Canopy source.",
+      "claimIds": [
+        "canopy-julien:SHIP-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The project view can open current GitHub PR URLs. Merge & Finish displays conflicts and attempts to abort a conflicted in-progress merge and restore the prior branch. This is limited merge-error recovery, without establishing rollback of a successful merge or deployed release.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-canopy-git",
+        "code481-canopy-project",
+        "code481-canopy-merge"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify conversation recovery, intervention controls, output limits, Git links and activity-status boundaries from pinned Canopy source.",
+      "claimIds": [
+        "canopy-julien:RUN-06"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The transcript view exposes selected Claude conversation output, and activity indicators combine eligible Claude registry reports with a terminal-output fallback. A finish signal can follow two idle registry polls or five seconds of terminal silence; neither proves delivered or verified work.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-canopy-transcript",
+        "code481-canopy-loader",
+        "code481-canopy-terminal",
+        "code481-canopy-state",
+        "code481-canopy-backends"
       ]
     }
   ],
@@ -4660,6 +5071,221 @@
         }
       },
       "limits": "Mutable publication metadata is retained here and in OWN-06; other claim scopes retain the stable inspected source commit."
+    },
+    "codePass481": {
+      "checkedAt": "2026-12-11",
+      "researcher": "agent:ADE-481",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "sessionId": "47d78b8b-c88a-4830-be26-5e5295ed8909",
+        "verifiedBy": "podium agent status ADE-481 --json and podium session status ADE-481",
+        "verifiedAt": "2026-12-11"
+      },
+      "sourceIdentity": {
+        "repository": "https://github.com/juliensimon/canopy",
+        "verifiedFullName": "juliensimon/canopy",
+        "description": "Ship faster with parallel Claude Code sessions — one native macOS window, git worktrees, sandboxes, auto-resume, merge & finish, token dashboard.",
+        "commit": "565ecc4f9c2cd2ebdab80013624e7232c8280a31",
+        "commitDate": "2026-10-20T19:02:31Z",
+        "commitSubject": "ci: publish releases as draft last, add DMG provenance (immutable releases)",
+        "treeTruncated": false,
+        "pinReason": "Reuse the catalog implementation pin after verifying repository identity, commit object, README and complete tree. This pass resolves atomic gaps without a release refresh."
+      },
+      "questionScope": [
+        {
+          "criterionId": "COORD-05",
+          "atomicKeys": [
+            "stop",
+            "resume",
+            "notifications",
+            "retained_history"
+          ],
+          "selectionReason": "Trace visible intervention and notification actions to process controls; preserve uninspected permission/approval behavior."
+        },
+        {
+          "criterionId": "RUN-03",
+          "atomicKeys": [
+            "service_restart",
+            "transcript_reload",
+            "task_resume",
+            "state_reconstruction"
+          ],
+          "selectionReason": "Separate persisted transcript/state reconstruction, process reconnection and harness resumption."
+        },
+        {
+          "criterionId": "SHIP-01",
+          "atomicKeys": [
+            "diffs",
+            "gallery",
+            "task_links",
+            "persistence"
+          ],
+          "selectionReason": "Inspect output retrieval and in-product diff display without inferring an exact-revision approval gate."
+        },
+        {
+          "criterionId": "SHIP-05",
+          "atomicKeys": [
+            "commit_links",
+            "pr_links",
+            "rollback"
+          ],
+          "selectionReason": "Inspect the concrete retained result/PR/rollback route; distinguish task success, change rollback and deployed delivery."
+        },
+        {
+          "criterionId": "RUN-06",
+          "atomicKeys": [
+            "logs",
+            "failure_reasons",
+            "failure_status",
+            "reconnect_consistency"
+          ],
+          "selectionReason": "The recovery path uses both PTY activity and a Claude agent registry. Inspect which states the product can actually establish and distinguish transcript output from a confirmed task-success state."
+        }
+      ],
+      "callPaths": [
+        "CanopyApp loadSessions -> MainWindow SessionView -> claudeLaunchCommand -> persisted Claude ID -> TerminalSession fresh shell/sendCommand.",
+        "Sidebar Close -> AppState.closeSession -> TerminalSession.stop; Sidebar Show Transcript -> TranscriptSheet -> ClaudeTranscriptLoader.",
+        "Agent registry/PTY output -> AppState/TerminalSession activity -> NotificationService -> session UUID navigation.",
+        "ProjectDetailView -> GitService.diffStat/openPRs; MergeWorktreeSheet -> GitService.mergeInto -> conflict abort/original-branch restoration."
+      ],
+      "findings": [
+        "Five criteria receive sparse source-only candidate patches; failure-reason/status atoms and all unselected keys remain unchanged.",
+        "App restart restores saved metadata and starts fresh terminals. Claude --resume is conditional on a retained transcript and supported backend.",
+        "Diff counts and filename lists are established. A code-diff renderer and artifact gallery remain unknown; no review-ui mapping is proposed.",
+        "Conflicted-merge abort is a limited recovery path. It does not establish rollback after a successful merge.",
+        "Finish notifications are activity signals. The open quota-wait issue is recorded as a context limitation, not treated as a measured result."
+      ],
+      "gaps": [
+        "No app, Claude CLI or native notification was executed. Source findings do not establish binary-release parity.",
+        "Missing transcripts, failed writes, corrupt metadata and excluded backends can limit recovery. No full task reconstruction or surviving-process reconnection is claimed.",
+        "Gallery, exact-revision artifacts/approval, post-success rollback and confirmed task-failure states remain unknown.",
+        "Recent issue 99 reports that usage-limit waits can be mistaken for finished work. The inspected silence/idle paths justify keeping completion semantics limited."
+      ],
+      "releaseContext": [
+        {
+          "tag_name": "v1.2.1",
+          "published_at": "2026-10-20T18:51:29Z",
+          "html_url": "https://github.com/juliensimon/canopy/releases/tag/v1.2.1"
+        },
+        {
+          "tag_name": "v1.2.0",
+          "published_at": "2026-10-20T18:51:25Z",
+          "html_url": "https://github.com/juliensimon/canopy/releases/tag/v1.2.0"
+        },
+        {
+          "tag_name": "v1.1.2",
+          "published_at": "2026-10-20T18:51:21Z",
+          "html_url": "https://github.com/juliensimon/canopy/releases/tag/v1.1.2"
+        },
+        {
+          "tag_name": "v1.1.1",
+          "published_at": "2026-10-20T18:51:18Z",
+          "html_url": "https://github.com/juliensimon/canopy/releases/tag/v1.1.1"
+        },
+        {
+          "tag_name": "v1.1.0",
+          "published_at": "2026-10-20T18:51:15Z",
+          "html_url": "https://github.com/juliensimon/canopy/releases/tag/v1.1.0"
+        }
+      ],
+      "issueContext": [
+        {
+          "number": 103,
+          "title": "Decision record: Claude Code hooks as an activity source",
+          "html_url": "https://github.com/juliensimon/canopy/issues/103",
+          "state": "open"
+        },
+        {
+          "number": 102,
+          "title": "Send to session…: pick a cross-session message target by clicking",
+          "html_url": "https://github.com/juliensimon/canopy/issues/102",
+          "state": "open"
+        },
+        {
+          "number": 101,
+          "title": "Checkpoint dividers in Show Transcript",
+          "html_url": "https://github.com/juliensimon/canopy/issues/101",
+          "state": "open"
+        },
+        {
+          "number": 100,
+          "title": "Clickable model/effort in the status bar + flag snippets (honours #55)",
+          "html_url": "https://github.com/juliensimon/canopy/issues/100",
+          "state": "open"
+        },
+        {
+          "number": 99,
+          "title": "A usage-limit pause is reported as \"Session finished\"",
+          "html_url": "https://github.com/juliensimon/canopy/issues/99",
+          "state": "open"
+        }
+      ],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/README.md",
+            "result": "Read the pinned introduction and relevant workflow/documentation sections. Implementation answers below use the registered call paths."
+          },
+          {
+            "url": "https://api.github.com/repos/juliensimon/canopy/git/trees/565ecc4f9c2cd2ebdab80013624e7232c8280a31?recursive=1",
+            "result": "Inspected the complete untruncated path inventory. Roadmap/changelog/TODO-named paths: CHANGELOG.md, TODO.md. Filename inventory does not establish feature absence."
+          },
+          {
+            "url": "https://api.github.com/repos/juliensimon/canopy/releases?per_page=5",
+            "result": "Read the 5 returned release rows. Source-to-binary parity was not checked."
+          },
+          {
+            "url": "https://api.github.com/repos/juliensimon/canopy/issues?state=all&per_page=5&sort=updated&direction=desc",
+            "result": "Read the 5 returned recent issue/PR rows by update time. Proposals and bug reports are context, not proof of shipped behavior."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/CHANGELOG.md",
+            "result": "Read relevant entries and links for selected source paths. Unrelated dates and capability/license/policy findings are not refreshed."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/TODO.md",
+            "result": "Read relevant entries and links for selected source paths. Unrelated dates and capability/license/policy findings are not refreshed."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/juliensimon/canopy/565ecc4f9c2cd2ebdab80013624e7232c8280a31/docs/guide.md",
+            "result": "Read relevant entries and links for selected source paths. Unrelated dates and capability/license/policy findings are not refreshed."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Only five release rows and five updated issue/PR rows were requested. No full backlog or private roadmap audit.",
+          "No dated future announcement was selected as evidence for current capability answers."
+        ]
+      },
+      "preservation": {
+        "unselectedClaims": "Keep byte-equivalent factual objects, reviews and dates.",
+        "unselectedSubanswers": "Sparse per-key patches merge into the existing complete record. Do not replace the subanswer object.",
+        "selectedClaimReviews": {
+          "COORD-05": null,
+          "RUN-03": null,
+          "SHIP-01": null,
+          "SHIP-05": null,
+          "RUN-06": null
+        },
+        "images": "Keep all existing original pixels, provenance and visual review.",
+        "licenseAndPolicy": "No license, pricing, privacy, security-containment or permission-enforcement finding is changed.",
+        "metadata": "Existing identity and surfaces stay unchanged."
+      },
+      "noExecution": true,
+      "statusIssueReceipt": {
+        "url": "https://github.com/juliensimon/canopy/issues/99",
+        "snapshotReceipt": "@issues",
+        "interpretation": "Open issue context only. Source establishes heuristic status, not true task success or measured behavior."
+      }
+    },
+    "codePass481ContextIntegration": {
+      "author": "agent:ADE-447",
+      "date": "2026-12-11",
+      "sourceContextSHA256": "105530e576a89074b7d37ac4e47f7b8a336dabfec182f377eb8b7bbfd066a506",
+      "note": "Append the bounded source pass without replacing pre-existing context, roadmap announcements or caveats."
     }
   }
 }
