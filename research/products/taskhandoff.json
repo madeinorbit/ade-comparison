@@ -5,7 +5,7 @@
   "name": "TaskHandoff",
   "category": "A",
   "researchTier": "full-profile",
-  "researchState": "documented",
+  "researchState": "reviewed",
   "identity": {
     "website": "https://github.com/edgestorage/task-handoff",
     "repository": "https://github.com/edgestorage/task-handoff",
@@ -1537,18 +1537,20 @@
     {
       "id": "taskhandoff:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The TypeScript session API exposes current-turn interruption, queued-message steering and conversation resume. The inspected Codex path sends provider protocol requests rather than killing a process. Archived conversation evidence is retained with explicit turn limits.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "server"
+        ],
+        "version": "Public source commit 76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
         "plan": null,
         "os": [],
         "executionModes": [],
         "region": null,
-        "harness": null
+        "harness": "Codex adapter only for turn steering/interruption and native thread resume"
       },
       "subanswers": {
         "pause": {
@@ -1557,19 +1559,38 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "POST /api/ai-sessions/:id/interrupt requires an active running/waiting session and pauses a pending queue before delegation. The Codex adapter sends turn/interrupt for the current thread/turn, can retry a replacement active turn id, and projects an idle/completed turn. This does not establish process termination.",
+          "evidenceIds": [
+            "ade504-instance-server",
+            "ade504-provider-registry",
+            "ade504-control",
+            "ade504-codex-bridge",
+            "ade504-codex-control",
+            "ade504-codex-client"
+          ]
         },
         "resume": {
-          "support": "unknown",
-          "answer": "Resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The server exposes history-based resume and recognizes an already-open session. The registered provider registry forwards this to the native provider/app path; the inspected Codex adapter reloads its conversation. Queue unpause and current-turn/process resumption are separate operations.",
+          "evidenceIds": [
+            "ade504-instance-server",
+            "ade504-resume",
+            "ade504-provider-registry",
+            "ade504-codex-bridge"
+          ]
         },
         "steer": {
-          "support": "unknown",
-          "answer": "Steer: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "POST /api/ai-sessions/:id/queue/:queueId/steer selects a queued message and delegates steering, removing the item after acceptance. The Codex path sends turn/steer with an expected turn id, and retries when the provider reports a replacement active turn. Other harness steering is unestablished.",
+          "evidenceIds": [
+            "ade504-instance-server",
+            "ade504-control",
+            "ade504-provider-registry",
+            "ade504-codex-bridge",
+            "ade504-codex-control",
+            "ade504-codex-client"
+          ]
         },
         "notifications": {
           "support": "unknown",
@@ -1597,19 +1618,41 @@
           "evidenceIds": []
         },
         "retained_history": {
-          "support": "unknown",
-          "answer": "Retained history: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The close API reaches a coordinator that stores a resumable history item and reduced conversation turns before removing the active registry record. History detail has at most the last 50 turn records, and unreadable/missing detail reloads as empty turns with a warning. This is bounded retention, not complete provider-transcript preservation.",
+          "evidenceIds": [
+            "ade504-instance-server",
+            "ade504-close",
+            "ade504-history-lifecycle",
+            "ade504-history-store"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2027-03-27",
-      "researcher": "source:ADE-286-A; gpt-6.1-sol/max; session 61fcf621-ad3a-4566-8227-106cc4265cad",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "These are source-only findings for the exported TypeScript controlled-instance HTTP implementation and its Codex adapter. The Rust controlled-instance implementation, released binaries, remote control-plane proxy, Mobile/Desktop/browser parity and upstream provider execution were not verified. Conversation/history resume is not proof of resuming an unfinished task, surviving a worker crash or restoring a provider process."
+      ],
+      "unknownReason": "These are source-only findings for the exported TypeScript controlled-instance HTTP implementation and its Codex adapter. The Rust controlled-instance implementation, released binaries, remote control-plane proxy, Mobile/Desktop/browser parity and upstream provider execution were not verified. Conversation/history resume is not proof of resuming an unfinished task, surviving a worker crash or restoring a provider process.",
+      "evidenceIds": [
+        "ade504-close",
+        "ade504-codex-bridge",
+        "ade504-codex-client",
+        "ade504-codex-control",
+        "ade504-control",
+        "ade504-history-lifecycle",
+        "ade504-history-store",
+        "ade504-instance-server",
+        "ade504-provider-registry",
+        "ade504-resume"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "9c9ee3f5c9affaec44d96afedfb268e5a9da194ba1e46863c10e3a48d0838e59"
+      },
       "contradictions": []
     },
     {
@@ -1993,13 +2036,15 @@
     {
       "id": "taskhandoff:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The inspected TypeScript server can read archived conversation records and request provider conversation resume. It recognizes already-open sessions and deduplicates concurrent resume requests locally. These are bounded conversation/control behaviors rather than established crash recovery.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "server"
+        ],
+        "version": "Public source commit 76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -2028,9 +2073,14 @@
           "evidenceIds": []
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "GET /api/ai-sessions/history/:id reads archived detail through the history store. Stored history is bounded to the last 50 turn records; missing or unreadable detail returns empty turns with a warning. This is archived conversation reload, not reattachment to live execution.",
+          "evidenceIds": [
+            "ade504-instance-index",
+            "ade504-instance-server",
+            "ade504-history-lifecycle",
+            "ade504-history-store"
+          ]
         },
         "process_reconnect": {
           "support": "unknown",
@@ -2038,9 +2088,15 @@
           "evidenceIds": []
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "POST /api/ai-sessions/:id/resume delegates through the resume coordinator to a ready provider or app launch. In the inspected Codex branch the adapter unarchives and requests thread/resume when supported, with a thread-read fallback. This recovers a provider conversation reference, without proving that an interrupted task or action continues automatically.",
+          "evidenceIds": [
+            "ade504-instance-server",
+            "ade504-resume",
+            "ade504-provider-registry",
+            "ade504-codex-bridge",
+            "ade504-codex-client"
+          ]
         },
         "state_reconstruction": {
           "support": "unknown",
@@ -2053,9 +2109,12 @@
           "evidenceIds": []
         },
         "duplicate_actions": {
-          "support": "unknown",
-          "answer": "Duplicate actions: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Concurrent resume calls sharing the history id or provider/session identity reuse the same in-process pending promise; an already-open matching app session returns already-open. This deduplicates resume control requests only while that coordinator is alive. Exactly-once tool actions or restart-safe replay are unknown.",
+          "evidenceIds": [
+            "ade504-instance-server",
+            "ade504-resume"
+          ]
         },
         "manual_repair": {
           "support": "unknown",
@@ -2068,14 +2127,29 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-27",
-      "nextReviewAt": "2027-03-27",
-      "researcher": "source:ADE-286-A; gpt-6.1-sol/max; session 61fcf621-ad3a-4566-8227-106cc4265cad",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "These are source-only findings for the exported TypeScript controlled-instance HTTP implementation and its Codex adapter. The Rust controlled-instance implementation, released binaries, remote control-plane proxy, Mobile/Desktop/browser parity and upstream provider execution were not verified. Conversation/history resume is not proof of resuming an unfinished task, surviving a worker crash or restoring a provider process."
+      ],
+      "unknownReason": "These are source-only findings for the exported TypeScript controlled-instance HTTP implementation and its Codex adapter. The Rust controlled-instance implementation, released binaries, remote control-plane proxy, Mobile/Desktop/browser parity and upstream provider execution were not verified. Conversation/history resume is not proof of resuming an unfinished task, surviving a worker crash or restoring a provider process.",
+      "evidenceIds": [
+        "ade504-codex-bridge",
+        "ade504-codex-client",
+        "ade504-history-lifecycle",
+        "ade504-history-store",
+        "ade504-instance-index",
+        "ade504-instance-server",
+        "ade504-provider-registry",
+        "ade504-resume"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "5719d83a58faa242802dfb54123391a0222c326a13e8924cbd4d8fda703dc0c0"
+      },
       "contradictions": []
     },
     {
@@ -4454,6 +4528,149 @@
       "retrievedAt": "2026-11-27",
       "finding": "Inspected 1 returned recent public issue/PR rows for maintenance and roadmap context. This bounded page is not a complete issue history.",
       "visibility": "public"
+    },
+    {
+      "id": "ade504-instance-index",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/controlled-instance/src/index.ts",
+      "title": "taskhandoff: packages/controlled-instance/src/index.ts",
+      "locator": "packages/controlled-instance/src/index.ts:1-9",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The controlled-instance package exports its TypeScript web server factory. No release or Rust parity is inferred.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/controlled-instance/src/index.ts"
+    },
+    {
+      "id": "ade504-instance-server",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/controlled-instance/src/web/server.ts",
+      "title": "taskhandoff: packages/controlled-instance/src/web/server.ts",
+      "locator": "packages/controlled-instance/src/web/server.ts:894, 1100-1109, 1389-1402, 1656-1678, 1905-1920, 1994-2002, 3426-3473, 3676-3683, 4052-4059, 4121-4140",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The TypeScript server factory constructs session history/control/resume services, registers the Codex bridge and exposes history, resume, close, queued steering, queue pause and interruption HTTP handlers.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/controlled-instance/src/web/server.ts"
+    },
+    {
+      "id": "ade504-provider-registry",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/ai-session-runtime/src/ai-session-provider-registry.ts",
+      "title": "taskhandoff: packages/ai-session-runtime/src/ai-session-provider-registry.ts",
+      "locator": "packages/ai-session-runtime/src/ai-session-provider-registry.ts:24-34, 61-68",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Registering a provider wires its control implementation into the controller. Resume ensures readiness and delegates to a descriptor override or controlProvider.resumeSession.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/ai-session-runtime/src/ai-session-provider-registry.ts"
+    },
+    {
+      "id": "ade504-control",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/ai-session-runtime/src/ai-session-control.ts",
+      "title": "taskhandoff: packages/ai-session-runtime/src/ai-session-control.ts",
+      "locator": "packages/ai-session-runtime/src/ai-session-control.ts:500-530, 610-627, 720-735",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Queued steering dispatches the selected message through the provider and removes it after acceptance. Interrupt requires running/waiting status and pauses queued messages before delegating the current turn interruption.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/ai-session-runtime/src/ai-session-control.ts"
+    },
+    {
+      "id": "ade504-codex-bridge",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/ai-session-runtime/src/codex-app-server.ts",
+      "title": "taskhandoff: packages/ai-session-runtime/src/codex-app-server.ts",
+      "locator": "packages/ai-session-runtime/src/codex-app-server.ts:232-235, 917-940, 1066-1072",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The registered Codex bridge creates a SessionControl helper and forwards steering/interruption to it. Native conversation resume requests unarchive/resume or a read fallback, then projects the returned thread snapshot.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/ai-session-runtime/src/codex-app-server.ts"
+    },
+    {
+      "id": "ade504-codex-control",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/ai-session-runtime/src/codex-app-server/session/control.ts",
+      "title": "taskhandoff: packages/ai-session-runtime/src/codex-app-server/session/control.ts",
+      "locator": "packages/ai-session-runtime/src/codex-app-server/session/control.ts:59-73, 76-123, 126-140",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The Codex control adapter steers the active turn and interrupts the active turn id, retries a changed active id and projects an idle/completed turn after acknowledgement. It does not kill a provider process in this path.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/ai-session-runtime/src/codex-app-server/session/control.ts"
+    },
+    {
+      "id": "ade504-codex-client",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/ai-session-runtime/src/codex-app-server/client/client.ts",
+      "title": "taskhandoff: packages/ai-session-runtime/src/codex-app-server/client/client.ts",
+      "locator": "packages/ai-session-runtime/src/codex-app-server/client/client.ts:693-704, 730-741",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The Codex client sends turn/steer with expectedTurnId, turn/interrupt with thread/turn ids and thread/resume for conversation reloading.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/ai-session-runtime/src/codex-app-server/client/client.ts"
+    },
+    {
+      "id": "ade504-resume",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/ai-session-runtime/src/ai-session-resume.ts",
+      "title": "taskhandoff: packages/ai-session-runtime/src/ai-session-resume.ts",
+      "locator": "packages/ai-session-runtime/src/ai-session-resume.ts:36-50, 53-114, 115-130",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The resume coordinator deduplicates concurrent requests within its pending map, recognizes an already-open app/provider session, restores the history record and delegates to provider resume or app start. Failures attempt to restore previous registry state.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/ai-session-runtime/src/ai-session-resume.ts"
+    },
+    {
+      "id": "ade504-close",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/ai-session-runtime/src/ai-session-close.ts",
+      "title": "taskhandoff: packages/ai-session-runtime/src/ai-session-close.ts",
+      "locator": "packages/ai-session-runtime/src/ai-session-close.ts:205-240",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The close coordinator archives or detaches a provider session according to its provider contract, stops an associated app when present, writes resumable history, then discards active registry state.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/ai-session-runtime/src/ai-session-close.ts"
+    },
+    {
+      "id": "ade504-history-lifecycle",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/ai-session-runtime/src/ai-session-history-lifecycle.ts",
+      "title": "taskhandoff: packages/ai-session-runtime/src/ai-session-history-lifecycle.ts",
+      "locator": "packages/ai-session-runtime/src/ai-session-history-lifecycle.ts:16-42, 45-68",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Archived conversation turns are reduced to the last 50 stored turn records, with a compatibility fallback built from the current prompt/message when needed. History items retain provider identity, working directory and source metadata.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/ai-session-runtime/src/ai-session-history-lifecycle.ts"
+    },
+    {
+      "id": "ade504-history-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/packages/ai-session-runtime/src/ai-session-history-store.ts",
+      "title": "taskhandoff: packages/ai-session-runtime/src/ai-session-history-store.ts",
+      "locator": "packages/ai-session-runtime/src/ai-session-history-store.ts:173-177, 204-241, 244-257, 342-351, 399-402",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The history store uses dataDir/ai-session-history/index.json and per-session detail files. Detail reload parses retained turns; missing/unreadable detail produces empty turns with a warning. upsert caps stored turns and persists through an atomic writer.",
+      "visibility": "public",
+      "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+      "path": "packages/ai-session-runtime/src/ai-session-history-store.ts"
     }
   ],
   "changes": [
@@ -4493,6 +4710,66 @@
         "commit",
         "releases",
         "issues"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates trace TypeScript server interruption, queued steering, archived history and provider conversation resume, with explicit Rust/release parity gaps.",
+      "claimIds": [
+        "taskhandoff:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-27"
+      },
+      "after": {
+        "answer": "The inspected TypeScript server can read archived conversation records and request provider conversation resume. It recognizes already-open sessions and deduplicates concurrent resume requests locally. These are bounded conversation/control behaviors rather than established crash recovery.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-codex-bridge",
+        "ade504-codex-client",
+        "ade504-history-lifecycle",
+        "ade504-history-store",
+        "ade504-instance-index",
+        "ade504-instance-server",
+        "ade504-provider-registry",
+        "ade504-resume"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates trace TypeScript server interruption, queued steering, archived history and provider conversation resume, with explicit Rust/release parity gaps.",
+      "claimIds": [
+        "taskhandoff:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-27"
+      },
+      "after": {
+        "answer": "The TypeScript session API exposes current-turn interruption, queued-message steering and conversation resume. The inspected Codex path sends provider protocol requests rather than killing a process. Archived conversation evidence is retained with explicit turn limits.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-close",
+        "ade504-codex-bridge",
+        "ade504-codex-client",
+        "ade504-codex-control",
+        "ade504-control",
+        "ade504-history-lifecycle",
+        "ade504-history-store",
+        "ade504-instance-server",
+        "ade504-provider-registry",
+        "ade504-resume"
       ]
     }
   ],
@@ -4567,6 +4844,107 @@
       "matchedAppIds": [],
       "result": "No normalized exact name/former-name match found.",
       "gap": "The shared snapshot has no per-app website field. Exact website strings were searched, but website identity cannot be fully resolved from absent URL fields. No product or benchmark was executed and no measurement was created."
+    },
+    "codePass504": {
+      "checkedAt": "2026-12-11",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "pin": {
+        "repository": "edgestorage/task-handoff",
+        "commit": "76e574d0f5939c8f7aa68924dbcc488d0c7db5b3",
+        "commitDate": "2026-12-10T15:43:20Z",
+        "commitURL": "https://github.com/edgestorage/task-handoff/commit/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3"
+      },
+      "scope": [
+        "RUN-03",
+        "COORD-05",
+        "PLAN-02",
+        "SHIP-05"
+      ],
+      "sourceOnly": true,
+      "executedProduct": false,
+      "review": null,
+      "releaseParity": "Inspected source only. No binary, hosted-service, operating-system or upstream-harness parity is inferred.",
+      "roadmapSearch": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://api.github.com/repos/edgestorage/task-handoff/git/trees/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3?recursive=1",
+            "result": "Pinned complete recursive path inventory, used to locate implementation and named roadmap/changelog documents."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/edgestorage/task-handoff/76e574d0f5939c8f7aa68924dbcc488d0c7db5b3/README.md",
+            "result": "Read the relevant workflow, documentation links and future-direction sections."
+          },
+          {
+            "url": "https://api.github.com/repos/edgestorage/task-handoff/releases?per_page=5",
+            "result": "Read the first 5 returned releases; a bounded page, not an exhaustive release history."
+          },
+          {
+            "url": "https://api.github.com/repos/edgestorage/task-handoff/issues?state=all&sort=updated&per_page=10",
+            "result": "Read the first 1 updated issue/PR rows; unresolved requests are not shipped capability evidence."
+          }
+        ],
+        "releaseRows": [
+          {
+            "tag": "v0.0.72",
+            "publishedAt": "2026-12-10T18:29:24Z",
+            "prerelease": false,
+            "url": "https://github.com/edgestorage/task-handoff/releases/tag/v0.0.72"
+          },
+          {
+            "tag": "v0.0.71",
+            "publishedAt": "2026-12-09T18:41:50Z",
+            "prerelease": false,
+            "url": "https://github.com/edgestorage/task-handoff/releases/tag/v0.0.71"
+          },
+          {
+            "tag": "v0.0.70",
+            "publishedAt": "2026-12-08T18:55:02Z",
+            "prerelease": false,
+            "url": "https://github.com/edgestorage/task-handoff/releases/tag/v0.0.70"
+          },
+          {
+            "tag": "mobile-v0.0.29",
+            "publishedAt": "2026-12-08T19:39:09Z",
+            "prerelease": false,
+            "url": "https://github.com/edgestorage/task-handoff/releases/tag/mobile-v0.0.29"
+          },
+          {
+            "tag": "v0.0.69",
+            "publishedAt": "2026-12-07T18:14:42Z",
+            "prerelease": false,
+            "url": "https://github.com/edgestorage/task-handoff/releases/tag/v0.0.69"
+          }
+        ],
+        "issueRows": [
+          {
+            "number": 1,
+            "title": "feat: add Lark chat bridge integration",
+            "updatedAt": "2026-08-08T16:20:12Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/edgestorage/task-handoff/pull/1"
+          }
+        ],
+        "result": "The pinned README and complete path tree were checked for roadmap/changelog locations, along with five release rows and the returned recent issue/PR page. README Kubernetes work remains future work outside these selected questions. No selected dated future commitment is added. The separate hosted documentation repository was not inspected for source parity.",
+        "announced": [],
+        "gaps": [
+          "Search is limited to the pinned tree/README, named linked documents inspected in this packet and returned release/issue pages. No separate uninspected roadmap is treated as checked."
+        ]
+      },
+      "criterionDisposition": {
+        "RUN-03": "candidate sparse patch",
+        "COORD-05": "candidate sparse patch",
+        "PLAN-02": "no-op, retain canonical unknown claim and dates",
+        "SHIP-05": "no-op, retain canonical unknown claim and dates"
+      },
+      "gaps": {
+        "RUN-03": "These are source-only findings for the exported TypeScript controlled-instance HTTP implementation and its Codex adapter. The Rust controlled-instance implementation, released binaries, remote control-plane proxy, Mobile/Desktop/browser parity and upstream provider execution were not verified. Conversation/history resume is not proof of resuming an unfinished task, surviving a worker crash or restoring a provider process. Disconnect survival, worker crash, service restart, expiry, process reconnection, broader state reconstruction, context loss, manual repair and multi-day compute replacement remain unchanged unknown atoms.",
+        "COORD-05": "Pause, notifications, pending decisions, escalation, visible UI errors and chat/terminal parity remain unchanged unknown. A queue-pause endpoint is not substituted for pausing agent execution. These are source-only findings for the exported TypeScript controlled-instance HTTP implementation and its Codex adapter. The Rust controlled-instance implementation, released binaries, remote control-plane proxy, Mobile/Desktop/browser parity and upstream provider execution were not verified. Conversation/history resume is not proof of resuming an unfinished task, surviving a worker crash or restoring a provider process.",
+        "PLAN-02": "No-op. The bounded Story protocol search finds document title/path/revision references. Those references alone do not establish an accessible task-plan editor, acceptance criteria, revision history or live amendment behavior. No plan capability is inferred from schema names or generic story documents.",
+        "SHIP-05": "No-op. Session-scoped repository routes for commits and delivery operations exist, but this pass did not establish a durable completion record binding a task to a commit/PR/build/deployment, retained delivery evidence, rollback/revert orchestration or revision-bound approval invalidation. Generic Git operations do not resolve those questions."
+      },
+      "preservation": "Add only context.codePass504. Preserve all prior context, including roadmapReview; all unselected atoms, claims, evidence, reviews, dates, identities, names, surface labels and images remain unchanged."
     }
   }
 }
