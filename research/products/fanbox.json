@@ -328,14 +328,16 @@
     {
       "id": "fanbox:ACC-05",
       "criterionId": "ACC-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The desktop application exposes a concrete local HTTP terminal-control API. Routes forward through a utility-process bridge to Electron main-process PTY handlers for list/read/send/create/wait/kill. Browser-only server mode lacks that desktop bridge. API security, stable external compatibility and permission enforcement are not established by this pass.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -348,9 +350,13 @@
           "evidenceIds": []
         },
         "api": {
-          "support": "unknown",
-          "answer": "Api: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "server.js /api/agent/* routes use __fanboxAgent. electron/server-child.js supplies request/reply proxies and Electron main dispatches to agentImpl. Without this desktop bridge the inspected route returns desktop-app-only.",
+          "evidenceIds": [
+            "code481-fanbox-api",
+            "code481-fanbox-bridge",
+            "code481-fanbox-control"
+          ]
         },
         "sdk": {
           "support": "unknown",
@@ -368,9 +374,13 @@
           "evidenceIds": []
         },
         "operations": {
-          "support": "unknown",
-          "answer": "Operations: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The API lists terminals, reads up to 2000 tail lines from the bounded buffer, writes text/control input, creates a visible terminal tab with optional autorun, waits for new-output regex/idle/exit or timeout, and kills a selected PTY. Wait is capped at 240 seconds and its idle/exit result is not proof of successful delivery.",
+          "evidenceIds": [
+            "code481-fanbox-api",
+            "code481-fanbox-control",
+            "code481-fanbox-preload"
+          ]
         },
         "authentication": {
           "support": "unknown",
@@ -383,14 +393,25 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-07",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-fanbox-api",
+        "code481-fanbox-bridge",
+        "code481-fanbox-control",
+        "code481-fanbox-preload"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "fef36a6fa7b64a001689d4ba504b1e8152e2a6031cbda2836103b27c419d4627"
+      },
       "contradictions": []
     },
     {
@@ -1489,14 +1510,16 @@
     {
       "id": "fanbox:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The terminal UI and desktop API can type into or kill a selected PTY. Restart restoration and a separate Claude transient-error watcher can submit continuation commands. Hook-driven attention signals can show chimes/glow and native notifications, without establishing guaranteed prompt handling or task success.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -1509,24 +1532,41 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Closing a tab calls fanboxPty.kill, whose main-process handler invokes the PTY kill method. The API agentKill uses the same PTY object and returns errors from its kill call. The inspected path establishes a termination request, without verified process-tree shutdown or preserved in-memory execution.",
+          "evidenceIds": [
+            "code481-fanbox-input",
+            "code481-fanbox-preload",
+            "code481-fanbox-main-recovery",
+            "code481-fanbox-control"
+          ]
         },
         "resume": {
-          "support": "unknown",
-          "answer": "Resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Saved Claude/Codex entries produce native resume commands on app restart. Separately, the Claude-only error watcher can type continue after recognized transient failures with 1/5/15-minute backoff, at most three sends per hour, then report attention. It does not cover every harness/error or confirm resumed progress.",
+          "evidenceIds": [
+            "code481-fanbox-main-recovery",
+            "code481-fanbox-restore",
+            "code481-fanbox-restore-ui",
+            "code481-fanbox-auto-resume"
+          ]
         },
         "steer": {
-          "support": "unknown",
-          "answer": "Steer: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The UI writes input to the selected PTY, and agentSend writes text with optional bracketed paste and submit control. This is native terminal input, including possible control characters. The coding harness determines how active-turn input is interpreted.",
+          "evidenceIds": [
+            "code481-fanbox-input",
+            "code481-fanbox-preload",
+            "code481-fanbox-control"
+          ]
         },
         "notifications": {
-          "support": "unknown",
-          "answer": "Notifications: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Hook-derived attention/completion states can trigger a glow/chime and, when settings/availability permit, a system Notification for an unwatched tab. Clicking focuses the app and matching terminal. A notification is an activity/attention signal, not independently verified completion.",
+          "evidenceIds": [
+            "code481-fanbox-notify-ui",
+            "code481-fanbox-input"
+          ]
         },
         "pending_decisions": {
           "support": "unknown",
@@ -1554,14 +1594,29 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-07",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-fanbox-input",
+        "code481-fanbox-preload",
+        "code481-fanbox-main-recovery",
+        "code481-fanbox-control",
+        "code481-fanbox-restore",
+        "code481-fanbox-restore-ui",
+        "code481-fanbox-auto-resume",
+        "code481-fanbox-notify-ui"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "b249be86040435cdeacbfb5dde89fdc45f69567e00d2d0d555828dd5df0f870e"
+      },
       "contradictions": []
     },
     {
@@ -1907,14 +1962,16 @@
     {
       "id": "fanbox:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "FanBox can persist a restore list for identified Claude/Codex sessions and type native resume commands into fresh or matching empty-shell tabs after restart. Previously busy entries receive a continuation prompt. This is conversation relaunch, without verified same-process recovery or a check that each original conversation loaded.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -1932,9 +1989,13 @@
           "evidenceIds": []
         },
         "service_restart": {
-          "support": "unknown",
-          "answer": "Service restart: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The main process records identified sessions and freezes the list during normal exit or supported shutdown notification. Startup claims the file before creating the window; the renderer later consumes that plan once. This attempts conversation relaunch after app/host restart, dependent on retained files and working directories.",
+          "evidenceIds": [
+            "code481-fanbox-main-recovery",
+            "code481-fanbox-restore",
+            "code481-fanbox-restore-ui"
+          ]
         },
         "expiry": {
           "support": "unknown",
@@ -1952,14 +2013,20 @@
           "evidenceIds": []
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The restore module builds Claude --resume or Codex resume using the saved ID. If the saved state was working, it appends a continue-from-interruption prompt. The renderer types the command and counts submissions; it does not wait for a positive identity/transcript-loaded result before announcing restoration.",
+          "evidenceIds": [
+            "code481-fanbox-restore",
+            "code481-fanbox-restore-ui"
+          ]
         },
         "state_reconstruction": {
-          "support": "unknown",
-          "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "session-restore.json stores agent, session ID, directory, busy flag and order. The list is deduplicated and capped at 30, written via temporary file and rename, then claimed by renaming to .last.json. Unsupported/missing-ID entries and nonexistent directories are excluded. This retains launch intent, not RAM or full task state.",
+          "evidenceIds": [
+            "code481-fanbox-restore",
+            "code481-fanbox-main-recovery"
+          ]
         },
         "context_loss": {
           "support": "unknown",
@@ -1982,14 +2049,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-07",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-fanbox-main-recovery",
+        "code481-fanbox-restore",
+        "code481-fanbox-restore-ui"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "08d3e5aadfae1d60857620e0b5bc675c067cedadc4ef9f498a16bf651e331d53"
+      },
       "contradictions": []
     },
     {
@@ -3279,14 +3356,16 @@
     {
       "id": "fanbox:SHIP-05",
       "criterionId": "SHIP-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The This round panel can restore a whole project from retained shadow Git snapshots or restore one file to its Git HEAD/shadow baseline. Snapshot coverage is bounded and creation can fail. The inspected rollback concerns workspace files, without deployed-release rollback or exact-revision approval evidence.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -3319,14 +3398,20 @@
           "evidenceIds": []
         },
         "retained_evidence": {
-          "support": "unknown",
-          "answer": "Retained evidence: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Snapshots live in a separate per-project shadow Git store with tagged commit hashes, time/label list retrieval and 40 retained tags. Dependency/build/media paths are excluded; eligibility, a 15-second throttle and failures can leave a round without a snapshot. Round-start requests do not block agent work on snapshot success. No durable task-to-build/deployment or approval binding is established.",
+          "evidenceIds": [
+            "code481-fanbox-snapshots",
+            "code481-fanbox-rollback-ui"
+          ]
         },
         "rollback": {
-          "support": "unknown",
-          "answer": "Rollback: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Whole-project restore validates a selected snapshot commit, attempts to save current state and resets the shadow worktree to that hash only after a created backup or a clean-state check. Single-file restore checks out Git HEAD for Git projects or a selected shadow baseline for other projects; absent-baseline files go through trashPath. The UI confirms the chosen restore. These are file/workspace recovery paths, not deployment rollback.",
+          "evidenceIds": [
+            "code481-fanbox-snapshots",
+            "code481-fanbox-rollback-ui"
+          ]
         },
         "revert": {
           "support": "unknown",
@@ -3339,14 +3424,23 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-07",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-fanbox-snapshots",
+        "code481-fanbox-rollback-ui"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "e498ff152d38ccadb73948d720a27a7b2952d226e6c0e9ba56f5550e3521ac59"
+      },
       "contradictions": []
     },
     {
@@ -4294,6 +4388,162 @@
       "retrievedAt": "2026-11-29",
       "finding": "Vendor capture code uses the actual desktop client with disposable demonstration data; the unchanged original is appearance evidence, not a measured live coding run.",
       "visibility": "public"
+    },
+    {
+      "id": "code481-fanbox-api",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/server.js",
+      "title": "server.js",
+      "locator": "lines 3035-3052",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The desktop-only agent route exposes terminal list/read/send/create/wait/kill through the supplied bridge. Without the desktop bridge these operations return desktop-app-only. This is operation scope, without a security or permission-enforcement assurance.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "server.js"
+    },
+    {
+      "id": "code481-fanbox-bridge",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/electron/server-child.js",
+      "title": "electron/server-child.js",
+      "locator": "lines 12-34",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The utility-process backend installs __fanboxAgent methods that send request IDs and method/args over parentPort, receive matching results and load server.js.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "electron/server-child.js"
+    },
+    {
+      "id": "code481-fanbox-control",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/electron/main.js",
+      "title": "electron/main.js",
+      "locator": "lines 119-144,1085-1103,1304-1387",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The main process dispatches bridge methods to agentImpl. It lists terminal state, reads a bounded output tail, writes text/control bytes, requests a visible renderer-created tab, waits for output/idle/exit conditions and kills a selected PTY. Wait completion is not an independent task-success check.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "electron/main.js"
+    },
+    {
+      "id": "code481-fanbox-preload",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/electron/preload.js",
+      "title": "electron/preload.js",
+      "locator": "lines 8-16,99-101,110-119",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The preload exposes PTY input/kill, restore-state/take and agent-create/event callbacks to the renderer. These connect the inspected main-process controls and restore plan to the visible application.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "electron/preload.js"
+    },
+    {
+      "id": "code481-fanbox-input",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/public/app.js",
+      "title": "public/app.js",
+      "locator": "lines 4102-4109,4492-4503,6592-6602",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The terminal UI sends keyboard input through fanboxPty.input and closes a tab through fanboxPty.kill before disposing it. It subscribes to main-process agent events/resume notifications.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "public/app.js"
+    },
+    {
+      "id": "code481-fanbox-main-recovery",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/electron/main.js",
+      "title": "electron/main.js",
+      "locator": "lines 251-266,527-538,837-854,1077-1079,1105-1145,1151-1197,1281-1301",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Hook-derived Claude/Codex IDs, working directory and busy state feed a persisted restore list. Startup claims it before creating the window; shutdown freezes it. A separate 20-second Claude error watcher can send continue based on auto-resume decisions. UI PTY input/kill and restore preference handlers are registered.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "electron/main.js"
+    },
+    {
+      "id": "code481-fanbox-restore",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/lib/session-restore.js",
+      "title": "lib/session-restore.js",
+      "locator": "lines 10-64",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Only supported Claude/Codex entries with an ID and directory enter restoration. The file is atomically replaced, deduplicated and capped at 30 entries; claim renames it to .last.json for one-time consumption. Existing directories receive native resume commands, with a continuation prompt appended when the saved entry was busy.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "lib/session-restore.js"
+    },
+    {
+      "id": "code481-fanbox-restore-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/public/app.js",
+      "title": "public/app.js",
+      "locator": "lines 3150-3159,6480-6507",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "After restoring tab layout, the renderer takes the one-use restore plan, reuses an empty matching-directory shell or creates a new tab, then types the native resume command. The displayed restored count follows command submission, without a positive check that the original conversation loaded.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "public/app.js"
+    },
+    {
+      "id": "code481-fanbox-auto-resume",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/lib/auto-resume.js",
+      "title": "lib/auto-resume.js",
+      "locator": "lines 6-10,15-49",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The classifier recognizes selected Claude-style error lines, distinguishes transient from needs-human/unknown cases and rate-limits automatic continuation with 1/5/15-minute backoff and at most three sends within an hour. It is not generic provider recovery or process reconnection.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "lib/auto-resume.js"
+    },
+    {
+      "id": "code481-fanbox-notify-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/public/app.js",
+      "title": "public/app.js",
+      "locator": "lines 4630-4668,4745-4762",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Hook-derived states can drive an in-product glow/chime and a system Notification when the user is not watching the terminal and notification settings allow it. Clicking focuses the app/tab. These signals do not verify delivered work.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "public/app.js"
+    },
+    {
+      "id": "code481-fanbox-snapshots",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/server.js",
+      "title": "server.js",
+      "locator": "lines 1149-1176,1181-1195,1216-1279,1334-1379,1399-1456,2850-2870",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The product creates separate shadow Git snapshots with excluded dependency/build/media paths, directory eligibility and throttling. It keeps 40 tags per project. Whole-project restore attempts a current-state backup then resets the shadow worktree to a selected commit; single-file restore uses Git HEAD or the selected shadow baseline and trashes a file absent from that baseline.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "server.js"
+    },
+    {
+      "id": "code481-fanbox-rollback-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/public/app.js",
+      "title": "public/app.js",
+      "locator": "lines 4604-4611,4644-4647,5550-5619",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Round-start events request snapshots. The This round panel lists changes and exposes whole-round rollback or single-file restore, with user confirmation and the selected hash/tag sent to the server. Snapshot creation failures need not block the agent round.",
+      "visibility": "public",
+      "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+      "path": "public/app.js"
     }
   ],
   "changes": [
@@ -4331,6 +4581,107 @@
         "runtime-source",
         "review-source",
         "capture-source"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify the desktop terminal API, intervention/restore boundaries and retained workspace rollback paths from pinned FanBox source.",
+      "claimIds": [
+        "fanbox:ACC-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The desktop application exposes a concrete local HTTP terminal-control API. Routes forward through a utility-process bridge to Electron main-process PTY handlers for list/read/send/create/wait/kill. Browser-only server mode lacks that desktop bridge. API security, stable external compatibility and permission enforcement are not established by this pass.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-fanbox-api",
+        "code481-fanbox-bridge",
+        "code481-fanbox-control",
+        "code481-fanbox-preload"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify the desktop terminal API, intervention/restore boundaries and retained workspace rollback paths from pinned FanBox source.",
+      "claimIds": [
+        "fanbox:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The terminal UI and desktop API can type into or kill a selected PTY. Restart restoration and a separate Claude transient-error watcher can submit continuation commands. Hook-driven attention signals can show chimes/glow and native notifications, without establishing guaranteed prompt handling or task success.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-fanbox-input",
+        "code481-fanbox-preload",
+        "code481-fanbox-main-recovery",
+        "code481-fanbox-control",
+        "code481-fanbox-restore",
+        "code481-fanbox-restore-ui",
+        "code481-fanbox-auto-resume",
+        "code481-fanbox-notify-ui"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify the desktop terminal API, intervention/restore boundaries and retained workspace rollback paths from pinned FanBox source.",
+      "claimIds": [
+        "fanbox:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "FanBox can persist a restore list for identified Claude/Codex sessions and type native resume commands into fresh or matching empty-shell tabs after restart. Previously busy entries receive a continuation prompt. This is conversation relaunch, without verified same-process recovery or a check that each original conversation loaded.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-fanbox-main-recovery",
+        "code481-fanbox-restore",
+        "code481-fanbox-restore-ui"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify the desktop terminal API, intervention/restore boundaries and retained workspace rollback paths from pinned FanBox source.",
+      "claimIds": [
+        "fanbox:SHIP-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The This round panel can restore a whole project from retained shadow Git snapshots or restore one file to its Git HEAD/shadow baseline. Snapshot coverage is bounded and creation can fail. The inspected rollback concerns workspace files, without deployed-release rollback or exact-revision approval evidence.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-fanbox-snapshots",
+        "code481-fanbox-rollback-ui"
       ]
     }
   ],
@@ -4666,6 +5017,195 @@
       "candidateDisposition": "Reviewer-authored factual corrections remain public candidates for this publication. No coordinator factual signing or third factual pass is a required integration step.",
       "sourceBundleSha256": "af8bb99a6e5db414aa14a252c10da45490c1d01c35e291b169d3252580b1921a",
       "newDownloads": 0
+    },
+    "codePass481": {
+      "checkedAt": "2026-12-11",
+      "researcher": "agent:ADE-481",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "sessionId": "47d78b8b-c88a-4830-be26-5e5295ed8909",
+        "verifiedBy": "podium agent status ADE-481 --json and podium session status ADE-481",
+        "verifiedAt": "2026-12-11"
+      },
+      "sourceIdentity": {
+        "repository": "https://github.com/alchaincyf/fanbox",
+        "verifiedFullName": "alchaincyf/fanbox",
+        "description": "vibe coding 的驾驶舱：左边文件，右边/下边终端，中间看清每一次改动。 / The cockpit for vibe coding: browse files on the left, command agents on the right, watch every change in between.",
+        "commit": "9b8e1fa32e8216fc23a3663183720e037ab7cee7",
+        "commitDate": "2026-11-27T09:18:57Z",
+        "commitSubject": "release 2.22.0：重启后恢复会话；关机重启不再被「agent 正在干活」确认框拦住",
+        "treeTruncated": false,
+        "pinReason": "Reuse the catalog implementation pin after verifying repository identity, commit object, README and complete tree. This pass resolves atomic gaps without a release refresh."
+      },
+      "questionScope": [
+        {
+          "criterionId": "ACC-05",
+          "atomicKeys": [
+            "api",
+            "operations"
+          ],
+          "selectionReason": "Trace the product UI request to its registered API handlers and enumerate implemented operations, without an authentication or API stability guarantee."
+        },
+        {
+          "criterionId": "COORD-05",
+          "atomicKeys": [
+            "stop",
+            "resume",
+            "steer",
+            "notifications"
+          ],
+          "selectionReason": "Trace visible intervention and notification actions to process controls; preserve uninspected permission/approval behavior."
+        },
+        {
+          "criterionId": "RUN-03",
+          "atomicKeys": [
+            "service_restart",
+            "process_reconnect",
+            "task_resume",
+            "state_reconstruction"
+          ],
+          "selectionReason": "Separate persisted transcript/state reconstruction, process reconnection and harness resumption."
+        },
+        {
+          "criterionId": "SHIP-05",
+          "atomicKeys": [
+            "retained_evidence",
+            "rollback"
+          ],
+          "selectionReason": "Inspect the concrete retained result/PR/rollback route; distinguish task success, change rollback and deployed delivery."
+        }
+      ],
+      "callPaths": [
+        "server.js /api/agent routes -> server-child request/reply proxy -> Electron agentImpl -> PTY and visible renderer tab creation.",
+        "Terminal UI/preload input or kill -> main PTY handlers; main hook events -> attention UI -> Notification.",
+        "Hook-derived session facts -> sessionRestore.entryOf/save -> shutdown freeze -> startup claim/plan -> renderer restoreTake -> native resume command.",
+        "autoResumeTick -> Claude-style error classifier/decision -> bounded continue input or attention signal.",
+        "Round-start snapshot request -> shadow Git snapshot/list -> selected hash/file restore endpoint -> workspace recovery."
+      ],
+      "findings": [
+        "Four criteria receive sparse source-only candidate patches; same-process reconnect stays unknown.",
+        "The HTTP control route reaches real desktop PTYs through the inspected child/main RPC bridge, distinct from browser-only mode.",
+        "Restart restoration submits native commands from a one-use saved list. Its displayed success count does not confirm that the original conversation loaded.",
+        "Claude transient-error continuation is a separate bounded watcher, not universal crash recovery.",
+        "Workspace snapshots and single-file baseline restoration are reachable from the UI, with explicit exclusions, a 40-tag limit and possible snapshot gaps."
+      ],
+      "gaps": [
+        "No app, PTY, API endpoint or coding harness was executed. Local API code does not establish a security boundary or permission enforcement.",
+        "Unknown/missing native IDs, nonexistent directories, disabled restore, failed writes or missing native history can prevent continuation. Same-process reconnection remains unknown.",
+        "Resume-command submission and attention/completion labels do not establish original-conversation acceptance or successful task completion.",
+        "Snapshot exclusions, throttling, retention and failures limit rollback coverage. No deployment rollback, stale-approval invalidation or task/revision delivery gate is inferred."
+      ],
+      "releaseContext": [
+        {
+          "tag_name": "v2.22.0",
+          "published_at": "2026-11-27T09:55:26Z",
+          "html_url": "https://github.com/alchaincyf/fanbox/releases/tag/v2.22.0"
+        },
+        {
+          "tag_name": "v2.21.1",
+          "published_at": "2026-11-24T02:14:57Z",
+          "html_url": "https://github.com/alchaincyf/fanbox/releases/tag/v2.21.1"
+        },
+        {
+          "tag_name": "v2.21.0",
+          "published_at": "2026-11-24T00:26:48Z",
+          "html_url": "https://github.com/alchaincyf/fanbox/releases/tag/v2.21.0"
+        },
+        {
+          "tag_name": "v2.20.1",
+          "published_at": "2026-11-14T09:49:22Z",
+          "html_url": "https://github.com/alchaincyf/fanbox/releases/tag/v2.20.1"
+        },
+        {
+          "tag_name": "v2.20.0",
+          "published_at": "2026-11-14T06:05:59Z",
+          "html_url": "https://github.com/alchaincyf/fanbox/releases/tag/v2.20.0"
+        }
+      ],
+      "issueContext": [
+        {
+          "number": 71,
+          "title": "feat(预览): 方向键切换时预览跟随光标；⌘⇧G 前往文件夹",
+          "html_url": "https://github.com/alchaincyf/fanbox/pull/71",
+          "state": "closed"
+        },
+        {
+          "number": 62,
+          "title": "feat(侧栏): 折叠后鼠标停在窗口左缘自动悬浮侧栏，移开即收",
+          "html_url": "https://github.com/alchaincyf/fanbox/pull/62",
+          "state": "open"
+        },
+        {
+          "number": 67,
+          "title": "用量面板新增实时速率：滑动窗口（近1分钟 + 每分钟柱状，输出/上下文分桶）",
+          "html_url": "https://github.com/alchaincyf/fanbox/pull/67",
+          "state": "open"
+        },
+        {
+          "number": 70,
+          "title": "合盖继续干活应该支持自定义干完活多久可以休眠(目前是固定2分钟自动休眠)，有些任务Agent干完后可能需要人继续介入（微信通知）让它继续干活",
+          "html_url": "https://github.com/alchaincyf/fanbox/issues/70",
+          "state": "open"
+        },
+        {
+          "number": 69,
+          "title": "Mac端窗口无法拖动移动窗口，无法最大化窗口，主题颜色没有喜欢的款，希望可以多开发些主题",
+          "html_url": "https://github.com/alchaincyf/fanbox/issues/69",
+          "state": "open"
+        }
+      ],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/README.md",
+            "result": "Read the pinned introduction and relevant workflow/documentation sections. Implementation answers below use the registered call paths."
+          },
+          {
+            "url": "https://api.github.com/repos/alchaincyf/fanbox/git/trees/9b8e1fa32e8216fc23a3663183720e037ab7cee7?recursive=1",
+            "result": "Inspected the complete untruncated path inventory. Roadmap/changelog/TODO-named paths: CHANGELOG.md. Filename inventory does not establish feature absence."
+          },
+          {
+            "url": "https://api.github.com/repos/alchaincyf/fanbox/releases?per_page=5",
+            "result": "Read the 5 returned release rows. Source-to-binary parity was not checked."
+          },
+          {
+            "url": "https://api.github.com/repos/alchaincyf/fanbox/issues?state=all&per_page=5&sort=updated&direction=desc",
+            "result": "Read the 5 returned recent issue/PR rows by update time. Proposals and bug reports are context, not proof of shipped behavior."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/alchaincyf/fanbox/9b8e1fa32e8216fc23a3663183720e037ab7cee7/CHANGELOG.md",
+            "result": "Read relevant entries and links for selected source paths. Unrelated dates and capability/license/policy findings are not refreshed."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Only five release rows and five updated issue/PR rows were requested. No full backlog or private roadmap audit.",
+          "No dated future announcement was selected as evidence for current capability answers."
+        ]
+      },
+      "preservation": {
+        "unselectedClaims": "Keep byte-equivalent factual objects, reviews and dates.",
+        "unselectedSubanswers": "Sparse per-key patches merge into the existing complete record. Do not replace the subanswer object.",
+        "selectedClaimReviews": {
+          "ACC-05": null,
+          "COORD-05": null,
+          "RUN-03": null,
+          "SHIP-05": null
+        },
+        "images": "Keep all existing original pixels, provenance and visual review.",
+        "licenseAndPolicy": "No license, pricing, privacy, security-containment or permission-enforcement finding is changed.",
+        "metadata": "Existing identity and surfaces stay unchanged."
+      },
+      "noExecution": true
+    },
+    "codePass481ContextIntegration": {
+      "author": "agent:ADE-447",
+      "date": "2026-12-11",
+      "sourceContextSHA256": "f6944b34ec973df7ce9f0788ce6c8624ed62a5790ac08c39572133238ce5af9d",
+      "note": "Append the bounded source pass without replacing pre-existing context, roadmap announcements or caveats."
     }
   }
 }
