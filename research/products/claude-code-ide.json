@@ -344,14 +344,16 @@
     {
       "id": "claude-code-ide:ACC-05",
       "criterionId": "ACC-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The pinned application has concrete HTTP session APIs and Socket.IO terminal controls used by the browser. The inspected operations cover saved history and live terminal start/input/stop/resume/reattach, without establishing a stable external API contract.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit 7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -364,9 +366,12 @@
           "evidenceIds": []
         },
         "api": {
-          "support": "unknown",
-          "answer": "Api: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Flask session endpoints and Socket.IO event handlers implement the product's session controls, and app.js calls them. This is an inspected application interface; published API stability and external authentication guarantees remain unknown.",
+          "evidenceIds": [
+            "code481-ide-api",
+            "code481-ide-browser"
+          ]
         },
         "sdk": {
           "support": "unknown",
@@ -384,9 +389,12 @@
           "evidenceIds": []
         },
         "operations": {
-          "support": "unknown",
-          "answer": "Operations: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "HTTP operations list/read saved sessions, retrieve cleaned transcripts, save an active record and export Markdown/text. Socket.IO operations start a new Claude terminal, send terminal input, stop-and-save, discard, reattach a live terminal or start a new process with --resume.",
+          "evidenceIds": [
+            "code481-ide-api",
+            "code481-ide-browser"
+          ]
         },
         "authentication": {
           "support": "unknown",
@@ -399,14 +407,23 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-02",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-ide-api",
+        "code481-ide-browser"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "4c3b8100cee29b72490e589622808145a55ad57631b58830c3893728deeade8e"
+      },
       "contradictions": []
     },
     {
@@ -751,14 +768,16 @@
     {
       "id": "claude-code-ide:PLAN-04",
       "criterionId": "PLAN-04",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The Memory UI manages the underlying Claude account/project Markdown memory files. It can inspect/edit files, mark their current bytes reviewed, show changed-since-review and index warnings, and retire/restore entries. This establishes memory maintenance controls, without a cross-harness memory system or living specification.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit 7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -781,34 +800,52 @@
           "evidenceIds": []
         },
         "memory": {
-          "support": "unknown",
-          "answer": "Memory: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The API enumerates existing Markdown memories and MEMORY.md for each configured Claude account and project/home working directory. The IDE reads and edits those harness memory files rather than establishing a separate cross-harness memory store.",
+          "evidenceIds": [
+            "code481-ide-memory-store",
+            "code481-ide-memory-ui"
+          ]
         },
         "scope": {
-          "support": "unknown",
-          "answer": "Scope: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Memory directories derive from the selected project's working directory or a special home-folder scope, across configured Claude transcript roots/accounts. This is directory/account scoping, without a claim about every later harness session loading the files.",
+          "evidenceIds": [
+            "code481-ide-memory-store",
+            "code481-ide-memory-ui"
+          ]
         },
         "provenance": {
-          "support": "unknown",
-          "answer": "Provenance: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The list exposes account, path, file mtime, frontmatter name/description/type and review timestamp. It does not establish authored source citations or who originally wrote each memory.",
+          "evidenceIds": [
+            "code481-ide-memory-store",
+            "code481-ide-memory-ui"
+          ]
         },
         "correction": {
-          "support": "unknown",
-          "answer": "Correction: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The Memory editor sends file content and known_mtime. The handler returns a changed-on-disk conflict when the supplied mtime differs; the UI can reload or explicitly overwrite. The review marker is maintained separately from file contents.",
+          "evidenceIds": [
+            "code481-ide-memory-store",
+            "code481-ide-memory-ui"
+          ]
         },
         "deletion": {
-          "support": "unknown",
-          "answer": "Deletion: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Retire is reversible archival: move the file into memory/_archived, remove matching index lines and clear its review marker. Restore moves it back and reinstates the saved index lines. This is not a permanent-delete or guaranteed removal from already loaded agent context.",
+          "evidenceIds": [
+            "code481-ide-memory-archive",
+            "code481-ide-memory-ui"
+          ]
         },
         "freshness": {
-          "support": "unknown",
-          "answer": "Freshness: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Review stores a timestamp and SHA-256 of current text. Listing compares that digest to current file bytes and exposes Changed since review; the UI also warns about missing index targets, unindexed files and configured index-size limits. This detects byte/index changes, not factual staleness or requirement drift.",
+          "evidenceIds": [
+            "code481-ide-memory-store",
+            "code481-ide-memory-ui"
+          ]
         },
         "takeover_continuity": {
           "support": "unknown",
@@ -816,14 +853,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-02",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-ide-memory-store",
+        "code481-ide-memory-ui",
+        "code481-ide-memory-archive"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "7da77a92d6d8db8d8951409c446db55b867987b7ad6f1c2cb92f2f842f444d06"
+      },
       "contradictions": []
     },
     {
@@ -1486,14 +1533,16 @@
     {
       "id": "claude-code-ide:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The browser can send keyboard/prompt input to a live terminal and request Stop & Save or Discard. Stop uses the selected process wrapper's close/terminate method and saves the captured session when requested. This is terminal control with bounded history, without a universal process-tree stop guarantee.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit 7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -1506,9 +1555,13 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Stop & Save emits stop_terminal. The handler removes the active record, calls the backend close/terminate method and writes a saved session. Discard terminates without this save. Termination exceptions are swallowed in _kill_terminal, so successful process-tree termination is not established by code inspection alone.",
+          "evidenceIds": [
+            "code481-ide-browser",
+            "code481-ide-lifecycle",
+            "code481-ide-api"
+          ]
         },
         "resume": {
           "support": "unknown",
@@ -1516,9 +1569,13 @@
           "evidenceIds": []
         },
         "steer": {
-          "support": "unknown",
-          "answer": "Steer: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "sendPromptToActiveSession and terminal keyboard input emit terminal_input with the terminal ID. The server writes the bytes to the Windows PTY, Unix PTY or subprocess stdin. Prompt interpretation and interruption behavior remain the underlying Claude terminal's.",
+          "evidenceIds": [
+            "code481-ide-browser",
+            "code481-ide-lifecycle",
+            "code481-ide-api"
+          ]
         },
         "notifications": {
           "support": "unknown",
@@ -1546,19 +1603,34 @@
           "evidenceIds": []
         },
         "retained_history": {
-          "support": "unknown",
-          "answer": "Retained history: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Stop/save and natural-exit handling write a session JSON containing identity, directory/account, summary/tags and raw transcript. Saving retains at most five million transcript characters; the cleaned transcript API returns at most 80000. The viewer/export route retrieves saved output, so this is not complete unbounded history.",
+          "evidenceIds": [
+            "code481-ide-lifecycle",
+            "code481-ide-api",
+            "code481-ide-history-ui"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-02",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-ide-browser",
+        "code481-ide-lifecycle",
+        "code481-ide-api",
+        "code481-ide-history-ui"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "74464936df9df09fe75f2e473608ddb0e497f00405add86ea9931209890a7516"
+      },
       "contradictions": []
     },
     {
@@ -1924,14 +1996,16 @@
     {
       "id": "claude-code-ide:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "A transient browser disconnect can reattach to an existing terminal within a configurable orphan grace period, 90 seconds by default. When that terminal is gone, the still-open client can fall back to a fresh Claude --resume process. Saved-record reload, live-process reattachment and native conversation resumption are distinct paths.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit 7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -1949,9 +2023,12 @@
           "evidenceIds": []
         },
         "service_restart": {
-          "support": "unknown",
-          "answer": "Service restart: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "After reconnect, the browser first asks for reattach by terminal ID. If the in-memory server registry no longer has it, not_running triggers --resume using client-held Claude ID/directory/account. This is a new process and depends on retained harness state; unsaved IDE output from an abrupt restart is not reconstructed by this route.",
+          "evidenceIds": [
+            "code481-ide-lifecycle",
+            "code481-ide-browser"
+          ]
         },
         "expiry": {
           "support": "unknown",
@@ -1959,24 +2036,39 @@
           "evidenceIds": []
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Saved session/transcript APIs load stored session JSON. The cleaned response retains only the last 80000 characters, and the session viewer fetches it alongside the saved metadata. This is transcript reload rather than recovery of a running terminal.",
+          "evidenceIds": [
+            "code481-ide-api",
+            "code481-ide-history-ui",
+            "code481-ide-lifecycle"
+          ]
         },
         "process_reconnect": {
-          "support": "unknown",
-          "answer": "Process reconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Disconnect marks terminals orphaned and starts CLAUDE_IDE_ORPHAN_GRACE, default 90 seconds. Reattach cancels that timer, binds the existing record to the new socket and replays the last 200000 output characters. After expiry the server attempts kill/save, so live-process reconnection is time-limited.",
+          "evidenceIds": [
+            "code481-ide-lifecycle",
+            "code481-ide-browser"
+          ]
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "resume_session launches CLAUDE_CMD --resume <id>, preferring the session's existing directory and original account. It is native Claude conversation resumption through a fresh PTY/process. Missing transcript/configuration or failed launch can still prevent continuation.",
+          "evidenceIds": [
+            "code481-ide-api",
+            "code481-ide-lifecycle",
+            "code481-ide-browser"
+          ]
         },
         "state_reconstruction": {
-          "support": "unknown",
-          "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "First-page bootstrap lists unattached live terminals and recreates tabs with terminal ID, Claude ID, directory, account and label before reattaching. Saved session JSON can separately reopen conversation history. The in-memory live registry is not a full durable task/checkpoint database.",
+          "evidenceIds": [
+            "code481-ide-api",
+            "code481-ide-lifecycle",
+            "code481-ide-browser"
+          ]
         },
         "context_loss": {
           "support": "unknown",
@@ -1999,14 +2091,25 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-02",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-ide-lifecycle",
+        "code481-ide-browser",
+        "code481-ide-api",
+        "code481-ide-history-ui"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "c17ea355cec5fb3f11c33adc3e8553fcdfbd8a64a4dcc164615d0d4029906689"
+      },
       "contradictions": []
     },
     {
@@ -3302,14 +3405,16 @@
     {
       "id": "claude-code-ide:SHIP-05",
       "criterionId": "SHIP-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The application retains bounded terminal transcript records with a Claude session ID and can export cleaned output as Markdown or text. The inspected history paths do not establish exact-revision delivery evidence or code rollback.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit 7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -3342,9 +3447,13 @@
           "evidenceIds": []
         },
         "retained_evidence": {
-          "support": "unknown",
-          "answer": "Retained evidence: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Saved session JSON contains Claude ID, project/directory/account, timestamps, summary/tags and bounded raw terminal output. The session viewer and export API retrieve cleaned output later. This is conversation/session evidence; no task-to-build/deployment or immutable code-revision binding is established.",
+          "evidenceIds": [
+            "code481-ide-lifecycle",
+            "code481-ide-api",
+            "code481-ide-history-ui"
+          ]
         },
         "rollback": {
           "support": "unknown",
@@ -3362,14 +3471,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-02",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-ide-lifecycle",
+        "code481-ide-api",
+        "code481-ide-history-ui"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "3156e4c48776461c03d24f154d1d0c334193cd0ff5591a81d679fe92e05d4ea9"
+      },
       "contradictions": []
     },
     {
@@ -4336,6 +4455,97 @@
       "retrievedAt": "2026-11-28",
       "finding": "Git view passes actual server diff text to renderGitDiff; the renderer splits each content line, escapes it and marks addition/deletion/hunk/header classes.",
       "visibility": "public"
+    },
+    {
+      "id": "code481-ide-api",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Powellga/Claude-Code-IDE/7ce4e41202537c69293a1ee831bf943ee3b8c5eb/app.py",
+      "title": "app.py",
+      "locator": "lines 2147-2178,2237-2303,2866-2941,2965-3075,3104-3134",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Flask routes expose saved session list/detail/transcript/save/export. Socket.IO handlers start, resume, reattach, write to, stop/save and discard terminals. These are concrete product operations, not a versioned external API or permission assurance.",
+      "visibility": "public",
+      "commit": "7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+      "path": "app.py"
+    },
+    {
+      "id": "code481-ide-lifecycle",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Powellga/Claude-Code-IDE/7ce4e41202537c69293a1ee831bf943ee3b8c5eb/app.py",
+      "title": "app.py",
+      "locator": "lines 230-292,465-612,2871-2941,3005-3067",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Active terminal state is keyed in memory. Socket disconnect starts a configurable 90-second orphan timer; reattach cancels it and replays the output tail. Expiry kills/saves. Native resume starts a new process with the stored Claude ID, working directory and account. Saved output is capped at five million characters.",
+      "visibility": "public",
+      "commit": "7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+      "path": "app.py"
+    },
+    {
+      "id": "code481-ide-browser",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Powellga/Claude-Code-IDE/7ce4e41202537c69293a1ee831bf943ee3b8c5eb/static/js/app.js",
+      "title": "static/js/app.js",
+      "locator": "lines 68-207,258-279,1018-1042,1119-1172",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The browser emits stop/save, discard and terminal-input events. Reconnect first reattaches to the terminal ID, then falls back to native resume only on not_running. First-page bootstrap enumerates surviving orphan terminals.",
+      "visibility": "public",
+      "commit": "7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+      "path": "static/js/app.js"
+    },
+    {
+      "id": "code481-ide-history-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Powellga/Claude-Code-IDE/7ce4e41202537c69293a1ee831bf943ee3b8c5eb/static/js/app.js",
+      "title": "static/js/app.js",
+      "locator": "lines 2361-2406,2428-2478",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The session viewer fetches the saved record and cleaned transcript, shows a resume action when a Claude ID exists and exposes Markdown/text export for retained output.",
+      "visibility": "public",
+      "commit": "7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+      "path": "static/js/app.js"
+    },
+    {
+      "id": "code481-ide-memory-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Powellga/Claude-Code-IDE/7ce4e41202537c69293a1ee831bf943ee3b8c5eb/app.py",
+      "title": "app.py",
+      "locator": "lines 2424-2538,2551-2577",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The memory API enumerates Markdown files under each configured Claude account's directory for the project/home working directory. It reports file metadata and index health, stores a SHA-256 review marker and flags changed bytes. The edit endpoint compares known_mtime before writing when supplied.",
+      "visibility": "public",
+      "commit": "7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+      "path": "app.py"
+    },
+    {
+      "id": "code481-ide-memory-archive",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Powellga/Claude-Code-IDE/7ce4e41202537c69293a1ee831bf943ee3b8c5eb/app.py",
+      "title": "app.py",
+      "locator": "lines 2580-2640",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Retire moves a memory to _archived, removes its matching MEMORY.md index lines and clears the review marker. Restore moves it back and appends the retained index lines, refusing an existing destination.",
+      "visibility": "public",
+      "commit": "7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+      "path": "app.py"
+    },
+    {
+      "id": "code481-ide-memory-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/Powellga/Claude-Code-IDE/7ce4e41202537c69293a1ee831bf943ee3b8c5eb/static/js/app.js",
+      "title": "static/js/app.js",
+      "locator": "lines 2747-2826,2862-2952",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The Memory UI lists review/index warnings, reads and edits a selected file, sends known_mtime, handles edit conflicts and calls review/archive/restore handlers. The IDE manages these controls around Claude memory files; this does not establish a living product specification.",
+      "visibility": "public",
+      "commit": "7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+      "path": "static/js/app.js"
     }
   ],
   "changes": [
@@ -4426,6 +4636,127 @@
         "releases",
         "readme"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify terminal APIs, reconnect versus resume, bounded retained output and the product memory editor at the existing source pin.",
+      "claimIds": [
+        "claude-code-ide:ACC-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The pinned application has concrete HTTP session APIs and Socket.IO terminal controls used by the browser. The inspected operations cover saved history and live terminal start/input/stop/resume/reattach, without establishing a stable external API contract.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-ide-api",
+        "code481-ide-browser"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify terminal APIs, reconnect versus resume, bounded retained output and the product memory editor at the existing source pin.",
+      "claimIds": [
+        "claude-code-ide:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The browser can send keyboard/prompt input to a live terminal and request Stop & Save or Discard. Stop uses the selected process wrapper's close/terminate method and saves the captured session when requested. This is terminal control with bounded history, without a universal process-tree stop guarantee.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-ide-browser",
+        "code481-ide-lifecycle",
+        "code481-ide-api",
+        "code481-ide-history-ui"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify terminal APIs, reconnect versus resume, bounded retained output and the product memory editor at the existing source pin.",
+      "claimIds": [
+        "claude-code-ide:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "A transient browser disconnect can reattach to an existing terminal within a configurable orphan grace period, 90 seconds by default. When that terminal is gone, the still-open client can fall back to a fresh Claude --resume process. Saved-record reload, live-process reattachment and native conversation resumption are distinct paths.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-ide-lifecycle",
+        "code481-ide-browser",
+        "code481-ide-api",
+        "code481-ide-history-ui"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify terminal APIs, reconnect versus resume, bounded retained output and the product memory editor at the existing source pin.",
+      "claimIds": [
+        "claude-code-ide:SHIP-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The application retains bounded terminal transcript records with a Claude session ID and can export cleaned output as Markdown or text. The inspected history paths do not establish exact-revision delivery evidence or code rollback.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-ide-lifecycle",
+        "code481-ide-api",
+        "code481-ide-history-ui"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify terminal APIs, reconnect versus resume, bounded retained output and the product memory editor at the existing source pin.",
+      "claimIds": [
+        "claude-code-ide:PLAN-04"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The Memory UI manages the underlying Claude account/project Markdown memory files. It can inspect/edit files, mark their current bytes reviewed, show changed-since-review and index warnings, and retire/restore entries. This establishes memory maintenance controls, without a cross-harness memory system or living specification.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-ide-memory-store",
+        "code481-ide-memory-ui",
+        "code481-ide-memory-archive"
+      ]
     }
   ],
   "context": {
@@ -4490,6 +4821,145 @@
       "gaps": [
         "App records expose names/IDs but no website identity field, so website matching is not directly possible. No measurements were created."
       ]
+    },
+    "codePass481": {
+      "checkedAt": "2026-12-11",
+      "researcher": "agent:ADE-481",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "sessionId": "47d78b8b-c88a-4830-be26-5e5295ed8909",
+        "verifiedBy": "podium agent status ADE-481 --json and podium session status ADE-481",
+        "verifiedAt": "2026-12-11"
+      },
+      "sourceIdentity": {
+        "repository": "https://github.com/Powellga/Claude-Code-IDE",
+        "verifiedFullName": "Powellga/Claude-Code-IDE",
+        "description": null,
+        "commit": "7ce4e41202537c69293a1ee831bf943ee3b8c5eb",
+        "commitDate": "2026-11-27T16:33:28Z",
+        "commitSubject": "Move session: searchable project picker instead of prompt()",
+        "treeTruncated": false,
+        "pinReason": "Reuse the catalog implementation pin after verifying repository identity, commit object, README and complete tree. This pass resolves atomic gaps without a release refresh."
+      },
+      "questionScope": [
+        {
+          "criterionId": "ACC-05",
+          "atomicKeys": [
+            "api",
+            "operations"
+          ],
+          "selectionReason": "Trace the product UI request to its registered API handlers and enumerate implemented operations, without an authentication or API stability guarantee."
+        },
+        {
+          "criterionId": "COORD-05",
+          "atomicKeys": [
+            "stop",
+            "steer",
+            "retained_history"
+          ],
+          "selectionReason": "Trace visible intervention and notification actions to process controls; preserve uninspected permission/approval behavior."
+        },
+        {
+          "criterionId": "RUN-03",
+          "atomicKeys": [
+            "service_restart",
+            "transcript_reload",
+            "process_reconnect",
+            "task_resume",
+            "state_reconstruction"
+          ],
+          "selectionReason": "Separate persisted transcript/state reconstruction, process reconnection and harness resumption."
+        },
+        {
+          "criterionId": "SHIP-05",
+          "atomicKeys": [
+            "retained_evidence",
+            "rollback"
+          ],
+          "selectionReason": "Inspect the concrete retained result/PR/rollback route; distinguish task success, change rollback and deployed delivery."
+        },
+        {
+          "criterionId": "PLAN-04",
+          "atomicKeys": [
+            "memory",
+            "scope",
+            "provenance",
+            "correction",
+            "deletion",
+            "freshness"
+          ],
+          "selectionReason": "The registered API inventory identifies a product-managed Claude memory editor/review/archive path. Inspect the handlers and UI to establish the actual scope and stale review controls without claiming maintained product specifications."
+        }
+      ],
+      "callPaths": [
+        "Browser socket actions -> registered start/input/stop/reattach/resume handlers -> _spawn_terminal/_write_to_terminal/_kill_terminal/save_session.",
+        "Reconnect -> reattach_terminal -> surviving record/output replay, or not_running -> browser resumeFallback -> fresh Claude --resume.",
+        "Session Viewer -> session/transcript/export API -> saved JSON and bounded cleaned output.",
+        "Memory UI -> project/account memory list/file/review/archive/restore routes -> Claude memory files and IDE memory_reviews.json."
+      ],
+      "findings": [
+        "Five criteria receive sparse source-only candidate patches. The selected code-rollback question stays unknown.",
+        "A 90-second default orphan grace can preserve a live terminal across a page disconnect. Fresh native resume is a separate fallback.",
+        "IDE saved history and cleaned transcript responses are bounded. Native Claude transcript availability is a separate resumption prerequisite.",
+        "Memory review markers bind file bytes; archive/restore and mtime conflict checks are concrete product controls. They do not prove semantic freshness or a maintained specification."
+      ],
+      "gaps": [
+        "No server, PTY or Claude process was executed. Local API code does not establish installed-release parity, external API stability or permission enforcement.",
+        "Abrupt-server-loss output, missing native transcripts, failed save/termination and full process-tree recovery remain limitations.",
+        "No inspected code-change rollback path was established. The selected rollback atom remains unchanged and unknown.",
+        "Cross-harness memory, author/citation provenance, permanent deletion of loaded context and semantic staleness checks remain unestablished."
+      ],
+      "releaseContext": [],
+      "issueContext": [],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://raw.githubusercontent.com/Powellga/Claude-Code-IDE/7ce4e41202537c69293a1ee831bf943ee3b8c5eb/README.md",
+            "result": "Read the pinned introduction and relevant workflow/documentation sections. Implementation answers below use the registered call paths."
+          },
+          {
+            "url": "https://api.github.com/repos/Powellga/Claude-Code-IDE/git/trees/7ce4e41202537c69293a1ee831bf943ee3b8c5eb?recursive=1",
+            "result": "Inspected the complete untruncated path inventory. Roadmap/changelog/TODO-named paths: none. Filename inventory does not establish feature absence."
+          },
+          {
+            "url": "https://api.github.com/repos/Powellga/Claude-Code-IDE/releases?per_page=5",
+            "result": "Read the 0 returned release rows. Source-to-binary parity was not checked."
+          },
+          {
+            "url": "https://api.github.com/repos/Powellga/Claude-Code-IDE/issues?state=all&per_page=5&sort=updated&direction=desc",
+            "result": "Read the 0 returned recent issue/PR rows by update time. Proposals and bug reports are context, not proof of shipped behavior."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Only five release rows and five updated issue/PR rows were requested. No full backlog or private roadmap audit.",
+          "No dated future announcement was selected as evidence for current capability answers."
+        ]
+      },
+      "preservation": {
+        "unselectedClaims": "Keep byte-equivalent factual objects, reviews and dates.",
+        "unselectedSubanswers": "Sparse per-key patches merge into the existing complete record. Do not replace the subanswer object.",
+        "selectedClaimReviews": {
+          "ACC-05": null,
+          "COORD-05": null,
+          "RUN-03": null,
+          "SHIP-05": null,
+          "PLAN-04": null
+        },
+        "images": "Keep all existing original pixels, provenance and visual review.",
+        "licenseAndPolicy": "No license, pricing, privacy, security-containment or permission-enforcement finding is changed.",
+        "metadata": "Existing identity and surfaces stay unchanged."
+      },
+      "noExecution": true
+    },
+    "codePass481ContextIntegration": {
+      "author": "agent:ADE-447",
+      "date": "2026-12-11",
+      "sourceContextSHA256": "57116f42ec12fcaca5b10b8eaecea0479d2433f4d7d2b8e16de07e55a8e3e407",
+      "note": "Append the bounded source pass without replacing pre-existing context, roadmap announcements or caveats."
     }
   }
 }
