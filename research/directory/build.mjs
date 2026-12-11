@@ -83,6 +83,23 @@ export function publicFormerNames(product, entries = []) {
   }).map(entry => entry.name))]
 }
 
+// Repository spelling can hide an already recorded homepage. Preserve scheme,
+// host, path case, query and fragment; do not infer domain aliases or redirects.
+const normalizedRepositoryUrl = value => {
+  if (typeof value !== 'string') return null
+  try {
+    const url = new URL(value)
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null
+    return `${url.origin}${url.pathname.replace(/\/+$/, '').replace(/\.git$/, '')}${url.search}${url.hash}`
+  } catch { return null }
+}
+const directoryWebsite = (listing, product) => {
+  const repository = normalizedRepositoryUrl(product?.repository)
+  if (!repository || normalizedRepositoryUrl(listing.website) !== repository) return listing.website
+  const website = normalizedRepositoryUrl(product.website)
+  return website && website !== repository ? product.website : listing.website
+}
+
 // The only catalog input to this function is the sanitized products format.
 export function buildDirectoryFromPublication(publication, {
   definitions = loadFacetDefinitions(), mappings = loadFacetMappings(), formerNames = loadFormerNames(),
@@ -95,9 +112,10 @@ export function buildDirectoryFromPublication(publication, {
   for (const product of publication.products) if (!register.has(product.id)) register.set(product.id,
     { id: product.id, name: product.name, website: product.website })
   const products = [...register.values()].map(listing => {
-    const { id, name, website } = listing
-    if (!mappings[id]) return { id, name, website, researchStatus: 'not-researched' }
+    const { id, name } = listing
     const product = byId.get(id)
+    const website = directoryWebsite(listing, product)
+    if (!mappings[id]) return { id, name, website, researchStatus: 'not-researched' }
     const names = publicFormerNames(product, formerNames[id])
     return { id, name, website, researchStatus: 'covered', ...(names.length ? { formerNames: names } : {}), repository: product.repository,
       ...(product.githubStars ? { githubStars: product.githubStars } : {}),

@@ -1,6 +1,7 @@
 // Authoring helper for typed facet mappings and claim reviews.
 //
 //   node research/directory/author.mjs status <product>...
+//   node research/directory/author.mjs preflight <product> <proposed-profile.json>
 //   node research/directory/author.mjs bind <product> <facet[:option]>...
 //   node research/directory/author.mjs review-facets <product> <reviewer> <facet[:option]>...
 //   node research/directory/author.mjs reject-facets <product> <reviewer> "<note>" <facet[:option]>...
@@ -55,7 +56,19 @@ const entries = mappings => Object.entries(mappings).flatMap(([facetId, value]) 
 const [command, id, ...rest] = process.argv.slice(2)
 if (!command || !id) throw new Error('Usage: author.mjs status|bind|review-facets|review-claims <product> ...')
 
-if (command === 'status') {
+if (command === 'preflight') {
+  if (rest.length !== 1) throw new Error('Usage: author.mjs preflight <product> <proposed-profile.json>')
+  // Load diagnostics only for this read-only command. Existing write paths stay unchanged.
+  const { reviewImpact } = await import('./impact.mjs')
+  const before = JSON.parse(readFileSync(profilePath(id), 'utf8'))
+  const candidate = JSON.parse(readFileSync(resolve(rest[0]), 'utf8'))
+  const mappings = JSON.parse(readFileSync(mappingPath(id), 'utf8'))
+  const impact = reviewImpact(before, candidate, mappings, definitions, date)
+  console.log(JSON.stringify(impact, null, 2))
+  if (impact.requiredReviewResets.length || impact.validationErrors.candidate.length ||
+    impact.validationErrors.afterRequiredReviewResets.length ||
+    impact.mappings.some(row => row.candidateLosesValue || row.resetLosesValue)) process.exitCode = 1
+} else if (command === 'status') {
   for (const productId of [id, ...rest]) {
     const product = publicProduct(productId)
     const mappings = JSON.parse(readFileSync(mappingPath(productId), 'utf8'))

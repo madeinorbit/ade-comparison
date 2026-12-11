@@ -203,6 +203,20 @@ const publicClaim = (profile, claim, criterion) => {
   }
 }
 
+// Diagnostic inputs for author preflight, using the exact publication projections.
+// This is not a publication export: preflight must also report validateProfile
+// errors, including stale reviews. Normal exports still require full validation.
+export function directoryReviewInputs(profile, date = publicationDate()) {
+  const claims = profile.researchTier === 'full-profile' ? profile.claims
+    .filter(claim => isPublicClaim(profile, claim, date, true))
+    .map(claim => publicClaim(profile, claim, criteria.find(row => row.id === claim.criterionId))) : []
+  const evidenceIds = new Set(claims.flatMap(claim => claim.evidence.map(item => item.id)))
+  return { id: profile.id,
+    claims: claims.map(({ evidence: _evidence, ...claim }) => claim),
+    sources: profile.evidence.filter(item => evidenceIds.has(`${profile.id}:${item.id}`))
+      .map(item => publicEvidence(profile.id, item)) }
+}
+
 const unpublishedClaim = (productId, criterion) => ({
   productId,
   claimId: `${productId}:${criterion.id}`,
@@ -407,7 +421,7 @@ export function buildPublicationFromProfiles(profiles, { date = publicationDate(
       publisher: publicationConfig.publisher,
       products: fullProfiles.map(profile => publicProductRecord(profile, freshByProduct.get(profile.id), date, directory)),
       // Register entries are leads, not evidence. Keep the public identity only.
-      listings: registry.map(item => ({ id: item.id, name: item.name, website: item.sources?.[0] ?? null,
+      listings: registry.map(item => ({ id: item.id, name: item.name, website: item.website ?? item.sources?.[0] ?? null,
         ...(directory && item.category === 'D' ? { kind: 'adjacent' } : {}) })),
     }
   }
