@@ -1836,16 +1836,20 @@
     {
       "id": "chief:RUN-02",
       "criterionId": "RUN-02",
-      "answer": "This selected question was not established by the bounded source pass. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:container. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:security_boundary. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:worktree.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Chief can prepare a separate managed Git worktree for a coding thread. The inspected creation path starts at detached HEAD and records ownership; this establishes code separation, with no container or hostile-code boundary established.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 00e54527d82cc1957ce6cfdf675590dbdc2f6336",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
         "harness": null
       },
@@ -1861,9 +1865,13 @@
           "evidenceIds": []
         },
         "worktree": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:worktree.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The Chief create_thread tool can request worktree mode; Runtime calls PrepareForStart, which creates a separate linked worktree at the verified commit.",
+          "evidenceIds": [
+            "code468-create-tool",
+            "code468-threads",
+            "code468-worktree"
+          ]
         },
         "container": {
           "support": "unknown",
@@ -1901,9 +1909,11 @@
           "evidenceIds": []
         },
         "code_separation": {
-          "support": "unknown",
-          "answer": "Code separation: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "A managed thread receives its own execution directory, while the project base directory remains separate. Allocation starts detached, so this path does not automatically create a task branch.",
+          "evidenceIds": [
+            "code468-worktree"
+          ]
         },
         "security_boundary": {
           "support": "unknown",
@@ -1912,34 +1922,45 @@
         }
       },
       "limitations": [
-        "Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:container.",
-        "Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:security_boundary.",
-        "Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:worktree."
+        "This is opt-in managed worktree creation, not proof of container, VM, network or secret isolation.",
+        "Only the pinned source path is established; no binary or runtime test."
       ],
-      "unknownReason": "This selected question was not established by the bounded source pass. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:container. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:security_boundary. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:worktree.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-create-tool",
+        "code468-threads",
+        "code468-worktree"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "1ce303435a67148f02e17a4011334cc4e3e1ef39876bd7f4747b7e583d9f0fba"
+      },
       "contradictions": []
     },
     {
       "id": "chief:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Chief persists opaque harness session state in its local store and reloads that state into the Codex conversation view. Startup recovery attempts to reopen nonterminal ordinary agent threads; uninterrupted worker-process survival and successful task resumption remain unestablished.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 00e54527d82cc1957ce6cfdf675590dbdc2f6336",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Codex app-server for the inspected conversation view; common runtime store"
       },
       "subanswers": {
         "client_disconnect": {
@@ -1963,9 +1984,13 @@
           "evidenceIds": []
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "SQLite loads stored records; threadHandle.Read returns retained SessionState, and CodexThreadView loads it into historical turn rows.",
+          "evidenceIds": [
+            "code468-threads",
+            "code468-sqlite",
+            "code468-history-view"
+          ]
         },
         "process_reconnect": {
           "support": "unknown",
@@ -1978,9 +2003,11 @@
           "evidenceIds": []
         },
         "state_reconstruction": {
-          "support": "unknown",
-          "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "StartRecovery reads persisted ordinary threads and reopens those whose latest execution is nonterminal. Failures are reported diagnostically; this is a recovery attempt rather than proof of a surviving process.",
+          "evidenceIds": [
+            "code468-threads"
+          ]
         },
         "context_loss": {
           "support": "unknown",
@@ -2003,14 +2030,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected pinned call paths were inspected; other atomic questions remain unknown. No product was executed."
+      ],
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-threads",
+        "code468-sqlite",
+        "code468-history-view"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "8b43d25ddac57b5d0308eec3979f3a0805b4165c1c5f78dab512a80e2c2ac638"
+      },
       "contradictions": []
     },
     {
@@ -2597,24 +2634,31 @@
     {
       "id": "chief:TEAM-03",
       "criterionId": "TEAM-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The native Codex view presents command/file/permission approvals and routes allow-once, session allowance or denial back to Codex. Runtime rejects stale interaction identities before sending the native reply. These are harness-scoped permissions, not organization roles.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 00e54527d82cc1957ce6cfdf675590dbdc2f6336",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Codex app-server"
       },
       "subanswers": {
         "command": {
-          "support": "unknown",
-          "answer": "Command: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Command execution approval includes the requested command/reason and native response actions.",
+          "evidenceIds": [
+            "code468-approval-code",
+            "code468-approval-view"
+          ]
         },
         "tool": {
           "support": "unknown",
@@ -2642,19 +2686,26 @@
           "evidenceIds": []
         },
         "lifetime": {
-          "support": "unknown",
-          "answer": "Lifetime: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Permission approvals encode turn or session scope. Command/file decisions map to accept or acceptForSession as appropriate.",
+          "evidenceIds": [
+            "code468-approval-code"
+          ]
         },
         "allow": {
-          "support": "unknown",
-          "answer": "Allow: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Allow once and allow for session are exposed as native request actions and encoded to Codex responses.",
+          "evidenceIds": [
+            "code468-approval-code",
+            "code468-approval-view"
+          ]
         },
         "deny": {
-          "support": "unknown",
-          "answer": "Deny: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "A deny action becomes a native decline; cancellation remains a separate action where the request supports it.",
+          "evidenceIds": [
+            "code468-approval-code"
+          ]
         },
         "revoke": {
           "support": "unknown",
@@ -2677,19 +2728,31 @@
           "evidenceIds": []
         },
         "enforcement": {
-          "support": "unknown",
-          "answer": "Enforcement: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "RespondThread checks current waiting-for-user state, execution/interaction/action identities, then calls native.Respond.",
+          "evidenceIds": [
+            "code468-threads"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected pinned call paths were inspected; other atomic questions remain unknown. No product was executed."
+      ],
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-approval-code",
+        "code468-approval-view",
+        "code468-threads"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "85e6ce736460a917079a8aef30f9514f18d21fc1a44edb4ad6572ebd5c1569a4"
+      },
       "contradictions": []
     },
     {
@@ -3139,16 +3202,20 @@
     {
       "id": "chief:SHIP-03",
       "criterionId": "SHIP-03",
-      "answer": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Chief has integrated managed-worktree creation, while its built-in Git application provides read-only status and file/diff queries. That component explicitly exposes no commit operation. Git commands run by a coding agent remain separate from this integrated component.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit 00e54527d82cc1957ce6cfdf675590dbdc2f6336",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
         "harness": null
       },
@@ -3159,14 +3226,21 @@
           "evidenceIds": []
         },
         "worktrees": {
-          "support": "unknown",
-          "answer": "Worktrees: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Managed linked-worktree creation is part of the product create_thread path.",
+          "evidenceIds": [
+            "code468-create-tool",
+            "code468-threads",
+            "code468-worktree"
+          ]
         },
         "commits": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits.",
-          "evidenceIds": []
+          "support": "unsupported",
+          "answer": "The built-in Git component explicitly exposes no commit operation. This restriction is scoped to the integrated Git component, not to an agent using the shell.",
+          "evidenceIds": [
+            "code468-git-contract",
+            "code468-git-queries"
+          ]
         },
         "pull_requests": {
           "support": "unknown",
@@ -3200,16 +3274,25 @@
         }
       },
       "limitations": [
-        "Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits.",
-        "Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests."
+        "Scope is the managed-workspace path and built-in Git component. PR creation, rebase and conflict handling were not established."
       ],
-      "unknownReason": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-09",
-      "publication": "internal-only",
-      "review": null,
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-create-tool",
+        "code468-threads",
+        "code468-worktree",
+        "code468-git-contract",
+        "code468-git-queries"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "c616c38b7d290f7dc824b6ae2ab63519fbb8f7cb4d8759fe65a0d95bd748a85f"
+      },
       "contradictions": []
     },
     {
@@ -4365,6 +4448,123 @@
       "retrievedAt": "2026-11-29",
       "finding": "Main Chief source is Apache-2.0 licensed; third-party materials retain their own terms.",
       "visibility": "public"
+    },
+    {
+      "id": "code468-create-tool",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/hupao-creator/Chief/00e54527d82cc1957ce6cfdf675590dbdc2f6336/internal/services/moku/tools.go",
+      "title": "internal/services/moku/tools.go",
+      "locator": "create_thread, lines 166-211",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The coordinating Chief tool accepts an optional worktree request, calls product thread creation and returns the thread, execution and workspace identities.",
+      "visibility": "public",
+      "commit": "00e54527d82cc1957ce6cfdf675590dbdc2f6336",
+      "path": "internal/services/moku/tools.go"
+    },
+    {
+      "id": "code468-threads",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/hupao-creator/Chief/00e54527d82cc1957ce6cfdf675590dbdc2f6336/internal/core/runtime/threads.go",
+      "title": "internal/core/runtime/threads.go",
+      "locator": "CreateThread 694-839; threadHandle.Read/commit 322-424; RespondThread 1407-1475; StartRecovery 1596-1629",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Thread creation forwards managed-worktree options. Harness session JSON is retained in the thread, read back to the owner, and inspected for startup recovery. Responses must match a pending interaction and are sent to the native harness.",
+      "visibility": "public",
+      "commit": "00e54527d82cc1957ce6cfdf675590dbdc2f6336",
+      "path": "internal/core/runtime/threads.go"
+    },
+    {
+      "id": "code468-worktree",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/hupao-creator/Chief/00e54527d82cc1957ce6cfdf675590dbdc2f6336/internal/services/workspaces/manager.go",
+      "title": "internal/services/workspaces/manager.go",
+      "locator": "PrepareForStart, lines 175-220 and 251-313",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Managed creation requires a committed Git checkout and calls git worktree add --detach at the verified commit. It records thread-bound ownership and returns the separate execution directory.",
+      "visibility": "public",
+      "commit": "00e54527d82cc1957ce6cfdf675590dbdc2f6336",
+      "path": "internal/services/workspaces/manager.go"
+    },
+    {
+      "id": "code468-sqlite",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/hupao-creator/Chief/00e54527d82cc1957ce6cfdf675590dbdc2f6336/internal/core/store/sqlite.go",
+      "title": "internal/core/store/sqlite.go",
+      "locator": "database.load, lines 150-177; readRecords 205-252",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Opening the database reloads stored records and order into the runtime snapshot.",
+      "visibility": "public",
+      "commit": "00e54527d82cc1957ce6cfdf675590dbdc2f6336",
+      "path": "internal/core/store/sqlite.go"
+    },
+    {
+      "id": "code468-history-view",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/hupao-creator/Chief/00e54527d82cc1957ce6cfdf675590dbdc2f6336/app/macos/Sources/Plugins/Harnesses/Codex/CodexThreadView.swift",
+      "title": "app/macos/Sources/Plugins/Harnesses/Codex/CodexThreadView.swift",
+      "locator": "body and conversation, lines 20-70",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The Codex conversation view loads the thread session state and constructs visible historical turn rows from it.",
+      "visibility": "public",
+      "commit": "00e54527d82cc1957ce6cfdf675590dbdc2f6336",
+      "path": "app/macos/Sources/Plugins/Harnesses/Codex/CodexThreadView.swift"
+    },
+    {
+      "id": "code468-approval-code",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/hupao-creator/Chief/00e54527d82cc1957ce6cfdf675590dbdc2f6336/internal/plugins/harness/codex/interactions.go",
+      "title": "internal/plugins/harness/codex/interactions.go",
+      "locator": "ParseInteraction 10-29; EncodeInteractionResponse 112-124 and 185-208",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Codex command, file-change and permission requests become pending interactions. Allow once, allow for session and deny translate to native decisions; permission grants use turn or session scope.",
+      "visibility": "public",
+      "commit": "00e54527d82cc1957ce6cfdf675590dbdc2f6336",
+      "path": "internal/plugins/harness/codex/interactions.go"
+    },
+    {
+      "id": "code468-approval-view",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/hupao-creator/Chief/00e54527d82cc1957ce6cfdf675590dbdc2f6336/app/macos/Sources/Plugins/Harnesses/Codex/CodexInteractions.swift",
+      "title": "app/macos/Sources/Plugins/Harnesses/Codex/CodexInteractions.swift",
+      "locator": "CodexInteractionPanel body 18-38; buttons 122-145",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Native approval cards show request details and action buttons, with busy and invalid requests preventing submission.",
+      "visibility": "public",
+      "commit": "00e54527d82cc1957ce6cfdf675590dbdc2f6336",
+      "path": "app/macos/Sources/Plugins/Harnesses/Codex/CodexInteractions.swift"
+    },
+    {
+      "id": "code468-git-contract",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/hupao-creator/Chief/00e54527d82cc1957ce6cfdf675590dbdc2f6336/internal/plugins/applications/git/README.md",
+      "title": "internal/plugins/applications/git/README.md",
+      "locator": "Git worktree extensions, lines 69-88",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The built-in Git component is explicitly read-only. It exposes no commit, checkout or reset feature; agent shell commands remain a separate route.",
+      "visibility": "public",
+      "commit": "00e54527d82cc1957ce6cfdf675590dbdc2f6336",
+      "path": "internal/plugins/applications/git/README.md"
+    },
+    {
+      "id": "code468-git-queries",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/hupao-creator/Chief/00e54527d82cc1957ce6cfdf675590dbdc2f6336/internal/plugins/applications/git/domain.go",
+      "title": "internal/plugins/applications/git/domain.go",
+      "locator": "Service.Register, lines 23-172",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The built-in Git component registers status/list and external file/diff reads plus monitor synchronization, matching its read-only contract.",
+      "visibility": "public",
+      "commit": "00e54527d82cc1957ce6cfdf675590dbdc2f6336",
+      "path": "internal/plugins/applications/git/domain.go"
     }
   ],
   "changes": [
@@ -4405,6 +4605,104 @@
         "coordinator-source",
         "image-view",
         "license"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "chief:RUN-02"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:container. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:security_boundary. Code separation and process launch do not prove containers or a hostile-code security boundary. No product execution or containment test was performed. Selected key RUN-02:worktree.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "Chief can prepare a separate managed Git worktree for a coding thread. The inspected creation path starts at detached HEAD and records ownership; this establishes code separation, with no container or hostile-code boundary established.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-create-tool",
+        "code468-threads",
+        "code468-worktree"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "chief:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "Chief persists opaque harness session state in its local store and reloads that state into the Codex conversation view. Startup recovery attempts to reopen nonterminal ordinary agent threads; uninterrupted worker-process survival and successful task resumption remain unestablished.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-threads",
+        "code468-sqlite",
+        "code468-history-view"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "chief:TEAM-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The native Codex view presents command/file/permission approvals and routes allow-once, session allowance or denial back to Codex. Runtime rejects stale interaction identities before sending the native reply. These are harness-scoped permissions, not organization roles.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-approval-code",
+        "code468-approval-view",
+        "code468-threads"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "chief:SHIP-03"
+      ],
+      "before": {
+        "answer": "This selected question was not established by the bounded source pass. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:commits. Generic agent ability to run git/gh commands does not establish an integrated product commit or pull-request operation. Selected key SHIP-03:pull_requests.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "Chief has integrated managed-worktree creation, while its built-in Git application provides read-only status and file/diff queries. That component explicitly exposes no commit operation. Git commands run by a coding agent remain separate from this integrated component.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-create-tool",
+        "code468-threads",
+        "code468-worktree",
+        "code468-git-contract",
+        "code468-git-queries"
       ]
     }
   ],
@@ -4521,29 +4819,29 @@
       ]
     },
     "roadmapReview": {
-      "checkedAt": "2026-11-29",
+      "checkedAt": "2026-12-10",
       "locations": [
         {
           "url": "https://raw.githubusercontent.com/hupao-creator/Chief/00e54527d82cc1957ce6cfdf675590dbdc2f6336/README.md",
-          "result": "Pinned README checked for current workflow, documentation links, limits and any explicit future-work section."
-        },
-        {
-          "url": "https://api.github.com/repos/hupao-creator/Chief/releases?per_page=30",
-          "result": "Among the 7 returned rows, ordered by published_at rather than response order: v0.1.0-alpha.11 published 2026-11-29T06:50:24Z, prerelease:true; v0.1.0-alpha.10 published 2026-11-28T14:50:31Z, prerelease:true; v0.1.0-alpha.9 published 2026-11-28T05:20:03Z, prerelease:true. Tags, assets and component/channel differences are retained in maintenance context; mutable release metadata is not used as every claim’s source version."
-        },
-        {
-          "url": "https://api.github.com/repos/hupao-creator/Chief/issues?state=all&sort=updated&direction=desc&per_page=8",
-          "result": "Read the bounded returned issue/PR set, sorted by update time. Recent reports/proposals are retained as context, not current capability proof."
+          "result": "Read the pinned project introduction and its documentation/release links. Claims here rely on implementation files, not roadmap intentions."
         },
         {
           "url": "https://api.github.com/repos/hupao-creator/Chief/git/trees/00e54527d82cc1957ce6cfdf675590dbdc2f6336?recursive=1",
-          "result": "No dedicated roadmap file was identified in the pinned tree by a bounded roadmap-name search. README/release/issue context was checked separately."
+          "result": "Bounded filename search for roadmap returned no dedicated roadmap-named file. This is a path-name receipt, not a feature-absence search."
+        },
+        {
+          "url": "https://api.github.com/repos/hupao-creator/Chief/releases?per_page=5",
+          "result": "Read the 5 returned release rows. Newest returned publication: v0.1.0-alpha.12. No source-to-binary parity is assumed."
+        },
+        {
+          "url": "https://api.github.com/repos/hupao-creator/Chief/issues?state=all&sort=updated&direction=desc&per_page=5",
+          "result": "Read the 5 returned recent issue/PR rows by update time. Open proposals, bug reports and closed PRs are not used as current capability proof."
         }
       ],
       "announced": [],
       "gaps": [
-        "Public issues are a bounded eight-row updated search, not the complete backlog. Undated intentions and unresolved comparison classification remain roadmap gaps rather than invented announced capability IDs.",
-        "Recent open issues #431/#430/#429/#428 propose navigation/wallpaper/composer/OpenCode-selection work. They are public proposals, not proof of current shipped functionality or dated developer delivery commitments. No dedicated official roadmap found by the bounded name search."
+        "Only the five returned releases and five updated issues/PRs were checked. No full issue backlog or hosted/private roadmap audit.",
+        "No dated developer announcement was selected for capability answers. Open proposals remain context."
       ]
     },
     "benchmarkReview": {
@@ -4568,6 +4866,110 @@
         "No new measurement or engine/client/version parity is inferred. Vendor demo timing, token and spend values are not ADEMark data."
       ],
       "formerNameCheckAt": "2026-11-29T08:23:37.704294+00:00"
+    },
+    "codePass468": {
+      "checkedAt": "2026-12-10",
+      "sourceRepository": "https://github.com/hupao-creator/Chief",
+      "sourcePin": "00e54527d82cc1957ce6cfdf675590dbdc2f6336",
+      "sourceScope": "Existing catalog source pin, not a claim about latest default branch or every binary release.",
+      "questions": [
+        "How does a user create a branch/worktree workspace?",
+        "What thread history survives reload?",
+        "Which Git changes can the native UI commit?",
+        "How does the product present or route agent permission requests?"
+      ],
+      "callPaths": [
+        "Chief create_thread -> Runtime.CreateThread -> workspaces.PrepareForStart -> git worktree add --detach",
+        "Harness Commit/Read -> local stored SessionState -> CodexThreadView.stateCache.load",
+        "CodexInteractionPanel -> Runtime.RespondThread -> native.Respond -> Codex EncodeInteractionResponse"
+      ],
+      "findings": [
+        "Managed worktrees are reachable through Chief delegation and start detached at an existing commit.",
+        "Stored harness state feeds the native Codex history view; recovery attempts do not establish worker-process continuity.",
+        "Codex approval UI encodes native request decisions and checks stale identities.",
+        "The built-in Git component explicitly provides read-only operations."
+      ],
+      "licenseScope": "Apache-2.0 covers the inspected Chief source and its local Go runtime. Third-party assets/dependencies and installed coding harness/provider terms remain separate. This does not establish a public hosted control plane or hosted parity.",
+      "releaseContext": [
+        {
+          "tag_name": "v0.1.0-alpha.12",
+          "published_at": "2026-11-29T14:32:03Z",
+          "prerelease": true,
+          "html_url": "https://github.com/hupao-creator/Chief/releases/tag/v0.1.0-alpha.12"
+        },
+        {
+          "tag_name": "v0.1.0-alpha.11",
+          "published_at": "2026-11-29T06:50:24Z",
+          "prerelease": true,
+          "html_url": "https://github.com/hupao-creator/Chief/releases/tag/v0.1.0-alpha.11"
+        },
+        {
+          "tag_name": "v0.1.0-alpha.10",
+          "published_at": "2026-11-28T14:50:31Z",
+          "prerelease": true,
+          "html_url": "https://github.com/hupao-creator/Chief/releases/tag/v0.1.0-alpha.10"
+        },
+        {
+          "tag_name": "v0.1.0-alpha.9",
+          "published_at": "2026-11-28T05:20:03Z",
+          "prerelease": true,
+          "html_url": "https://github.com/hupao-creator/Chief/releases/tag/v0.1.0-alpha.9"
+        },
+        {
+          "tag_name": "v0.1.0-alpha.8",
+          "published_at": "2026-11-27T16:36:37Z",
+          "prerelease": true,
+          "html_url": "https://github.com/hupao-creator/Chief/releases/tag/v0.1.0-alpha.8"
+        }
+      ],
+      "issueContext": [
+        {
+          "number": 503,
+          "title": "Serve Projections diffs from a local WebKit surface",
+          "html_url": "https://github.com/hupao-creator/Chief/pull/503",
+          "state": "open"
+        },
+        {
+          "number": 502,
+          "title": "Start voice from the landing composer hold",
+          "html_url": "https://github.com/hupao-creator/Chief/pull/502",
+          "state": "open"
+        },
+        {
+          "number": 497,
+          "title": "Remember the local development signer and recognize macOS resource bundles",
+          "html_url": "https://github.com/hupao-creator/Chief/pull/497",
+          "state": "closed"
+        },
+        {
+          "number": 501,
+          "title": "Sync local main and restore the solid Agent reading surface",
+          "html_url": "https://github.com/hupao-creator/Chief/pull/501",
+          "state": "closed"
+        },
+        {
+          "number": 500,
+          "title": "Log actual emoji surface use in development builds",
+          "html_url": "https://github.com/hupao-creator/Chief/pull/500",
+          "state": "open"
+        }
+      ],
+      "gaps": [
+        "No product or harness executed; no containment, process-survival or power-loss result.",
+        "The inspected source predates returned alpha.12. Its release note names another commit, so release parity is not asserted.",
+        "Hosted services, provider behavior and third-party harness licenses remain outside this public client/runtime pass."
+      ],
+      "execution": "No product, server, coding harness or benchmark executed.",
+      "runtime": {
+        "session": "e264f2de-0fdf-4f5c-8548-556e75d40ec4",
+        "command": "podium agent status e264f2de-0fdf-4f5c-8548-556e75d40ec4",
+        "driver": "generic-pty",
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "verifiedAt": "2026-12-10",
+        "nativeSubagentCount": 0
+      }
     }
   }
 }
