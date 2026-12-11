@@ -1541,13 +1541,15 @@
     {
       "id": "vibeyard:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Closing a session removes its terminal UI and requests PTY termination, with an optional active-work confirmation. Kill failures are logged and the handle is cleared even on failure, so termination is not confirmed by that path. Session history can retain native conversation references and offer a new CLI resume request. Turn pause, decision handling and escalation are outside the established paths.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Public source commit 78576591960e089c83f1aecc2cbb5640d47067d1",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -1561,14 +1563,31 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The close-session path can ask for active-work confirmation, then removes the tab and terminal UI and calls pty:kill. killPty attempts process.kill, logs a thrown error and always drops the handle and revokes its control token. This requests termination without confirming process exit; pause or turn-stop behavior remains unestablished.",
+          "evidenceIds": [
+            "ade504-close",
+            "ade504-state",
+            "ade504-layout",
+            "ade504-terminal-pane",
+            "ade504-preload",
+            "ade504-ipc",
+            "ade504-pty"
+          ]
         },
         "resume": {
-          "support": "unknown",
-          "answer": "Resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "History exposes Resume for saved native conversation ids. Safe resume checks for a transcript, and the Claude launcher constructs -r <id> for a newly spawned PTY.",
+          "evidenceIds": [
+            "ade504-history-ui",
+            "ade504-state",
+            "ade504-layout",
+            "ade504-terminal-pane",
+            "ade504-preload",
+            "ade504-ipc",
+            "ade504-pty",
+            "ade504-claude"
+          ]
         },
         "steer": {
           "support": "unknown",
@@ -1601,19 +1620,43 @@
           "evidenceIds": []
         },
         "retained_history": {
-          "support": "unknown",
-          "answer": "Retained history: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "With history enabled and a saved CLI conversation id, session removal gates archiving on the synchronous transcript-check result. The normal Claude lookup checks its JSONL file, but the IPC helper returns true if provider lookup support is missing or an exception occurs, so archiving can proceed without verified transcript existence. The archive retains names, provider/profile, conversation id and cost metadata, is capped at 500 with bookmarks preserved, and does not copy the full transcript.",
+          "evidenceIds": [
+            "ade504-state",
+            "ade504-session-archive",
+            "ade504-store",
+            "ade504-ipc",
+            "ade504-claude"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-07",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Source inspection covers this desktop client only. Native harness recovery, crash replay, expiry, remote continuity and duplicate-action safety are unestablished. Saved UI metadata and native conversation files do not prove reconnection to a live process."
+      ],
+      "unknownReason": "Source inspection covers this desktop client only. Native harness recovery, crash replay, expiry, remote continuity and duplicate-action safety are unestablished. Saved UI metadata and native conversation files do not prove reconnection to a live process.",
+      "evidenceIds": [
+        "ade504-claude",
+        "ade504-close",
+        "ade504-history-ui",
+        "ade504-ipc",
+        "ade504-layout",
+        "ade504-preload",
+        "ade504-pty",
+        "ade504-session-archive",
+        "ade504-state",
+        "ade504-store",
+        "ade504-terminal-pane"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "30114770bd235e084f0ef786c9e9750691d26ac73d812954d9935cf22875ff1b"
+      },
       "contradictions": []
     },
     {
@@ -1961,13 +2004,15 @@
     {
       "id": "vibeyard:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The desktop persists UI/session metadata and can request a new CLI process for a saved native conversation. Closing its window or quitting requests termination of recorded PTYs, but kill failures are caught and handles are removed regardless. These paths do not confirm local process termination or establish remote disconnect survival.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Public source commit 78576591960e089c83f1aecc2cbb5640d47067d1",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -1976,9 +2021,12 @@
       },
       "subanswers": {
         "client_disconnect": {
-          "support": "unknown",
-          "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Closing the desktop window or confirmed app quit calls killAllPtys, which attempts process.kill for each recorded PTY. killPty logs a thrown error and always removes the handle and revokes its control token. Neither the request nor the missing handle confirms that the local execution process terminated; remote disconnect survival is unestablished.",
+          "evidenceIds": [
+            "ade504-main-entry",
+            "ade504-pty"
+          ]
         },
         "worker_crash": {
           "support": "unknown",
@@ -2001,24 +2049,48 @@
           "evidenceIds": []
         },
         "process_reconnect": {
-          "support": "unknown",
-          "answer": "Process reconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "History resume creates or activates a UI tab; terminal creation then launches a new PTY child. The inspected path requests native conversation resume rather than reattaching a surviving PTY.",
+          "evidenceIds": [
+            "ade504-history-ui",
+            "ade504-state",
+            "ade504-layout",
+            "ade504-terminal-pane",
+            "ade504-preload",
+            "ade504-ipc",
+            "ade504-pty",
+            "ade504-claude"
+          ]
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The history Resume action calls the transcript-existence helper. The normal Claude lookup checks the expected JSONL file on disk, but the IPC helper returns true when a provider lacks getTranscriptPath or the lookup throws. A positive result is therefore not a universal existence guarantee. For the inspected Claude launch path, a new process receives -r and the saved conversation id; unfinished-task recovery remains unestablished.",
+          "evidenceIds": [
+            "ade504-history-ui",
+            "ade504-state",
+            "ade504-layout",
+            "ade504-terminal-pane",
+            "ade504-preload",
+            "ade504-ipc",
+            "ade504-pty",
+            "ade504-claude"
+          ]
         },
         "state_reconstruction": {
-          "support": "unknown",
-          "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "On reload, the desktop reads state.json or its temporary-file fallback and hydrates saved sessions, cost and context metadata. Board runtime session links are cleared; this is UI reconstruction rather than restoration of live agent memory.",
+          "evidenceIds": [
+            "ade504-store",
+            "ade504-state",
+            "ade504-persist"
+          ]
         },
         "context_loss": {
-          "support": "unknown",
-          "answer": "Context loss: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The serializer omits pending initial prompts, pending system prompts and pending CLI names. Persisted session metadata therefore does not retain those in-flight fields across a restart.",
+          "evidenceIds": [
+            "ade504-persist"
+          ]
         },
         "duplicate_actions": {
           "support": "unknown",
@@ -2026,9 +2098,13 @@
           "evidenceIds": []
         },
         "manual_repair": {
-          "support": "unknown",
-          "answer": "Manual repair: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "When the transcript-check helper returns false, safe history resume removes the entry and returns without launching it. The normal Claude lookup checks for its JSONL file, but missing provider lookup support or an exception makes the IPC helper return true and bypass this absence handling. Native transcript repair is not implemented by this action.",
+          "evidenceIds": [
+            "ade504-state",
+            "ade504-ipc",
+            "ade504-claude"
+          ]
         },
         "multi_day_continuity": {
           "support": "unknown",
@@ -2036,14 +2112,32 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-07",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Source inspection covers this desktop client only. Native harness recovery, crash replay, expiry, remote continuity and duplicate-action safety are unestablished. Saved UI metadata and native conversation files do not prove reconnection to a live process."
+      ],
+      "unknownReason": "Source inspection covers this desktop client only. Native harness recovery, crash replay, expiry, remote continuity and duplicate-action safety are unestablished. Saved UI metadata and native conversation files do not prove reconnection to a live process.",
+      "evidenceIds": [
+        "ade504-claude",
+        "ade504-history-ui",
+        "ade504-ipc",
+        "ade504-layout",
+        "ade504-main-entry",
+        "ade504-persist",
+        "ade504-preload",
+        "ade504-pty",
+        "ade504-state",
+        "ade504-store",
+        "ade504-terminal-pane"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "fdea464f92b8df262562c2c210537e1fdf43f6663a278c8ccfa889c2499944e3"
+      },
       "contradictions": []
     },
     {
@@ -3309,13 +3403,15 @@
     {
       "id": "vibeyard:SHIP-05",
       "criterionId": "SHIP-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The kanban Done transition is an execution-state signal. The inspected synchronization code moves a card when a linked session completes or is removed, without checking revision-linked delivery evidence.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Public source commit 78576591960e089c83f1aecc2cbb5640d47067d1",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -3344,9 +3440,12 @@
           "evidenceIds": []
         },
         "delivery_status": {
-          "support": "unknown",
-          "answer": "Delivery status: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "A linked card moves to the terminal board column on completed status or session removal. A CLI process exit can remove its session, so this board transition alone does not establish a delivered commit, passing build or deployment.",
+          "evidenceIds": [
+            "ade504-board-sync",
+            "ade504-renderer"
+          ]
         },
         "retained_evidence": {
           "support": "unknown",
@@ -3369,14 +3468,23 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-07",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Task-to-commit/PR/build/deployment links, retained delivery evidence, rollback, revert and candidate-revision approval invalidation remain unknown in this bounded pass."
+      ],
+      "unknownReason": "Task-to-commit/PR/build/deployment links, retained delivery evidence, rollback, revert and candidate-revision approval invalidation remain unknown in this bounded pass.",
+      "evidenceIds": [
+        "ade504-board-sync",
+        "ade504-renderer"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "b8c40dd6170ab13b66e7d7b9f9c5bbbc7e428f8a36d397643f3d9b57d9f9220f"
+      },
       "contradictions": []
     },
     {
@@ -4365,6 +4473,201 @@
       "retrievedAt": "2026-11-29",
       "finding": "Product control supports new-session with a prompt/provider/project and list status/identity, plus rename/close. It does not establish child transcript retrieval or arbitrary send-to-child commands.",
       "visibility": "public"
+    },
+    {
+      "id": "ade504-history-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/renderer/components/session-history.ts",
+      "title": "vibeyard: src/renderer/components/session-history.ts",
+      "locator": "src/renderer/components/session-history.ts:41-49, 129-175, 229-238",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The history menu and history rows call resumeFromHistorySafe when a CLI conversation id is stored.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/renderer/components/session-history.ts"
+    },
+    {
+      "id": "ade504-state",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/renderer/state.ts",
+      "title": "vibeyard: src/renderer/state.ts",
+      "locator": "src/renderer/state.ts:194-211, 740-787, 790-863",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "State persists through store.save. With history enabled and a CLI conversation id, removal gates archiving on the synchronous transcript-check result. Safe resume removes the entry only when the asynchronous check returns false; otherwise it reuses an existing tab or creates a new session record. IPC fail-open paths mean a true result need not verify transcript existence.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/renderer/state.ts"
+    },
+    {
+      "id": "ade504-layout",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/renderer/components/split-layout.ts",
+      "title": "vibeyard: src/renderer/components/split-layout.ts",
+      "locator": "src/renderer/components/split-layout.ts:161-165, 193-234, 263-279, 341-343",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Session-added and state-loaded rendering create terminal panes with isResume derived from the saved CLI conversation id. Session removal destroys the terminal.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/renderer/components/split-layout.ts"
+    },
+    {
+      "id": "ade504-terminal-pane",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/renderer/components/terminal-pane.ts",
+      "title": "vibeyard: src/renderer/components/terminal-pane.ts",
+      "locator": "src/renderer/components/terminal-pane.ts:64-76, 323-340, 473-481",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The terminal pane requests pty.create with the conversation id and resume flag; destroyTerminal invokes pty.kill.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/renderer/components/terminal-pane.ts"
+    },
+    {
+      "id": "ade504-preload",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/preload/preload.ts",
+      "title": "vibeyard: src/preload/preload.ts",
+      "locator": "src/preload/preload.ts:183-208, 277-279",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The renderer bridge forwards PTY creation/kill, transcript-existence and state load/save calls to named IPC channels.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/preload/preload.ts"
+    },
+    {
+      "id": "ade504-ipc",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/main/ipc-handlers.ts",
+      "title": "vibeyard: src/main/ipc-handlers.ts",
+      "locator": "src/main/ipc-handlers.ts:151-197, 251-253, 298-304, 382-405",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "IPC pty:create calls spawnPty; pty:kill calls killPty; state loading and renderer saves reach the disk store. Both transcript-existence IPC variants use a helper that normally compares the provider transcript path with null, but returns true when getTranscriptPath is missing or the lookup throws. The helper also returns true without a CLI conversation id. These are fail-open paths, not verified file existence.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/main/ipc-handlers.ts"
+    },
+    {
+      "id": "ade504-pty",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/main/pty-manager.ts",
+      "title": "vibeyard: src/main/pty-manager.ts",
+      "locator": "src/main/pty-manager.ts:71-97, 158-197, 288-300, 338-342",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "spawnPty launches a new node-pty child after constructing provider arguments. killPty attempts process.kill, logs a thrown error and always drops the handle and revokes its control token in finally. killAllPtys visits recorded children. The kill request and handle removal do not confirm process termination.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/main/pty-manager.ts"
+    },
+    {
+      "id": "ade504-claude",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/main/providers/claude-provider.ts",
+      "title": "vibeyard: src/main/providers/claude-provider.ts",
+      "locator": "src/main/providers/claude-provider.ts:86-93, 153-157",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Claude resume builds -r with the saved conversation id and looks up a native JSONL transcript under the selected config directory.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/main/providers/claude-provider.ts"
+    },
+    {
+      "id": "ade504-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/main/store.ts",
+      "title": "vibeyard: src/main/store.ts",
+      "locator": "src/main/store.ts:8-9, 22-52, 94-114",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "State is read from ~/.vibeyard/state.json with a .tmp fallback. Saves are debounced and use a temporary file followed by rename.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/main/store.ts"
+    },
+    {
+      "id": "ade504-persist",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/renderer/state/persistence.ts",
+      "title": "vibeyard: src/renderer/state/persistence.ts",
+      "locator": "src/renderer/state/persistence.ts:20-35, 41-45, 60-67",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Hydration restores saved cost/context metadata, clears board runtime session ids and excludes pending initial/system prompts and pending CLI names from serialized sessions.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/renderer/state/persistence.ts"
+    },
+    {
+      "id": "ade504-session-archive",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/renderer/state/session-archive.ts",
+      "title": "vibeyard: src/renderer/state/session-archive.ts",
+      "locator": "src/renderer/state/session-archive.ts:4-70",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "History stores conversation ids, names, provider/profile and cost metadata. Entries deduplicate by CLI conversation id and are capped at 500 while preserving bookmarks; resumed session records receive new UI ids.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/renderer/state/session-archive.ts"
+    },
+    {
+      "id": "ade504-main-entry",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/main/main.ts",
+      "title": "vibeyard: src/main/main.ts",
+      "locator": "src/main/main.ts:116-125, 194-205",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The window closed handler and confirmed before-quit path call killAllPtys.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/main/main.ts"
+    },
+    {
+      "id": "ade504-close",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/renderer/session-close.ts",
+      "title": "vibeyard: src/renderer/session-close.ts",
+      "locator": "src/renderer/session-close.ts:45-59, 76-81, 137-143",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The close/quit confirmation gate checks the active-work preference before calling the removal or quit continuation.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/renderer/session-close.ts"
+    },
+    {
+      "id": "ade504-renderer",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/renderer/index.ts",
+      "title": "vibeyard: src/renderer/index.ts",
+      "locator": "src/renderer/index.ts:171-185, 205, 215-216",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "A CLI process exit auto-removes its session except during quitting; startup enables history and board-session synchronization.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/renderer/index.ts"
+    },
+    {
+      "id": "ade504-board-sync",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/src/renderer/board-session-sync.ts",
+      "title": "vibeyard: src/renderer/board-session-sync.ts",
+      "locator": "src/renderer/board-session-sync.ts:6-26",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "A linked card moves to the terminal column when its session reports completed or is removed. These triggers do not inspect commits, PRs, builds or deployments.",
+      "visibility": "public",
+      "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+      "path": "src/renderer/board-session-sync.ts"
     }
   ],
   "changes": [
@@ -4403,6 +4706,93 @@
         "gemini-adapter",
         "control-source",
         "ctl-protocol"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates separate desktop metadata/native conversation resume from live-process continuity and limit the meaning of kanban Done.",
+      "claimIds": [
+        "vibeyard:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The desktop persists UI/session metadata and can request a new CLI process for a saved native conversation. Closing its window or quitting requests termination of recorded PTYs, but kill failures are caught and handles are removed regardless. These paths do not confirm local process termination or establish remote disconnect survival.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-claude",
+        "ade504-history-ui",
+        "ade504-ipc",
+        "ade504-layout",
+        "ade504-main-entry",
+        "ade504-persist",
+        "ade504-preload",
+        "ade504-pty",
+        "ade504-state",
+        "ade504-store",
+        "ade504-terminal-pane"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates separate desktop metadata/native conversation resume from live-process continuity and limit the meaning of kanban Done.",
+      "claimIds": [
+        "vibeyard:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "Closing a session removes its terminal UI and requests PTY termination, with an optional active-work confirmation. Kill failures are logged and the handle is cleared even on failure, so termination is not confirmed by that path. Session history can retain native conversation references and offer a new CLI resume request. Turn pause, decision handling and escalation are outside the established paths.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-claude",
+        "ade504-close",
+        "ade504-history-ui",
+        "ade504-ipc",
+        "ade504-layout",
+        "ade504-preload",
+        "ade504-pty",
+        "ade504-session-archive",
+        "ade504-state",
+        "ade504-store",
+        "ade504-terminal-pane"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates separate desktop metadata/native conversation resume from live-process continuity and limit the meaning of kanban Done.",
+      "claimIds": [
+        "vibeyard:SHIP-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The kanban Done transition is an execution-state signal. The inspected synchronization code moves a card when a linked session completes or is removed, without checking revision-linked delivery evidence.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-board-sync",
+        "ade504-renderer"
       ]
     }
   ],
@@ -4734,6 +5124,179 @@
       "candidateDisposition": "Reviewer-authored factual corrections remain public candidates for this publication. No coordinator factual signing or third factual pass is a required integration step.",
       "sourceBundleSha256": "af8bb99a6e5db414aa14a252c10da45490c1d01c35e291b169d3252580b1921a",
       "newDownloads": 0
+    },
+    "codePass504": {
+      "checkedAt": "2026-12-11",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "pin": {
+        "repository": "elirantutia/vibeyard",
+        "commit": "78576591960e089c83f1aecc2cbb5640d47067d1",
+        "commitDate": "2026-11-26T17:48:10Z",
+        "commitURL": "https://github.com/elirantutia/vibeyard/commit/78576591960e089c83f1aecc2cbb5640d47067d1"
+      },
+      "scope": [
+        "RUN-03",
+        "COORD-05",
+        "PLAN-02",
+        "SHIP-05"
+      ],
+      "sourceOnly": true,
+      "executedProduct": false,
+      "review": null,
+      "releaseParity": "Inspected source only. No binary, hosted-service, operating-system or upstream-harness parity is inferred.",
+      "roadmapSearch": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://api.github.com/repos/elirantutia/vibeyard/git/trees/78576591960e089c83f1aecc2cbb5640d47067d1?recursive=1",
+            "result": "Pinned complete recursive path inventory, used to locate implementation and named roadmap/changelog documents."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/elirantutia/vibeyard/78576591960e089c83f1aecc2cbb5640d47067d1/README.md",
+            "result": "Read the relevant workflow, documentation links and future-direction sections."
+          },
+          {
+            "url": "https://api.github.com/repos/elirantutia/vibeyard/releases?per_page=5",
+            "result": "Read the first 5 returned releases; a bounded page, not an exhaustive release history."
+          },
+          {
+            "url": "https://api.github.com/repos/elirantutia/vibeyard/issues?state=all&sort=updated&per_page=10",
+            "result": "Read the first 10 updated issue/PR rows; unresolved requests are not shipped capability evidence."
+          }
+        ],
+        "releaseRows": [
+          {
+            "tag": "v0.3.11",
+            "publishedAt": "2026-11-21T19:16:20Z",
+            "prerelease": false,
+            "url": "https://github.com/elirantutia/vibeyard/releases/tag/v0.3.11"
+          },
+          {
+            "tag": "v0.3.10",
+            "publishedAt": "2026-11-13T10:23:30Z",
+            "prerelease": false,
+            "url": "https://github.com/elirantutia/vibeyard/releases/tag/v0.3.10"
+          },
+          {
+            "tag": "v0.3.9",
+            "publishedAt": "2026-11-13T09:42:26Z",
+            "prerelease": false,
+            "url": "https://github.com/elirantutia/vibeyard/releases/tag/v0.3.9"
+          },
+          {
+            "tag": "v0.3.8",
+            "publishedAt": "2026-09-03T10:09:54Z",
+            "prerelease": false,
+            "url": "https://github.com/elirantutia/vibeyard/releases/tag/v0.3.8"
+          },
+          {
+            "tag": "v0.3.7",
+            "publishedAt": "2026-08-31T09:38:19Z",
+            "prerelease": false,
+            "url": "https://github.com/elirantutia/vibeyard/releases/tag/v0.3.7"
+          }
+        ],
+        "issueRows": [
+          {
+            "number": 191,
+            "title": "feat: project switcher palette (Cmd/Ctrl+Alt+P)",
+            "updatedAt": "2026-12-08T11:47:26Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/elirantutia/vibeyard/pull/191"
+          },
+          {
+            "number": 204,
+            "title": "Feat/ssh remote",
+            "updatedAt": "2026-12-04T20:15:05Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/elirantutia/vibeyard/pull/204"
+          },
+          {
+            "number": 202,
+            "title": "feat: terminal backdrops",
+            "updatedAt": "2026-12-01T15:33:02Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/elirantutia/vibeyard/pull/202"
+          },
+          {
+            "number": 203,
+            "title": "feat: appearance profiles for terminal backdrops",
+            "updatedAt": "2026-12-01T15:32:50Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/elirantutia/vibeyard/pull/203"
+          },
+          {
+            "number": 199,
+            "title": "WSL-safe path handling in the main process",
+            "updatedAt": "2026-12-01T15:11:21Z",
+            "state": "open",
+            "pullRequest": false,
+            "url": "https://github.com/elirantutia/vibeyard/issues/199"
+          },
+          {
+            "number": 201,
+            "title": "Terminal backdrops (image or gradient behind terminals), with appearance profiles",
+            "updatedAt": "2026-12-01T15:11:20Z",
+            "state": "open",
+            "pullRequest": false,
+            "url": "https://github.com/elirantutia/vibeyard/issues/201"
+          },
+          {
+            "number": 200,
+            "title": "feat: WSL-safe path handling for the main process",
+            "updatedAt": "2026-12-01T15:11:17Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/elirantutia/vibeyard/pull/200"
+          },
+          {
+            "number": 196,
+            "title": "feat: per-tab git worktrees with new branch / new worktree actions",
+            "updatedAt": "2026-12-01T14:56:42Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/elirantutia/vibeyard/pull/196"
+          },
+          {
+            "number": 198,
+            "title": "feat: terminal font size preference",
+            "updatedAt": "2026-12-01T14:33:27Z",
+            "state": "open",
+            "pullRequest": true,
+            "url": "https://github.com/elirantutia/vibeyard/pull/198"
+          },
+          {
+            "number": 197,
+            "title": "Terminal font size preference",
+            "updatedAt": "2026-12-01T14:33:24Z",
+            "state": "open",
+            "pullRequest": false,
+            "url": "https://github.com/elirantutia/vibeyard/issues/197"
+          }
+        ],
+        "result": "The pinned CHANGELOG and returned release rows were checked alongside the README and issue page. No selected-criterion dated future commitment is added. Shipped release notes do not prove parity with inspected source.",
+        "announced": [],
+        "gaps": [
+          "Search is limited to the pinned tree/README, named linked documents inspected in this packet and returned release/issue pages. No separate uninspected roadmap is treated as checked."
+        ]
+      },
+      "criterionDisposition": {
+        "RUN-03": "candidate sparse patch",
+        "COORD-05": "candidate sparse patch",
+        "PLAN-02": "no-op, retain canonical unknown claim and dates",
+        "SHIP-05": "candidate sparse patch"
+      },
+      "gaps": {
+        "PLAN-02": "No-op. The inspected board task editor stores a task prompt and notes, with a plan-mode checkbox. Those fields are a starting brief; a separate durable plan with acceptance criteria, revision history and live amendment semantics was not established. Preserve all PLAN-02 atoms and dates.",
+        "RUN-03": "Source inspection covers this desktop client only. Native harness recovery, crash replay, expiry, remote continuity and duplicate-action safety are unestablished. Saved UI metadata and native conversation files do not prove reconnection to a live process.",
+        "COORD-05": "Pause, steering, notifications, pending decisions, escalation, visible errors and chat/terminal parity remain unchanged unknown atoms. Native CLI capabilities are not inherited.",
+        "SHIP-05": "Only the limited board delivery-status interpretation changes. All other SHIP-05 atoms remain unchanged unknowns."
+      },
+      "preservation": "Add only context.codePass504. Preserve all prior context, including roadmapReview; all unselected atoms, claims, evidence, reviews, dates, identities, names, surface labels and images remain unchanged."
     }
   }
 }
