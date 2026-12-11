@@ -1503,16 +1503,20 @@
     {
       "id": "agentcodegui:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "In the current main chat, Stop/Escape sends a turn interruption and clears queued messages. The native engine keeps interruption distinct from StopAll. A ready usage-limit hold has a Continue action routed back to the engine; this is a specific recovery action, not unrestricted pause/resume of a process.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
         "harness": null
       },
@@ -1523,14 +1527,24 @@
           "evidenceIds": []
         },
         "stop": {
-          "support": "unknown",
-          "answer": "Stop: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Main App cancelRun sends the interruption API for a busy chat and clears its pending queue. Native *_INTERRUPT/chat:interrupt map to Cmd::Interrupt, while cancel/clear routes use StopAll.",
+          "evidenceIds": [
+            "code468-app-controls",
+            "code468-engine-routes",
+            "code468-runtime-recovery"
+          ]
         },
         "resume": {
-          "support": "unknown",
-          "answer": "Resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The usage-limit banner can call resumeHold, which sends chat:queue-mutate op resume. The native route calls ResumeNow, and runtime.resume_now rejects a hold that is not ready before consuming it.",
+          "evidenceIds": [
+            "code468-app-controls",
+            "code468-limit-ui",
+            "code468-resume-api",
+            "code468-engine-routes",
+            "code468-runtime-recovery"
+          ]
         },
         "steer": {
           "support": "unknown",
@@ -1553,9 +1567,12 @@
           "evidenceIds": []
         },
         "visible_errors": {
-          "support": "unknown",
-          "answer": "Visible errors: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "When automatic continuation remains blocked or its budget is exhausted, the recovery loop emits a notice and the banner describes the paused/continue state.",
+          "evidenceIds": [
+            "code468-runtime-recovery",
+            "code468-limit-ui"
+          ]
         },
         "chat_terminal_parity": {
           "support": "unknown",
@@ -1568,14 +1585,27 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-03",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "This stop path is turn interruption, not a measured guarantee that external actions stop instantly.",
+        "Only the current main-chat and usage-limit continuation paths are scoped; arbitrary worker pause/resume and cross-device handover are unknown."
+      ],
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-app-controls",
+        "code468-engine-routes",
+        "code468-runtime-recovery",
+        "code468-limit-ui",
+        "code468-resume-api"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "647a1f31775b5d74cc36f5344f407e857829befbbf44f24e48bc24205ada0793"
+      },
       "contradictions": []
     },
     {
@@ -1921,16 +1951,20 @@
     {
       "id": "agentcodegui:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "When conversation recording has captured a session, AgentCodeGUI can reopen its retained timeline and saved files through the archive UI. This supports historical transcript retrieval. It does not establish that an imported archive resumes the original coding-agent process or preserves its provider-side session.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
         "harness": null
       },
@@ -1956,9 +1990,14 @@
           "evidenceIds": []
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "ConversationArchive reads retained timeline entries through archive:* calls, and the Rust store serves paged turns, entries, payloads and saved objects. Scope is recorded archive history, not every unrecorded live chat.",
+          "evidenceIds": [
+            "code468-archive-ui",
+            "code468-archive-api",
+            "code468-archive-dispatch",
+            "code468-archive-store"
+          ]
         },
         "process_reconnect": {
           "support": "unknown",
@@ -1996,14 +2035,26 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-03",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Recording must have captured the data. A browsable archive and an active coding-agent session are different continuations.",
+        "The import path adds a viewable archive with recording off; live-process reattachment or same-task execution after transfer was not established."
+      ],
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-archive-ui",
+        "code468-archive-api",
+        "code468-archive-dispatch",
+        "code468-archive-store"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "cfd882c9b0139d4644430d65417c164e8b9b168925bc2d2daf12cd0b91f46fa0"
+      },
       "contradictions": []
     },
     {
@@ -2087,18 +2138,22 @@
     {
       "id": "agentcodegui:RUN-05",
       "criterionId": "RUN-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "AgentCodeGUI has usage-limit-specific recovery with a visible wait/continue state. The Rust engine bounds automatic continuation with repeated-attempt and total-episode caps, then asks the user to continue. These are usage-limit controls, not general token/spend limits or a guarantee of provider recovery.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Current Tauri/Rust engine recovery for Claude/Codex sessions"
       },
       "subanswers": {
         "time_limits": {
@@ -2127,29 +2182,50 @@
           "evidenceIds": []
         },
         "retries": {
-          "support": "unknown",
-          "answer": "Retries: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Automatic continuation can consume a ready usage-limit hold. It stops automatically when repeated attempts or episode-fire budgets are exhausted, or when automatic continuation is off; the UI exposes Continue for a ready hold.",
+          "evidenceIds": [
+            "code468-runtime-recovery",
+            "code468-limit-ui",
+            "code468-app-controls"
+          ]
         },
         "provider_failures": {
-          "support": "unknown",
-          "answer": "Provider failures: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The engine classifies usage-limit messages into a recovery hold, with explicit rejection of ordinary context/token/output-limit text from that category. This is a bounded error classifier, not proof of handling every provider failure.",
+          "evidenceIds": [
+            "code468-limit-classifier"
+          ]
         },
         "enforcement": {
-          "support": "unknown",
-          "answer": "Enforcement: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "check_hold compares attempts against MAX_AUTO_ATTEMPTS=2 and episode_fires against MAX_EPISODE_FIRES=12, marks the hold auto_paused and returns before another automatic send. These limits apply to this recovery loop.",
+          "evidenceIds": [
+            "code468-limit-classifier",
+            "code468-runtime-recovery"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-03",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the source-defined usage-limit recovery loop was inspected. No provider request, retry timing or hands-on success rate was measured.",
+        "Hosted allowance accuracy, account entitlements, spend limits and universal error recovery remain unestablished."
+      ],
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-limit-classifier",
+        "code468-runtime-recovery",
+        "code468-limit-ui",
+        "code468-app-controls"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "c3c64e21d7fbd586d4a627779133a1c8143bbd47281f95454a1c93dceb61715c"
+      },
       "contradictions": []
     },
     {
@@ -3560,16 +3636,20 @@
     {
       "id": "agentcodegui:OWN-02",
       "criterionId": "OWN-02",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "AgentCodeGUI can export a recorded session as a ZIP and import a session ZIP or folder into its archive. The transfer retains the conversation journal and referenced file snapshots, with hash checks and collision-safe IDs. This is archive portability, not a portable running agent or a full project/environment export.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "desktop"
+        ],
+        "version": "Source commit c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local"
+        ],
         "region": null,
         "harness": null
       },
@@ -3585,19 +3665,34 @@
           "evidenceIds": []
         },
         "export": {
-          "support": "unknown",
-          "answer": "Export: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The archive UI selects a destination and calls per-session export. Rust writes journal/metadata and referenced historical/baseline file objects to a ZIP, excluding temporary viewer copies.",
+          "evidenceIds": [
+            "code468-archive-ui",
+            "code468-archive-api",
+            "code468-archive-dispatch",
+            "code468-archive-store",
+            "code468-archive-transfer"
+          ]
         },
         "import": {
-          "support": "unknown",
-          "answer": "Import: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The UI accepts ZIP or folder import. The native store validates the journal/file hashes, assigns a new ID when needed and disables recording on the imported archive.",
+          "evidenceIds": [
+            "code468-archive-ui",
+            "code468-archive-store",
+            "code468-archive-transfer",
+            "code468-archive-import"
+          ]
         },
         "formats": {
-          "support": "unknown",
-          "answer": "Formats: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The transfer formats are session ZIP or a session folder containing the application journal/metadata and saved file objects. The guide explicitly says it has no HTML/Markdown export.",
+          "evidenceIds": [
+            "code468-archive-transfer",
+            "code468-archive-import",
+            "code468-archive-contract"
+          ]
         },
         "cancellation": {
           "support": "unknown",
@@ -3610,19 +3705,38 @@
           "evidenceIds": []
         },
         "history_portability": {
-          "support": "unknown",
-          "answer": "History portability: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Recorded conversation and referenced saved files can be moved into another installation for viewing. Coding-agent account/session state, running processes, full working directories and execution environments are not established as portable by this route.",
+          "evidenceIds": [
+            "code468-archive-ui",
+            "code468-archive-transfer",
+            "code468-archive-import"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-03",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "The inspected transfer format is application-specific archive data; it does not demonstrate provider-account independence or universal import compatibility.",
+        "No product, import/export operation or ZIP-handling security test was executed."
+      ],
+      "unknownReason": "Atomic questions not answered here remain outside this bounded source pass. Source inspection does not establish released-binary behavior.",
+      "evidenceIds": [
+        "code468-archive-ui",
+        "code468-archive-api",
+        "code468-archive-dispatch",
+        "code468-archive-store",
+        "code468-archive-transfer",
+        "code468-archive-import",
+        "code468-archive-contract"
+      ],
+      "checkedAt": "2026-12-10",
+      "nextReviewAt": "2027-04-09",
+      "researcher": "source-author-ADE-468",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-474:source-review",
+        "date": "2026-12-10",
+        "contentHash": "61a938d32f6e3ad0071e1aa67e86aa80d27632568a44996ea8d23d5d0b64a680"
+      },
       "contradictions": []
     },
     {
@@ -4403,6 +4517,175 @@
       "retrievedAt": "2026-11-28",
       "finding": "The main source license is MIT.",
       "visibility": "public"
+    },
+    {
+      "id": "code468-app-controls",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/app/src/App.tsx",
+      "title": "app/src/App.tsx",
+      "locator": "limitResume 648-664; cancelRun 1412-1440; LimitHoldBar/Composer 2563-2579",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The current main chat wires Stop/Escape to interruption and clears its pending queue. LimitHoldBar receives the engine-held wait state and a resumeHold action; the local fallback hook is suppressed when the engine owns recovery.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "app/src/App.tsx"
+    },
+    {
+      "id": "code468-limit-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/app/src/components/Chat.tsx",
+      "title": "app/src/components/Chat.tsx",
+      "locator": "LimitHoldBar, lines 3440-3517",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The current limit banner distinguishes waiting, auto-paused and ready states. For an engine-managed ready hold with automatic continuation off, Continue invokes the supplied resume action.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "app/src/components/Chat.tsx"
+    },
+    {
+      "id": "code468-resume-api",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/app/src/api/unified.ts",
+      "title": "app/src/api/unified.ts",
+      "locator": "resumeHold, lines 183-201",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The renderer sends chat:queue-mutate with op resume and chatId to the native IPC boundary, returning whether the native result is accepted.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "app/src/api/unified.ts"
+    },
+    {
+      "id": "code468-engine-routes",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/src-tauri/src/engine/mod.rs",
+      "title": "src-tauri/src/engine/mod.rs",
+      "locator": "legacy interrupt/cancel 575-583; chat interrupt/cancel 616-625; queue resume 689-690",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Both legacy renderer channel adapters and current chat channels route interruption separately from StopAll. A queue resume command routes to the engine hub ResumeNow operation.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "src-tauri/src/engine/mod.rs"
+    },
+    {
+      "id": "code468-limit-classifier",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/crates/ccg-engine/src/limit.rs",
+      "title": "crates/ccg-engine/src/limit.rs",
+      "locator": "MAX_AUTO_ATTEMPTS line 42; MAX_EPISODE_FIRES line 74; classify_limit_error_at 248-269",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The engine defines a two-attempt repeated-auto-resume cap and a twelve-fire episode cap. Usage-limit classification explicitly separates ordinary context/token/output limits from usage-limit text.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "crates/ccg-engine/src/limit.rs"
+    },
+    {
+      "id": "code468-runtime-recovery",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/crates/ccg-engine/src/runtime.rs",
+      "title": "crates/ccg-engine/src/runtime.rs",
+      "locator": "resume_now 907-916; Cmd::Interrupt/StopAll 1457-1483; tick 3637-3656; check_hold 4099-4158",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "A ready hold can be consumed manually. Automatic recovery pauses at its repeated-attempt or episode budget, or when auto-resume is off, and emits a notice. Interruption and StopAll have distinct dispatch branches.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "crates/ccg-engine/src/runtime.rs"
+    },
+    {
+      "id": "code468-archive-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/app/src/components/ConversationArchive.tsx",
+      "title": "app/src/components/ConversationArchive.tsx",
+      "locator": "archive timeline reader 798-846; importSession/exportSession 1236-1282; export button 1626",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The archive reads retained timeline entries and exposes ZIP/folder import and per-session export. On import success it tells the user the conversation and saved files are ready to view.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "app/src/components/ConversationArchive.tsx"
+    },
+    {
+      "id": "code468-archive-api",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/app/src/api/archive.ts",
+      "title": "app/src/api/archive.ts",
+      "locator": "archiveCall 101-111; archiveTurns/archiveEntries 123-145",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Archive reads and management calls use named archive:* channels through Tauri IPC and surface returned errors.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "app/src/api/archive.ts"
+    },
+    {
+      "id": "code468-archive-dispatch",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/src-tauri/src/ipc/mod.rs",
+      "title": "src-tauri/src/ipc/mod.rs",
+      "locator": "lines 444-451",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The native IPC dispatcher handles archive pickers and sends archive operations to ccg_store::archive::dispatch independently of the optional unified chat-store branch.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "src-tauri/src/ipc/mod.rs"
+    },
+    {
+      "id": "code468-archive-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/crates/ccg-store/src/archive/mod.rs",
+      "title": "crates/ccg-store/src/archive/mod.rs",
+      "locator": "export_session 651-664; dispatch_inner 822-889; entries/payload/turns/object 955-992",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The archive dispatches folder/ZIP import, export, session listing and paged retained conversation/file reads. Export delegates to the ZIP implementation after archive checks.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "crates/ccg-store/src/archive/mod.rs"
+    },
+    {
+      "id": "code468-archive-transfer",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/crates/ccg-store/src/archive/transfer.rs",
+      "title": "crates/ccg-store/src/archive/transfer.rs",
+      "locator": "export_zip 111-164; import_zip 231-269 and 303",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Export includes the session journal/metadata and referenced historical/baseline file objects, excluding temporary viewer copies. Import validates entry paths/types and resource limits before publishing through the folder importer.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "crates/ccg-store/src/archive/transfer.rs"
+    },
+    {
+      "id": "code468-archive-import",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/crates/ccg-store/src/archive/layout.rs",
+      "title": "crates/ccg-store/src/archive/layout.rs",
+      "locator": "publish_import, lines 302-347",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "Import validates the journal and referenced file-object hashes, gives colliding session IDs a new suffix, disables recording on the imported session and publishes it as a new archive directory.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "crates/ccg-store/src/archive/layout.rs"
+    },
+    {
+      "id": "code468-archive-contract",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/docs/conversation-archive.md",
+      "title": "docs/conversation-archive.md",
+      "locator": "lines 3-32; 54-75; 155-160",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-10",
+      "finding": "The archive guide scopes recording, ZIP/folder transfer, retained file snapshots and interrupted-record recovery. It says HTML/Markdown export is absent and does not promise live process continuation.",
+      "visibility": "public",
+      "commit": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "path": "docs/conversation-archive.md"
     }
   ],
   "changes": [
@@ -4600,6 +4883,110 @@
         "releases",
         "commit"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "agentcodegui:RUN-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "AgentCodeGUI has usage-limit-specific recovery with a visible wait/continue state. The Rust engine bounds automatic continuation with repeated-attempt and total-episode caps, then asks the user to continue. These are usage-limit controls, not general token/spend limits or a guarantee of provider recovery.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-limit-classifier",
+        "code468-runtime-recovery",
+        "code468-limit-ui",
+        "code468-app-controls"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "agentcodegui:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "In the current main chat, Stop/Escape sends a turn interruption and clears queued messages. The native engine keeps interruption distinct from StopAll. A ready usage-limit hold has a Continue action routed back to the engine; this is a specific recovery action, not unrestricted pause/resume of a process.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-app-controls",
+        "code468-engine-routes",
+        "code468-runtime-recovery",
+        "code468-limit-ui",
+        "code468-resume-api"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "agentcodegui:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "When conversation recording has captured a session, AgentCodeGUI can reopen its retained timeline and saved files through the archive UI. This supports historical transcript retrieval. It does not establish that an imported archive resumes the original coding-agent process or preserves its provider-side session.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-archive-ui",
+        "code468-archive-api",
+        "code468-archive-dispatch",
+        "code468-archive-store"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "author": "source-author-ADE-468",
+      "type": "research-correction",
+      "summary": "Resolve selected implementation gaps at the existing source pin without refreshing unrelated findings.",
+      "claimIds": [
+        "agentcodegui:OWN-02"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "AgentCodeGUI can export a recorded session as a ZIP and import a session ZIP or folder into its archive. The transfer retains the conversation journal and referenced file snapshots, with hash checks and collision-safe IDs. This is archive portability, not a portable running agent or a full project/environment export.",
+        "support": "partial",
+        "checkedAt": "2026-12-10"
+      },
+      "evidenceIds": [
+        "code468-archive-ui",
+        "code468-archive-api",
+        "code468-archive-dispatch",
+        "code468-archive-store",
+        "code468-archive-transfer",
+        "code468-archive-import",
+        "code468-archive-contract"
+      ]
     }
   ],
   "context": {
@@ -4618,28 +5005,29 @@
       "parity": "Only this client is proposed. No upstream feature, release, image or benchmark parity is assumed."
     },
     "roadmapReview": {
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-10",
       "locations": [
         {
-          "url": "https://api.github.com/repos/UnrealFactory/AgentCodeGUI/releases?per_page=20",
-          "result": "The pinned source commit c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc is dated 2026-09-13T11:05:25Z. Among the returned public release rows (request limit20), the most recently published is v3.3.0 at 2026-09-13T11:05:38Z and not marked prerelease."
-        },
-        {
-          "url": "https://api.github.com/repos/UnrealFactory/AgentCodeGUI/issues?state=all&per_page=8&sort=updated&direction=desc",
-          "result": "8 non-PR public issue rows in the returned bounded sample; titles/dates preserved in context. No capability is inferred from issue status."
-        },
-        {
-          "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/README.md",
-          "result": "Pinned README relevant workflow, support and future-work sections inspected."
+          "url": "https://raw.githubusercontent.com/UnrealFactory/AgentCodeGUI/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc/README.en.md",
+          "result": "Read the pinned project introduction and its documentation/release links. Claims here rely on implementation files, not roadmap intentions."
         },
         {
           "url": "https://api.github.com/repos/UnrealFactory/AgentCodeGUI/git/trees/c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc?recursive=1",
-          "result": "Bounded pinned filename inventory checked for an official roadmap/changelog and relevant documentation."
+          "result": "Bounded filename search for roadmap returned no dedicated roadmap-named file. This is a path-name receipt, not a feature-absence search."
+        },
+        {
+          "url": "https://api.github.com/repos/UnrealFactory/AgentCodeGUI/releases?per_page=5",
+          "result": "Read the 5 returned release rows. Newest returned publication: v3.3.0. No source-to-binary parity is assumed."
+        },
+        {
+          "url": "https://api.github.com/repos/UnrealFactory/AgentCodeGUI/issues?state=all&sort=updated&direction=desc&per_page=5",
+          "result": "Read the 5 returned recent issue/PR rows by update time. Open proposals, bug reports and closed PRs are not used as current capability proof."
         }
       ],
       "announced": [],
       "gaps": [
-        "This is a bounded roadmap/issue search, not every design note, discussion or roadmap item. Future changes are not current support. No standalone official roadmap was identified unless a specific roadmap location is separately recorded."
+        "Only the five returned releases and five updated issues/PRs were checked. No full issue backlog or hosted/private roadmap audit.",
+        "No dated developer announcement was selected for capability answers. Open proposals remain context."
       ]
     },
     "benchmarkReview": {
@@ -4887,6 +5275,114 @@
         "publication": "public-candidate",
         "review": null,
         "disposition": "Keep these reviewer-authored corrections as sourced candidates for this publication. No factual signing or third pass is required for integration."
+      }
+    },
+    "codePass468": {
+      "checkedAt": "2026-12-10",
+      "sourceRepository": "https://github.com/UnrealFactory/AgentCodeGUI",
+      "sourcePin": "c4dd55e9c2d4751df090bbc7ee9fd1a9bf85abdc",
+      "sourceScope": "Existing catalog source pin, not a claim about latest default branch or every binary release.",
+      "questions": [
+        "How are provider rate limits and reset retries handled?",
+        "How can a user stop and resume a run?",
+        "What archived context can be reloaded?",
+        "What archive export/import portability is implemented?"
+      ],
+      "callPaths": [
+        "Current App Stop/Escape -> renderer interruption API -> native interrupt channel -> Cmd::Interrupt",
+        "LimitHoldBar Continue -> resumeHold -> chat:queue-mutate resume -> hub ResumeNow -> runtime.resume_now",
+        "Rust tick/check_hold -> readiness and cap checks -> pause notice or consume hold",
+        "ConversationArchive -> archive API -> native archive dispatcher -> archive store paged reads",
+        "Session export/import UI -> archive dispatch -> transfer ZIP/folder -> hash-checked publish_import"
+      ],
+      "findings": [
+        "Usage-limit automatic continuation is bounded by the current Rust engine and has a manual Continue route.",
+        "Main-chat Stop is turn interruption and clears its queued inputs; native StopAll remains a different operation.",
+        "Recorded archive conversations and saved files can be reopened without proving process continuation.",
+        "The session archive has implemented ZIP export and ZIP/folder import with hash-checked saved file objects."
+      ],
+      "licenseScope": "MIT covers the inspected AgentCodeGUI application and owned Rust engine/store source. Installed Claude Code/Codex engines, provider APIs, dependencies and external services retain separate licenses/terms. Public local engine/store code does not establish a vendor-hosted control plane or hosted-service parity.",
+      "releaseContext": [
+        {
+          "tag_name": "v3.3.0",
+          "published_at": "2026-09-13T11:05:38Z",
+          "prerelease": false,
+          "html_url": "https://github.com/UnrealFactory/AgentCodeGUI/releases/tag/v3.3.0"
+        },
+        {
+          "tag_name": "v3.2.5",
+          "published_at": "2026-09-12T04:42:05Z",
+          "prerelease": false,
+          "html_url": "https://github.com/UnrealFactory/AgentCodeGUI/releases/tag/v3.2.5"
+        },
+        {
+          "tag_name": "v3.2.4",
+          "published_at": "2026-09-11T07:14:15Z",
+          "prerelease": false,
+          "html_url": "https://github.com/UnrealFactory/AgentCodeGUI/releases/tag/v3.2.4"
+        },
+        {
+          "tag_name": "v3.2.3",
+          "published_at": "2026-09-11T02:53:50Z",
+          "prerelease": false,
+          "html_url": "https://github.com/UnrealFactory/AgentCodeGUI/releases/tag/v3.2.3"
+        },
+        {
+          "tag_name": "v3.2.2",
+          "published_at": "2026-09-11T01:53:29Z",
+          "prerelease": false,
+          "html_url": "https://github.com/UnrealFactory/AgentCodeGUI/releases/tag/v3.2.2"
+        }
+      ],
+      "issueContext": [
+        {
+          "number": 8,
+          "title": "Windows 11 26H2 업데이트 후 - 응답없음 이 자주 발생 합니다.",
+          "html_url": "https://github.com/UnrealFactory/AgentCodeGUI/issues/8",
+          "state": "open"
+        },
+        {
+          "number": 7,
+          "title": "1/2 페이지 분할 최근 업데이트 후 UI 이상 현상",
+          "html_url": "https://github.com/UnrealFactory/AgentCodeGUI/issues/7",
+          "state": "open"
+        },
+        {
+          "number": 5,
+          "title": "디스크 용량 폭주",
+          "html_url": "https://github.com/UnrealFactory/AgentCodeGUI/issues/5",
+          "state": "open"
+        },
+        {
+          "number": 6,
+          "title": "Claude 한도 변경시 이어서 작업이 되지 않는 이슈",
+          "html_url": "https://github.com/UnrealFactory/AgentCodeGUI/issues/6",
+          "state": "open"
+        },
+        {
+          "number": 4,
+          "title": "계정 연결 문제",
+          "html_url": "https://github.com/UnrealFactory/AgentCodeGUI/issues/4",
+          "state": "closed"
+        }
+      ],
+      "gaps": [
+        "Current Tauri 3.x code is scoped separately from retained Electron 2.x code. No legacy implementation or provider capability is used for parity.",
+        "Returned v3.3.0 release metadata is retained; source inspection alone is not a tested binary guarantee.",
+        "The archive transfer path supports viewing history, not a demonstrated same-agent live-session migration.",
+        "The optional unified chat-store dispatcher has historical flag comments; no new claim depends on a universal default for that switch. Archive dispatch is outside that switch.",
+        "No CLI, provider request, product executable, archive operation or nested agent was run."
+      ],
+      "execution": "No product, server, coding harness or benchmark executed.",
+      "runtime": {
+        "session": "e264f2de-0fdf-4f5c-8548-556e75d40ec4",
+        "command": "podium agent status e264f2de-0fdf-4f5c-8548-556e75d40ec4",
+        "driver": "generic-pty",
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "verifiedAt": "2026-12-10",
+        "nativeSubagentCount": 0
       }
     }
   }
