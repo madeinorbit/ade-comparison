@@ -601,13 +601,15 @@
     {
       "id": "planweave:PLAN-02",
       "criterionId": "PLAN-02",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The CLI/runtime plan is a file-backed task graph with editable task prompts and acceptance arrays. Edits use a guarded command dispatcher and operation history; task/block run references can retrieve retained prompt/report records.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "cli"
+        ],
+        "version": "Public source commit 9d78a7da108e94e89a64a9c6b452dd7b3007f043",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -616,29 +618,54 @@
       },
       "subanswers": {
         "plans": {
-          "support": "unknown",
-          "answer": "Plans: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The exported runtime loads a package manifest and prompt documents into a task graph. CLI edit-task changes named task fields through the graph dispatcher and package writer, retaining a plan object beyond a starting chat prompt.",
+          "evidenceIds": [
+            "ade504-cli-registry",
+            "ade504-cli-edit",
+            "ade504-manifest-edit",
+            "ade504-plan-repository",
+            "ade504-graph-edit"
+          ]
         },
         "acceptance_criteria": {
-          "support": "unknown",
-          "answer": "Acceptance criteria: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The exported editTask runtime API can update a task acceptance array. Its field mutation trims entries and refuses an explicitly supplied empty list or empty criterion. The inspected CLI edit-task command exposes prompt/title/executor flags; a CLI acceptance flag or graphical editor is not inferred.",
+          "evidenceIds": [
+            "ade504-runtime-index",
+            "ade504-manifest-edit",
+            "ade504-plan-task-handler",
+            "ade504-field-edit"
+          ]
         },
         "editors": {
-          "support": "unknown",
-          "answer": "Editors: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The CLI edit-task command accepts direct Markdown prompt text or a prompt file, task title and executor changes. It reaches the exported runtime API and guarded graph writer. This establishes CLI/runtime authoring, without assuming Desktop editor parity.",
+          "evidenceIds": [
+            "ade504-cli-registry",
+            "ade504-cli-edit",
+            "ade504-runtime-index",
+            "ade504-manifest-edit",
+            "ade504-plan-execute",
+            "ade504-graph-edit"
+          ]
         },
         "revisions": {
-          "support": "unknown",
-          "answer": "Revisions: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The graph command dispatcher records operations by default and settles its operation history after a successful mutation. Task edits construct inverse commands from prior field values, and undo/redo checks for a changed graph version. This is bounded command-history behavior; a complete revision timeline or retention policy is unestablished.",
+          "evidenceIds": [
+            "ade504-plan-execute",
+            "ade504-plan-task-handler"
+          ]
         },
         "implementation_links": {
-          "support": "unknown",
-          "answer": "Implementation links: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Run records are addressed by task/block reference and run id, and resolve prompt/report/metadata under the results directory. This links task-graph work to its execution records; plan-to-Git-commit or PR links are not established here.",
+          "evidenceIds": [
+            "ade504-records-api",
+            "ade504-manifest-edit",
+            "ade504-plan-task-handler"
+          ]
         },
         "amendment": {
           "support": "unknown",
@@ -646,19 +673,41 @@
           "evidenceIds": []
         },
         "restart_persistence": {
-          "support": "unknown",
-          "answer": "Restart persistence: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Task edits reach a package writer that updates the file-backed manifest and prompt side effects, and the repository loader reads that manifest/prompt content later. This establishes saved plan persistence in source, without executing an application restart.",
+          "evidenceIds": [
+            "ade504-manifest-edit",
+            "ade504-plan-execute",
+            "ade504-plan-repository",
+            "ade504-graph-edit"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-06",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Amending an already running plan or current in-flight block remains unknown. Operation history and disk writes do not establish all live-amendment semantics. This pass is source-only for the CLI and exported runtime APIs, with local ACP recovery scoped to eligible provider/profile/session identities. It does not establish binary/hosted parity, process reattachment, automatic crash recovery, exact-once tool actions or multi-day continuation after compute replacement."
+      ],
+      "unknownReason": "Amending an already running plan or current in-flight block remains unknown. Operation history and disk writes do not establish all live-amendment semantics. This pass is source-only for the CLI and exported runtime APIs, with local ACP recovery scoped to eligible provider/profile/session identities. It does not establish binary/hosted parity, process reattachment, automatic crash recovery, exact-once tool actions or multi-day continuation after compute replacement.",
+      "evidenceIds": [
+        "ade504-cli-edit",
+        "ade504-cli-registry",
+        "ade504-field-edit",
+        "ade504-graph-edit",
+        "ade504-manifest-edit",
+        "ade504-plan-execute",
+        "ade504-plan-repository",
+        "ade504-plan-task-handler",
+        "ade504-records-api",
+        "ade504-runtime-index"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "13180c2f478a4d6581abf2961b4ac906099a6100d818efb9a161ea4592584d0f"
+      },
       "contradictions": []
     },
     {
@@ -1483,13 +1532,15 @@
     {
       "id": "planweave:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The local CLI can list actionable runner decisions and send a selected option or cancellation using exact record/request/owner identities. Identity and availability checks protect the response path; other intervention behavior remains outside this packet.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "cli"
+        ],
+        "version": "Public source commit 9d78a7da108e94e89a64a9c6b452dd7b3007f043",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -1523,9 +1574,13 @@
           "evidenceIds": []
         },
         "pending_decisions": {
-          "support": "unknown",
-          "answer": "Pending decisions: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "interaction list prints pending request summaries, options and record/request/owner-lease ids with response commands. interaction respond requires those ids and a client label, accepts exactly one advertised selection or cancellation, and requires a reason for cancellation. The runtime rejects replaced owners, mismatched records or unavailable requests before live dispatch.",
+          "evidenceIds": [
+            "ade504-cli-registry",
+            "ade504-cli-interaction",
+            "ade504-interaction-api"
+          ]
         },
         "escalation": {
           "support": "unknown",
@@ -1533,9 +1588,12 @@
           "evidenceIds": []
         },
         "visible_errors": {
-          "support": "unknown",
-          "answer": "Visible errors: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The inspected CLI recovery and interaction JSON paths return error codes and messages with a nonzero exit status. These are terminal/API error reports; notification delivery and graphical error presentation are unestablished.",
+          "evidenceIds": [
+            "ade504-cli-recover",
+            "ade504-cli-interaction"
+          ]
         },
         "chat_terminal_parity": {
           "support": "unknown",
@@ -1548,14 +1606,25 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-06",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Pause, stop, resume, steering, notifications, escalation, chat/terminal parity and retained conversation history remain unchanged unknown atoms. Interaction cancellation is not treated as proof of worker termination."
+      ],
+      "unknownReason": "Pause, stop, resume, steering, notifications, escalation, chat/terminal parity and retained conversation history remain unchanged unknown atoms. Interaction cancellation is not treated as proof of worker termination.",
+      "evidenceIds": [
+        "ade504-cli-interaction",
+        "ade504-cli-recover",
+        "ade504-cli-registry",
+        "ade504-interaction-api"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "30d423fef8088fb1a609dcee96049563bfd9207c8d6e6a6d4521356c25610207"
+      },
       "contradictions": []
     },
     {
@@ -1899,13 +1968,15 @@
     {
       "id": "planweave:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "PlanWeave exposes an explicit ACP recovery command that starts a new execution attempt tied to a persisted interrupted Block run. Eligibility and identity checks precede a session/load request; this is separate from continuing a surviving worker process.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "cli"
+        ],
+        "version": "Public source commit 9d78a7da108e94e89a64a9c6b452dd7b3007f043",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -1944,9 +2015,21 @@
           "evidenceIds": []
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "recover-acp-run requires an exact Block run record, client label and reason. It validates recovery capability and lineage, rechecks source/profile/host identity, initializes a new Auto Run and selects a load start with the source ACP session id. The local adapter requests session/load only when the agent advertises it; no hands-on recovery result is claimed.",
+          "evidenceIds": [
+            "ade504-cli-registry",
+            "ade504-cli-recover",
+            "ade504-workspace-actions",
+            "ade504-recover-task",
+            "ade504-recover",
+            "ade504-run-api",
+            "ade504-acp-runner",
+            "ade504-acp-session-controller",
+            "ade504-acp-local",
+            "ade504-acp-engine",
+            "ade504-acp-lease"
+          ]
         },
         "state_reconstruction": {
           "support": "unknown",
@@ -1959,14 +2042,22 @@
           "evidenceIds": []
         },
         "duplicate_actions": {
-          "support": "unknown",
-          "answer": "Duplicate actions: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Recovery eligibility refuses an active/resumable Auto Run or a newer recovery child and requires source interactions to be settled. The new-attempt prompt instructs the agent to inspect partial workspace changes and avoid replaying old permissions. These are admission checks and agent instructions, not proof of idempotent tools or exactly-once effects.",
+          "evidenceIds": [
+            "ade504-recover-task",
+            "ade504-recover"
+          ]
         },
         "manual_repair": {
-          "support": "unknown",
-          "answer": "Manual repair: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "An operator can invoke recover-acp-run for a qualifying interrupted Block. Recovery requires completed dependencies, a compatible source/profile and no active competing recovery; it unblocks a blocked Block and starts a new attempt. Failure to start leaves the Block ready and reports that condition.",
+          "evidenceIds": [
+            "ade504-cli-recover",
+            "ade504-workspace-actions",
+            "ade504-recover-task",
+            "ade504-recover"
+          ]
         },
         "multi_day_continuity": {
           "support": "unknown",
@@ -1974,14 +2065,32 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-06",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "This pass is source-only for the CLI and exported runtime APIs, with local ACP recovery scoped to eligible provider/profile/session identities. It does not establish binary/hosted parity, process reattachment, automatic crash recovery, exact-once tool actions or multi-day continuation after compute replacement."
+      ],
+      "unknownReason": "This pass is source-only for the CLI and exported runtime APIs, with local ACP recovery scoped to eligible provider/profile/session identities. It does not establish binary/hosted parity, process reattachment, automatic crash recovery, exact-once tool actions or multi-day continuation after compute replacement.",
+      "evidenceIds": [
+        "ade504-acp-engine",
+        "ade504-acp-lease",
+        "ade504-acp-local",
+        "ade504-acp-runner",
+        "ade504-acp-session-controller",
+        "ade504-cli-recover",
+        "ade504-cli-registry",
+        "ade504-recover",
+        "ade504-recover-task",
+        "ade504-run-api",
+        "ade504-workspace-actions"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "ccb5b0c74c263da7b85f04bfd5f1e55249ccf072073b73357d277efe9e466303"
+      },
       "contradictions": []
     },
     {
@@ -3237,13 +3346,15 @@
     {
       "id": "planweave:SHIP-05",
       "criterionId": "SHIP-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The exported runtime can retrieve task/block run records with saved prompt, report, stdout/stderr and metadata when available. This is retained execution evidence, with broader delivery and rollback questions left open.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "cli"
+        ],
+        "version": "Public source commit 9d78a7da108e94e89a64a9c6b452dd7b3007f043",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -3277,9 +3388,12 @@
           "evidenceIds": []
         },
         "retained_evidence": {
-          "support": "unknown",
-          "answer": "Retained evidence: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "getRunRecord resolves the exact task/block/run directory and returns saved prompt/report contents, stdout/stderr summaries, metadata and runner read model. It validates artifact metadata when present and permits optional missing files. Retained execution output does not by itself prove a delivered commit, passing build or deployment.",
+          "evidenceIds": [
+            "ade504-runtime-index",
+            "ade504-records-api"
+          ]
         },
         "rollback": {
           "support": "unknown",
@@ -3297,14 +3411,23 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-29",
-      "nextReviewAt": "2027-03-29",
-      "researcher": "researcher-322-06",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Commit/PR/build/deployment links, delivery verification, rollback, revert and approval invalidation after candidate revision changes remain unknown. Runner permission-owner invalidation is a different contract and is not substituted for stale-review invalidation."
+      ],
+      "unknownReason": "Commit/PR/build/deployment links, delivery verification, rollback, revert and approval invalidation after candidate revision changes remain unknown. Runner permission-owner invalidation is a different contract and is not substituted for stale-review invalidation.",
+      "evidenceIds": [
+        "ade504-records-api",
+        "ade504-runtime-index"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-489-code-review",
+        "date": "2026-12-11",
+        "contentHash": "20dc4a3d69b80213399d8dc5d3f20277989acc80969f16cf0f8b9c61270723ad"
+      },
       "contradictions": []
     },
     {
@@ -4306,6 +4429,292 @@
       "retrievedAt": "2026-11-28",
       "finding": "Bounded source location search used the pinned path inventory. It is not an exhaustive code capability audit or proof of absent private plans.",
       "visibility": "public"
+    },
+    {
+      "id": "ade504-cli-registry",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/cli/src/index.ts",
+      "title": "planweave: packages/cli/src/index.ts",
+      "locator": "packages/cli/src/index.ts:16-20, 36-43, 82-103",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The CLI registers edit-task, interaction, recover-acp-run and run commands.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/cli/src/index.ts"
+    },
+    {
+      "id": "ade504-runtime-index",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/index.ts",
+      "title": "planweave: packages/runtime/src/index.ts",
+      "locator": "packages/runtime/src/index.ts:207, 768, 850-854, 1005-1013",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The runtime package exports editTask, run-record reads, pending interaction APIs and ACP recovery APIs.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/index.ts"
+    },
+    {
+      "id": "ade504-cli-recover",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/cli/src/commands/recoverAcpRun.ts",
+      "title": "planweave: packages/cli/src/commands/recoverAcpRun.ts",
+      "locator": "packages/cli/src/commands/recoverAcpRun.ts:13-43, 52-67",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "recover-acp-run requires a source record, requesting-client label and reason, calls recoverAcpRunByRecord and returns lineage or a structured recovery_unavailable error.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/cli/src/commands/recoverAcpRun.ts"
+    },
+    {
+      "id": "ade504-workspace-actions",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/desktop/taskWorkspaceActionsApi.ts",
+      "title": "planweave: packages/runtime/src/desktop/taskWorkspaceActionsApi.ts",
+      "locator": "packages/runtime/src/desktop/taskWorkspaceActionsApi.ts:20-35, 38-68",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Recovery by record resolves an exact persisted Block run, reconciles orphan state, reads the run recovery capability and forwards its identity to the execution coordinator.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/desktop/taskWorkspaceActionsApi.ts"
+    },
+    {
+      "id": "ade504-recover-task",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/desktop/taskWorkspaceAcpRecovery.ts",
+      "title": "planweave: packages/runtime/src/desktop/taskWorkspaceAcpRecovery.ts",
+      "locator": "packages/runtime/src/desktop/taskWorkspaceAcpRecovery.ts:139-225, 260-371",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The coordinator rechecks source identity, latest record, profile, dependencies, active/newer recovery and settled interactions under the run-session storage mutation. It records source-run/session lineage, unblocks an eligible Block, initializes and launches a new Auto Run.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/desktop/taskWorkspaceAcpRecovery.ts"
+    },
+    {
+      "id": "ade504-recover",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/autoRun/acpRunRecovery.ts",
+      "title": "planweave: packages/runtime/src/autoRun/acpRunRecovery.ts",
+      "locator": "packages/runtime/src/autoRun/acpRunRecovery.ts:12-24, 46-51, 136-191, 194-215",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "ACP recovery is session_load lineage for selected interruption reasons. Eligibility checks exact source/profile/host identity, load-session availability and competing runs. The recovery prompt warns that in-flight work may be incomplete and old permissions must not be replayed.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/autoRun/acpRunRecovery.ts"
+    },
+    {
+      "id": "ade504-run-api",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/desktop/runApi.ts",
+      "title": "planweave: packages/runtime/src/desktop/runApi.ts",
+      "locator": "packages/runtime/src/desktop/runApi.ts:145-155, 408-423, 732-741, 862-879",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Auto Run state retains the recovery option and passes it into runAutoRunStep; launchInitializedAutoRun starts the initialized controller.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/desktop/runApi.ts"
+    },
+    {
+      "id": "ade504-acp-runner",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/autoRun/acpRunner.ts",
+      "title": "planweave: packages/runtime/src/autoRun/acpRunner.ts",
+      "locator": "packages/runtime/src/autoRun/acpRunner.ts:395-420, 422-477",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The ACP runner rechecks claim/profile/host identity, adds the recovery prompt and chooses a load session start using the source session id for a recovery attempt.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/autoRun/acpRunner.ts"
+    },
+    {
+      "id": "ade504-acp-session-controller",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/autoRun/acpSessionController.ts",
+      "title": "planweave: packages/runtime/src/autoRun/acpSessionController.ts",
+      "locator": "packages/runtime/src/autoRun/acpSessionController.ts:104-132, 694-708",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The session controller parses the start contract and forwards it into executeLocalAcpAdapter.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/autoRun/acpSessionController.ts"
+    },
+    {
+      "id": "ade504-acp-local",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/autoRun/acpLocalExecutionAdapter.ts",
+      "title": "planweave: packages/runtime/src/autoRun/acpLocalExecutionAdapter.ts",
+      "locator": "packages/runtime/src/autoRun/acpLocalExecutionAdapter.ts:185-198",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The local adapter forwards a load/new start contract to the execution engine.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/autoRun/acpLocalExecutionAdapter.ts"
+    },
+    {
+      "id": "ade504-acp-engine",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/autoRun/acpExecutionEngine.ts",
+      "title": "planweave: packages/runtime/src/autoRun/acpExecutionEngine.ts",
+      "locator": "packages/runtime/src/autoRun/acpExecutionEngine.ts:414-427",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The engine checks load-session capability and opens the session through the connection lease.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/autoRun/acpExecutionEngine.ts"
+    },
+    {
+      "id": "ade504-acp-lease",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/autoRun/acpConnectionLease.ts",
+      "title": "planweave: packages/runtime/src/autoRun/acpConnectionLease.ts",
+      "locator": "packages/runtime/src/autoRun/acpConnectionLease.ts:163-197",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "A load-session lease refuses missing advertised capability, calls connection.loadSession with the source session id and binds the returned session. New-session creation is a separate branch.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/autoRun/acpConnectionLease.ts"
+    },
+    {
+      "id": "ade504-cli-edit",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/cli/src/commands/editTask.ts",
+      "title": "planweave: packages/cli/src/commands/editTask.ts",
+      "locator": "packages/cli/src/commands/editTask.ts:24-57",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "edit-task accepts title, prompt or prompt file and executor changes, then calls the exported editTask runtime API.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/cli/src/commands/editTask.ts"
+    },
+    {
+      "id": "ade504-manifest-edit",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/package/manifestEdit.ts",
+      "title": "planweave: packages/runtime/src/package/manifestEdit.ts",
+      "locator": "packages/runtime/src/package/manifestEdit.ts:13-27, 85-104",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The editTask API accepts title, prompt, executor and acceptance fields and sends updateTaskFields to the plan graph command dispatcher.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/package/manifestEdit.ts"
+    },
+    {
+      "id": "ade504-plan-task-handler",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/plangraph/commandHandlers/taskCommands.ts",
+      "title": "planweave: packages/runtime/src/plangraph/commandHandlers/taskCommands.ts",
+      "locator": "packages/runtime/src/plangraph/commandHandlers/taskCommands.ts:107-132, 181-215",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Task-field commands build a task-field edit mutation, with an inverse command containing the previous selected fields including acceptance and prompt text.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/plangraph/commandHandlers/taskCommands.ts"
+    },
+    {
+      "id": "ade504-field-edit",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/graph/fieldEditMutation.ts",
+      "title": "planweave: packages/runtime/src/graph/fieldEditMutation.ts",
+      "locator": "packages/runtime/src/graph/fieldEditMutation.ts:19-24, 70-74, 96-100, 249-313",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Task edits normalize acceptance strings, reject an empty supplied acceptance list or empty criterion and update the task acceptance array alongside other selected fields.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/graph/fieldEditMutation.ts"
+    },
+    {
+      "id": "ade504-plan-execute",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/plangraph/executeCommand.ts",
+      "title": "planweave: packages/runtime/src/plangraph/executeCommand.ts",
+      "locator": "packages/runtime/src/plangraph/executeCommand.ts:443-480, 730-774, 874-884",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Plan graph edits run under a project command lock, record operations by default, pass mutations through the repository writer and settle operation history. Undo/redo checks the graph version before replaying history.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/plangraph/executeCommand.ts"
+    },
+    {
+      "id": "ade504-plan-repository",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/plangraph/packageRepository.ts",
+      "title": "planweave: packages/runtime/src/plangraph/packageRepository.ts",
+      "locator": "packages/runtime/src/plangraph/packageRepository.ts:246-269, 327-339",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The plan graph repository loads a package manifest and prompt content, builds its graph and forwards committed mutations to the package graph writer.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/plangraph/packageRepository.ts"
+    },
+    {
+      "id": "ade504-graph-edit",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/graph/editGraph.ts",
+      "title": "planweave: packages/runtime/src/graph/editGraph.ts",
+      "locator": "packages/runtime/src/graph/editGraph.ts:256-277, 299-345",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The package graph writer checks the current manifest against the mutation, applies prompt side effects and writes the package manifest under storage/consistency guards.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/graph/editGraph.ts"
+    },
+    {
+      "id": "ade504-cli-interaction",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/cli/src/commands/interaction.ts",
+      "title": "planweave: packages/cli/src/commands/interaction.ts",
+      "locator": "packages/cli/src/commands/interaction.ts:53-103, 115-176, 178-191, 262-302",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The local CLI lists pending requests, prints record/request/owner-lease ids with response options and sends a selected option or reasoned cancellation to the runtime. JSON errors retain a code and message.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/cli/src/commands/interaction.ts"
+    },
+    {
+      "id": "ade504-interaction-api",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/desktop/runnerInteractionApi.ts",
+      "title": "planweave: packages/runtime/src/desktop/runnerInteractionApi.ts",
+      "locator": "packages/runtime/src/desktop/runnerInteractionApi.ts:320-374, 479-552, 600-642",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The runtime lists available interaction snapshots from run directories, checks record/request identity and owner lease, checks current availability and advertised options, then submits an exact live control identity.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/desktop/runnerInteractionApi.ts"
+    },
+    {
+      "id": "ade504-records-api",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/packages/runtime/src/desktop/recordsApi.ts",
+      "title": "planweave: packages/runtime/src/desktop/recordsApi.ts",
+      "locator": "packages/runtime/src/desktop/recordsApi.ts:351-410, 852-930",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Run-record reads resolve task/block/run directories, validate metadata, read saved stdout/stderr, load a report and prompt when present, and return a runner read model. Missing artifact paths remain absent rather than proof of delivery.",
+      "visibility": "public",
+      "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+      "path": "packages/runtime/src/desktop/recordsApi.ts"
     }
   ],
   "changes": [
@@ -4977,6 +5386,117 @@
         "releases",
         "runner-registry"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates cover guarded manual ACP recovery, file-backed task plans, exact CLI decision responses and retained per-run evidence.",
+      "claimIds": [
+        "planweave:RUN-03"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "PlanWeave exposes an explicit ACP recovery command that starts a new execution attempt tied to a persisted interrupted Block run. Eligibility and identity checks precede a session/load request; this is separate from continuing a surviving worker process.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-acp-engine",
+        "ade504-acp-lease",
+        "ade504-acp-local",
+        "ade504-acp-runner",
+        "ade504-acp-session-controller",
+        "ade504-cli-recover",
+        "ade504-cli-registry",
+        "ade504-recover",
+        "ade504-recover-task",
+        "ade504-run-api",
+        "ade504-workspace-actions"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates cover guarded manual ACP recovery, file-backed task plans, exact CLI decision responses and retained per-run evidence.",
+      "claimIds": [
+        "planweave:COORD-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The local CLI can list actionable runner decisions and send a selected option or cancellation using exact record/request/owner identities. Identity and availability checks protect the response path; other intervention behavior remains outside this packet.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-cli-interaction",
+        "ade504-cli-recover",
+        "ade504-cli-registry",
+        "ade504-interaction-api"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates cover guarded manual ACP recovery, file-backed task plans, exact CLI decision responses and retained per-run evidence.",
+      "claimIds": [
+        "planweave:PLAN-02"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The CLI/runtime plan is a file-backed task graph with editable task prompts and acceptance arrays. Edits use a guarded command dispatcher and operation history; task/block run references can retrieve retained prompt/report records.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-cli-edit",
+        "ade504-cli-registry",
+        "ade504-field-edit",
+        "ade504-graph-edit",
+        "ade504-manifest-edit",
+        "ade504-plan-execute",
+        "ade504-plan-repository",
+        "ade504-plan-task-handler",
+        "ade504-records-api",
+        "ade504-runtime-index"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "type": "research-correction",
+      "summary": "Source candidates cover guarded manual ACP recovery, file-backed task plans, exact CLI decision responses and retained per-run evidence.",
+      "claimIds": [
+        "planweave:SHIP-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-29"
+      },
+      "after": {
+        "answer": "The exported runtime can retrieve task/block run records with saved prompt, report, stdout/stderr and metadata when available. This is retained execution evidence, with broader delivery and rollback questions left open.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "ade504-records-api",
+        "ade504-runtime-index"
+      ]
     }
   ],
   "context": {
@@ -5199,6 +5719,179 @@
         "Future directions lack dated commitments and do not establish current capability."
       ],
       "lifecycle": "No sourced product/service shutdown or acquisition notice was established in the bounded preserved documents, release and issue sample. Omission remains unknown, never active."
+    },
+    "codePass504": {
+      "checkedAt": "2026-12-11",
+      "researcher": "source:ADE-504-A; codex gpt-6.1-sol/max; session 659e443c-dbf7-458e-912d-22e999647377",
+      "pin": {
+        "repository": "GaosCode/PlanWeave",
+        "commit": "9d78a7da108e94e89a64a9c6b452dd7b3007f043",
+        "commitDate": "2026-12-04T03:51:19Z",
+        "commitURL": "https://github.com/GaosCode/PlanWeave/commit/9d78a7da108e94e89a64a9c6b452dd7b3007f043"
+      },
+      "scope": [
+        "RUN-03",
+        "COORD-05",
+        "PLAN-02",
+        "SHIP-05"
+      ],
+      "sourceOnly": true,
+      "executedProduct": false,
+      "review": null,
+      "releaseParity": "Inspected source only. No binary, hosted-service, operating-system or upstream-harness parity is inferred.",
+      "roadmapSearch": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://api.github.com/repos/GaosCode/PlanWeave/git/trees/9d78a7da108e94e89a64a9c6b452dd7b3007f043?recursive=1",
+            "result": "Pinned complete recursive path inventory, used to locate implementation and named roadmap/changelog documents."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/GaosCode/PlanWeave/9d78a7da108e94e89a64a9c6b452dd7b3007f043/README.md",
+            "result": "Read the relevant workflow, documentation links and future-direction sections."
+          },
+          {
+            "url": "https://api.github.com/repos/GaosCode/PlanWeave/releases?per_page=5",
+            "result": "Read the first 5 returned releases; a bounded page, not an exhaustive release history."
+          },
+          {
+            "url": "https://api.github.com/repos/GaosCode/PlanWeave/issues?state=all&sort=updated&per_page=10",
+            "result": "Read the first 10 updated issue/PR rows; unresolved requests are not shipped capability evidence."
+          }
+        ],
+        "releaseRows": [
+          {
+            "tag": "v0.5.0",
+            "publishedAt": "2026-11-08T06:23:52Z",
+            "prerelease": false,
+            "url": "https://github.com/GaosCode/PlanWeave/releases/tag/v0.5.0"
+          },
+          {
+            "tag": "v0.4.0",
+            "publishedAt": "2026-08-12T12:11:16Z",
+            "prerelease": false,
+            "url": "https://github.com/GaosCode/PlanWeave/releases/tag/v0.4.0"
+          },
+          {
+            "tag": "v0.3.1",
+            "publishedAt": "2026-07-22T02:30:13Z",
+            "prerelease": false,
+            "url": "https://github.com/GaosCode/PlanWeave/releases/tag/v0.3.1"
+          },
+          {
+            "tag": "v0.3.0",
+            "publishedAt": "2026-07-20T04:52:14Z",
+            "prerelease": false,
+            "url": "https://github.com/GaosCode/PlanWeave/releases/tag/v0.3.0"
+          },
+          {
+            "tag": "v0.2.2",
+            "publishedAt": "2026-07-05T00:53:25Z",
+            "prerelease": false,
+            "url": "https://github.com/GaosCode/PlanWeave/releases/tag/v0.2.2"
+          }
+        ],
+        "issueRows": [
+          {
+            "number": 14,
+            "title": "build(deps): bump ws from 8.21.1 to 8.23.0 in the npm_and_yarn group across 1 directory",
+            "updatedAt": "2026-12-04T05:04:01Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/GaosCode/PlanWeave/pull/14"
+          },
+          {
+            "number": 13,
+            "title": "fix(mcp): return the standard redirect URI error code on registration",
+            "updatedAt": "2026-11-09T05:17:06Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/GaosCode/PlanWeave/pull/13"
+          },
+          {
+            "number": 12,
+            "title": "feat(runtime): register CodeBuddy as an ACP-only agent family",
+            "updatedAt": "2026-11-04T13:01:14Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/GaosCode/PlanWeave/pull/12"
+          },
+          {
+            "number": 10,
+            "title": "[BUG] 工作区与系统缓存盘符不一致导致使用rename方法导入失败",
+            "updatedAt": "2026-11-02T13:05:58Z",
+            "state": "closed",
+            "pullRequest": false,
+            "url": "https://github.com/GaosCode/PlanWeave/issues/10"
+          },
+          {
+            "number": 8,
+            "title": "input issue",
+            "updatedAt": "2026-11-02T13:05:32Z",
+            "state": "closed",
+            "pullRequest": false,
+            "url": "https://github.com/GaosCode/PlanWeave/issues/8"
+          },
+          {
+            "number": 11,
+            "title": "feat(runtime): register CodeBuddy as an ACP-only agent family",
+            "updatedAt": "2026-11-02T08:54:17Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/GaosCode/PlanWeave/pull/11"
+          },
+          {
+            "number": 9,
+            "title": "chore(deps): bump undici from 7.29.1 to 7.30.1 in the npm_and_yarn group across 1 directory",
+            "updatedAt": "2026-11-01T13:30:14Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/GaosCode/PlanWeave/pull/9"
+          },
+          {
+            "number": 7,
+            "title": "chore(deps-dev): bump vite from 8.1.0 to 8.1.6 in the npm_and_yarn group across 1 directory",
+            "updatedAt": "2026-10-22T11:36:56Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/GaosCode/PlanWeave/pull/7"
+          },
+          {
+            "number": 6,
+            "title": "chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates",
+            "updatedAt": "2026-10-16T16:04:57Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/GaosCode/PlanWeave/pull/6"
+          },
+          {
+            "number": 5,
+            "title": "build(deps): bump @vitest/mocker from 4.1.9 to 5.0.0 in the npm_and_yarn group across 0 directory",
+            "updatedAt": "2026-09-14T04:33:45Z",
+            "state": "closed",
+            "pullRequest": true,
+            "url": "https://github.com/GaosCode/PlanWeave/pull/5"
+          }
+        ],
+        "result": "The README Future Direction and returned release/issue pages were checked. Its Auto Run, collaboration and cross-host directions remain broad future work; no dated selected-criterion commitment is added. Recent public PRs and releases are not assumed to match the pinned source or each other.",
+        "announced": [],
+        "gaps": [
+          "Search is limited to the pinned tree/README, named linked documents inspected in this packet and returned release/issue pages. No separate uninspected roadmap is treated as checked."
+        ]
+      },
+      "criterionDisposition": {
+        "RUN-03": "candidate sparse patch",
+        "COORD-05": "candidate sparse patch",
+        "PLAN-02": "candidate sparse patch",
+        "SHIP-05": "candidate sparse patch"
+      },
+      "gaps": {
+        "RUN-03": "This pass is source-only for the CLI and exported runtime APIs, with local ACP recovery scoped to eligible provider/profile/session identities. It does not establish binary/hosted parity, process reattachment, automatic crash recovery, exact-once tool actions or multi-day continuation after compute replacement. Disconnects, worker crashes, service restarts, sandbox expiry, transcript reload, process reconnection, broader state reconstruction, context loss and multi-day continuity remain unchanged unknown atoms.",
+        "COORD-05": "Only local CLI pending-decision controls and bounded terminal errors change. Remote interaction paths, notifications, process stop/pause and full UI parity were not established.",
+        "PLAN-02": "The amendment atom remains unchanged unknown. Complete revision timeline, indefinite history retention and Desktop editor parity are not claimed.",
+        "SHIP-05": "Only retained per-run execution evidence changes. No Git delivery link, rollback or candidate-revision review-invalidation claim is added."
+      },
+      "preservation": "Add only context.codePass504. Preserve all prior context, including roadmapReview; all unselected atoms, claims, evidence, reviews, dates, identities, names, surface labels and images remain unchanged."
     }
   }
 }
