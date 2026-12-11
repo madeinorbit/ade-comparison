@@ -334,14 +334,16 @@
     {
       "id": "async-code:ACC-05",
       "criterionId": "ACC-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The pinned Flask implementation exposes the same HTTP task operations used by the browser: start, inspect/list/status, append a saved message, retrieve a diff and create a PR. This establishes concrete internal API operations, without an API stability or authentication assurance.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit a3f259537e3492b8b0960c4116da5b3b564e60cd",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -354,9 +356,13 @@
           "evidenceIds": []
         },
         "api": {
-          "support": "unknown",
-          "answer": "Api: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Registered Flask task routes are reachable through tasks_bp and called by ApiService in the browser. The inspected interface is an application HTTP API; a versioned external API contract remains unestablished.",
+          "evidenceIds": [
+            "code481-async-api",
+            "code481-async-registration",
+            "code481-async-client"
+          ]
         },
         "sdk": {
           "support": "unknown",
@@ -374,9 +380,12 @@
           "evidenceIds": []
         },
         "operations": {
-          "support": "unknown",
-          "answer": "Operations: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "POST /start-task creates and starts a task; GET /tasks, /tasks/<id> and /task-status/<id> inspect records; GET /git-diff/<id> returns saved diffs; POST /create-pr/<id> creates a GitHub PR. POST /tasks/<id>/chat appends saved text in this route and does not itself dispatch a new run or steer the running container.",
+          "evidenceIds": [
+            "code481-async-api",
+            "code481-async-client"
+          ]
         },
         "authentication": {
           "support": "unknown",
@@ -389,14 +398,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-async-api",
+        "code481-async-registration",
+        "code481-async-client"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "e949cc73b4cf9eb0316362d1bd19f6d673832349dbe12f5be15ce1e6567c98fb"
+      },
       "contradictions": []
     },
     {
@@ -2070,14 +2089,16 @@
     {
       "id": "async-code:RUN-05",
       "criterionId": "RUN-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The runner retries container creation up to five times and waits for container completion with a 300-second timeout. Timeout/error handling marks the task failed and attempts forced container removal. Nonzero container exits record the exit code and output as failure.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit a3f259537e3492b8b0960c4116da5b3b564e60cd",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -2085,9 +2106,11 @@
       },
       "subanswers": {
         "time_limits": {
-          "support": "unknown",
-          "answer": "Time limits: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "container.wait(timeout=300) bounds this wait call, after launch. It is not a measured total-task duration or a guarantee that every setup and cleanup step fits within five minutes.",
+          "evidenceIds": [
+            "code481-async-runner"
+          ]
         },
         "turn_limits": {
           "support": "unknown",
@@ -2105,19 +2128,25 @@
           "evidenceIds": []
         },
         "timeouts": {
-          "support": "unknown",
-          "answer": "Timeouts: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "An exception in the container wait/result block saves status=failed and an execution-timeout-or-error message, tries to retrieve logs, then attempts container.remove(force=True). Cleanup failures are logged, so a hard termination guarantee is not established.",
+          "evidenceIds": [
+            "code481-async-runner"
+          ]
         },
         "retries": {
-          "support": "unknown",
-          "answer": "Retries: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Container creation has a five-attempt loop with exponential backoff and name-conflict handling. The inspected loop is a Docker creation retry, not a promise of model-provider or failed-task retry.",
+          "evidenceIds": [
+            "code481-async-runner"
+          ]
         },
         "provider_failures": {
-          "support": "unknown",
-          "answer": "Provider failures: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "A nonzero container result saves failed and an error containing the exit code and captured logs. The generic exception path also saves failed and the exception text. Provider-specific classification and recovery remain unestablished.",
+          "evidenceIds": [
+            "code481-async-runner"
+          ]
         },
         "enforcement": {
           "support": "unknown",
@@ -2125,27 +2154,37 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-async-runner"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "748aa7655f3b4610e07fa79a6b6f9054d1e1ca848c1da69e7a8c7198127c8e5f"
+      },
       "contradictions": []
     },
     {
       "id": "async-code:RUN-06",
       "criterionId": "RUN-06",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The runner writes task status and failure text to the database, and the task page polls and renders them. It retrieves container logs after execution; nonzero-exit output is stored inside the failure message. Successful-result persistence saves parsed changes, without establishing a full retained success log.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit a3f259537e3492b8b0960c4116da5b3b564e60cd",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -2153,9 +2192,11 @@
       },
       "subanswers": {
         "logs": {
-          "support": "unknown",
-          "answer": "Logs: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The runner retrieves Docker logs when execution ends and parses successful output into changes. On a nonzero exit it embeds logs in the saved error. Full successful-log retention and live log streaming are not established by this path.",
+          "evidenceIds": [
+            "code481-async-runner"
+          ]
         },
         "traces": {
           "support": "unknown",
@@ -2163,9 +2204,13 @@
           "evidenceIds": []
         },
         "failure_reasons": {
-          "support": "unknown",
-          "answer": "Failure reasons: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Timeout/wait exceptions and unexpected exceptions save error text. Nonzero-exit failures include the container exit code and output. The task detail page displays task.error.",
+          "evidenceIds": [
+            "code481-async-runner",
+            "code481-async-store",
+            "code481-async-result-ui"
+          ]
         },
         "usage_export": {
           "support": "unknown",
@@ -2193,9 +2238,13 @@
           "evidenceIds": []
         },
         "failure_status": {
-          "support": "unknown",
-          "answer": "Failure status: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The runner saves failed for timeout/error/nonzero exit and completed for exit zero plus parsed result storage. Pending/running records are polled every two seconds and displayed with their task state. Completed does not establish merged, deployed or independently verified work.",
+          "evidenceIds": [
+            "code481-async-runner",
+            "code481-async-store",
+            "code481-async-result-ui"
+          ]
         },
         "approval_status": {
           "support": "unknown",
@@ -2218,14 +2267,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-async-runner",
+        "code481-async-store",
+        "code481-async-result-ui"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "9a04496d67ff324e69dee015a74e438c861ba4f2957adf2904da99cf9314de92"
+      },
       "contradictions": []
     },
     {
@@ -3298,14 +3357,16 @@
     {
       "id": "async-code:SHIP-05",
       "criterionId": "SHIP-05",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Completed task records retain parsed changes and a commit hash. User-triggered PR creation stores the PR branch, number and URL on that task, and the page offers the saved GitHub link. Runner completion remains distinct from PR creation and deployed delivery.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web"
+        ],
+        "version": "Source commit a3f259537e3492b8b0960c4116da5b3b564e60cd",
+        "plan": "Pinned implementation only; no installed-release or hosted-service parity established.",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -3318,9 +3379,13 @@
           "evidenceIds": []
         },
         "pr_links": {
-          "support": "unknown",
-          "answer": "Pr links: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "create_pull_request writes pr_branch, pr_number and pr_url to the same task after GitHub returns the new PR. The task page reloads those fields and presents View PR.",
+          "evidenceIds": [
+            "code481-async-api",
+            "code481-async-store",
+            "code481-async-result-ui"
+          ]
         },
         "build_links": {
           "support": "unknown",
@@ -3333,14 +3398,22 @@
           "evidenceIds": []
         },
         "delivery_status": {
-          "support": "unknown",
-          "answer": "Delivery status: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "completed is set from container exit zero and parsed output storage, before the separate Create PR action. The inspected task state does not establish a merged PR, passing build or deployment.",
+          "evidenceIds": [
+            "code481-async-runner",
+            "code481-async-api",
+            "code481-async-result-ui"
+          ]
         },
         "retained_evidence": {
-          "support": "unknown",
-          "answer": "Retained evidence: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The database update stores commit_hash, git_diff, git_patch, changed_files and before/after file data in execution_metadata. The task detail/diff routes retrieve saved records after container removal. A retention period or immutable review binding remains unknown.",
+          "evidenceIds": [
+            "code481-async-runner",
+            "code481-async-store",
+            "code481-async-api"
+          ]
         },
         "rollback": {
           "support": "unknown",
@@ -3358,14 +3431,25 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the selected implementation paths were inspected. No product or external coding harness was executed."
+      ],
+      "unknownReason": "Unselected atomic questions retain their existing answers. Unknowns outside these keys remain unestablished by this bounded source pass.",
+      "evidenceIds": [
+        "code481-async-api",
+        "code481-async-store",
+        "code481-async-result-ui",
+        "code481-async-runner"
+      ],
+      "checkedAt": "2026-12-11",
+      "nextReviewAt": "2027-04-10",
+      "researcher": "agent:ADE-481",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-483:source-review",
+        "date": "2026-12-11",
+        "contentHash": "4b9c493f3f50842e185439d7ad4cf0e3a4ed14ab82bdc86a65bccd5ab7a6ff70"
+      },
       "contradictions": []
     },
     {
@@ -4348,6 +4432,84 @@
       "retrievedAt": "2026-11-28",
       "finding": "#37 邀请 async-code 加入 GithubStarMate，让更多人发现你的作品 [open, created 2026-10-02T04:19:23Z]; #36 Add agent handoff docs and readiness checks [open, created 2026-05-30T16:23:37Z]; #35 fix: add Supabase environment variables to frontend service [closed, created 2026-01-04T17:27:06Z]; #34 5个cache_control块触发400 [open, created 2025-10-06T10:37:15Z]; #33 PyGithub 库升级后, rate_limit.core API 不再可用 [open, created 2025-10-05T19:05:30Z]; #32 PostgreSQL support [open, created 2025-09-22T03:48:02Z]; #31 Refactor AI code task model handling [open, created 2025-09-19T07:43:16Z]; #30 Claude Task Master Support [open, created 2025-09-17T21:07:35Z]; #29 Max plan [closed, created 2025-08-07T13:19:37Z]; #28 docs: 업데이트된 README.md 파일에 Supabase 통합 및 설정 가이드 추가 [closed, created 2025-08-01T05:38:14Z]",
       "visibility": "public"
+    },
+    {
+      "id": "code481-async-api",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/ObservedObserver/async-code/a3f259537e3492b8b0960c4116da5b3b564e60cd/server/tasks.py",
+      "title": "server/tasks.py",
+      "locator": "lines 13-75,77-241,340-469",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The task blueprint registers create/start, status, list, detail, stored-chat append, diff retrieval and PR creation endpoints. Start creates a database task and launches a background runner; chat append only changes the saved messages in this handler.",
+      "visibility": "public",
+      "commit": "a3f259537e3492b8b0960c4116da5b3b564e60cd",
+      "path": "server/tasks.py"
+    },
+    {
+      "id": "code481-async-registration",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/ObservedObserver/async-code/a3f259537e3492b8b0960c4116da5b3b564e60cd/server/main.py",
+      "title": "server/main.py",
+      "locator": "lines 10-27",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The Flask application imports and registers tasks_bp, so the task handlers are part of the application request path.",
+      "visibility": "public",
+      "commit": "a3f259537e3492b8b0960c4116da5b3b564e60cd",
+      "path": "server/main.py"
+    },
+    {
+      "id": "code481-async-client",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/ObservedObserver/async-code/a3f259537e3492b8b0960c4116da5b3b564e60cd/async-code-web/lib/api-service.ts",
+      "title": "async-code-web/lib/api-service.ts",
+      "locator": "lines 113-208,234-252",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The browser client calls the task detail, start, status, stored-chat append, PR and diff endpoints. These are implementation APIs used by the product, without an inferred stable external API contract.",
+      "visibility": "public",
+      "commit": "a3f259537e3492b8b0960c4116da5b3b564e60cd",
+      "path": "async-code-web/lib/api-service.ts"
+    },
+    {
+      "id": "code481-async-runner",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/ObservedObserver/async-code/a3f259537e3492b8b0960c4116da5b3b564e60cd/server/utils/code_task_v2.py",
+      "title": "server/utils/code_task_v2.py",
+      "locator": "lines 563-665,667-670,761-798",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Container creation uses up to five attempts with exponential backoff. The runner waits on the container with timeout=300; timeout/error writes failed and attempts forced removal. Exit zero saves parsed patch/diff/file results as completed; nonzero exit saves failed with exit code and logs.",
+      "visibility": "public",
+      "commit": "a3f259537e3492b8b0960c4116da5b3b564e60cd",
+      "path": "server/utils/code_task_v2.py"
+    },
+    {
+      "id": "code481-async-store",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/ObservedObserver/async-code/a3f259537e3492b8b0960c4116da5b3b564e60cd/server/database.py",
+      "title": "server/database.py",
+      "locator": "lines 86-168",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "Task creation, reads and updates use the Supabase tasks table. State changes add start/completion timestamps, and saved messages are appended to the task record.",
+      "visibility": "public",
+      "commit": "a3f259537e3492b8b0960c4116da5b3b564e60cd",
+      "path": "server/database.py"
+    },
+    {
+      "id": "code481-async-result-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/ObservedObserver/async-code/a3f259537e3492b8b0960c4116da5b3b564e60cd/async-code-web/app/tasks/%5Bid%5D/page.tsx",
+      "title": "async-code-web/app/tasks/[id]/page.tsx",
+      "locator": "lines 53-99,124-155,220-251,287-329",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-11",
+      "finding": "The task page polls pending/running state every two seconds, reloads task details and completed diffs, displays errors and a copyable commit hash, and opens the stored PR URL after user-triggered creation.",
+      "visibility": "public",
+      "commit": "a3f259537e3492b8b0960c4116da5b3b564e60cd",
+      "path": "async-code-web/app/tasks/[id]/page.tsx"
     }
   ],
   "changes": [
@@ -4387,6 +4549,101 @@
         "commit",
         "releases",
         "issues"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify task API operations, timeout handling, visible failure state and retained PR evidence from the existing pinned implementation.",
+      "claimIds": [
+        "async-code:ACC-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The pinned Flask implementation exposes the same HTTP task operations used by the browser: start, inspect/list/status, append a saved message, retrieve a diff and create a PR. This establishes concrete internal API operations, without an API stability or authentication assurance.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-async-api",
+        "code481-async-registration",
+        "code481-async-client"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify task API operations, timeout handling, visible failure state and retained PR evidence from the existing pinned implementation.",
+      "claimIds": [
+        "async-code:RUN-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The runner retries container creation up to five times and waits for container completion with a 300-second timeout. Timeout/error handling marks the task failed and attempts forced container removal. Nonzero container exits record the exit code and output as failure.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-async-runner"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify task API operations, timeout handling, visible failure state and retained PR evidence from the existing pinned implementation.",
+      "claimIds": [
+        "async-code:RUN-06"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "The runner writes task status and failure text to the database, and the task page polls and renders them. It retrieves container logs after execution; nonzero-exit output is stored inside the failure message. Successful-result persistence saves parsed changes, without establishing a full retained success log.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-async-runner",
+        "code481-async-store",
+        "code481-async-result-ui"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "author": "agent:ADE-481",
+      "type": "research-correction",
+      "summary": "Clarify task API operations, timeout handling, visible failure state and retained PR evidence from the existing pinned implementation.",
+      "claimIds": [
+        "async-code:SHIP-05"
+      ],
+      "before": {
+        "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+        "support": "unknown",
+        "checkedAt": "2026-11-28"
+      },
+      "after": {
+        "answer": "Completed task records retain parsed changes and a commit hash. User-triggered PR creation stores the PR branch, number and URL on that task, and the page offers the saved GitHub link. Runner completion remains distinct from PR creation and deployed delivery.",
+        "support": "partial",
+        "checkedAt": "2026-12-11"
+      },
+      "evidenceIds": [
+        "code481-async-api",
+        "code481-async-store",
+        "code481-async-result-ui",
+        "code481-async-runner"
       ]
     }
   ],
@@ -4448,6 +4705,160 @@
         "Open issue/PR rows include PostgreSQL and task-handoff requests, but the bounded sample does not establish owner-announced plans or shipped changes.",
         "Source launcher flags are historical and were not executed against current CLI versions."
       ]
+    },
+    "codePass481": {
+      "checkedAt": "2026-12-11",
+      "researcher": "agent:ADE-481",
+      "runtime": {
+        "harness": "codex",
+        "model": "gpt-6.1-sol",
+        "effort": "max",
+        "sessionId": "47d78b8b-c88a-4830-be26-5e5295ed8909",
+        "verifiedBy": "podium agent status ADE-481 --json and podium session status ADE-481",
+        "verifiedAt": "2026-12-11"
+      },
+      "sourceIdentity": {
+        "repository": "https://github.com/ObservedObserver/async-code",
+        "verifiedFullName": "ObservedObserver/async-code",
+        "description": "Use Claude Code / CodeX CLI to perform multiple tasks in parallel with a Codex-style UI. Your personal codex/cursor-background agent. Claude Code UI.",
+        "commit": "a3f259537e3492b8b0960c4116da5b3b564e60cd",
+        "commitDate": "2025-08-04T16:59:10Z",
+        "commitSubject": "fix: properly escape credentials variable in bash script (#24)",
+        "treeTruncated": false,
+        "pinReason": "Reuse the catalog implementation pin after verifying repository identity, commit object, README and complete tree. This pass resolves atomic gaps without a release refresh."
+      },
+      "questionScope": [
+        {
+          "criterionId": "ACC-05",
+          "atomicKeys": [
+            "api",
+            "operations"
+          ],
+          "selectionReason": "Trace the product UI request to its registered API handlers and enumerate implemented operations, without an authentication or API stability guarantee."
+        },
+        {
+          "criterionId": "RUN-05",
+          "atomicKeys": [
+            "time_limits",
+            "timeouts",
+            "retries",
+            "provider_failures"
+          ],
+          "selectionReason": "Inspect task-runner timeout and error handling to distinguish subprocess completion from successful work."
+        },
+        {
+          "criterionId": "RUN-06",
+          "atomicKeys": [
+            "logs",
+            "failure_reasons",
+            "failure_status"
+          ],
+          "selectionReason": "Trace runner output and terminal state to persisted records and visible task status."
+        },
+        {
+          "criterionId": "SHIP-05",
+          "atomicKeys": [
+            "pr_links",
+            "delivery_status",
+            "retained_evidence"
+          ],
+          "selectionReason": "Inspect the concrete retained result/PR/rollback route; distinguish task success, change rollback and deployed delivery."
+        }
+      ],
+      "callPaths": [
+        "Browser ApiService -> registered tasks_bp routes -> DatabaseOperations and run_ai_code_task_v2.",
+        "Runner -> Docker creation attempts/wait/result -> persisted task status/error/changes -> polling task page.",
+        "Task page Create PR -> /create-pr/<id> -> GitHub PR -> saved task PR fields -> View PR."
+      ],
+      "findings": [
+        "Four selected criteria now have source-only candidate answers. Every unselected atomic key remains unchanged.",
+        "The 300-second value bounds the container wait call. It does not measure total task duration or prove successful cleanup.",
+        "Stored chat append, task completion and PR creation are separate operations. No live steering or deployment state is inferred."
+      ],
+      "gaps": [
+        "No product, Docker daemon or model CLI was run. Current CLI compatibility and installed/hosted parity remain unknown.",
+        "No stable API, authentication/permission enforcement or universal cancellation guarantee is inferred.",
+        "Successful full-log retention, provider-specific recovery, deployment/build status, rollback and stale approval handling remain outside established answers."
+      ],
+      "releaseContext": [],
+      "issueContext": [
+        {
+          "number": 37,
+          "title": "邀请 async-code 加入 GithubStarMate，让更多人发现你的作品",
+          "html_url": "https://github.com/ObservedObserver/async-code/issues/37",
+          "state": "open"
+        },
+        {
+          "number": 36,
+          "title": "Add agent handoff docs and readiness checks",
+          "html_url": "https://github.com/ObservedObserver/async-code/issues/36",
+          "state": "open"
+        },
+        {
+          "number": 35,
+          "title": "fix: add Supabase environment variables to frontend service",
+          "html_url": "https://github.com/ObservedObserver/async-code/pull/35",
+          "state": "closed"
+        },
+        {
+          "number": 34,
+          "title": "5个cache_control块触发400",
+          "html_url": "https://github.com/ObservedObserver/async-code/issues/34",
+          "state": "open"
+        },
+        {
+          "number": 33,
+          "title": "PyGithub 库升级后, rate_limit.core API 不再可用",
+          "html_url": "https://github.com/ObservedObserver/async-code/issues/33",
+          "state": "open"
+        }
+      ],
+      "roadmapReview": {
+        "checkedAt": "2026-12-11",
+        "locations": [
+          {
+            "url": "https://raw.githubusercontent.com/ObservedObserver/async-code/a3f259537e3492b8b0960c4116da5b3b564e60cd/README.md",
+            "result": "Read the pinned introduction and relevant workflow/documentation sections. Implementation answers below use the registered call paths."
+          },
+          {
+            "url": "https://api.github.com/repos/ObservedObserver/async-code/git/trees/a3f259537e3492b8b0960c4116da5b3b564e60cd?recursive=1",
+            "result": "Inspected the complete untruncated path inventory. Roadmap/changelog/TODO-named paths: none. Filename inventory does not establish feature absence."
+          },
+          {
+            "url": "https://api.github.com/repos/ObservedObserver/async-code/releases?per_page=5",
+            "result": "Read the 0 returned release rows. Source-to-binary parity was not checked."
+          },
+          {
+            "url": "https://api.github.com/repos/ObservedObserver/async-code/issues?state=all&per_page=5&sort=updated&direction=desc",
+            "result": "Read the 5 returned recent issue/PR rows by update time. Proposals and bug reports are context, not proof of shipped behavior."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "Only five release rows and five updated issue/PR rows were requested. No full backlog or private roadmap audit.",
+          "No dated future announcement was selected as evidence for current capability answers."
+        ]
+      },
+      "preservation": {
+        "unselectedClaims": "Keep byte-equivalent factual objects, reviews and dates.",
+        "unselectedSubanswers": "Sparse per-key patches merge into the existing complete record. Do not replace the subanswer object.",
+        "selectedClaimReviews": {
+          "ACC-05": null,
+          "RUN-05": null,
+          "RUN-06": null,
+          "SHIP-05": null
+        },
+        "images": "Keep all existing original pixels, provenance and visual review.",
+        "licenseAndPolicy": "No license, pricing, privacy, security-containment or permission-enforcement finding is changed.",
+        "metadata": "Existing identity and surfaces stay unchanged."
+      },
+      "noExecution": true
+    },
+    "codePass481ContextIntegration": {
+      "author": "agent:ADE-447",
+      "date": "2026-12-11",
+      "sourceContextSHA256": "f3032d2f15be9149132b84ebb5f5892ad4507fe4df624f9d090c4548dd15b6c6",
+      "note": "Append the bounded source pass without replacing pre-existing context, roadmap announcements or caveats."
     }
   }
 }
