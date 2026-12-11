@@ -1,12 +1,13 @@
 // ADEMark benchmark results (https://ademark.dev/, CC BY 4.0), imported verbatim by scripts/import-ademark.mjs.
 // They are third-party measurements, not catalog findings: they never set a typed filter value, never
 // enter an overall score and never change Best fit. The only filter they feed is "Benchmarked by ADEMark".
-import snapshot from '../../benchmarks/ademark.json'
+import snapshot from '../../benchmarks/ademark.json' with { type: 'json' }
 
 type Measured = { median: number; min: number; max: number; runs: number; unit: string }
 type Gap = { result: 'did not finish' | 'not measured'; cause: string }
 type Result = Measured | Gap
-interface App { id: string; name: string; version: string; tests: Record<string, Result> }
+// Apps omit tests that were not measured; a missing entry is not a measured zero.
+interface App { id: string; name: string; version: string; tests: Partial<Record<string, Result>> }
 interface Snapshot {
   source: { name: string; url: string; resultsUrl: string; repository: string; rawData: string; license: string; licenseUrl: string }
   importedAt: string; measuredAt: string; mapping: Record<string, string | null>
