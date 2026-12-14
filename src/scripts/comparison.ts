@@ -3,13 +3,11 @@ import { adjacentLabel } from '../lib/classification'
 import { markWanted, refreshAges } from '../lib/client'
 import { track } from '../lib/track'
 const root = document.querySelector<HTMLElement>('#comparison')!
-const mode = root.dataset.mode!
-const compare = mode === 'compare'
 const slots = Number(root.dataset.slots || 0)
 const inputs = [...root.querySelectorAll<HTMLInputElement>('[data-table-product]')]
 const initial = JSON.parse(root.dataset.initial!) as string[]
 const pairPage = root.dataset.pair === 'true'
-const max = compare ? 4 : inputs.length
+const max = 4
 let selected = initial
 let differences = false
 const status = root.querySelector<HTMLElement>('#table-status')!
@@ -89,24 +87,8 @@ function picker(box: HTMLElement) {
   addEventListener('scroll', () => { if (!list.hidden) place() }, { capture: true, passive: true })
 }
 root.querySelectorAll<HTMLElement>('[data-add]').forEach(picker)
-// Keyboard focus must not stay under the sticky headers, whose size depends on the content.
-// The browser scrolls after this event, so correct on the next frame.
-scroller.addEventListener('focusin', e => {
-  const target = e.target as HTMLElement
-  if (!target.closest('tbody td') || compare) return
-  requestAnimationFrame(() => {
-    const focus = target.getBoundingClientRect(), corner = scroller.querySelector('thead th')!.getBoundingClientRect()
-    const bounds = scroller.getBoundingClientRect()
-    const right = Math.min(bounds.left + scroller.clientLeft + scroller.clientWidth, innerWidth) - 6
-    const bottom = Math.min(bounds.top + scroller.clientTop + scroller.clientHeight, innerHeight) - 6
-    scroller.scrollBy({
-      left: focus.left < corner.right + 6 ? focus.left - corner.right - 6 : Math.max(0, focus.right - right),
-      top: focus.top < corner.bottom + 6 ? focus.top - corner.bottom - 6 : Math.max(0, focus.bottom - bottom),
-    })
-  })
-})
 // Compare renders its starting columns. Any other researched ADE is fetched when someone adds it.
-interface Column { id: string; name: string; kind?: 'adjacent'; closing: boolean; shot: { src: string; width: number; height: number } | null; cells: Record<string, [string, string, string, string]> }
+interface Column { id: string; name: string; kind?: 'adjacent'; mobile?: string; closing: boolean; shot: { src: string; width: number; height: number } | null; cells: Record<string, [string, string, string, string]> }
 const loaded = new Set([...root.querySelectorAll<HTMLElement>('thead [data-column-id]')].map(el => el.dataset.columnId!))
 const pending = new Map<string, Promise<void>>()
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...children: (Node | string)[]) => {
@@ -127,6 +109,10 @@ function addColumn(c: Column) {
   remove.dataset.remove = c.id
   th.append(remove)
   head.insertBefore(th, beforeSlots(head))
+  const mobile = root.querySelector('.cmp-mobile tr')!
+  const cell = el('td', { hidden: true }, el('a', { href: `/ade/${c.id}/#remote`, textContent: c.mobile || 'Check client and host requirements' }))
+  cell.dataset.columnId = c.id
+  mobile.insertBefore(cell, beforeSlots(mobile))
   const shots = root.querySelector('.cmp-shots tr')
   if (shots) {
     const td = el('td', { hidden: true }, c.shot ? el('img', { src: c.shot.src, width: c.shot.width, height: c.shot.height, loading: 'lazy', decoding: 'async', alt: `${c.name} product interface` }) : el('span', { className: 'no-shot', textContent: 'No screenshot yet' }))
@@ -168,10 +154,10 @@ function read() {
   differences = params.get('diff') === '1'
 }
 function render(announce = true) {
-  const enough = selected.length >= (compare ? 2 : 1)
+  const enough = selected.length >= 2
   inputs.forEach(input => {
     input.checked = selected.includes(input.dataset.tableProduct!)
-    input.disabled = compare && selected.length === max && !input.checked
+    input.disabled = selected.length === max && !input.checked
   })
   diffControl.checked = differences
   // Columns keep their place: a chosen ADE fills a column, the rest stay as empty slots, so nothing reflows.
@@ -189,15 +175,15 @@ function render(announce = true) {
   root.querySelectorAll<HTMLElement>('tbody[data-section]').forEach(section => { section.hidden = !section.querySelector('[data-requirement-row]:not([hidden])') })
   ;(root.querySelector('#same-answers') as HTMLElement).hidden = !enough || shown > 0
   const names = selected.map(id => nameOf.get(id) || id)
-  if (announce || !enough) status.textContent = !enough ? (compare ? 'Choose at least 2 products to compare.' : 'Choose at least one product.')
-    : compare ? `${names.join(', ')}. ${shown} rows${differences ? ' that differ' : ''}.` : `${selected.length} products. ${shown} requirements shown.`
+  if (announce || !enough) status.textContent = !enough ? 'Choose at least 2 products to compare.'
+    : `${names.join(', ')}. ${shown} rows${differences ? ' that differ' : ''}.`
 }
 function save() {
   const params = new URLSearchParams(location.search)
   params.set('products', selected.join(','))
   if (differences) params.set('diff', '1'); else params.delete('diff')
   const samePair = pairPage && selected.length === initial.length && selected.every(id => initial.includes(id))
-  const url = (samePair ? location.pathname : compare ? '/compare/' : '/matrix/') + '?' + params
+  const url = (samePair ? location.pathname : '/compare/') + '?' + params
   // A pair page holds only its own columns, so another selection loads the full table.
   if (pairPage && !samePair) location.assign(url)
   else history.pushState(null, '', url)
@@ -223,4 +209,4 @@ refreshAges(root)
 const ready = () => { delete document.documentElement.dataset.statePending }
 if (location.search) { read(); show(marked.count > 0 || false).then(ready) } else { render(false); ready() }
 // Which sets of ADEs people put side by side: the core signal of who competes with whom.
-if (pairPage || (compare && new URLSearchParams(location.search).has('products'))) track('compare_view', { ade_ids: [...selected].sort().join(','), compare_count: selected.length, page_type: pairPage ? 'pair' : mode })
+if (pairPage || (new URLSearchParams(location.search).has('products'))) track('compare_view', { ade_ids: [...selected].sort().join(','), compare_count: selected.length, page_type: pairPage ? 'pair' : 'compare' })

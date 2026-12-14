@@ -14,12 +14,12 @@ const fixture: Index = { schemaVersion: 1, generatedAt: '2026-11-07', products: 
 } } }
 const reqs: Requirement[] = Object.keys(fixture.bitsets.columns).map(key => ({ key, label: key, facetId: key, option: null, description: key }))
 const engine = createFilter(fixture, reqs)
-test('a majority of confirmed must-haves fits kind of, and unknown never becomes a failure', () => {
+test('an explicit conflict wins over a majority and unknowns stay visible', () => {
   assert.equal(engine.answer(2, 'windows'), 'unknown')
   const results = engine.run({ ...emptyState(), must: ['parallel', 'windows', 'remote'] })
   const alpha = results.find(r => r.product.id === 'alpha')!
-  assert.equal(alpha.group, 'kind-of'); assert.equal(alpha.mustMet, 2)
-  assert.equal(results.some(r => r.product.id === 'zeta'), false)
+  assert.equal(alpha.group, 'conflicts'); assert.equal(alpha.mustMet, 2)
+  assert.equal(results.find(r => r.product.id === 'zeta')?.group, 'kind-of')
   assert.equal(engine.answer(2, 'remote'), 'unknown')
 })
 test('preferences rank a shortlist without disqualifying must-have fits', () => {
@@ -32,11 +32,11 @@ test('publisher has no placement or extra coverage tie-break advantage', () => {
   const results = engine.run({ ...emptyState(), must: ['parallel'] })
   assert.deepEqual(results.map(r => r.product.name), ['Alpha', 'Beta', 'Zeta'])
 })
-test('otherwise matching shutdown products always use the third group', () => {
+test('shutdown notices take priority even for conflicting answers', () => {
   const filter = createFilter(fixture, reqs, ['alpha'])
   assert.equal(filter.run(emptyState()).find(r => r.product.id === 'alpha')?.group, 'shutting-down')
   assert.equal(filter.run({ ...emptyState(), query: 'alpha' })[0].group, 'shutting-down')
-  assert.equal(filter.run({ ...emptyState(), must: ['remote'] }).some(r => r.product.id === 'alpha'), false)
+  assert.equal(filter.run({ ...emptyState(), must: ['remote'] }).find(r => r.product.id === 'alpha')?.group, 'shutting-down')
   assert.equal(fixture.products.find(p => p.id === 'alpha')?.name, 'Alpha')
   assert.deepEqual(parseState('?include=sunset', reqs), emptyState())
 })
@@ -64,11 +64,11 @@ test('the parallel local agents preset produces ranked fits with the shipped pub
   const facets = JSON.parse(readFileSync(new URL('../data/facets.json', import.meta.url), 'utf8')).facets
   const requirements = requirementsFrom(facets)
   const state = parseState('?use=parallel-local', requirements)
-  assert.deepEqual(state.must, ['parallel-runs']); assert.ok(state.nice.length > 1)
+  assert.deepEqual(state.must, ['execution:local', 'parallel-runs']); assert.ok(state.nice.length > 1)
   const results = createFilter(index, requirements).run(state)
   assert.ok(results.some(r => r.group === 'fits'))
   const prompt = promptFor(state, requirements, 'https://ade-comparison.example')
-  assert.match(prompt, /Must have: Parallel runs/); assert.match(prompt, /Check source age and lifecycle dates/)
+  assert.match(prompt, /Must have: .*Parallel runs/); assert.match(prompt, /Check source age and lifecycle dates/)
   for (const p of presets) for (const k of [...p.must, ...p.nice]) assert.ok(requirements.some(r => r.key === k), k)
 })
 test('no paid plan is selectable but never satisfies a paid-plan budget', () => {
@@ -79,10 +79,10 @@ test('no paid plan is selectable but never satisfies a paid-plan budget', () => 
   const state = { ...emptyState(), must: [key] }
   assert.deepEqual(parseState('?' + serializeState(state), requirements), state)
   const filter = createFilter(index, requirements)
-  const matches = new Set(filter.run(state).map(result => result.product.id))
+  const matches = new Set(filter.run(state).filter(r => r.group === 'fits').map(result => result.product.id))
   for (const id of ['codex-action', 'dmux', 'fusion', 'gastown', 'gh-aw', 'ghostex']) {
     const row = index.products.findIndex((p: { id: string }) => p.id === id)
-    assert.ok(matches.has(id), id)
+    assert.equal(matches.has(id), index.products.find((p: { id: string }) => p.id === id)?.kind !== 'adjacent', id)
     assert.equal(filter.answer(row, key), 'yes', id)
     for (const budget of ['paid-up-to-20', 'paid-up-to-40']) assert.equal(filter.answer(row, budget), 'no', id)
     assert.equal(filter.answer(row, 'paid-from:contact'), 'no', id)
@@ -115,13 +115,14 @@ test('unknown and sourced no have the same effect on confirmed-match counts', ()
   const unknown = createFilter(index, keys).run({ ...emptyState(), must: ['a', 'b', 'c'] })[0]
   assert.equal(unknown.group, 'kind-of'); assert.equal(unknown.mustMet, 2)
   const gap = createFilter(index, keys).run({ ...emptyState(), must: ['a', 'b', 'd'] })[0]
-  assert.equal(gap.group, 'kind-of'); assert.equal(gap.mustMet, 2)
-  assert.equal(createFilter(index, keys).run({ ...emptyState(), must: ['a', 'c'] }).length, 0, 'Half is not a majority')
+  assert.equal(gap.group, 'conflicts'); assert.equal(gap.mustMet, 2)
+  assert.equal(createFilter(index, keys).run({ ...emptyState(), must: ['a', 'c'] })[0].group, 'kind-of')
 })
-test('the finder always uses the three requested group names', () => {
-  assert.equal(groupLabel('fits'), 'Fits')
-  assert.equal(groupLabel('kind-of'), 'Fits kind of')
-  assert.equal(groupLabel('shutting-down'), 'Fits but shutting down')
+test('the finder always uses the four evidence group names', () => {
+  assert.equal(groupLabel('fits'), 'Confirmed')
+  assert.equal(groupLabel('kind-of'), 'Needs checking')
+  assert.equal(groupLabel('shutting-down'), 'Notices')
+  assert.equal(groupLabel('conflicts'), 'Conflicts')
   const nice = engine.run({ ...emptyState(), nice: ['remote'] }).find(r => r.product.id === 'beta')!
   assert.equal(resultMessage(nice, { ...emptyState(), nice: ['remote'] }), '1 of 1 preferences confirmed.')
 })
@@ -160,15 +161,15 @@ test('the open-source preset accepts each listed open-source license and keeps e
     value === 'unknown' ? 'unknown' : accepted.includes(value) ? 'yes' : 'no', value)
   const state = parseState('?use=open-source', requirements)
   assert.deepEqual(state.must, ['open-source-license'])
-  assert.deepEqual(filter.run(state).map(result => result.product.id).sort(), [...accepted].sort())
+  assert.deepEqual(filter.run(state).filter(r => r.group === 'fits').map(result => result.product.id).sort(), [...accepted].sort())
 })
 
 test('the open-source preset finds all newly sourced copyleft applications in the public package', () => {
   const index = JSON.parse(readFileSync(new URL('../data/index.json', import.meta.url), 'utf8'))
   const facets = JSON.parse(readFileSync(new URL('../data/facets.json', import.meta.url), 'utf8')).facets
   const requirements = requirementsFrom(facets), state = parseState('?use=open-source', requirements)
-  const matches = new Set(createFilter(index, requirements).run(state).map(result => result.product.id))
-  for (const id of ['proliferate', 'xum', 'claude-squad', 'cmux', 'maestro', 'zed', 'warp']) assert.ok(matches.has(id), id)
+  const matches = new Set(createFilter(index, requirements).run(state).filter(r => r.group === 'fits').map(result => result.product.id))
+  for (const id of ['proliferate', 'xum', 'claude-squad', 'cmux', 'maestro', 'zed', 'warp']) assert.equal(matches.has(id), index.products.find((p: { id: string }) => p.id === id)?.kind !== 'adjacent', id)
 })
 test('no preset names the publisher, and order ignores coverage beyond confirmed requirements', () => {
   for (const preset of presets) assert.doesNotMatch(JSON.stringify(preset), /podium/i)
@@ -200,7 +201,7 @@ test('the GitHub stars order sorts inside groups after must-haves, and a missing
   const filter = createFilter(fixture, reqs, [], { zeta: 10, beta: 500 })
   assert.deepEqual(filter.run({ ...emptyState(), must: ['parallel'], sort: 'stars' }).map(r => r.product.id), ['beta', 'zeta', 'alpha'])
   // Must-haves met still come first: alpha meets both, zeta only one.
-  assert.deepEqual(filter.run({ ...emptyState(), must: ['parallel', 'windows'], sort: 'stars' }).map(r => [r.product.id, r.group]), [['beta', 'fits'], ['alpha', 'fits']])
+  assert.deepEqual(filter.run({ ...emptyState(), must: ['parallel', 'windows'], sort: 'stars' }).map(r => [r.product.id, r.group]), [['beta', 'fits'], ['alpha', 'fits'], ['zeta', 'kind-of']])
   assert.deepEqual(filter.run({ ...emptyState(), must: ['parallel'] }).map(r => r.product.id), ['alpha', 'beta', 'zeta'])
 })
 test('Best fit shuffles ties with the day seed, the same way every time, and never above a better fit', () => {

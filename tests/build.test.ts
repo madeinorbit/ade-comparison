@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { gzipSync, brotliCompressSync } from 'node:zlib'
-import { requirementsFrom } from '../src/lib/filter.ts'
+import { createFilter, requirementsFrom } from '../src/lib/filter.ts'
 import { selectPairs } from '../src/lib/pairs.ts'
 import { siteConfig } from '../config.mjs'
 import { planStatus, statusPageSize } from '../src/lib/status.ts'
@@ -52,8 +52,8 @@ test('the Finder data is a lazily fetched, content-hashed file, not part of the 
   const index = JSON.parse(readFileSync(new URL('../data/index.json', import.meta.url), 'utf8'))
   assert.deepEqual(data.products.map((p: { id: string }) => p.id), index.products.map((p: { id: string }) => p.id), 'Rows must keep bitset order')
   assert.equal(data.products.filter((p: { card?: unknown }) => p.card).length, index.products.filter((p: { researchStatus: string }) => p.researchStatus === 'covered').length)
-  // The home ships only the first rows of each group; the browser builds the rest from the data file.
-  assert.ok((home.match(/<li class="e"/g) || []).length <= data.shown * 3, 'Home must not render every card')
+  // The home ships a single page of results.
+  assert.equal((home.match(/<li class="e entry"/g) || []).length, data.shown)
   assert.match(text('_headers'), /\/finder\/\*\n {2}Cache-Control: public, max-age=31536000, immutable/)
 })
 test('structured dataset, canonical URLs and sitemap use the configurable origin', () => {
@@ -146,7 +146,6 @@ test('comparisons carry a shutdown link and pair pages hold only their two produ
   for (const product of index.products.filter((p: any) => p.researchStatus === 'covered')) {
     const noticed = notices.some((notice: any) => notice.productId === product.id)
     assert.equal(JSON.parse(text(`compare/columns/${product.id}.json`)).closing, noticed, product.id)
-    assert.equal(text('matrix/index.html').includes(`aria-label="${product.name} shutdown notice"`), noticed, product.id)
   }
   assert.equal(new Set([...html.matchAll(/<th scope="col" data-column-id="([^"]+)"/g)].map(m => m[1])).size, 2)
   assert.ok(gzipSync(html).length < 13_000, 'Pair page stays small')
@@ -178,7 +177,9 @@ test('no paid plan renders as a known value with a receipt on product and compar
     assert.match(html, /No paid plan/)
     assert.match(html, /id="receipt-paid-from-no-paid-plan"/)
   }
-  assert.match(text('matrix/index.html'), /No paid plan/)
+  assert.match(text('matrix/index.html'), /location.replace.*compare/)
+  assert.doesNotMatch(home, /href="\/matrix\/"/)
+  assert.doesNotMatch(text('sitemap.xml'), /\/matrix\//)
   assert.match(text('method/index.html'), /No paid plan.*does not match a paid-plan budget filter/)
 })
 
@@ -237,11 +238,25 @@ test('sourced values display normally and cross-checks are optional badges', () 
   // The Finder shows fit, not verification: it carries no cross-check data and never labels a value.
   assert.equal(payload.sourcedOnly, undefined)
   assert.equal(payload.crossChecked, undefined)
-  const board = home.slice(home.indexOf('id="results"'), home.indexOf('id="entry-pool"'))
+  const board = home.slice(home.indexOf('id="results"'), home.indexOf('class="extras in"'))
   assert.ok(board.length > 1000, 'Results board found')
   assert.doesNotMatch(board, /cross-checked/i)
   for (const candidate of candidates) {
     assert.doesNotMatch(text(`ade/${candidate.id}/index.html`), /sourced, not cross-checked|awaits a separate cross-check|Not cross-checked/)
+  }
+})
+test('Finder and profiles agree on every composite shortcut, including telemetry across facets', () => {
+  const index = JSON.parse(text('products/index.json'))
+  const requirements = requirementsFrom(JSON.parse(readFileSync(new URL('../data/facets.json', import.meta.url), 'utf8')).facets)
+  const filter = createFilter(index, requirements)
+  for (const [row, p] of index.products.entries()) {
+    if (p.researchStatus !== 'covered') continue
+    const raw = text(`ade/${p.id}/sheet/index.html`).match(/data-answers="([^"]*)"/)![1]
+    const answers = JSON.parse(raw.replace(/&#34;|&quot;/g, '"'))
+    for (const req of requirements.filter(r => r.anyOf)) {
+      const expected = filter.answer(row, req.key)
+      assert.equal(answers[req.key] || 'u', expected[0], `${p.id} ${req.key}`)
+    }
   }
 })
 test('every requirement has a receipt anchor on every researched page', () => {
@@ -316,7 +331,7 @@ test('the disclosure stays honest', () => {
   assert.doesNotMatch(method, /Podium has \d+ typed/)
   assert.match(method, /research depth can affect order/)
   assert.doesNotMatch(method, /never changes fit or order/)
-  for (const label of ['Fits', 'Fits kind of', 'Fits but shutting down']) assert.ok(home.includes(`>${label}</span>`))
+  for (const label of ['All ADEs', 'Needs checking', 'Conflicts', 'Notices']) assert.ok(home.includes(`>${label}</span>`))
   assert.doesNotMatch(home, /Not enough evidence|Fits except|Must-haves unknown|Preferences unknown|Named gaps|Include shutdown products|not researched yet/i)
   for (const path of ['matrix/index.html', 'compare/index.html', 'ade/podium/index.html']) assert.doesNotMatch(text(path), /What we could not establish|No eligible current|not enough evidence|not researched yet/i)
   assert.doesNotMatch(home.replace(/laptop-independent/gi, ''), /\bindependent\b/i)

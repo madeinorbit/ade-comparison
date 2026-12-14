@@ -3,8 +3,8 @@ import '../../styles/fit.css'
 import '../../styles/sheet.css'
 import Layout from '../../layouts/Layout.astro'
 import AdeSheet from '../../components/AdeSheet.astro'
+import Sources from '../../components/Sources.astro'
 import Receipt from '../../components/Receipt.astro'
-import Screenshot from '../../components/Screenshot.astro'
 import SubmissionActions from '../../components/SubmissionActions.astro'
 import Checked from '../../components/Checked.astro'
 import ProductLinks from '../../components/ProductLinks.astro'
@@ -25,7 +25,7 @@ const title = notice ? `${product.name} shutdown notice${researched ? ' and find
 const { repository, homepage } = productLinks(product)
 const about = product.website || repository ? { '@type': 'SoftwareApplication', name: product.name, ...(homepage || product.website ? { url: homepage || product.website } : {}), ...(repository ? { codeRepository: repository } : {}) } : undefined
 const known = requirements.filter(r => cellFor(product, r).value !== 'unknown')
-const labels = Object.fromEntries(requirements.map(r => [r.key, shortLabel(r.key)]))
+const labels = { ...Object.fromEntries(requirements.map(r => [r.key, shortLabel(r.key)])), ademark: shortLabel('ademark') }
 ---
 <Layout title={title} description={description} productId={hasPage(product) ? product.id : undefined} noindex={!hasPage(product)} about={about}>
   <article class="in adepage">
@@ -39,6 +39,8 @@ const labels = Object.fromEntries(requirements.map(r => [r.key, shortLabel(r.key
       <SubmissionActions product={product} />
     </section>
     {researched && <>
+      <label class="evidence-search needs-js">Search filters, findings and sources <input type="search" id="evidence-query" placeholder="e.g. approvals" /></label>
+      <p role="status" id="evidence-count"></p>
       <section class="ledger" aria-labelledby="typed-title"><h2 id="typed-title">Typed filters</h2><p>Every value links to its receipt below. Read plan and surface restrictions before using a filter to decide.</p>
         <div class="table-scroll" tabindex="0" role="region" aria-label={`${product.name} filter values`}><table><caption>Typed filter values</caption><thead><tr><th scope="col">Filter</th><th scope="col">Value</th></tr></thead><tbody>
           {requirements.map(req => <tr data-keys={req.key}><th scope="row">{req.label}</th><td id={cellFor(product, req).value === 'unknown' ? facetAnchor(req.key) : undefined}><a class="receipt-link" href={cellFor(product, req).value === 'unknown' ? '/method/#unknown' : `#${facetAnchor(req.key)}`}>{answerLabel(product, req)}</a> <Checked date={cellFor(product, req).checkedAt} />{cellFor(product, req).verificationStatus === 'agent-cross-checked' && <small class="badge">cross-checked</small>}</td></tr>)}
@@ -57,6 +59,9 @@ const labels = Object.fromEntries(requirements.map(r => [r.key, shortLabel(r.key
       <section class="ledger" id="findings" aria-labelledby="findings-title"><h2 id="findings-title">All public findings</h2><p>Findings may summarize a source. They are not presented as verbatim statements.</p>
         {product.claims?.map(claim => <details class="receipt"><summary>{claim.claimId}: {claim.answer} <Checked date={claim.checkedAt} />{claim.verificationStatus === 'agent-cross-checked' && <small class="badge">cross-checked</small>}</summary><div id={claimAnchor(claim.claimId)}><h3>{claim.claimId}</h3><Receipt product={product} receiptPath={`/ade/${product.id}/#${claimAnchor(claim.claimId)}`} receiptLabel={claim.claimId} claim={claim} sources={(product.sources || []).filter(s => [...claim.evidenceIds, ...claim.questions.flatMap(q => q.evidenceIds)].includes(s.id))} /></div></details>)}
       </section>
+      <section id="sources" class="ledger"><h2>Sources</h2>
+        {product.sources?.map(source => <details class="source-record"><summary>{source.title} · {source.retrievedAt}</summary><Sources sources={[source]} /></details>)}
+      </section>
     </>}
   </article>
   <script id="sheet-labels" type="application/json" set:html={jsonScript(labels)} />
@@ -65,6 +70,19 @@ const labels = Object.fromEntries(requirements.map(r => [r.key, shortLabel(r.key
     import { track } from '../../lib/track'
     const labels = JSON.parse(document.getElementById('sheet-labels')!.textContent!)
     enhanceSheet(document, location.search, labels)
+    const query = document.querySelector<HTMLInputElement>('#evidence-query')
+    if (query) {
+      const entries = [...document.querySelectorAll<HTMLElement>('.ledger tbody tr, .ledger details')]
+      let content: string[] | undefined
+      query.addEventListener('input', () => {
+        const term = query.value.trim().toLowerCase()
+        content ||= entries.map(el => el.textContent!.toLowerCase())
+        let visible = 0
+        entries.forEach((el,i) => { el.hidden = !content![i].includes(term); if (!el.hidden) visible++ })
+        document.getElementById('evidence-count')!.textContent = term ? `${visible} matching entries` : ''
+      })
+      addEventListener('hashchange', () => { query.value = ''; query.dispatchEvent(new Event('input')) })
+    }
     // Which receipts people open tells us which answers they doubt or care about.
     const ade = location.pathname.split('/')[2]
     document.addEventListener('toggle', e => {
@@ -78,6 +96,10 @@ const labels = Object.fromEntries(requirements.map(r => [r.key, shortLabel(r.key
   </script>
 </Layout>
 <style is:global>
+  .source-record {border-top:1px solid var(--rule);padding-block:10px}
+  .source-record[open] summary {margin-bottom:14px}
+  .evidence-search {display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px}
+  .evidence-search input {border:1px solid var(--rule);padding:8px 12px;border-radius:6px;max-width:100%}
   .adepage { padding-top: var(--s-lg); }
   .back { display: inline-flex; align-items: center; min-height: 40px; font-size: var(--t-sm); color: var(--ink-2); margin-bottom: var(--s-md); }
   .back::before { content: ""; width: 7px; height: 7px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-right: var(--s-xs); }

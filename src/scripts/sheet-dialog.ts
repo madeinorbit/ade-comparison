@@ -39,7 +39,9 @@ async function open(id: string, url: string, push: boolean) {
   body.innerHTML = html
   const sheet = body.querySelector<HTMLElement>('[data-sheet]')
   if (!sheet) { location.assign(url); return }
-  full.href = `/ade/${id}/`
+  full.href = url
+  const search = new URL(url, location.href).search
+  for (const link of sheet.querySelectorAll<HTMLAnchorElement>('a[href^="/ade/"]')) link.search = search
   const heading = sheet.querySelector<HTMLElement>('h1')!
   dialog.setAttribute('aria-labelledby', heading.id)
   enhanceSheet(body, new URL(url, location.href).search, names)

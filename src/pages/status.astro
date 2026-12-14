@@ -10,14 +10,14 @@ const current = new Set(recent.map(day => day.id))
 ---
 <Layout title="Status and research log" description="Published ADE shutdown notices and recent cited research events, with monthly archives. Read the source, scope and checked date behind each event.">
   <div class="in page">
-  <h1>Status and research log</h1>
-  <p class="page-lead">Shutdowns, product changes and research rechecks from eligible public records. This is not a complete history. An event links to today's eligible findings, not a historical before-and-after claim.</p>
+  <h1>Product status</h1>
+  <p class="page-lead">Check shutdown dates, affected products and what continues. The research log below links to current findings.</p>
   <Lifecycle />
-  <section><h2>Recent cited events</h2>
+  <details class="research-log"><summary>Recent cited events · Research log</summary>
     <p class="st-note">Up to {statusPageSize} product-day summaries from the last 30 days, <time datetime={since}>{since}</time> through <time datetime={index.generatedAt}>{index.generatedAt}</time>. The monthly archives include all cited events.</p>
     {!recent.length && <p>No eligible events in the last 30 days of this snapshot.</p>}
     <StatusEvents days={recent} moved={days.filter(day => !current.has(day.id))} />
-  </section>
+  </details>
   <section aria-labelledby="archives"><h2 id="archives">Monthly archives</h2>
     {!months.length && <p>No archived events in this snapshot.</p>}
     <ul class="st-months">{months.map(month => <li><a href={`/status/${month.month}/`}>{month.label}</a><span>{month.days.length} product-day summaries</span></li>)}</ul>
@@ -28,6 +28,9 @@ const current = new Set(recent.map(day => day.id))
   </div>
 </Layout>
 <style is:global>
+  .research-log {margin-top:30px;border-block:1px solid var(--rule);padding-block:16px}
+  .research-log > summary {font:700 var(--t-xl)/1.2 var(--display)}
+  .research-log[open] > summary {margin-bottom:14px}
   .st-note { font-size: var(--t-sm); color: var(--ink-2); max-width: 70ch; }
   .page .st-months { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--s-sm); }
   .page .st-months li { position: relative; display: grid; gap: 2px; margin: 0; padding: var(--s-md); background: var(--paper-2); transition: background-color var(--dur-micro) var(--ease-out); }

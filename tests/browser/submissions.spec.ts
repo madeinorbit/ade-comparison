@@ -39,10 +39,13 @@ test('submission actions and fallback work without JavaScript', async ({ browser
     }
   }
   await page.goto(origin + '/status/')
+  await page.locator('.research-log > summary').click()
   const event = page.locator('article.receipt').first()
   if (await event.count()) {
     await event.locator('summary').click()
-    const actions = event.locator('[data-submission-actions]')
+    await expect(event.locator('[data-submission-actions]')).toHaveCount(0)
+    const actions = page.locator('[data-submission-actions]')
+    await expect(actions).toHaveCount(1)
     if (siteConfig.publicRepositoryUrl) {
       const report = actions.getByRole('link', { name: 'Report wrong data', exact: true })
       await expect(report).toBeVisible()
@@ -50,9 +53,9 @@ test('submission actions and fallback work without JavaScript', async ({ browser
       const params = new URL((await report.getAttribute('href'))!).searchParams
       const target = new URL(params.get('context')!.split('\n')[0])
       expect(target.pathname).toBe('/status/')
-      expect(target.hash).toBe(`#${await event.getAttribute('id')}`)
+      expect(target.hash).toBe('')
     } else {
-      await expect(actions).toHaveCount(0)
+      await expect(actions).toContainText('Public correction and ADE suggestion forms are not open yet.')
     }
   }
   expect(outside).toEqual([])

@@ -1,56 +1,57 @@
 ---
-import Checked from './Checked.astro'
 import { adjacentLabel } from '../lib/classification'
 import { products, receiptHref, sunsetIds } from '../lib/data'
-import { shotFor } from '../lib/sheet'
+import { phoneFinding, shotFor } from '../lib/sheet'
 import { benchRows, benchValue, grouped, value } from '../lib/comparison'
 import { ademarkCount, ademarkMeasured, ademarkSource, benchApp } from '../lib/benchmarks'
-interface Props { mode: 'compare' | 'matrix'; selected?: string[] }
-const { mode, selected = [] } = Astro.props
-const compare = mode === 'compare'
+interface Props { selected?: string[] }
+const { selected = [] } = Astro.props
 const covered = products.filter(p => p.researchStatus === 'covered')
-const current = selected.length ? selected : compare ? covered.slice(0, 2).map(p => p.id) : covered.map(p => p.id)
+const current = selected.length ? selected : covered.slice(0, 2).map(p => p.id)
 // A pair page carries its own two products only; other selections move to /compare/. Compare renders its
-// starting columns and fetches others from /compare/columns/<id>.json. The matrix renders every product.
-const columns = compare ? covered.filter(p => current.includes(p.id)) : covered
+// starting columns and fetches others from /compare/columns/<id>.json.
+const columns = covered.filter(p => current.includes(p.id))
 const SLOTS = 4
 const pairPage = selected.length > 0
 // A pair page never adds a column in place: adding one opens Compare. It renders only the slots it shows.
 const slotCount = pairPage ? SLOTS - columns.length : SLOTS
 const addHref = `/compare/?products=${current.join(',')}`
-// Visible columns: the labels plus four (chosen or empty) in Compare, every product in the matrix.
-const span = compare ? SLOTS + 1 : columns.length + 1
+const span = SLOTS + 1
 ---
-<div data-url-state id="comparison" class={`cmp cmp-${mode}`} data-mode={mode} data-pair={selected.length ? 'true' : undefined} data-initial={JSON.stringify(current)} data-slots={compare ? SLOTS : undefined}>
+<div data-url-state id="comparison" class="cmp cmp-compare" data-pair={selected.length ? 'true' : undefined} data-initial={JSON.stringify(current)} data-slots={SLOTS}>
   <form id="table-controls" class="cmp-controls">
     <label class="cmp-diff"><input type="checkbox" id="differences" name="diff" /> Differences only</label>
     <p id="table-status" class="status-line cmp-status" role="status"></p>
     {!pairPage && <details class="cmp-pick">
-      <summary>{compare ? `All ${covered.length} researched products` : `Choose products (${covered.length} shown)`}</summary>
+      <summary>{`All ${covered.length} researched products`}</summary>
       <fieldset>
-        <legend class="vh">{compare ? 'Choose 2 to 4 products' : 'Products in the matrix'}</legend>
+        <legend class="vh">Choose 2 to 4 products</legend>
         <div class="pick-grid">{covered.map(p => <label><input type="checkbox" data-table-product={p.id} data-name={p.name} data-kind={p.kind} checked={current.includes(p.id)} /> {p.name}{p.kind === 'adjacent' && <span class="product-kind"> · {adjacentLabel}</span>}</label>)}</div>
       </fieldset>
       <button type="submit" class="btn-line">Update comparison</button>
     </details>}
   </form>
   <noscript><p class="cmp-noscript">This table is rendered in HTML. Changing products and showing differences needs JavaScript. <a href="/compare/#pairs">Open a static pair comparison</a> to compare another pair.</p></noscript>
-  <div class="table-scroll" id="comparison-scroll" tabindex="0" role="region" aria-label={`${compare ? 'Comparison' : 'Matrix'} table, scroll for more products`}>
+  <div class="table-scroll" id="comparison-scroll" tabindex="0" role="region" aria-label={`Comparison table, scroll for more products`}>
     <table>
       <caption class="vh">Open any value for its finding, source, scope and check date.</caption>
-      <thead><tr><th scope="col" class="corner">{compare ? <span>Open any value for its source</span> : 'Requirement'}</th>{columns.map(p => <th scope="col" data-column-id={p.id} hidden={!current.includes(p.id)}>
+      <thead><tr><th scope="col" class="corner"><span>Open any value for its source</span></th>{columns.map(p => <th scope="col" data-column-id={p.id} hidden={!current.includes(p.id)}>
         <a class="cmp-name" href={`/ade/${p.id}/`}>{p.name}</a>
         {p.kind === 'adjacent' && <p class="product-kind">{adjacentLabel}</p>}
         {sunsetIds.includes(p.id) && <a class="cmp-closing" href={`/ade/${p.id}/#lifecycle`} aria-label={`${p.name} shutdown notice`}>Shutdown notice</a>}
-        {compare && <button type="button" class="cmp-remove needs-js" data-remove={p.id}>Remove<span class="vh"> {p.name}</span></button>}
-      </th>)}{compare && Array.from({ length: slotCount }, (_, i) => <th scope="col" data-slot={i} class="slot" hidden={i >= SLOTS - current.length}>{pairPage ? i === 0 ? <a class="slot-add" href={addHref}>Add a product<span class="vh"> to this comparison</span></a> : <span class="vh">Empty column</span> : <div class="cbx needs-js" data-add><label class="vh" for={`add-${i}`}>Add a product to compare</label><input id={`add-${i}`} type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls={`add-${i}-list`} autocomplete="off" spellcheck="false" placeholder="Add a product" /><ul id={`add-${i}-list`} role="listbox" class="cbx-list" hidden aria-label="Matching products"></ul></div>}</th>)}</tr></thead>
-      {compare && <tbody class="cmp-shots"><tr><th scope="row">Screenshot</th>{columns.map(p => { const shot = shotFor(p.id); return <td data-column-id={p.id} hidden={!current.includes(p.id)}>{shot ? <img src={`/media/${shot.path}`} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={`${p.name} product interface`} /> : <span class="no-shot">No screenshot yet</span>}</td> })}{Array.from({ length: slotCount }, (_, i) => <td data-slot={i} class="slot" hidden={i >= SLOTS - current.length}></td>)}</tr></tbody>}
+        <button type="button" class="cmp-remove needs-js" data-remove={p.id}>Remove<span class="vh"> {p.name}</span></button>
+      </th>)}{Array.from({ length: slotCount }, (_, i) => <th scope="col" data-slot={i} class="slot" hidden={i >= SLOTS - current.length}>{pairPage ? i === 0 ? <a class="slot-add" href={addHref}>Add a product<span class="vh"> to this comparison</span></a> : <span class="vh">Empty column</span> : <div class="cbx needs-js" data-add><label class="vh" for={`add-${i}`}>Add a product to compare</label><input id={`add-${i}`} type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls={`add-${i}-list`} autocomplete="off" spellcheck="false" placeholder="Add a product" /><ul id={`add-${i}-list`} role="listbox" class="cbx-list" hidden aria-label="Matching products"></ul></div>}</th>)}</tr></thead>
+      <tbody class="cmp-shots"><tr><th scope="row">Screenshot</th>{columns.map(p => { const shot = shotFor(p.id); return <td data-column-id={p.id} hidden={!current.includes(p.id)}>{shot ? <img src={`/media/${shot.path}`} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={`${p.name} product interface`} /> : <span class="no-shot">No screenshot yet</span>}</td> })}{Array.from({ length: slotCount }, (_, i) => <td data-slot={i} class="slot" hidden={i >= SLOTS - current.length}></td>)}</tr></tbody>
+      <tbody class="cmp-mobile"><tr><th scope="row">Phone access and limits</th>
+        {columns.map(p => <td data-column-id={p.id}><a href={`/ade/${p.id}/#remote`}>{phoneFinding(p) || 'Check client and host requirements'}</a></td>)}
+        {Array.from({ length: slotCount }, (_, i) => <td data-slot={i} class="slot" hidden={i >= SLOTS - current.length}></td>)}
+      </tr></tbody>
       {grouped.map(g => <tbody data-section>
         <tr class="sec"><th scope="colgroup" colspan={span}>{g.title}</th></tr>
         {g.rows.map(row => <tr data-requirement-row={row.key} data-keys={row.keys.join(' ')} data-values={JSON.stringify(Object.fromEntries(columns.map(p => [p.id, value(p, row).raw])))}>
           <th scope="row">{row.label}</th>
-          {columns.map(p => { const v = value(p, row); return <td data-column-id={p.id} hidden={!current.includes(p.id)} class={`v-${v.kind}`}><a class="receipt-link" href={receiptHref(p.id, v.req.key)} aria-label={`${p.name}, ${row.label}: ${v.text}. Open finding.`}>{v.text}</a>{!compare && v.kind !== 'u' && <> <Checked date={v.cell.checkedAt} /></>}{!compare && v.cell.verificationStatus === 'agent-cross-checked' && <small class="badge">cross-checked</small>}</td> })}
-          {compare && Array.from({ length: slotCount }, (_, i) => <td data-slot={i} class="slot" hidden={i >= SLOTS - current.length}></td>)}
+          {columns.map(p => { const v = value(p, row); return <td data-column-id={p.id} hidden={!current.includes(p.id)} class={`v-${v.kind}`}><a class="receipt-link" href={receiptHref(p.id, v.req.key)} aria-label={`${p.name}, ${row.label}: ${v.text}. Open finding.`}>{v.text}</a></td> })}
+          {Array.from({ length: slotCount }, (_, i) => <td data-slot={i} class="slot" hidden={i >= SLOTS - current.length}></td>)}
         </tr>)}
       </tbody>)}
       {(!pairPage || columns.some(p => benchApp(p.id))) && <tbody data-section class="cmp-bench">
@@ -58,7 +59,7 @@ const span = compare ? SLOTS + 1 : columns.length + 1
         {benchRows.map(row => <tr data-requirement-row={row.key} data-values={JSON.stringify(Object.fromEntries(columns.map(p => [p.id, benchValue(p, row).raw])))}>
           <th scope="row">{row.label}</th>
           {columns.map(p => { const v = benchValue(p, row); return <td data-column-id={p.id} hidden={!current.includes(p.id)} class={`v-${v.kind}`}>{v.text}{v.place && <> · {v.place}</>}</td> })}
-          {compare && Array.from({ length: slotCount }, (_, i) => <td data-slot={i} class="slot" hidden={i >= SLOTS - current.length}></td>)}
+          {Array.from({ length: slotCount }, (_, i) => <td data-slot={i} class="slot" hidden={i >= SLOTS - current.length}></td>)}
         </tr>)}
       </tbody>}
     </table>
@@ -67,6 +68,9 @@ const span = compare ? SLOTS + 1 : columns.length + 1
 </div>
 <script src="../scripts/comparison.ts"></script>
 <style is:global>
+  .cmp-mobile td {font-size:14px;vertical-align:top}
+  .cmp-mobile a {color:var(--ink-2);text-decoration:none}
+  .cmp-mobile a:hover {text-decoration:underline}
   .cmp-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs) var(--s-xl); margin-block: var(--s-lg) var(--s-md); }
   .cmp-diff { font-weight: 500; }
   .cmp-status { color: var(--ink-2); font-size: var(--t-sm); margin-right: auto; }
@@ -83,7 +87,6 @@ const span = compare ? SLOTS + 1 : columns.length + 1
   .cmp-compare table { table-layout: fixed; }
   .cmp-compare thead .corner { width: 13rem; }
   .cmp th, .cmp td { min-width: 0; border-right: 0; padding: var(--s-xs) var(--s-md) var(--s-xs) 0; }
-  .cmp-matrix th, .cmp-matrix td { min-width: 11rem; padding-left: var(--s-sm); border-right: 1px solid var(--rule); }
   .cmp thead th { background: var(--paper); vertical-align: bottom; padding-block: var(--s-md); border-bottom: 1px solid var(--ink); }
   .cmp thead .corner { color: var(--muted); font-size: var(--t-xs); font-weight: 400; }
   .cmp-name { display: block; font: 700 var(--t-xl)/1.1 var(--display); letter-spacing: -.02em; text-decoration: none; overflow-wrap: anywhere; }

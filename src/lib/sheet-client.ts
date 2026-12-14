@@ -15,23 +15,24 @@ export function enhanceSheet(root: ParentNode, search: string, labels: Record<st
   const has = (k: string) => answers[k] === 'y'
   const mustHas = must.filter(has).length
   const fits = must.length > 0 && mustHas === must.length
-  const kind = !fits && mustHas * 2 > must.length
-  box.classList.toggle('is-kind', !fits || sheet.dataset.closing === 'true')
-  const nicePart = nice.length ? ` and ${nice.filter(has).length} of ${nice.length} nice-to-haves` : ''
+  const conflict = must.some(k => answers[k] === 'n')
   const closing = sheet.dataset.closing === 'true'
-  box.querySelector('[data-verdict]')!.textContent = closing && (fits || kind) ? `Would fit, but is shutting down: has ${mustHas} of ${must.length} must-haves${nicePart}` : !must.length ? `Has ${nice.filter(has).length} of your ${nice.length} nice-to-haves`
-    : fits ? `Fits: has all ${must.length === 1 ? 'of your 1 must-have' : `${must.length} must-haves`}${nicePart}`
-    : kind ? `Fits kind of: has ${mustHas} of ${must.length} must-haves${nicePart}`
-    : `Has ${mustHas} of your ${must.length} must-haves${nicePart}`
+  box.classList.toggle('is-kind', !fits || closing)
+  const verdict = closing ? 'Shutdown notice' : conflict ? 'Conflicts' : fits ? 'Confirmed separately' : 'Needs checking'
+  box.querySelector('[data-verdict]')!.textContent = [
+    must.length ? `${verdict} · ${mustHas} of ${must.length} must-haves` : '',
+    nice.length ? `${nice.filter(has).length} of ${nice.length} preferences` : '',
+  ].filter(Boolean).join(' · ')
   const ul = box.querySelector<HTMLElement>('[data-fit]')!
   ul.setAttribute('aria-label', `Your list against ${sheet.dataset.name}`)
   ul.replaceChildren(...keys.flatMap(k => {
     const a = answers[k], isNice = !must.includes(k)
-    if (isNice && !a) return []
     const li = document.createElement('li')
     li.className = `${a === 'y' ? 'y' : a === 'n' ? 'n' : 'u'}${isNice ? ' nice' : ''}`
     const sr = document.createElement('span'); sr.className = 'vh'; sr.textContent = a === 'y' ? 'Has ' : a === 'n' ? 'Lacks ' : 'Not stated: '
-    const t = document.createElement('span'); t.textContent = labels[k]
+    const t = document.createElement('a'); t.textContent = labels[k]
+    const hash = k === 'ademark' ? k : 'receipt-' + k.replace(/[^a-z0-9-]/g, '-')
+    t.href = k === 'ademark' && !a ? '/method/#benchmarks' : `/ade/${sheet.dataset.sheet}/${search}#${hash}`
     li.append(sr, t)
     return [li]
   }))

@@ -33,6 +33,15 @@ export function cellFor(product: Product, req: Requirement): Cell {
   if (req.facetId === 'lifecycle-status') return notices.find(n => n.productId === product.id)?.facet || unknownCell
   const facet = facets.find(f => f.id === req.facetId)!
   const value = product.facets?.[facet.id]
+  // The off-switch shortcut spans two distinct enums. Both have a 'none' option
+  // with opposite meanings. Keep the winning cell's own evidence and date.
+  if (req.key === 'telemetry-easy-off') {
+    const defaults = product.facets?.['telemetry-default'] as Cell | undefined
+    const off = value as Cell | undefined
+    if (defaults?.value === 'none') return { ...defaults, value: 'yes' }
+    if (off?.value === 'in-app') return off
+    if (!defaults || defaults.value === 'unknown') return unknownCell
+  }
   if (req.anyOf && facet.multiple) {
     const cells = req.anyOf.map(key => (value as Record<string, Cell> | undefined)?.[key.split(':')[1]] || unknownCell)
     return cells.find(c => c.value === 'yes') || (cells.every(c => c.value === 'no') ? cells[0] : unknownCell)
@@ -50,7 +59,7 @@ export function answerLabel(product: Product, req: Requirement): string {
 }
 function typedAnswer(cell: Cell, req: Requirement): string {
   const facet = facets.find(f => f.id === req.facetId)!
-  if (facet.type === 'tri-state' || facet.multiple) return cell.value === 'yes' ? 'Yes' : 'No'
+  if (facet.type === 'tri-state' || facet.multiple || cell.value === 'yes') return cell.value === 'yes' ? 'Yes' : 'No'
   const label = facet.options?.find(o => o.id === cell.value)?.label || cell.value
   if (req.anyOf) return `${req.anyOf.includes(`${req.facetId}:${cell.value}`) ? 'Yes' : 'No'}. ${label}`
   return `${cell.value === req.option ? 'Yes' : 'No'}. ${label}`

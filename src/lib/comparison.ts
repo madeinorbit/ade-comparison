@@ -1,7 +1,7 @@
-// Rows and cell values for the Compare and Matrix tables. The table component and the
+// Rows and cell values for the Compare table. The table component and the
 // per-product column files both read these, so a column fetched later matches a rendered one.
 import { answerLabel, cellFor, facets, receiptHref, requirements, sunsetIds } from './data'
-import { shotFor, shortLabel } from './sheet'
+import { phoneFinding, shotFor, shortLabel } from './sheet'
 import type { Product, Requirement } from './types'
 import { benchCell, benchTests, ordinal } from './benchmarks'
 
@@ -57,11 +57,12 @@ export function benchValue(p: Product, row: (typeof benchRows)[number]) {
   return { raw: c.kind === 'none' ? 'unknown' : c.text, text: c.text, place: c.rank ? `${ordinal(c.rank)} of ${c.of}` : '', kind: c.kind === 'value' ? 'v' : 'u', href: '' }
 }
 // What the Compare view needs to add a column in the browser: the heading, the screenshot and one cell per row.
-export interface CompareColumn { id: string; name: string; kind?: 'adjacent'; closing: boolean; shot: { src: string; width: number; height: number } | null; cells: Record<string, [raw: string, text: string, kind: string, href: string]> }
+export interface CompareColumn { id: string; name: string; kind?: 'adjacent'; mobile?: string; closing: boolean; shot: { src: string; width: number; height: number } | null; cells: Record<string, [raw: string, text: string, kind: string, href: string]> }
 export function compareColumn(p: Product): CompareColumn {
   const shot = shotFor(p.id)
   return {
     id: p.id, name: p.name, ...(p.kind ? { kind: p.kind } : {}), closing: sunsetIds.includes(p.id),
+    mobile: phoneFinding(p),
     shot: shot ? { src: `/media/${shot.path}`, width: shot.width, height: shot.height } : null,
     cells: Object.fromEntries([...grouped.flatMap(g => g.rows).map(row => { const v = value(p, row); return [row.key, [v.raw, v.text, v.kind, receiptHref(p.id, v.req.key)]] }),
       ...benchRows.map(row => { const v = benchValue(p, row); return [row.key, [v.raw, v.place ? `${v.text} · ${v.place}` : v.text, v.kind, v.href]] })]),

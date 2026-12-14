@@ -8,8 +8,8 @@ import Checked from './Checked.astro'
 import Benchmark from './Benchmark.astro'
 import ProductLinks from './ProductLinks.astro'
 import { benchApp } from '../lib/benchmarks'
-import { cellFor, claimAnchor, formatCount, requirements, stats } from '../lib/data'
-import { facts, summary, shotFor, noticeFor, hostname, shutdownLine } from '../lib/sheet'
+import { cellFor, facetAnchor, claimAnchor, formatCount, requirements, stats } from '../lib/data'
+import { facts, overview, phoneFinding, shotFor, noticeFor, hostname, shutdownLine } from '../lib/sheet'
 import { submissionLinks } from '../lib/submissions'
 interface Props { product: Product; mode: 'page' | 'dialog' }
 const { product, mode } = Astro.props
@@ -30,24 +30,23 @@ for (const req of requirements) {
   answers[req.key] = yes ? 'y' : 'n'
 }
 if (benchApp(product.id)) answers.ademark = 'y'
-// The findings people read first, under plain titles, with the requirement keys each one speaks to.
-const story: [string, string, string[]][] = [
-  ['ACC-01', 'Where you use it', ['any-desktop', 'desktop-os:macos', 'desktop-os:windows', 'desktop-os:linux', 'web-client', 'any-phone-client', 'phone-client:ios', 'phone-client:android', 'phone-client:mobile-web', 'cli']],
-  ['ACC-02', 'Agents it runs', ['agents:codex', 'agents:claude-code', 'agents:cursor', 'agents:opencode', 'agents:gemini-cli', 'agents:pi', 'agents:grok', 'agents:aider', 'agents:antigravity']],
-  ['ACC-03', 'Accounts and subscriptions', ['byo-subscription']],
-  ['RUN-01', 'Where agents run', ['execution:local', 'execution:own-server', 'execution:vendor-cloud', 'laptop-independent']],
-  ['RUN-02', 'How work is kept apart', ['isolation:worktree', 'isolation:container', 'isolation:vm']],
-  ['COORD-01', 'Parallel work', ['parallel-runs']],
-  ['COORD-04', 'Scheduled runs', ['unattended-triggers']],
-  ['SHIP-03', 'Git and pull requests', ['pr-workflow']],
-  ['OWN-01', 'Licence and source', ['open-source-license', 'self-hosting']],
-  ['OWN-03', 'Data and telemetry', ['no-default-telemetry', 'telemetry-easy-off', ...requirements.filter(r => ['telemetry-default', 'telemetry-off-switch'].includes(r.facetId)).map(r => r.key)]],
-  ['OWN-04', 'Price', ['free-tier', ...requirements.filter(r => ['pricing-model', 'paid-from', 'starting-price'].includes(r.facetId)).map(r => r.key)]],
-].flatMap(([id, title, keys]) => {
-  const claim = product.claims?.find(c => c.claimId === `${product.id}:${id}`)
-  return claim && claim.answer ? [[`${product.id}:${id}`, title as string, keys as string[]]] : []
-})
-const claimText = (id: string) => product.claims!.find(c => c.claimId === id)!.answer
+const f = overview(product)
+const mobile = phoneFinding(product)
+const highlights = [['Phone access', f.phone, 'remote'], ['Execution', f.run, 'remote'], ['Laptop closed', f.laptop, 'remote'], ['ADE price', f.price, 'pricing']]
+const checks = [
+  ['any-phone-client', 'Can I connect from a phone?'],
+  ['execution:own-server', 'Can I run agents on my own server?'],
+  ['execution:vendor-cloud', 'Can the vendor host the agents?'],
+  ['laptop-independent', 'Can work continue with my laptop closed?'],
+]
+const questions = [
+  ['RUN-01', 'client_disconnect', 'What happens when I disconnect?'],
+  ['RUN-01', 'byo_remote', 'Which machines can I use as a host?'],
+  ['RUN-01', 'other_device_continuation', 'Can I continue on another device?'],
+  ['ACC-01', 'mobile_apps', 'Which phone apps are available?'],
+  ['ACC-01', 'mobile_browser', 'Can I use a mobile browser?'],
+  ['ACC-01', 'task_actions', 'Which actions are available on each client?'],
+]
 const hosts = [...new Set((product.sources || []).map(s => hostname(s.url)))]
 const crossChecked = (product.claims || []).filter(c => c.verificationStatus === 'agent-cross-checked').length
 const links = submissionLinks({ product, pagePath: page })
@@ -56,26 +55,54 @@ const starSource = stars && product.sources?.find(s => s.id === stars.evidenceId
 ---
 <div class={`sheet sheet-${mode}`} data-sheet={product.id} data-name={product.name} data-answers={JSON.stringify(answers)} data-closing={notice ? 'true' : undefined}>
   {notice && <section id="lifecycle" class="sheet-close" aria-labelledby="lifecycle-title"><h2 id="lifecycle-title">Shutdown notice</h2><p class="sheet-when">{shutdownLine(notice)}</p><Lifecycle productId={product.id} compact /></section>}
-  <header class="sheet-head">
-    <h1 id={`sheet-title-${product.id}`} tabindex="-1">{product.name}</h1>
-    {product.kind === 'adjacent' && <p class="product-kind">{adjacentLabel}</p>}
-    {researched && <p class="sheet-lead">{summary(product)}</p>}
-    <div class="sheet-fit" data-sheet-fit hidden><p class="sheet-verdict" data-verdict></p><ul class="fit" data-fit></ul></div>
-    <p class="sheet-act">
-      <ProductLinks product={product} />
-      {researched && (mode === 'dialog'
-        ? <button type="button" class="btn-line add" data-compare={product.id} aria-pressed="false"><span class="add-box" aria-hidden="true"></span>Compare<span class="vh"> {product.name}</span></button>
-        : <a class="btn-line" href={`/compare/?products=${product.id}`} data-compare-link>Compare with others</a>)}
-      {links && <a class="sheet-report" href={links.reportWrongData} rel="noopener noreferrer">Missing or wrong data?</a>}
-    </p>
-  </header>
-  {(researched || shot) && <div class="sheet-main">
-    <Screenshot productId={product.id} name={product.name} caption={!researched} eager={mode === 'page'} />
-    {researched && <dl class="facts">{facts(product).map(f => <div data-keys={f.keys.join(' ')} class={f.value ? (f.no ? 'is-no' : '') : 'is-quiet'}><dt>{f.label}</dt><dd>{f.value ?? 'Not listed'}</dd></div>)}</dl>}
-  </div>}
-  <Benchmark productId={product.id} name={product.name} />
-  {researched && <section class="receipts" aria-labelledby={`receipts-${product.id}`}>
-    <h2 id={`receipts-${product.id}`}>Receipts</h2>
+  <div class="profile">
+    <header class="sheet-head">
+      <h1 id={`sheet-title-${product.id}`} tabindex="-1">{product.name.split(/\s+/).map(word => <span>{word}{' '}</span>)}</h1>
+      {product.kind === 'adjacent' && <p class="product-kind">{adjacentLabel}</p>}
+      <p class="sheet-act">
+        <ProductLinks product={product} />
+        {researched && (mode === 'dialog'
+          ? <button type="button" class="btn-line add" data-compare={product.id} aria-pressed="false"><span class="add-box" aria-hidden="true"></span>Compare<span class="vh"> {product.name}</span></button>
+          : <a class="btn-line" href={`/compare/?products=${product.id}`} data-compare-link>Compare with others</a>)}
+      </p>
+      {researched && <>
+        <dl class="overview">{highlights.map(([label,value,hash]) => <div><dt>{label}</dt><dd><a href={at(hash)}>{value}</a></dd></div>)}</dl>
+        {mobile && <p class="phone-scope">{mobile} <a href={at('remote')}>Check the scope</a></p>}
+        <div class="sheet-fit" data-sheet-fit hidden><p class="sheet-verdict" data-verdict></p><ul class="fit" data-fit></ul></div>
+      </>}
+    </header>
+    {(researched || shot) && <Screenshot productId={product.id} name={product.name} caption eager={true} />}
+  </div>
+  {researched && <>
+    <nav class="profile-nav" aria-label="Product evidence">
+      <a href={at('remote')}>Your setup</a>
+      <a href={at('filters')}>All filters</a>
+      <a href={at('findings')}>Research findings</a>
+      <a href={at('sources')}>Sources</a>
+    </nav>
+    <div class="profile-detail">
+      <section id="remote" class="remote">
+        <h2>What needs to stay awake?</h2>
+        <p>Phone access, hosting and continued execution are separate checks. Look for the same client, host and plan in each answer.</p>
+        <dl>{checks.map(([key,label]) => <div data-keys={key}><dt>{label}</dt><dd><a href={at(facetAnchor(key))}>{answers[key] === 'y' ? 'Yes' : answers[key] === 'n' ? 'No' : 'Unknown'} ›</a></dd></div>)}</dl>
+        <h3>What the sources establish</h3>
+        {questions.map(([claimId,id,title]) => {
+          const claim = product.claims?.find(c => c.claimId === `${product.id}:${claimId}`)
+          const question = claim?.questions.find(q => q.id === id)
+          const refs = product.sources?.filter(s => question?.evidenceIds.includes(s.id))
+          return <details>
+            <summary>{title}</summary>
+            {claim && question?.answer ? <>
+              <p>{question.answer}</p>
+              <small>Checked {claim.checkedAt} · {claim.scope.plan || 'Plan unspecified'} · {claim.scope.surfaces.map(s => s.name).join(', ') || 'Client unspecified'}</small>
+              {refs?.map(s => <p><a href={s.url} rel="noopener noreferrer">{s.title || hostname(s.url)}</a> · {s.locator}</p>)}
+              <a href={at(claimAnchor(claim.claimId))}>Full evidence and limitations</a>
+            </> : <p>No published answer yet.</p>}
+          </details>
+        })}
+      </section>
+  <aside class="receipts" aria-labelledby={`receipts-${product.id}`}>
+    <h2 id={`receipts-${product.id}`}>Evidence</h2>
     <dl>
       <div><dt>Checked</dt><dd><time datetime={product.lastCheckedAt || undefined}>{product.lastCheckedAt}</time> <Checked date={product.lastCheckedAt} />{product.oldestCheckedAt && product.oldestCheckedAt !== product.lastCheckedAt && <span class="r-dim"> · oldest answer {product.oldestCheckedAt}</span>}</dd></div>
       <div><dt>Findings</dt><dd>{product.claims?.length || 0} published · {crossChecked} cross-checked by a second agent · <a href={at('findings')}>read them all</a></dd></div>
@@ -85,9 +112,13 @@ const starSource = stars && product.sources?.find(s => s.id === stars.evidenceId
       <div><dt>Data</dt><dd><a href={`/products/${product.id}.json`}>/products/{product.id}.json</a> · <a href={`/products/${product.id}.md`}>.md</a></dd></div>
       <div><dt>Method</dt><dd>Same rules for all {stats.researched} researched products. <a href="/method/">How we check</a>{links && <> · <a href={links.reportWrongData} rel="noopener noreferrer">Report wrong data</a></>}</dd></div>
     </dl>
-  </section>}
-  {story.length > 0 && <section class="story" aria-labelledby={`story-${product.id}`}>
-    <h2 id={`story-${product.id}`}>What it does</h2>
-    <div class="claims">{story.map(([id, title, keys]) => <div class="claim" data-keys={keys.join(' ')}><h3>{title}</h3><p>{claimText(id)}</p><a href={at(claimAnchor(id))}>Source and scope<span class="vh"> for {title}</span></a></div>)}</div>
-  </section>}
+  </aside>
+    </div>
+    <section id="filters">
+      <h2>All filters</h2>
+      <dl class="facts">{facts(product).map(f => <div data-keys={f.keys.join(' ')} id={f.label === 'Price from' ? 'pricing' : undefined} class={f.value ? (f.no ? 'is-no' : '') : 'is-quiet'}><dt>{f.label}</dt><dd><a href={at(facetAnchor(f.keys.find(k => answers[k] === 'y') || f.keys[0]))}>{f.value ?? 'Unknown'}</a></dd></div>)}</dl>
+      <a href={at('typed-title')}>Every filter value and its evidence</a>
+    </section>
+  </>}
+  <Benchmark productId={product.id} name={product.name} />
 </div>

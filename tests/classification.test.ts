@@ -30,8 +30,6 @@ test('adjacent labels survive agent exports, profile pages, directory rows and f
     assert.ok(listing.includes(adjacentLabel), p.id)
     if (p.researchStatus === 'covered') {
       assert.equal(JSON.parse(read(`dist/compare/columns/${p.id}.json`)).kind, 'adjacent', p.id)
-      const header = read('dist/matrix/index.html').match(new RegExp(`<th[^>]*data-column-id="${p.id}"[^>]*>[\\s\\S]*?</th>`))![0]
-      assert.ok(header.includes(adjacentLabel), p.id)
       assert.ok(fetched.products.find((row: Identity) => row.id === p.id).card, p.id)
     }
   }
@@ -41,7 +39,7 @@ test('ADE counts exclude adjacent products while research totals keep both', () 
   const ades = covered.filter(p => p.kind !== 'adjacent').length
   const tools = covered.length - ades
   const toolLabel = tools === 1 ? 'tool' : 'tools'
-  assert.ok(home.includes(`${ades} agent development environments</span> and ${tools} adjacent ${toolLabel}`))
+  assert.ok(home.includes(`${ades} agent development environments using public evidence`))
   assert.ok(home.includes(`${covered.length} products so far: ${ades} ADEs and ${tools} adjacent ${toolLabel}`))
   assert.ok(read('dist/method/index.html').includes(`${ades} researched ADEs and ${tools} researched adjacent ${toolLabel}`))
   assert.ok(home.includes(`of ${identities.length} products researched`))

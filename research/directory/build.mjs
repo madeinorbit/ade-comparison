@@ -25,9 +25,9 @@ export const methodologyConstants = {
   freshnessDays: { priceAndAvailability: 60, capability: 120, stableArchitectureAndLicense: 180 },
   freshnessRule: 'Findings and typed values stay published after nextCheckAt. Show their checked date and age; add a quiet "may be outdated" note only after six calendar months. A rebuild never refreshes evidence.',
   evidenceText: 'Evidence contains a finding and a locator. A finding may summarize a source and must not be presented as a verbatim quote.',
-  ranking: { overallScore: false, order: ['must-haves-met-descending', 'preferences-met-descending', 'name-ascending'],
+  ranking: { overallScore: false, order: ['must-haves-met-descending', 'preferences-met-descending', 'daily-shuffle', 'name-ascending', 'id-ascending'],
     // The Finder's opt-in GitHub stars order. Products without a sourced count follow in fit order.
-    optionalOrder: ['must-haves-met-descending', 'github-stars-descending', 'preferences-met-descending', 'name-ascending'], publisherPlacementAdvantage: false },
+    optionalOrder: ['must-haves-met-descending', 'github-stars-descending', 'preferences-met-descending', 'daily-shuffle', 'name-ascending', 'id-ascending'], publisherPlacementAdvantage: false },
   listingLabel: 'not-researched',
   correctionRule: 'Provide a public source URL and its exact sentence. Verify the correction in the catalog before regenerating this package.',
   limitations: [

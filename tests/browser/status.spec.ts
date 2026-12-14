@@ -37,7 +37,7 @@ test('old status and monthly bookmarks reach receipts after pagination', async (
   await page.evaluate(id => { location.hash = id }, moved.id)
   await expect(page).toHaveURL(`${moved.archivePath}#${moved.id}`)
   await page.goto('/status/#%E0%A4%A')
-  await expect(page.locator('h1')).toHaveText('Status and research log')
+  await expect(page.locator('h1')).toHaveText('Product status')
 })
 
 test('archive navigation and legacy fallback links work without JavaScript', async ({ browser }) => {
@@ -46,10 +46,11 @@ test('archive navigation and legacy fallback links work without JavaScript', asy
   const moved = plan.days.find(day => !plan.recent.some(recent => recent.id === day.id))!
   await page.goto(`${test.info().project.use.baseURL}/status/#${moved.id}`)
   const fallback = page.locator(`a[href="${moved.archivePath}#${moved.id}"]`)
+  if (!await fallback.isVisible()) await page.locator('.research-log > summary').click()
   if (!await fallback.isVisible()) await page.getByText('Archived event links', { exact: true }).click()
   await fallback.click()
   await expect(page.locator(`article[id="${moved.id}"]`)).toBeInViewport()
   await page.getByRole('link', { name: 'Shutdown notices, recent changes and all monthly archives' }).click()
-  await expect(page.locator('h1')).toHaveText('Status and research log')
+  await expect(page.locator('h1')).toHaveText('Product status')
   await context.close()
 })

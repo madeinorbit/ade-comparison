@@ -9,7 +9,7 @@ const { title, fullTitle, description, canonical = Astro.url.pathname, productId
 const pageTitle = fullTitle || `${title} | ${siteConfig.name}`
 const repo = siteConfig.publicRepositoryUrl
 const links = submissionLinks({ pagePath: canonical })
-const nav = [['/', 'Finder'], ['/compare/', 'Compare'], ['/matrix/', 'Matrix'], ['/status/', 'Status'], ['/method/', 'Method']]
+const nav = [['/', 'Finder'], ['/compare/', 'Compare'], ['/status/', 'Status'], ['/method/', 'Method']]
 const here = Astro.url.pathname
 // One logo file, drawn in the text colour of wherever it sits, so it follows the theme.
 const logo = '/brand/podium-logo.svg#podium-logo', logoBox = '290.9 225.3 826.4 317.7'
@@ -45,7 +45,7 @@ const steps = [
     <script is:inline>
       document.documentElement.classList.add('js')
       // Hold only the enhanced region until URL state is applied. No-JS HTML stays visible.
-      if (location.search && /^(\/$|\/matrix\/|\/compare\/)/.test(location.pathname)) {
+      if (location.search && /^(\/$|\/compare\/)/.test(location.pathname)) {
         document.documentElement.dataset.statePending = 'true'
         setTimeout(() => { delete document.documentElement.dataset.statePending }, 3000)
       }
@@ -82,7 +82,7 @@ const steps = [
         <div class="brand">
           <a class="wordmark" href="/" aria-label="ADE comparison, home"><b>ADE</b> <span>comparison</span></a>
         </div>
-        <nav aria-label="Main navigation">{nav.map(([href, label]) => <a href={href} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}</nav>
+        <nav aria-label="Main navigation">{nav.map(([href, label]) => <a href={href} data-picks={href === '/compare/' && Astro.url.pathname === '/' ? '' : undefined} aria-current={current(href) ? 'page' : undefined}>{label}</a>)}</nav>
         <div class="bar-act">
           {repo && <a class="btn-line gh-star" href={repo} rel="noopener" data-track="github_star_click"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg><span>Star<span class="gh-long"> on GitHub</span></span></a>}
           <a class="btn-ink od" href="/method/#open-data" aria-label="Open data"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10"/></svg><span class="od-label">Open data</span></a>
@@ -116,7 +116,7 @@ const steps = [
             {(repo || links) && <p class="made-act">{links && <a class="btn-ink" href={links.suggestMissingAde} rel="noopener noreferrer">My ADE is missing</a>}{repo && <a class="btn-line gh-star" href={repo} rel="noopener" data-track="github_star_click"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 .9l2.2 4.5 4.9.7-3.6 3.5.9 4.9L8 12.2l-4.4 2.3.9-4.9L.9 6.1l4.9-.7z"/></svg>Star us on GitHub</a>}</p>}
           </div>
           <div class="made-links">
-            <ul aria-label="Site"><li><a href="/method/">Method</a></li><li><a href="/status/">Status log</a></li><li><a href="/matrix/">Matrix</a></li></ul>
+            <ul aria-label="Site"><li><a href="/method/">Method</a></li><li><a href="/status/">Status log</a></li></ul>
             <ul aria-label="Help"><li><a href="/method/#corrections">Corrections and suggestions</a></li><li><a href="/llms.txt">For agents</a></li><li><a href="/method/#disclosure">Disclosure</a></li></ul>
           </div>
         </div>

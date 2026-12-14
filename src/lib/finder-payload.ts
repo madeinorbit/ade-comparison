@@ -1,19 +1,21 @@
 // The Finder's data for the browser. It is built here but never inlined in the home HTML: the page ships only the
-// first rows of each group, and the browser fetches this file once after load (src/lib/finder-data-client.ts).
+// first ten rows, and the browser fetches this file once after load (src/lib/finder-data-client.ts).
 // That keeps the home payload independent of how many ADEs the catalog covers.
 // The file lives at /finder/<hash>.json. The hash changes with its content, so the host may cache it forever.
 import { createHash } from 'node:crypto'
 import { clientPayload, finderRequirements, index, productById, shortDate } from './data'
 import { shuffleSeed } from './filter'
 import { benchApp } from './benchmarks'
-import { firstSentence, noticeFor, shortLabel, shotFor, shutdownLine, summary } from './sheet'
+import { firstSentence, noticeFor, shortLabel, overview, phoneFinding, shotFor, shutdownLine } from './sheet'
 import { siteConfig } from '../../config.mjs'
 
 export const finderSeed = shuffleSeed()
 export const finderShown = 10
 export interface FinderCard {
-  sum: string
-  shot?: [path: string, width: number, height: number]
+  sum?: string
+  overview: ReturnType<typeof overview>
+  mobile?: string
+  shot?: [width: number, height: number]
   when?: string
   stars?: [value: number, observed: string]
   bench?: 1
@@ -25,9 +27,10 @@ const rows = index.products.map(identity => {
   const shot = covered ? shotFor(identity.id) : undefined
   const stars = covered ? product.githubStars : undefined
   const card: FinderCard | undefined = covered ? {
-    sum: notice ? firstSentence(notice.note) : summary(product),
-    ...(shot ? { shot: [shot.path, shot.width, shot.height] as FinderCard['shot'] } : {}),
-    ...(notice ? { when: shutdownLine(notice) } : {}),
+    overview: overview(product),
+    mobile: phoneFinding(product),
+    ...(shot ? { shot: [shot.width, shot.height] as FinderCard['shot'] } : {}),
+    ...(notice ? { when: shutdownLine(notice), sum: firstSentence(notice.note) } : {}),
     ...(stars ? { stars: [stars.value, shortDate(stars.observedAt)] as FinderCard['stars'] } : {}),
     ...(benchApp(identity.id) ? { bench: 1 as const } : {}),
   } : undefined

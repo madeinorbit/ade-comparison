@@ -1,24 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import Prompt from '../components/Prompt.astro'
-import Entry from '../components/Entry.astro'
+import { entry } from '../lib/entry'
 import { adjacentLabel } from '../lib/classification'
-import HeroBoard from '../components/HeroBoard.astro'
-import { finderIndex, finderRequirements, index, products, stats, sunsetIds } from '../lib/data'
+import { finderIndex, finderRequirements, index, stats, sunsetIds } from '../lib/data'
 import { createFilter, emptyState, presets } from '../lib/filter'
-import { finderPath, finderSeed as seed, finderShown as shown } from '../lib/finder-payload'
+import { finderPath, finderPayload, finderSeed as seed, finderShown as shown } from '../lib/finder-payload'
 import { groupLabel, groupLabels } from '../lib/view'
 import { wordGroups, wordTips } from '../lib/sheet'
 import { submissionLinks } from '../lib/submissions'
 import '../styles/fit.css'
+import '../styles/finder.css'
 // The ADE dialog's styles load when someone first points at an ADE, not with the page (src/scripts/sheet-dialog.ts).
 import sheetCss from '../styles/sheet.css?url'
 const state = emptyState()
 const filter = createFilter(finderIndex, finderRequirements, sunsetIds, {}, seed)
 const results = filter.run(state)
 const groups = Object.keys(groupLabels) as (keyof typeof groupLabels)[]
-const notes = { fits: 'Pick what you need above. Until then, every product fits.', 'kind-of': 'Has most of your must-haves.', 'shutting-down': 'Would fit, but has a published shutdown notice.' }
-const starred = products.filter(p => p.researchStatus === 'covered' && p.githubStars).length
 const suggest = submissionLinks({ pagePath: '/' })?.suggestMissingAde || '/method/#corrections'
 // A few names from the research queue, picked fresh with each nightly build so no ADE always gets the spotlight.
 const waiting = index.products.filter(p => p.researchStatus === 'not-researched')
@@ -26,83 +24,65 @@ const rank = (id: string) => { let h = 2166136261; for (const c of `${seed}:${id
 const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14).sort((a, b) => a.name.localeCompare(b.name))
 ---
 <Layout title="Find an ADE that fits how you work" fullTitle="ADE Comparison: Compare Agent Development Environments" description={`Compare ${stats.ades} agent development environments (ADEs) and ${stats.adjacent} adjacent ${stats.adjacent === 1 ? 'tool' : 'tools'} for Claude Code, Codex and more. Filter by what you need and check the public source behind every answer.`}>
-  <section class="hero in" aria-labelledby="hero-title">
-    <div class="hero-txt">
-      <h1 id="hero-title">Which ADE fits how you work?</h1>
-      <p class="hero-lead">We read the public docs of <span class="hl">{stats.ades} agent development environments</span> and {stats.adjacent} adjacent {stats.adjacent === 1 ? 'tool' : 'tools'} and sort them by what you need. Every answer links to its source.</p>
+  <div data-finder-src={finderPath} data-sheet-css={sheetCss}>
+    <div class="in finder">
+      <section class="hero" aria-labelledby="hero-title">
+        <div><h1 id="hero-title" aria-label="Which ADE fits how you work?"><span>Which</span> <em>ADE</em> <span>fits</span> <span>how</span> <span>you</span> <span>work?</span></h1>
+          <p>Compare {stats.ades} agent development environments using public evidence.</p>
+        </div>
+        <label class="search needs-js">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="find-name" aria-label="Find a product by name" type="search" autocomplete="off" maxlength="200" placeholder={`Search ${stats.names} products`} /><kbd>/</kbd>
+        </label>
+      </section>
+      <noscript><p>Browse <a href="#plain-listings">all products by name</a>. Turn on JavaScript to filter and compare.</p></noscript>
+      <div id="finder-error" hidden role="alert">Couldn’t load the filters. <a href="">Retry</a> or <a href="#plain-listings">browse all products</a>.</div>
+      <section class="editor compact needs-js" id="finder-controls" aria-labelledby="need-title">
+        <div>
+          <div class="guide row flow"><h2 id="need-title">I need an ADE with</h2><p class="small" id="key-note"><span>Once · must have</span><span>Twice · prefer</span><span>Third click · clear</span></p></div>
+          <div id="word-list">{wordGroups.map((g,i) => <div class="group" data-extra={i >= 4 ? '' : undefined}>
+            <h3>{g.title}</h3>
+            <div class="words">{g.words.map(([key,label]) => <button class="word" data-kind="off" data-word={key} aria-pressed="false" aria-describedby={`tip-${key} key-note`} title={wordTips[key]}>{label}<span class="vh" data-word-state></span></button>)}</div>
+          </div>)}</div>
+          <div class="actions">
+            <button id="expand" class="link" aria-controls="word-list" aria-expanded="false"><span class="more-text">+ More filters</span><span class="all-text">+ All filters</span><span class="less-text">− Fewer filters</span></button>
+            <button class="small" id="definitions">Definitions ⓘ</button>
+            <button id="reset-finder">Clear all</button>
+          </div>
+        </div>
+        <div class="presets"><h3>Start with a setup</h3>
+          {presets.slice(0,4).map(p => <button data-preset={p.id} aria-pressed="false">{p.label}</button>)}
+          <select id="preset" aria-label="Choose a setup"><option value="" disabled selected>More setups</option>{presets.map(p => <option value={p.id}>{p.label}</option>)}</select>
+        </div>
+      </section>
+      <dialog id="glossary" aria-labelledby="terms-title">
+        <form method="dialog" class="between"><h2 id="terms-title">Filter definitions</h2><button class="btn-line">Close</button></form>
+        {wordGroups.map(g => <section><h3>{g.title}</h3><dl>{g.words.map(([key,label]) => <><dt>{label}</dt><dd id={`tip-${key}`}>{wordTips[key]}</dd></>)}</dl></section>)}
+      </dialog>
+      <p id="finder-status" role="status" class="vh"></p>
+      <section id="name-matches" hidden aria-labelledby="name-matches-title">
+        <h2 id="name-matches-title">Names that match</h2>
+        <ul class="listing-list" id="directory-search-results"></ul>
+        <p id="name-empty" hidden>No product by that name yet. <a href={suggest} rel="noopener noreferrer">Suggest it</a>.</p>
+      </section>
+      <section id="results" data-url-state aria-label="Finder results">
+        <div class="tabs needs-js" role="group" aria-label="Result groups">
+          {groups.map(group => <button data-tab={group} hidden={group==='kind-of'||group==='conflicts'} class:list={{active:group==='fits'}} aria-pressed={group==='fits'?'true':'false'} aria-controls="result-list">
+            <b class="num" data-count={group}>{results.filter(r=>r.group===group).length}</b>
+            <span data-group-label={group}>{group==='fits' ? 'All ADEs' : groupLabel(group)}</span></button>)}
+        </div>
+        <div class="tools between needs-js">
+          <div class="sub"><span id="order-note">Choose a must-have to check fit. Ties shuffle daily.</span>
+            <label id="partial-label" hidden> <input type="checkbox" id="partial" /> At least one must-have confirmed</label>
+          </div>
+          <select id="finder-sort" class="sort" aria-label="Sort by"><option value="fit">Best fit</option><option value="stars">GitHub stars</option><option value="name">Name</option></select>
+        </div>
+        <p id="scope-note" class="note" hidden></p>
+        <ul id="result-list" data-group="fits" set:html={results.filter(r=>r.group==='fits').slice(0,shown).map(r=>entry(finderPayload.products[r.index],state)).join('')} />
+        <p id="empty" hidden></p>
+        <button id="more" class="more btn-line needs-js" aria-controls="result-list">Show {shown} more</button>
+      </section>
     </div>
-    <HeroBoard />
-  </section>
-  <noscript><p class="in noscript-note">Every product is listed below. Sorting by your needs and comparing need JavaScript; every product page, receipt and pair comparison works without it.</p></noscript>
-  <div data-url-state data-finder-src={finderPath} data-sheet-css={sheetCss}>
-    <section class="need in" aria-labelledby="need-title" id="finder-controls">
-      <div class="need-main">
-        <!-- On a phone this is a sheet over the page, opened from the sticky bar; on wider screens it is the page itself. -->
-        <div class="need-sheet" id="need-sheet" data-open="false">
-        <div class="need-head">
-          <h2 id="need-title">I need an ADE with</h2>
-          <p class="key needs-js" id="key-note"><span class="key-m">Press a word once for a must-have,</span> <span class="key-n">twice for a nice-to-have.</span></p>
-          <button type="button" class="sheet-x m-only needs-js" data-sheet-close aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-        </div>
-        <div class="need-words needs-js" id="need-words">
-          <dl class="groups">{wordGroups.map(g => <div class="grp"><dt>{g.title}</dt><dd>{g.words.map(([key, label]) => <span class="wt"><button type="button" class="w" data-word={key} aria-pressed="false" aria-describedby={`tip-${key.replace(':', '-')} key-note`}>{label}<span class="vh" data-word-state></span></button>{wordTips[key] && <><button type="button" class="wi needs-js" data-tip-for={key} aria-expanded="false" aria-controls={`tip-${key.replace(':', '-')}`}><span class="vh">What is {label}?</span></button><span class="tip" role="tooltip" id={`tip-${key.replace(':', '-')}`}>{wordTips[key]}</span></>}</span>)}</dd></div>)}</dl>
-        </div>
-        <div class="sheet-foot m-only needs-js">
-          <button type="button" class="sheet-clear" data-reset>Clear all</button>
-          <button type="button" class="sheet-go" data-sheet-close data-sheet-go id="sheet-go">Show results</button>
-        </div>
-        </div>
-      </div>
-      <div class="need-side">
-        <h2 id="pre-title" class="side-h"><span class="d-only">Common needs</span><span class="m-only">Or start with your situation</span></h2>
-        <div class="sit m-only needs-js" id="situation">
-          <span class="sit-tick" aria-hidden="true"></span>
-          <p><span class="sit-k" id="situation-kind">Your situation</span> <b id="situation-name">Nothing picked yet</b></p>
-          <button type="button" id="situation-change" aria-expanded="false" aria-controls="pre-list">Change</button>
-        </div>
-        <div class="pre" id="pre-list" role="group" aria-labelledby="pre-title">{presets.map(p => <a href={`/?use=${p.id}`} data-preset={p.id}>{p.label}{p.hint && <span class="pre-hint m-only">{p.hint}</span>}</a>)}</div>
-        <button type="button" class="pre-more m-only needs-js" id="pre-more" aria-expanded="false" aria-controls="pre-list">{presets.length - 6} more situations</button>
-        <p id="preset-note" class="preset-note needs-js"></p>
-        <form class="find" role="search" action="/" aria-label="Find a product by name">
-          <label for="find-name">Find a product by name</label>
-          <input id="find-name" name="q" type="search" autocomplete="off" spellcheck="false" placeholder={`Search ${index.products.length} products by name`} />
-        </form>
-        <button id="reset-finder" type="button" class="reset needs-js">Clear my picks</button>
-      </div>
-    </section>
-    <p id="finder-status" role="status" class="vh"></p>
-    <section id="name-matches" class="in names" hidden aria-labelledby="name-matches-title">
-      <h2 id="name-matches-title">Names that match</h2>
-      <ul class="listing-list" id="directory-search-results"></ul>
-      <p id="name-empty" hidden>No product by that name yet. <a href={suggest} rel="noopener noreferrer">Suggest it</a>.</p>
-    </section>
-    <div class="order in needs-js"><div class="order-in">
-      <button type="button" class="need-open m-only" id="need-open" aria-controls="need-sheet" aria-expanded="false" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>What I need<span class="need-n" id="need-count" hidden></span></button>
-      <label class="sort-m m-only"><span class="vh">Sort by</span><select id="sort-m"><option value="fit">Best fit</option><option value="stars">GitHub stars</option><option value="name">Name</option></select></label>
-      <ul class="picks m-only" id="need-picks" aria-label="Your picks" hidden></ul>
-      <span class="seg-label" aria-hidden="true">Sort by</span>
-      <fieldset class="seg" id="finder-sort" aria-describedby="order-note">
-        <legend class="vh">Sort by</legend>
-        <label><input type="radio" name="sort" value="fit" checked /><span>Best fit</span></label>
-        <label><input type="radio" name="sort" value="stars" /><span>GitHub stars</span></label>
-        <label><input type="radio" name="sort" value="name" /><span>Name</span></label>
-      </fieldset>
-      <span class="wt wt-sort"><button type="button" class="wi needs-js" data-tip-for="sort" aria-expanded="false" aria-controls="tip-sort"><span class="vh">How Best fit sorts</span></button><span class="tip" role="tooltip" id="tip-sort">Best fit puts the products that meet the most must-haves first, then the most nice-to-haves. Products that tie are shuffled once a day, so no product always comes first.</span></span>
-      <p id="order-note" class="order-note" data-starred={starred}>Most must-haves first, then most nice-to-haves. Ties are shuffled daily.</p>
-    </div></div>
-    <div id="results" class="board in">
-      {groups.map(group => {
-        const rows = results.filter(r => r.group === group)
-        return <section class={`f f-${group}`} aria-labelledby={`group-${group}`}>
-          <h2 id={`group-${group}`}><b class="num" data-count={group}>{rows.length}</b> <span data-group-label={group}>{groupLabel(group)}</span></h2>
-          <p class="f-note" data-note={group}>{notes[group]}</p>
-          <ul class="f-list" data-group={group} id={`list-${group}`}>{rows.slice(0, shown).map((r, i) => <Entry identity={r.product} eager={group === 'fits' && i < 4} />)}</ul>
-          <p class="f-empty" data-empty={group} hidden={rows.length > 0}>{group === 'fits' ? 'No product has every must-have. Fits kind of has the closest.' : 'None for these picks.'}</p>
-          <button type="button" class="more needs-js" data-more={group} aria-controls={`list-${group}`} aria-expanded="false" hidden={rows.length <= shown}>Show {Math.max(0, rows.length - shown)} more</button>
-        </section>
-      })}
-    </div>
-    <ul hidden id="entry-pool"></ul>
     <div class="extras in">
       <Prompt covered={stats.researched} />
       <section class="queue" aria-labelledby="queue-title">
@@ -138,153 +118,6 @@ const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14)
   <script src="../scripts/sheet-dialog.ts"></script>
 </Layout>
 <style is:global>
-  /* Hero: one line of promise, one of method, and the board in miniature. */
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-lg) var(--gap); align-items: center; padding-top: var(--s-xl); }
-  .hero h1 { font-size: clamp(2.2rem, 3.7vw, 3.2rem); line-height: 1; max-width: 20ch; }
-  .hero-lead { margin-top: var(--s-md); font-size: var(--t-lg); line-height: 1.45; max-width: 46ch; color: var(--ink-2); }
-  .hl { background: var(--ink); color: var(--paper); padding: 0 .25em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-  .hero .hero-board { justify-self: end; width: clamp(240px, 24vw, 330px); }
-  .noscript-note { margin-top: var(--s-lg); color: var(--ink-2); }
-
-  /* The filter words: a sentence that starts "I need an ADE with". */
-  .need { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: var(--s-xl); padding-top: var(--s-xl); border-top: 1px solid var(--rule); }
-  .need-main { grid-column: 1 / 9; }
-  .need-side { grid-column: 10 / 13; display: grid; gap: var(--s-xs); align-content: start; }
-  .need-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2xs) var(--s-lg); margin-bottom: var(--s-lg); }
-  .need-head h2 { font-size: var(--t-4xl); }
-  .key { font-size: var(--t-sm); color: var(--ink-2); }
-  .key-m::before, .key-n::before { content: ""; display: inline-block; width: 1.4em; height: 2px; margin-right: .4em; vertical-align: .3em; background: var(--mark); }
-  .key-n::before { background: none; border-top: 2px dotted var(--ink-2); }
-  .groups { display: grid; gap: var(--s-2xs); }
-  .grp { display: grid; grid-template-columns: 9rem minmax(0, 1fr); column-gap: var(--s-lg); align-items: baseline; }
-  .grp dt { color: var(--muted); font-size: var(--t-sm); font-weight: 500; }
-  .grp dd { margin: 0; display: flex; flex-wrap: wrap; column-gap: var(--s-md); }
-  .w { font-size: 1.0625rem; color: var(--muted); font-weight: 500; min-height: 40px; white-space: nowrap; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .32em; transition: color var(--dur-micro) var(--ease-out), text-decoration-color var(--dur-micro) var(--ease-out); }
-  .w:hover { color: var(--ink); text-decoration-color: var(--rule); }
-  .w[aria-pressed="true"] { color: var(--ink); text-decoration-color: var(--mark-deep); }
-  .w[aria-pressed="mixed"] { color: var(--ink); text-decoration-style: dotted; text-decoration-color: var(--ink-2); }
-  .side-h { font: 500 var(--t-sm)/1.4 var(--font); letter-spacing: 0; color: var(--muted); }
-  .pre { display: grid; justify-items: start; }
-  .pre a { display: inline-flex; align-items: center; min-height: 38px; color: var(--ink-2); font-weight: 500; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .3em; }
-  .pre a:hover { color: var(--ink); text-decoration-color: var(--rule); }
-  .pre a[aria-current] { color: var(--ink); text-decoration-color: var(--mark-deep); }
-  .preset-note { font-size: var(--t-sm); color: var(--ink-2); min-height: 1.4em; }
-  .preset-note:empty { display: none; }
-  .find { display: grid; gap: var(--s-2xs); margin-top: var(--s-md); }
-  .find label { min-height: 0; font-size: var(--t-sm); color: var(--muted); font-weight: 500; }
-  .find input { border: 0; border-bottom: 1px solid var(--muted); background: transparent; padding: 0 var(--s-2xs); min-height: 40px; outline: 2px solid transparent; }
-  .find input:focus-visible { outline-color: var(--focus); }
-  .reset { justify-self: start; min-height: 40px; font-size: var(--t-sm); color: var(--ink-2); text-decoration: underline; text-underline-offset: .2em; }
-  .reset:hover { color: var(--mark-deep); }
-  .names { margin-top: var(--s-xl); }
-  .names h2 { font-size: var(--t-xl); margin-bottom: var(--s-sm); }
-
-  /* The board: Fits beside Fits kind of, then shutting down as its own row. */
-  .board { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); margin-top: var(--s-2xl); }
-  .f { padding: var(--s-xl); min-width: 0; display: flex; flex-direction: column; }
-  /* Fields render when they come near the screen; the first paint only lays out what is visible. */
-  .extras { content-visibility: auto; contain-intrinsic-size: auto 900px; }
-  .f-fits { background: var(--field); color: var(--field-ink); --focus: var(--field-ink); }
-  .f-kind-of { background: var(--paper-2); }
-  .f-shutting-down { grid-column: 1 / -1; background: var(--paper-3); }
-  .f h2 { display: grid; gap: var(--s-xs); letter-spacing: 0; }
-  .f h2 b { font: 700 clamp(4.5rem, 7vw, 7.5rem)/.86 var(--display); letter-spacing: -.045em; }
-  .f h2 span { font: 500 var(--t-lg)/1.2 var(--font); }
-  .f-note { margin-top: var(--s-2xs); font-size: var(--t-sm); color: var(--ink-2); }
-  .f-fits .f-note { color: var(--field-ink); }
-  .f-list { list-style: none; padding: 0; margin: var(--s-xl) 0 0; display: grid; gap: var(--s-xl); }
-  .f-fits .f-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-lg); }
-  .f-kind-of .f-list { gap: var(--s-lg); }
-  .js .f-list:not([data-all]) > li:nth-child(n+11) { display: none; }
-  .f-empty { margin-top: var(--s-xl); }
-  /* An empty field shrinks to its message, and an empty Fits hands its width to Fits kind of. */
-  .f:has(> [data-empty]:not([hidden])) { align-self: start; }
-  .board:has(> .f-fits > [data-empty]:not([hidden])) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-  .more { margin-top: auto; padding-top: var(--s-xl); align-self: flex-start; min-height: var(--control); font-weight: 500; text-decoration: underline; text-underline-offset: .24em; }
-  .more:hover { color: var(--mark-deep); }
-  .f-fits .more:hover { color: var(--field-ink); text-decoration-thickness: 2px; }
-
-  /* An entry: the screenshot, the name, one line, what it has from your list. */
-  .e { display: grid; gap: var(--s-sm); align-content: start; min-width: 0; }
-  .f-kind-of .e { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--s-md); }
-  .e-shot { display: block; position: relative; overflow: hidden; background: var(--paper-2); outline: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); outline-offset: -1px; aspect-ratio: 16 / 10; }
-  .f-fits .e-shot { outline-color: color-mix(in oklab, var(--field-ink) 18%, transparent); }
-  .e-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform var(--dur-short) var(--ease-out); }
-  .e-shot:hover img { transform: scale(1.025); }
-  .e-noshot { position: absolute; inset: 0; display: grid; place-items: center; padding: var(--s-sm); font: 700 var(--t-lg)/1.1 var(--display); color: var(--muted); text-align: center; }
-  .e-txt { display: grid; gap: var(--s-2xs); align-content: start; min-width: 0; }
-  .e h3 { font-size: var(--t-xl); line-height: 1.1; }
-  .f-kind-of .e h3 { font-size: var(--t-lg); }
-  .e h3 a { text-decoration: none; }
-  .e h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-  .e-sum { font-size: var(--t-sm); line-height: 1.45; color: var(--ink-2); }
-  .e-stars { font-size: var(--t-xs); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-  .e-stars span { color: var(--muted); }
-  .e-stars { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2xs) var(--s-sm); }
-  .e-bench { display: inline-block; padding: 0 .4em; border: 1px solid color-mix(in oklab, currentColor 40%, transparent); font: 500 .6875rem/1.5 var(--mono); letter-spacing: .02em; color: inherit; text-decoration: none; }
-  .e-bench:hover { border-color: currentColor; }
-  /* When "Benchmarked by ADEMark" is picked, the badge says so and the fit list leaves it out: filled for a
-     must-have, a tick for a nice-to-have, dashed and muted for an ADE ADEMark has not tested (unknown, never a no). */
-  .e-bench[data-pick] { display: inline-flex; align-items: center; gap: 4px; border-color: currentColor; }
-  .e-bench[data-pick]::before { content: ""; width: 10px; height: 10px; flex: none; background: currentColor; -webkit-mask: var(--tick) center / contain no-repeat; mask: var(--tick) center / contain no-repeat; }
-  .e-bench[data-pick="must"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .f-fits .e-bench[data-pick="must"] { background: var(--field-ink); border-color: var(--field-ink); color: var(--field); }
-  .e-bench { --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E"); }
-  .e-bench[data-bench-unknown] { border-style: dashed; border-color: currentColor; color: var(--muted); font-weight: 400; }
-  .f-fits .e-bench[data-bench-unknown] { color: var(--field-soft); }
-  /* Sort: a segmented control between the filters and the board, with its rule spelled out beside it. */
-  .order { margin-top: var(--s-2xl); }
-  .order-in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-sm) var(--s-lg); padding-block: var(--s-md); border-block: 1px solid var(--rule); font-size: var(--t-sm); }
-  .seg { display: flex; align-items: center; gap: 0; }
-  .seg-label { font-weight: 500; color: var(--muted); margin-right: calc(var(--s-xs) - var(--s-lg)); }
-  .seg label { position: relative; min-height: 0; gap: 0; }
-  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .seg span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s-md); border: 1px solid var(--rule); background: var(--paper); color: var(--ink-2); font-weight: 500; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-  .seg label + label span { margin-left: -1px; }
-  .seg label:hover span { color: var(--ink); background: var(--paper-2); }
-  .seg input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .seg legend + label span { margin-left: 0; }
-  .order-note { color: var(--ink-2); flex: 1 1 18rem; max-width: 70ch; }
-  .board { margin-top: var(--s-lg) !important; }
-
-  /* Filter explanations: a tooltip on hover or keyboard focus; on touch screens, behind a small i. */
-  .wt { position: relative; display: inline-flex; align-items: center; }
-  .tip { position: absolute; left: 0; top: calc(100% - 2px); z-index: var(--z-sticky); width: max-content; max-width: min(20rem, 80vw); padding: var(--s-xs) var(--s-sm); background: var(--ink); color: var(--paper); font-size: var(--t-sm); line-height: 1.4; font-weight: 400; white-space: normal; pointer-events: none; opacity: 0; visibility: hidden; transform: translateY(-2px); transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), visibility 0s linear var(--dur-micro); }
-  .wt[data-open] .tip { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-  .wi { display: inline-grid; place-items: center; width: 28px; height: 32px; margin-left: -2px; color: var(--muted); }
-  .wi::before { content: "i"; display: grid; place-items: center; width: 15px; height: 15px; border: 1.25px solid currentColor; border-radius: 50%; font: 600 10px/1 var(--font); font-style: italic; }
-  .wi[aria-expanded="true"] { color: var(--ink); }
-  .wt-sort { margin-left: calc(-1 * var(--s-sm)); }
-  .wt-sort .tip { left: auto; right: 0; }
-  .wt-sort .wi { display: inline-grid !important; height: var(--control); width: 32px; }
-  .wt-sort:hover .tip { opacity: 1; visibility: visible; transform: none; }
-  @media (hover: hover) {
-    .wt:hover .tip, .w:focus-visible ~ .tip { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur-micro) var(--ease-out) .35s, transform var(--dur-micro) var(--ease-out) .35s, visibility 0s linear .35s; }
-    .wi { display: none; }
-  }
-  .grp dd { column-gap: var(--s-sm) !important; }
-  .f-fits .e-sum, .f-fits .e-stars, .f-fits .e-stars span { color: var(--field-ink); }
-  .e-when { font: 700 var(--t-md)/1.2 var(--display); }
-  .f-shutting-down .e-sum a { white-space: nowrap; }
-
-  /* Shutting down: mostly history, so a compact index of names and dates, no screenshots. */
-  .f.f-shutting-down { padding-block: var(--s-lg); }
-  .f.f-shutting-down h2 { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: var(--s-sm); }
-  .f.f-shutting-down h2 b { font-size: var(--t-3xl); line-height: 1; letter-spacing: -.03em; }
-  .f.f-shutting-down h2 span { font-size: var(--t-md); }
-  .f-shutting-down .f-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0 var(--gap); margin-top: var(--s-md); }
-  .f-shutting-down .e { display: block; border-top: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); padding-block: var(--s-xs); }
-  .f-shutting-down .e-shot, .f-shutting-down .e-note, .f-shutting-down .e-stars, .f-shutting-down .fit { display: none; }
-  .f-shutting-down .e-txt { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s-sm); }
-  .f-shutting-down .e-txt > * { grid-column: 1 / -1; }
-  .f-shutting-down .e-txt > h3 { grid-column: 1; }
-  .f-shutting-down .e h3 { font-size: var(--t-md); line-height: 1.3; }
-  .f-shutting-down .e-when { font: 400 var(--t-sm)/1.4 var(--font); color: var(--ink-2); }
-  .f-shutting-down .e-sum { font-size: var(--t-sm); }
-  .f-shutting-down .e-txt > .add { grid-column: 2; grid-row: 1; align-self: start; min-height: 32px; margin-top: -6px; font-size: var(--t-xs); color: var(--ink-2); }
-  .f-shutting-down .more { padding-top: var(--s-md); }
-
   /* Compare: a box that ticks, always the same width, so nothing moves when it changes. */
   .add { display: inline-flex; align-items: center; gap: var(--s-xs); justify-self: start; min-height: 36px; margin-top: var(--s-2xs); font-size: var(--t-sm); font-weight: 500; }
   .add-box { width: 16px; height: 16px; border: 1.5px solid currentColor; display: grid; place-items: center; flex: none; transition: background-color var(--dur-micro) var(--ease-out); }
@@ -308,6 +141,7 @@ const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14)
   .queue-chips a:hover { border-style: solid; border-color: var(--ink); color: var(--ink); }
   .queue-more { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s-2xs); font-size: var(--t-sm); color: var(--muted); }
   .queue-act { font-size: var(--t-sm); }
+  .queue-act a { display:inline-flex; align-items:center; min-height:36px; }
   #plain-listings { border-block: 1px solid var(--rule); }
   #plain-listings > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs) var(--s-lg); min-height: 56px; cursor: pointer; list-style: none; }
   #plain-listings > summary::-webkit-details-marker { display: none; }
@@ -337,100 +171,7 @@ const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14)
   .js body:has(.tray[data-on="true"]) .foot { padding-bottom: calc(var(--s-xl) + 72px); }
 
   /* Phone-only and wide-only pieces of the Finder. */
-  @media (min-width: 40.0625rem) { .m-only { display: none !important; } .find input::placeholder { color: transparent; } }
-  @media (max-width: 40rem) { .d-only { display: none !important; } }
-  @media (max-width: 60rem) {
-    .hero { grid-template-columns: minmax(0, 1fr); }
-    .hero .hero-board { justify-self: start; max-width: 320px; }
-    .need { display: flex; flex-direction: column; gap: var(--s-xl); margin-top: var(--s-xl); }
-    .pre { display: flex; flex-wrap: wrap; gap: 0 var(--s-lg); }
-    .board { grid-template-columns: minmax(0, 1fr); }
-    /* One column: an empty secondary field says nothing worth a screen of scrolling, so it steps aside. */
-    .f-kind-of:has(> [data-empty]:not([hidden])), .f-shutting-down:has(> [data-empty]:not([hidden])) { display: none; }
-    .queue-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  }
-  @media (max-width: 40rem) {
-    /* Phone: the title, a search box, situations to start from, then a sticky bar that opens the needs sheet. */
-    .hero { padding-top: var(--s-lg); gap: var(--s-md); }
-    .hero .hero-board { display: none; }
-    .hero h1 { font-size: 1.875rem; line-height: 1.05; }
-    .hero-lead { margin-top: var(--s-xs); font-size: var(--t-md); }
-    .need { margin-top: var(--s-md); padding-top: 0; border-top: 0; gap: 0; }
-    .need-main, .need-side { display: contents; }
-    .find { order: -1; margin-top: 0; }
-    .find label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .find input { min-height: 50px; padding: 0 var(--s-sm) 0 42px; border: 1.5px solid var(--ink); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23141a2b' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 14px center / 18px no-repeat; font-size: var(--t-md); }
-    .find input::placeholder { color: var(--muted); }
-    .side-h { order: 1; margin-top: var(--s-lg); font: 700 var(--t-xl)/1.1 var(--display); letter-spacing: -.02em; color: var(--ink); }
-    .sit, .pre { order: 2; }
-    .pre-more { order: 3; }
-    .preset-note { order: 4; margin-top: var(--s-xs); }
-    .need-sheet { order: 5; }
-    .reset { display: none; }
-    .pre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-xs); margin-top: var(--s-sm); justify-items: stretch; }
-    .pre a { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--s-2xs); min-height: 76px; padding: var(--s-sm); background: #fff; border: 1px solid color-mix(in oklab, var(--ink) 18%, transparent); color: var(--ink); font-weight: 600; line-height: 1.25; text-decoration: none; }
-    .pre a:hover { border-color: var(--ink); }
-    .pre a[aria-current] { background: var(--field); border-color: var(--field); color: var(--field-ink); }
-    .pre-hint { font-size: var(--t-xs); font-weight: 400; color: var(--muted); }
-    .pre a[aria-current] .pre-hint { color: var(--field-soft); }
-    .js .pre:not([data-all]) a:nth-child(n+7) { display: none; }
-    .pre-more { display: flex; align-items: center; justify-content: space-between; min-height: var(--control); font-size: var(--t-sm); color: var(--ink-2); }
-    .pre-more::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
-    .pre[data-all] + .pre-more { display: none; }
-    /* After a pick the situations fold into one line, so the results come up. */
-    .sit { display: none; align-items: center; gap: var(--s-sm); margin-top: var(--s-md); padding: var(--s-xs) var(--s-xs) var(--s-xs) var(--s-sm); background: color-mix(in oklab, var(--field) 12%, var(--paper)); }
-    .sit p { flex: 1; min-width: 0; display: grid; line-height: 1.3; }
-    .sit-k { font-size: var(--t-xs); color: var(--accent); }
-    .sit b { font-weight: 600; }
-    .sit-tick { width: 28px; height: 28px; flex: none; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3' fill='none' stroke='%23f8f7f3' stroke-width='2'/%3E%3C/svg%3E") center / 14px no-repeat; }
-    .sit button { min-height: var(--control); padding: 0 var(--s-xs); color: var(--accent); font-size: var(--t-sm); text-decoration: underline; text-underline-offset: .2em; }
-    .js .need[data-picked="true"]:not([data-sit-open]) .sit { display: flex; }
-    .js .need[data-picked="true"]:not([data-sit-open]) :is(.side-h, .pre, .pre-more) { display: none; }
-    /* The needs sheet. */
-    .js .need-sheet[data-open="false"] { display: none; }
-    .js .need-sheet[data-open="true"] { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; flex-direction: column; padding-top: 48px; background: color-mix(in oklab, var(--ink) 55%, transparent); }
-    html.js:has(.need-sheet[data-open="true"]) { overflow: hidden; }
-    .need-sheet[data-open="true"] .need-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-2xs) var(--s-xs); margin: 0; padding: var(--s-sm) var(--s-xs) var(--s-sm) var(--s-md); background: var(--paper); border-bottom: 1px solid var(--rule); }
-    .need-sheet[data-open="true"] .need-head h2 { font-size: var(--t-2xl); }
-    .need-sheet[data-open="true"] .key { grid-row: 2; font-size: var(--t-xs); }
-    .sheet-x { grid-row: 1; grid-column: 2; display: grid; place-items: center; width: var(--control); height: var(--control); }
-    .sheet-x svg { width: 20px; height: 20px; }
-    .need-sheet[data-open="true"] .need-words { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s-md); background: var(--paper); }
-    .sheet-foot { display: flex; align-items: center; gap: var(--s-md); padding: var(--s-sm) var(--s-md) calc(var(--s-sm) + env(safe-area-inset-bottom, 0px)); background: var(--paper); border-top: 1px solid var(--rule); }
-    .sheet-clear { min-height: var(--control); text-decoration: underline; text-underline-offset: .2em; }
-    .sheet-go { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; background: var(--field); color: var(--field-ink); font-weight: 600; text-align: center; }
-    .key-m::before { width: 14px; height: 14px; vertical-align: -2px; background: var(--ink); }
-    .key-n::before { width: 14px; height: 14px; vertical-align: -2px; box-sizing: border-box; border: 2px dashed var(--ink); }
-    .groups { gap: var(--s-md); }
-    .grp { grid-template-columns: minmax(0, 1fr); }
-    .grp dt { margin-bottom: 6px; }
-    .grp dd { gap: 6px !important; }
-    .w { min-height: 40px; padding: 0 var(--s-sm); border: 1px solid color-mix(in oklab, var(--ink) 22%, transparent); background: #fff; color: var(--ink-2); font-size: .9375rem; text-decoration: none; }
-    .w:hover { color: var(--ink); }
-    .w[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-    .w[aria-pressed="mixed"] { padding: 0 11px; border: 2px dashed var(--ink); color: var(--ink); }
-    /* The sticky bar: what you need, how it sorts, and each pick to take off again. */
-    .js .order { position: sticky; top: 0; z-index: var(--z-sticky); margin-top: var(--s-md); background: var(--paper); box-shadow: 0 6px 12px -10px color-mix(in oklab, var(--ink) 50%, transparent); }
-    .js .order-in { gap: var(--s-xs); padding-block: 10px 12px; border-top: 0; }
-    .js :is(.seg-label, .seg, .wt-sort, .order-note) { display: none; }
-    .need-open { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--s-xs); min-height: 48px; background: var(--ink); color: var(--paper); font-size: var(--t-md); font-weight: 600; }
-    .need-open svg { width: 18px; height: 18px; }
-    .need-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; background: var(--paper); color: var(--ink); font-size: var(--t-xs); font-variant-numeric: tabular-nums; }
-    .sort-m { min-height: 0; }
-    .sort-m select { min-height: 48px; padding: 0 var(--s-sm); border-color: color-mix(in oklab, var(--ink) 25%, transparent); background: #fff; font-size: var(--t-md); font-weight: 500; }
-    /* Relative, so the hidden screen-reader labels scroll with their chips instead of widening the page. */
-    .picks { position: relative; flex: 0 0 calc(100% + 2 * var(--gutter)); display: flex; gap: 6px; list-style: none; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
-    .picks button { display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 0 2px 0 10px; background: var(--ink); color: var(--paper); font-size: var(--t-sm); font-weight: 500; white-space: nowrap; }
-    .picks .nice button { padding-left: 8px; border: 2px dashed var(--ink); background: var(--paper); color: var(--ink); }
-    .picks svg { width: 28px; height: 28px; padding: 8px; flex: none; }
-    .board { scroll-margin-top: 140px; }
-    .board.in { padding-left: 0; padding-right: 0; margin-top: var(--s-xl); }
-    .f { padding: var(--s-xl) var(--s-md); }
-    .f h2 { grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: var(--s-md); }
-    .f h2 b { font-size: 4.5rem; }
-    .f-list { margin-top: var(--s-lg); gap: var(--s-lg); }
-    .f-fits .f-list { grid-template-columns: minmax(0, 1fr); }
-    .f-fits .e { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--s-md); }
-    .e h3 { font-size: var(--t-lg); }
-  }
+
+  .extras {content-visibility:auto;contain-intrinsic-size:auto 900px}
+  @media(max-width:60rem){.queue-head {grid-template-columns:1fr}}
 </style>

@@ -4,17 +4,27 @@ import { facets, index, notices, requirements, screenshots, shortDate } from './
 // The filter words, grouped. Keys are requirement keys. Groups and first words follow the core features
 // people compare ADEs by: the agents, a worktree per task, routines, a native app, a phone, where agents run, team work and price.
 export const wordGroups: { title: string; words: [key: string, label: string][] }[] = [
-  { title: 'Agents', words: [['agents:codex', 'Codex'], ['agents:claude-code', 'Claude Code'], ['agents:cursor', 'Cursor Agent'], ['agents:opencode', 'OpenCode'], ['agents:gemini-cli', 'Gemini CLI'], ['agents:antigravity', 'Antigravity'], ['byo-subscription', 'Uses my subscription']] },
-  { title: 'How it works', words: [['isolation:worktree', 'Worktree per task'], ['unattended-triggers', 'Scheduled runs'], ['parallel-runs', 'Parallel agents'], ['isolation:container', 'Containers'], ['coordinator', 'Coordinator agent'], ['issue-tracking', 'Built-in issues']] },
-  { title: 'Where you work', words: [['any-desktop', 'Desktop app'], ['any-phone-client', 'Phone'], ['desktop-os:macos', 'Mac app'], ['desktop-os:windows', 'Windows app'], ['desktop-os:linux', 'Linux app'], ['web-client', 'Browser'], ['cli', 'Command line']] },
-  { title: 'Where it runs', words: [['execution:local', 'On your computer'], ['execution:own-server', 'On your own server'], ['execution:vendor-cloud', "In the vendor's cloud"], ['laptop-independent', 'Keeps going with laptop closed']] },
-  { title: 'Team and shipping', words: [['multiplayer', 'Team sessions'], ['roles', 'Team roles'], ['sso', 'SSO'], ['pr-workflow', 'Pull requests'], ['review-ui', 'Review screen']] },
+  { title: 'I work from', words: [['any-phone-client', 'Phone access'], ['web-client', 'Browser'], ['any-desktop', 'Desktop app'], ['desktop-os:macos', 'Mac'], ['desktop-os:windows', 'Windows'], ['desktop-os:linux', 'Linux'], ['cli', 'CLI']] },
+  { title: 'Execution', words: [['execution:local', 'Local'], ['execution:own-server', 'My own server'], ['execution:vendor-cloud', 'Vendor cloud'], ['laptop-independent', 'Laptop closed']] },
+  { title: 'I use', words: [['agents:claude-code', 'Claude Code'], ['agents:codex', 'Codex'], ['agents:opencode', 'OpenCode'], ['agents:cursor', 'Cursor Agent'], ['agents:gemini-cli', 'Gemini CLI'], ['byo-subscription', 'Use my subscription']] },
+  { title: 'My workflow', words: [['parallel-runs', 'Parallel agents'], ['isolation:worktree', 'Git worktrees'], ['pr-workflow', 'Pull requests'], ['review-ui', 'Diff review'], ['coordinator', 'Coordinator'], ['unattended-triggers', 'Schedules or events']] },
+  { title: 'Phone clients', words: [['phone-client:ios', 'iOS app'], ['phone-client:android', 'Android app'], ['phone-client:mobile-web', 'Mobile browser']] },
+  { title: 'More agents', words: [['agents:pi', 'Pi'], ['agents:grok', 'Grok'], ['agents:aider', 'Aider'], ['agents:antigravity', 'Antigravity']] },
+  { title: 'Teams', words: [['issue-tracking', 'Built-in issues'], ['multiplayer', 'Team sessions'], ['roles', 'Team roles'], ['sso', 'SSO']] },
+  { title: 'Isolation', words: [['isolation:container', 'Containers'], ['isolation:vm', 'Virtual machines']] },
   { title: 'Ownership', words: [['open-source-license', 'Open source'], ['self-hosting', 'Self-hosting'], ['no-default-telemetry', 'No telemetry by default'], ['telemetry-easy-off', 'Telemetry off in the app']] },
   { title: 'Measured', words: [['ademark', 'Benchmarked by ADEMark']] },
   { title: 'Price', words: [['free-tier', 'Has a free plan'], ['pricing-model:no-paid-plan', 'Entirely free'], ['pricing-model:subscription', 'Subscription'], ['pricing-model:per-seat', 'Per seat'], ['pricing-model:usage-based', 'Usage-based'], ['pricing-model:compute', 'Per machine or compute'], ['pricing-model:byok', 'Bring your own key'], ['pricing-model:one-time', 'One-time purchase'], ['paid-up-to-20', 'Paid plan up to $20/month'], ['paid-up-to-40', 'Paid plan up to $40/month']] },
 ]
-// What each filter word means, in two short sentences at most. Shown on hover, or behind the i on touch screens.
+// Short definitions for the Finder glossary.
 export const wordTips: Record<string, string> = {
+  'phone-client:ios': 'A native iOS client. Check the source for installation requirements.',
+  'phone-client:android': 'A native Android client. Check the source for installation requirements.',
+  'phone-client:mobile-web': 'A browser interface documented for phones.',
+  'agents:pi': 'Runs the Pi coding agent.',
+  'agents:grok': 'Runs the Grok coding agent.',
+  'agents:aider': 'Runs Aider.',
+  'isolation:vm': 'Agent tasks can run in a virtual machine.',
   'agents:codex': 'Runs OpenAI’s Codex agent inside the ADE.',
   'agents:claude-code': 'Runs Anthropic’s Claude Code agent inside the ADE.',
   'agents:cursor': 'Runs the Cursor Agent CLI inside the ADE.',
@@ -29,14 +39,14 @@ export const wordTips: Record<string, string> = {
   'coordinator': 'A lead agent can hand work to other agents and check on them.',
   'issue-tracking': 'The ADE has its own issues or tasks with a status, not just a list of chats.',
   'any-desktop': 'A desktop app for Mac, Windows or Linux. Any one of them counts.',
-  'any-phone-client': 'Use it from a phone: an iPhone or Android app, or a phone browser.',
+  'any-phone-client': 'Use it from a phone: an iPhone or Android app, or a phone browser. Some actions may still need a connected desktop.',
   'desktop-os:macos': 'A released desktop app for macOS.',
   'desktop-os:windows': 'A released desktop app for Windows.',
   'desktop-os:linux': 'A released desktop app for Linux.',
   'web-client': 'Work with the ADE in a web browser.',
   'cli': 'The ADE has its own command-line tool, apart from the agent’s CLI.',
   'execution:local': 'Agents run on the computer in front of you.',
-  'execution:own-server': 'Agents run on a machine you control, such as a VPS, a home server or your own cloud account.',
+  'execution:own-server': 'Agents run on a machine you control, such as a VPS, a home server or your own cloud account. Check the host requirements for VPS compatibility.',
   'execution:vendor-cloud': 'Agents run on machines the ADE company operates.',
   'laptop-independent': 'Work carries on on a remote machine after your laptop sleeps or goes offline.',
   'multiplayer': 'Several people can send instructions to the same agent session. Read-only share links don’t count.',
@@ -71,26 +81,12 @@ const cell = (p: Product, facet: string, option?: string): Cell | undefined => {
 }
 const value = (p: Product, facet: string, option?: string) => cell(p, facet, option)?.value || 'unknown'
 const list = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`
-const or = (a: string[]) => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} or ${a.at(-1)}`
 const yesOptions = (p: Product, facet: string, names: Record<string, string>) => Object.keys(names).filter(o => value(p, facet, o) === 'yes').map(o => names[o])
 const OS = { macos: 'Mac', windows: 'Windows', linux: 'Linux' }
 const PHONE = { ios: 'iPhone', android: 'Android', 'mobile-web': 'phone browser' }
 const RUNS = { local: 'on your computer', 'own-server': 'on your own server', 'vendor-cloud': "in the vendor's cloud" }
 const PRICING = { 'no-paid-plan': 'no paid plan', 'free-plan': 'free plan', subscription: 'subscription', 'per-seat': 'per seat', 'usage-based': 'usage-based', compute: 'per machine or compute', byok: 'bring your own key', 'one-time': 'one-time purchase' }
-const OPEN = ['apache-2-0', 'mit', 'gpl-3-0', 'gpl-3-0-or-later', 'agpl-3-0', 'agpl-3-0-or-later']
 const enumValue = (p: Product, facet: string) => { const v = value(p, facet); return v === 'unknown' ? null : facetOf(facet)?.options?.find(o => o.id === v)?.label || null }
-
-// One line about what the ADE is, built only from confirmed facets: what you open and where agents run.
-export function summary(p: Product): string {
-  const oss = OPEN.includes(value(p, 'license')) ? 'Open-source ' : ''
-  const os = yesOptions(p, 'desktop-os', OS)
-  const what = os.length === 3 ? 'desktop app for Mac, Windows and Linux' : os.length ? `${list(os)} app` : value(p, 'web-client') === 'yes' ? 'browser app' : value(p, 'cli') === 'yes' ? 'command-line tool' : null
-  const runs = yesOptions(p, 'execution', RUNS)
-  const parts = []
-  if (what) parts.push(`${(oss + what)[0].toUpperCase()}${(oss + what).slice(1)}.`)
-  if (runs.length) parts.push(`Agents run ${or(runs)}.`)
-  return parts.join(' ') || 'An agent development environment.'
-}
 
 const OFF_SWITCH: Record<string, string> = { 'in-app': 'off in the app', 'config-only': 'off only by config, env var or flag', none: 'no off switch' }
 // Telemetry in one line: the default first, then where it is switched off.
@@ -122,7 +118,7 @@ export function facts(p: Product): Fact[] {
   const from = price ? `${price}${free === 'yes' && !/free/i.test(price) ? ', free tier' : ''}` : free === 'yes' ? 'Free tier' : null
   const team = [['multiplayer', 'shared sessions'], ['roles', 'roles'], ['sso', 'SSO']].filter(([f]) => value(p, f) === 'yes').map(([, l]) => l)
   const teamNo = ['multiplayer', 'roles', 'sso'].every(f => value(p, f) === 'no')
-  const cap = (f: Fact): Fact => f.value ? { ...f, value: f.value[0].toUpperCase() + f.value.slice(1) } : f
+  const cap = (f: Fact): Fact => f.value && !/^iPhone/.test(f.value) ? { ...f, value: f.value[0].toUpperCase() + f.value.slice(1) } : f
   return [
     multi('Desktop app', 'desktop-os', OS, ['any-desktop']),
     flag('Browser', 'web-client'),
@@ -134,7 +130,7 @@ export function facts(p: Product): Fact[] {
     flag('Laptop closed', 'laptop-independent', 'Keeps going'),
     multi('Isolation', 'isolation', isolation),
     flag('Parallel agents', 'parallel-runs'),
-    flag('Scheduled runs', 'unattended-triggers'),
+    flag('Schedules or events', 'unattended-triggers'),
     flag('Coordinator agent', 'coordinator'),
     flag('Built-in issues', 'issue-tracking'),
     flag('Pull requests', 'pr-workflow'),
@@ -160,3 +156,34 @@ export function shutdownLine(n: LifecycleNotice): string {
 }
 export const firstSentence = (text: string) => text.split(/(?<=\.)\s/)[0]
 export const hostname = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url } }
+
+// Keep the mobile client's limitations separate from the remote worker's lifetime.
+// Quote no fragments out of context. Only use sources mapped to a confirmed client.
+export function phoneFinding(p: Product) {
+  const ids = new Set(Object.keys(PHONE).flatMap(option => {
+    const c = cell(p, 'phone-client', option)
+    return c?.value === 'yes' ? c.evidenceIds : []
+  }))
+  const sources = p.sources?.filter(s => ids.has(s.id)) || []
+  const dependency = sources.find(s => /\b(awake|stay online|must be running|keep .* running|desktop must)\b/i.test(s.finding))
+  const access = p.claims?.find(c => c.claimId === `${p.id}:ACC-01`)
+  const mobile = access?.questions.find(q => {
+    const options = q.id === 'mobile_apps' ? ['ios','android'] : q.id === 'mobile_browser' ? ['mobile-web'] : []
+    return q.answer && options.some(option => {
+      const c = cell(p, 'phone-client', option)
+      return c?.value === 'yes' && q.evidenceIds.some(id => c.evidenceIds.includes(id))
+    })
+  })
+  return dependency?.finding || mobile?.answer
+}
+
+export function overview(p: Product) {
+  const all = facts(p)
+  const get = (label: string) => all.find(f => f.label === label)?.value || 'Unknown'
+  const execution = yesOptions(p, 'execution', { local: 'Local', 'own-server': 'Own server', 'vendor-cloud': 'Vendor cloud' })
+  return {
+    agents: get('Agents'), phone: get('Phone'), desktop: get('Desktop app'),
+    run: execution.join(' · ') || get('Agents run'), laptop: get('Laptop closed'),
+    price: get('Price from') === 'Unknown' ? get('Paid plans from') : get('Price from'),
+  }
+}
