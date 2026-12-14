@@ -205,6 +205,21 @@ root.addEventListener('click', e => {
 })
 addEventListener('popstate', () => { read(); show() })
 const marked = markWanted(root, location.search)
+// Promote selected rows once, keeping the original cells and receipt links.
+if (marked.count) {
+  const section = document.createElement('tbody')
+  section.dataset.section = ''
+  const heading = document.createElement('th')
+  heading.colSpan = slots + 1
+  heading.scope = 'colgroup'
+  heading.textContent = 'Your setup'
+  const title = section.insertRow()
+  title.className = 'sec'
+  title.append(heading)
+  const first = table.querySelector('tbody[data-section]')!
+  first.before(section)
+  section.append(...table.querySelectorAll('tr.is-wanted'))
+}
 refreshAges(root)
 const ready = () => { delete document.documentElement.dataset.statePending }
 if (location.search) { read(); show(marked.count > 0 || false).then(ready) } else { render(false); ready() }

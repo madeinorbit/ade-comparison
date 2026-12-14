@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import { wordGroups, wordTips } from '../lib/sheet'
 import { methodology, typedCoverage, stats, longDate, formatCount, index, pairs, pairSharedCutoff, products } from '../lib/data'
 const starred = products.filter(p => p.researchStatus === 'covered' && p.githubStars).length
 import { siteConfig } from '../../config.mjs'
@@ -22,6 +23,9 @@ const toc = [['steps', 'The four steps'], ['disclosure', 'Who publishes this'], 
         <div><dt>Notices</dt><dd>A published shutdown notice takes priority over fit.</dd></div>
       </dl>
       <p>Two separate yes answers may apply to different setups. A phone app can require an awake desktop for approvals while a remote agent keeps running. Check the client, host and plan together.</p>
+      <details class="filter-definitions"><summary>Filter definitions</summary>
+        {wordGroups.map(group => <section><h3>{group.title}</h3><dl>{group.words.map(([key,label]) => <div><dt>{label}</dt><dd>{wordTips[key]}</dd></div>)}</dl></section>)}
+      </details>
     </section>
     <nav class="m-toc" aria-label="On this page"><ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol></nav>
     <article class="m-body prose">
@@ -69,6 +73,9 @@ const toc = [['steps', 'The four steps'], ['disclosure', 'Who publishes this'], 
   </div>
 </Layout>
 <style is:global>
+  .filter-definitions {margin-top:16px}
+  .filter-definitions summary {color:var(--accent);font-weight:500}
+  .filter-definitions h3 {margin-top:24px}
   .guide-results {padding:20px 0;border-block:1px solid var(--rule);margin-top:24px}
   .guide-results dl {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:18px;margin-block:16px}
   .guide-results dt {color:var(--accent);font-weight:600}

@@ -46,6 +46,11 @@ const questions = [
   ['ACC-01', 'mobile_apps', 'Which phone apps are available?'],
   ['ACC-01', 'mobile_browser', 'Can I use a mobile browser?'],
   ['ACC-01', 'task_actions', 'Which actions are available on each client?'],
+  ['RUN-03', 'task_resume', 'Can I resume interrupted work?'],
+  ['COORD-04', 'schedules', 'Can I schedule a run?'],
+  ['COORD-04', 'events', 'Which events can start work?'],
+  ['OWN-04', 'model_cost', 'Who pays for model use?'],
+  ['OWN-04', 'compute_cost', 'What compute costs extra?'],
 ]
 const hosts = [...new Set((product.sources || []).map(s => hostname(s.url)))]
 const crossChecked = (product.claims || []).filter(c => c.verificationStatus === 'agent-cross-checked').length
@@ -90,10 +95,10 @@ const starSource = stars && product.sources?.find(s => s.id === stars.evidenceId
           const claim = product.claims?.find(c => c.claimId === `${product.id}:${claimId}`)
           const question = claim?.questions.find(q => q.id === id)
           const refs = product.sources?.filter(s => question?.evidenceIds.includes(s.id))
-          return <details>
+          return <details data-keys={claimId === 'COORD-04' ? 'unattended-triggers' : undefined}>
             <summary>{title}</summary>
             {claim && question?.answer ? <>
-              <p>{question.answer}</p>
+              <p><strong>{question.support.replace(/-/g, ' ')} · </strong>{question.answer}</p>
               <small>Checked {claim.checkedAt} · {claim.scope.plan || 'Plan unspecified'} · {claim.scope.surfaces.map(s => s.name).join(', ') || 'Client unspecified'}</small>
               {refs?.map(s => <p><a href={s.url} rel="noopener noreferrer">{s.title || hostname(s.url)}</a> · {s.locator}</p>)}
               <a href={at(claimAnchor(claim.claimId))}>Full evidence and limitations</a>

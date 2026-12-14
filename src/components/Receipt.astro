@@ -12,6 +12,14 @@ const answers = cell ? (claim?.questions || []).filter(q => q.evidenceIds.some(i
 const availability = claim && ['beta', 'source-only'].includes(claim.availability) ? claim.availability.replace('-', ' ') : null
 ---
 {claim && <p>{claim.answer}</p>}
+{claim && !cell && claim.questions.length > 0 && <dl class="question-list">
+  {claim.questions.map(q => <div><dt>{q.question} · {q.support.replace(/-/g, ' ')}</dt><dd>{q.answer}
+    {q.evidenceIds.map(id => {
+      const n = sources.findIndex(s => s.id === id)
+      return n >= 0 && <a href={sources[n].url} title={sources[n].title} rel="noopener noreferrer"> [{n + 1}]</a>
+    })}
+  </dd></div>)}
+</dl>}
 {answers.length > 0 && <ul>{answers.map(q => <li>{q.question}: {q.answer}</li>)}</ul>}
 <dl class="metadata">
   <dt>Checked</dt><dd><time datetime={checkedAt || undefined}>{checkedAt}</time> · <Checked date={checkedAt} /></dd>
