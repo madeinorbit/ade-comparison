@@ -6,6 +6,7 @@ import { createFilter, requirementsFrom } from '../src/lib/filter.ts'
 import { selectPairs } from '../src/lib/pairs.ts'
 import { siteConfig } from '../config.mjs'
 import { planStatus, statusPageSize } from '../src/lib/status.ts'
+import { remoteAccess } from '../src/lib/remote-access.ts'
 import type { StatusEvent } from '../src/lib/types.ts'
 const dist = new URL('../dist/', import.meta.url)
 const text = (path: string) => readFileSync(new URL(path, dist), 'utf8')
@@ -55,6 +56,50 @@ test('the Finder data is a lazily fetched, content-hashed file, not part of the 
   // The home ships a single page of results.
   assert.equal((home.match(/<li class="e entry"/g) || []).length, data.shown)
   assert.match(text('_headers'), /\/finder\/\*\n {2}Cache-Control: public, max-age=31536000, immutable/)
+})
+test('remote setup limits follow their evidence into Finder, Compare and full profiles', () => {
+  const path = home.match(/data-finder-src="\/(finder\/[0-9a-f]{12}\.json)"/)![1]
+  const finder = JSON.parse(text(path))
+  const limits = {
+    monocode: /paired desktop must stay awake/,
+    podium: /unsupported/,
+    conductor: /awake, online Mac/,
+    superplane: /task complete/,
+    opencode: /compatible server/,
+    happy: /separate Linux server/,
+    hapi: /Hub to a VPS/,
+    paseo: /separate host/,
+    superset: /Pro or higher/,
+    superconductor: /idle workspace/,
+    'claude-code': /Remote Control/,
+    codex: /awake even if the code runs over SSH/,
+    cloudcli: /Safari on iPhone/,
+    'vibe-kanban': /paired machine/,
+    ona: /review the results/,
+    replit: /stays connected/,
+  }
+  for (const [id, qualifier] of Object.entries(limits)) {
+    const product = JSON.parse(text(`products/${id}.json`))
+    const setup = remoteAccess(product)
+    assert.ok(setup, id)
+    assert.match(setup.summary, qualifier, id)
+    const card = finder.products.find((row: { id: string }) => row.id === id).card
+    assert.equal(card.mobile, setup.summary, id)
+    assert.equal(JSON.parse(text(`compare/columns/${id}.json`)).mobile, setup.summary, id)
+    const page = text(`ade/${id}/index.html`)
+    assert.match(page, qualifier, id)
+    assert.ok(page.includes('id="receipt-any-phone-client"'), id)
+    const omitted = { ...product, sources: product.sources.filter((s: { id: string }) => s.id !== setup.sources[0].id) }
+    assert.equal(remoteAccess(omitted), undefined, id)
+  }
+  // An explanation can also document a conflict. Its presence must never
+  // change Unknown into a positive phone match.
+  const podium = JSON.parse(text('products/podium.json'))
+  assert.equal(podium.facets['phone-client']['mobile-web'].value, 'unknown')
+  assert.equal(podium.facets['laptop-independent'].value, 'yes')
+  assert.equal(podium.facets.execution['own-server'].value, 'yes')
+  assert.equal(podium.facets.execution['vendor-cloud'].value, 'unknown')
+  assert.equal(JSON.parse(text('compare/columns/podium.json')).cells['phone-client:mobile-web'][0], 'unknown')
 })
 test('structured dataset, canonical URLs and sitemap use the configurable origin', () => {
   const tag = home.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)!

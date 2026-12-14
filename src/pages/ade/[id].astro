@@ -13,9 +13,11 @@ import { benchApp } from '../../lib/benchmarks'
 import { answerLabel, cellFor, claimAnchor, facetAnchor, hasPage, jsonScript, products, requirements, notices, screenshots } from '../../lib/data'
 import { findingTitle } from '../../lib/finding-titles'
 import { shortLabel } from '../../lib/sheet'
+import { remoteAccess } from '../../lib/remote-access'
 import { productLinks } from '../../lib/links'
 export function getStaticPaths() { return products.map(product => ({ params: { id: product.id }, props: { product } })) }
 const { product } = Astro.props
+const setup = remoteAccess(product)
 const researched = product.researchStatus === 'covered'
 const hasScreenshot = screenshots.some(shot => shot.productId === product.id)
 const notice = notices.find(n => n.productId === product.id)
@@ -50,11 +52,17 @@ const labels = { ...Object.fromEntries(requirements.map(r => [r.key, shortLabel(
           {requirements.map(req => {
             const cell = cellFor(product, req), claim = product.claims?.find(c => c.claimId === cell.claimId)
             const sources = (req.facetId === 'lifecycle-status' ? notice?.sources || [] : product.sources || []).filter(s => cell.evidenceIds.includes(s.id))
-            if (cell.value === 'unknown') return <div data-entry class="missing" id={facetAnchor(req.key)}><span>{req.label}</span><a href="/method/#unknown">Unknown</a></div>
+            const phone = req.key === 'any-phone-client' && setup
+            if (cell.value === 'unknown' && !phone) return <div data-entry class="missing" id={facetAnchor(req.key)}><span>{req.label}</span><a href="/method/#unknown">Unknown</a></div>
             return <details class="receipt" data-entry data-keys={req.key}>
               <summary><span>{req.label}</span><strong>{answerLabel(product, req)}</strong></summary>
               <div id={facetAnchor(req.key)}>
-                <Receipt product={product} receiptPath={`/ade/${product.id}/#${facetAnchor(req.key)}`} receiptLabel={req.label} requirement={req.key} cell={cell} claim={claim} sources={sources} />
+                {phone && <>
+                  <p>{phone.summary}</p>
+                  <ul class="setup-links">{phone.sources.map(source => <li><a href={source.url} rel="noopener noreferrer">{source.title}</a> · {source.locator}</li>)}</ul>
+                </>}
+                {cell.value === 'unknown' ? <p><a href="/method/#unknown">Why this answer is unknown</a></p> :
+                  <Receipt product={product} receiptPath={`/ade/${product.id}/#${facetAnchor(req.key)}`} receiptLabel={req.label} requirement={req.key} cell={cell} claim={claim} sources={sources} />}
                 {req.facetId === 'lifecycle-status' && notice && <p>{String(notice.scope)}. {notice.note}</p>}
               </div>
             </details>
@@ -134,6 +142,8 @@ const labels = { ...Object.fromEntries(requirements.map(r => [r.key, shortLabel(
 </Layout>
 <style is:global>
   .question-list {display:grid;gap:18px;margin-block:8px}
+  .setup-links {padding-left:1.2em;overflow-wrap:anywhere;font-size:var(--t-sm)}
+  .setup-links a {color:var(--accent)}
   .question-list dt {font-weight:600}
   .question-list dd {margin:3px 0 0;color:var(--ink-2)}
   .question-list a {display:inline-block;min-width:28px;text-align:center;color:var(--accent)}

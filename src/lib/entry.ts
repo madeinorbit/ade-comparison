@@ -35,7 +35,7 @@ export function entry(p: FinderData['products'][number], state: FinderState, sel
     <div><div class="between headline"><h3><a class="name" data-product-name data-open href="${href}">${name}</a></h3>
       <button class="cmp inline needs-js" data-compare="${id}" aria-pressed="false">Compare<span class="vh"> ${name}</span></button></div>
     ${when ? `<p class="warn"><a href="${href}#lifecycle">${esc(when)}</a> · ${esc(sum)}</p>` : ''}
-    ${phone && mobile ? `<a class="insight" href="${href}#remote">${esc(mobile)} ›</a>` : ''}
+    ${remote && mobile ? `<a class="insight" href="${href}#receipt-any-phone-client">${esc(mobile)} ›</a>` : ''}
     <div class="facts">${facts.map(([label, value, hash]) => `<a href="${href}#${hash}"><b>${label}</b>${esc(value)}</a>`).join('')}</div>
     <div class="row flow chips">${chips.join('')}
     ${stars ? `<small>${stars[0].toLocaleString('en-GB')} GitHub stars · ${esc(stars[1])}</small>` : ''}

@@ -43,7 +43,10 @@ const span = SLOTS + 1
       </th>)}{Array.from({ length: slotCount }, (_, i) => <th scope="col" data-slot={i} class="slot" hidden={i >= SLOTS - current.length}>{pairPage ? i === 0 ? <a class="slot-add" href={addHref}>Add a product<span class="vh"> to this comparison</span></a> : <span class="vh">Empty column</span> : <div class="cbx needs-js" data-add><label class="vh" for={`add-${i}`}>Add a product to compare</label><input id={`add-${i}`} type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls={`add-${i}-list`} autocomplete="off" spellcheck="false" placeholder="Add a product" /><ul id={`add-${i}-list`} role="listbox" class="cbx-list" hidden aria-label="Matching products"></ul></div>}</th>)}</tr></thead>
       <tbody class="cmp-shots"><tr><th scope="row">Screenshot</th>{columns.map(p => { const shot = shotFor(p.id); return <td data-column-id={p.id} hidden={!current.includes(p.id)}>{shot ? <img src={`/media/${shot.path}`} width={shot.width} height={shot.height} loading="lazy" decoding="async" alt={`${p.name} product interface`} /> : <span class="no-shot">No screenshot yet</span>}</td> })}{Array.from({ length: slotCount }, (_, i) => <td data-slot={i} class="slot" hidden={i >= SLOTS - current.length}></td>)}</tr></tbody>
       <tbody class="cmp-mobile"><tr><th scope="row">Phone access and limits</th>
-        {columns.map(p => <td data-column-id={p.id}><a href={`/ade/${p.id}/#remote`}>{phoneFinding(p) || 'Check client and host requirements'}</a></td>)}
+        {columns.map(p => {
+          const note = phoneFinding(p)
+          return <td data-column-id={p.id}><a href={note ? receiptHref(p.id, 'any-phone-client') : `/ade/${p.id}/#remote`}>{note || 'Check client and host requirements'}</a></td>
+        })}
         {Array.from({ length: slotCount }, (_, i) => <td data-slot={i} class="slot" hidden={i >= SLOTS - current.length}></td>)}
       </tr></tbody>
       {grouped.map(g => <tbody data-section>

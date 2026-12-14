@@ -41,19 +41,41 @@ const checks = [
   ['execution:vendor-cloud', 'Can the vendor host the agents?'],
   ['laptop-independent', 'Can work continue with my laptop closed?'],
 ]
-const questions = [
-  ['RUN-01', 'client_disconnect', 'What happens when I disconnect?'],
-  ['RUN-01', 'byo_remote', 'Which machines can I use as a host?'],
-  ['RUN-01', 'other_device_continuation', 'Can I continue on another device?'],
-  ['ACC-01', 'mobile_apps', 'Which phone apps are available?'],
-  ['ACC-01', 'mobile_browser', 'Can I use a mobile browser?'],
-  ['ACC-01', 'task_actions', 'Which actions are available on each client?'],
-  ['RUN-03', 'task_resume', 'Can I resume interrupted work?'],
-  ['COORD-04', 'schedules', 'Can I schedule a run?'],
-  ['COORD-04', 'events', 'Which events can start work?'],
-  ['OWN-04', 'model_cost', 'Who pays for model use?'],
-  ['OWN-04', 'compute_cost', 'What compute costs extra?'],
-].filter(([claimId,id]) => product.claims?.find(c => c.claimId === `${product.id}:${claimId}`)?.questions.some(q => q.id === id && q.answer))
+const sections = [
+  { title: 'Phone access', questions: [
+    ['ACC-01', 'mobile_apps', 'Which phone apps are available?'],
+    ['ACC-01', 'mobile_browser', 'Can I use a mobile browser?'],
+    ['ACC-01', 'task_actions', 'What can I do from each device?'],
+    ['ACC-01', 'cross_device_continuity', 'Can I switch devices during a task?'],
+  ] },
+  { title: 'Hosting and recovery', questions: [
+    ['RUN-01', 'byo_remote', 'Which machines can I use as a host?'],
+    ['ACC-04', 'byo_vps_onboarding', 'How do I connect my own VPS?'],
+    ['OWN-02', 'self_hosting', 'Can I host the entire app?'],
+    ['RUN-01', 'managed_cloud', 'What does the vendor run for me?'],
+    ['RUN-01', 'client_disconnect', 'What happens when I disconnect?'],
+    ['RUN-01', 'other_device_continuation', 'Can I reconnect from another device?'],
+    ['RUN-03', 'task_resume', 'Can I resume interrupted work?'],
+    ['RUN-03', 'service_restart', 'What survives a service restart?'],
+  ] },
+  { title: 'Automation and costs', questions: [
+    ['COORD-04', 'schedules', 'Can I schedule a run?'],
+    ['COORD-04', 'events', 'Which events can start work?'],
+    ['OWN-04', 'model_cost', 'Who pays for model use?'],
+    ['OWN-04', 'compute_cost', 'What compute costs extra?'],
+  ] },
+].map(({ title, questions }) => ({
+  title,
+  items: questions.flatMap(([criterion, id, label]) => {
+    const claim = product.claims?.find(c => c.claimId === `${product.id}:${criterion}`)
+    const question = claim?.questions.find(q => q.id === id)
+    // Keep unanswered rubric prompts in the full research record. Only offer a
+    // shortcut here when there's evidence the reader can follow.
+    if (!claim || !question?.answer || !question.evidenceIds.length) return []
+    const refs = product.sources?.filter(s => question.evidenceIds.includes(s.id)) || []
+    return [{ criterion, id, label, claim, question, refs }]
+  }),
+})).filter(section => section.items.length)
 const hosts = [...new Set((product.sources || []).map(s => hostname(s.url)))]
 const crossChecked = (product.claims || []).filter(c => c.verificationStatus === 'agent-cross-checked').length
 const links = submissionLinks({ product, pagePath: page })
@@ -75,7 +97,7 @@ const starSource = stars && product.sources?.find(s => s.id === stars.evidenceId
       </p>
       {researched && <>
         <dl class="overview">{highlights.map(([label,value,hash]) => <div><dt>{label}</dt><dd><a href={at(hash)}>{value}</a></dd></div>)}</dl>
-        {mobile && <p class="phone-scope">{mobile} <a href={at(facetAnchor('any-phone-client'))}>Phone details</a></p>}
+        {mobile && <p class="phone-scope">{mobile} <a href={at(facetAnchor('any-phone-client'))}>Phone access and sources</a></p>}
         <div class="sheet-fit" data-sheet-fit hidden><p class="sheet-verdict" data-verdict></p><ul class="fit" data-fit></ul></div>
       </>}
     </header>
@@ -91,23 +113,20 @@ const starSource = stars && product.sources?.find(s => s.id === stars.evidenceId
     <div class="profile-detail">
       <section id="remote" class="remote">
         <h2>Remote access and hosting</h2>
-        <p>Check where the agent runs and what you can do from your phone. These features may require different setups.</p>
+        <p>These answers can refer to different setups. A phone may control a desktop that has to stay awake, even when the agent runs on a server.</p>
         <dl>{checks.map(([key,label]) => <div data-keys={key}><dt>{label}</dt><dd><a href={at(facetAnchor(key))}>{answers[key] === 'y' ? 'Yes' : answers[key] === 'n' ? 'No' : 'Unknown'} ›</a></dd></div>)}</dl>
-        {questions.length > 0 && <h3>Setup, automation and costs</h3>}
-        {questions.map(([claimId,id,title]) => {
-          const claim = product.claims?.find(c => c.claimId === `${product.id}:${claimId}`)
-          const question = claim?.questions.find(q => q.id === id)
-          const refs = product.sources?.filter(s => question?.evidenceIds.includes(s.id))
-          return <details data-keys={claimId === 'COORD-04' ? 'unattended-triggers' : undefined}>
-            <summary>{title}</summary>
-            {claim && question?.answer ? <>
-              <p><strong>{question.support.replace(/-/g, ' ')} · </strong>{question.answer}</p>
-              <small>Checked {claim.checkedAt} · {claim.scope.plan || 'Plan unspecified'} · {claim.scope.surfaces.map(s => s.name).join(', ') || 'Client unspecified'}</small>
-              {refs?.map(s => <p><a href={s.url} rel="noopener noreferrer">{s.title || hostname(s.url)}</a> · {s.locator}</p>)}
+        {sections.map(({ title, items }) => <>
+          <h3>{title}</h3>
+          {items.map(({ criterion, id, label, claim, question, refs }) =>
+            <details id={`setup-${id}`} data-keys={criterion === 'COORD-04' ? 'unattended-triggers' : undefined}>
+              <summary>{label}</summary>
+              <p>{question.answer}</p>
+              <small>Checked {claim.checkedAt}{claim.scope.plan && ` · ${claim.scope.plan}`}</small>
+              <ul class="setup-sources">{refs.map(s => <li><a href={s.url} rel="noopener noreferrer">{s.title || hostname(s.url)}</a> · {s.locator}</li>)}</ul>
               <a href={at(claimAnchor(claim.claimId))}>Full evidence and limitations</a>
-            </> : <p>No published answer yet.</p>}
-          </details>
-        })}
+            </details>
+          )}
+        </>)}
       </section>
   <aside class="receipts" aria-labelledby={`receipts-${product.id}`}>
     <h2 id={`receipts-${product.id}`}>Evidence</h2>

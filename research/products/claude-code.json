@@ -38,7 +38,7 @@
     {
       "id": "claude-code:ACC-01",
       "criterionId": "ACC-01",
-      "answer": "Claude Code has CLI, Desktop, IDE, browser and mobile clients. Execution is local or cloud by surface; mobile is a client only. Desktop Linux is beta; 3P Desktop has separately documented provider and Console-key routes.",
+      "answer": "Claude Code has CLI, Desktop, IDE, browser and native iOS/Android clients. Phones can use cloud sessions or Remote Control of an awake execution host; Dispatch is retired. Cloud, own-host and customer-runner access have separate account and policy requirements. Desktop Linux is beta; Desktop has separately documented provider and Console-key routes.",
       "support": "partial",
       "availability": "unknown",
       "delivery": "native",
@@ -49,7 +49,7 @@
           "web",
           "ide"
         ],
-        "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319",
+        "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319 Selected phone, own-host and recovery documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
         "plan": "Pro, Max, Ultra, Team and Enterprise. Desktop, web and mobile need a claude.ai subscription, except the Desktop exception: gateway routing can be configured in the app or by an administrator; Enterprise deployments can route Desktop to Google Cloud Agent Platform or a gateway via managed settings; and Claude Desktop on 3P runs the Code tab on Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry or a self-hosted LLM gateway (feature-availability).",
         "os": [
           "macOS",
@@ -77,9 +77,10 @@
         },
         "mobile_apps": {
           "support": "supported",
-          "answer": "Claude iOS and Android apps (iPad uses the iOS app) have a Code tab for cloud sessions, projects, Remote Control and Dispatch; code never runs on the phone.",
+          "answer": "The first-party Claude iOS and Android apps, including the iOS app on iPad, have a Code tab for cloud sessions, projects and Remote Control. Execution stays in the cloud or on the connected computer. Dispatch is retired and is not a current phone execution route.",
           "evidenceIds": [
-            "mobile-nov07"
+            "ade559-cc-mobile",
+            "ade559-cc-desktop"
           ]
         },
         "browser": {
@@ -92,9 +93,11 @@
         },
         "mobile_browser": {
           "support": "supported",
-          "answer": "A phone browser can open the Remote Control session at claude.ai/code and send instructions. An eligible subscription and an awake local host are required.",
+          "answer": "A phone browser can open the Remote Control session at claude.ai/code, send instructions, answer forwarded questions and permission prompts, inspect a git diff and select the documented session modes. An eligible subscription and a running, online execution host are required; exact browser/phone OS floors and browser push delivery remain unknown.",
           "evidenceIds": [
-            "gap-mobile-web"
+            "gap-mobile-web",
+            "ade559-cc-remote",
+            "ade559-cc-permissions"
           ]
         },
         "cli": {
@@ -115,61 +118,75 @@
         },
         "task_actions": {
           "support": "partial",
-          "answer": "Mobile reaches cloud sessions, Remote Control local sessions, or Desktop Dispatch. Dispatch is on Pro/Max/Ultra; the host must stay awake for local execution.",
+          "answer": "Native clients start Anthropic-managed cloud tasks, check progress, answer questions and send new directions. Remote Control forwards questions and permission prompts and shows a git diff. Cloud offers Accept edits, Plan and eligible Auto; Remote Control also offers Manual through app/browser mode controls. Native apps cannot select Bypass permissions. Mode selection is separate from approving a proposed plan. Team/Enterprise beta customer runners retain generic mobile modes, review access and revision messages. Exact runner dialog and inline-comment parity, native artifact annotation and formal PR-review controls remain unknown.",
           "evidenceIds": [
-            "mobile-nov07",
-            "platforms-nov07"
+            "ade559-cc-mobile",
+            "ade559-cc-remote",
+            "ade559-cc-permissions",
+            "ade559-cc-selfhost",
+            "ade559-cc-web"
           ]
         },
         "notifications": {
           "support": "supported",
-          "answer": "Push notifications to the phone when Remote Control is active (task finished or decision needed), Dispatch notifications, terminal bell/desktop notification settings in the CLI, and a Notification hook.",
+          "answer": "With Remote Control active, phone push can announce task completion or a needed decision; the terminal has separate toggles for agent-chosen pushes and action-required pushes. The previously documented CLI bell/desktop notification settings and Notification hook remain in scope. Dispatch notifications are not a current route because Dispatch is retired.",
           "evidenceIds": [
-            "mobile-nov07",
+            "ade559-cc-mobile",
+            "ade559-cc-remote",
+            "ade559-cc-desktop",
             "settings-nov07",
             "hooks-nov07"
           ]
         },
         "cross_device_continuity": {
           "support": "partial",
-          "answer": "Cloud sessions persist across devices; Remote Control continues a local CLI/Desktop/VS Code session from phone or browser while the machine stays on; /teleport pulls a cloud session into the terminal; /desktop continues a CLI session in Desktop. A terminal session cannot be pushed to the cloud (handoff is one-way); a desktop-to-phone move was not tested.",
+          "answer": "Cloud sessions persist across devices; Remote Control reaches the same running host process from phone or browser. CLI --teleport pulls a cloud session locally, whereas --cloud with a task starts a new cloud session rather than pushing an existing terminal conversation. Desktop separately offers Continue in cloud. Server reattachment, transcript reload and live process reconnection have different limits.",
           "evidenceIds": [
-            "mobile-nov07",
-            "remote-control-nov07",
-            "web-nov07",
-            "commands-nov07"
+            "ade559-cc-mobile",
+            "ade559-cc-remote",
+            "ade559-cc-web",
+            "ade559-cc-sessions"
           ]
         }
       },
       "limitations": [
         "Capabilities and authentication differ across CLI, Desktop, IDE, mobile and cloud.",
         "No installed-client or authenticated scenario was run.",
-        "Desktop 3P supports the documented Console-key route; mobile/cloud still require eligible claude.ai accounts."
+        "Desktop 3P supports the documented Console-key route; mobile/cloud still require eligible claude.ai accounts.",
+        "Remote Control requires an eligible claude.ai subscription and a running, online execution host; API-key, third-party-provider and gateway routes do not establish this access. Team/Enterprise require Owner enablement and applicable roles; ZDR/HIPAA organizations cannot enable it.",
+        "Cloud and Remote Control mode selection differs from approving a proposed plan. Exact native dialog, artifact and formal PR-review parity remains unknown."
       ],
-      "unknownReason": "Reread the cited first-party sources on 2026-11-07. Remaining atomic questions are not established for the named surface and version; no installed-client or authenticated scenario was run.",
+      "unknownReason": "Exact phone/build/host combinations and hands-on behavior remain unverified where stated in the answers.",
       "evidenceIds": [
-        "overview-nov07",
-        "desktop-linux-nov07",
-        "mobile-nov07",
-        "web-nov07",
         "setup-nov07",
+        "desktop-nov07",
+        "desktop-linux-nov07",
+        "feature-availability-nov07",
+        "ade559-cc-mobile",
+        "ade559-cc-desktop",
+        "overview-nov07",
+        "web-nov07",
+        "gap-mobile-web",
+        "ade559-cc-remote",
+        "ade559-cc-permissions",
         "sandboxing-nov07",
         "vscode-nov07",
         "jetbrains-nov07",
-        "desktop-nov07",
-        "remote-control-nov07",
+        "ade559-cc-selfhost",
+        "ade559-cc-web",
         "settings-nov07",
         "hooks-nov07",
-        "commands-nov07",
-        "feature-availability-nov07",
-        "platforms-nov07",
-        "gap-mobile-web"
+        "ade559-cc-sessions"
       ],
       "checkedAt": "2026-11-07",
       "nextReviewAt": "2026-11-21",
-      "researcher": "researcher-ade36",
-      "publication": "public-candidate",
-      "review": null,
+      "researcher": "remote-author-582",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-583",
+        "date": "2026-12-14",
+        "contentHash": "b79f0ed06f2abb7455d2f65abbc25adb2e64a7af2a5781a22c7b9525dd6a8bed"
+      },
       "contradictions": []
     },
     {
@@ -372,22 +389,25 @@
     {
       "id": "claude-code:ACC-04",
       "criterionId": "ACC-04",
-      "answer": "CLI onboarding is one install command plus browser login, and works in any directory. Worktree isolation needs git; cloud sessions need GitHub (or a local bundle). Self-hosted runners exist for Team/Enterprise. Remote Control is off by default on Team and Enterprise plans until an Owner enables it.",
+      "answer": "Install the CLI and log in; local work can use any directory, while worktrees require Git. Cloud sessions can use GitHub or a local repository bundle. Customer runners have guided/manual setup on Team and Enterprise public beta, with Owner enablement and host requirements. Remote Control on an own always-on machine and Desktop SSH are separate setup paths; an exact phone/VPS/build combination is not established.",
       "support": "partial",
       "availability": "unknown",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
           "cli",
-          "web"
+          "web",
+          "desktop"
         ],
-        "version": "Current first-party documentation read 2026-11-07; changelog through v2.1.319",
+        "version": "Current first-party documentation read 2026-11-07; changelog through v2.1.319 Selected phone, own-host and recovery documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
         "plan": null,
         "os": [],
         "executionModes": [
           "local",
           "managed-cloud",
-          "self-hosted-runner"
+          "self-hosted-runner",
+          "remote-control",
+          "SSH"
         ],
         "region": null,
         "harness": null
@@ -445,18 +465,22 @@
         },
         "byo_vps_onboarding": {
           "support": "partial",
-          "answer": "Self-hosted environments (public beta, Team/Enterprise) run cloud sessions on customer runners; Remote Control server mode on an own always-on machine is documented for Pro and above.",
+          "answer": "Team/Enterprise public-beta customer runners have guided/manual setup, off by default until an Owner enables it. Requirements include Claude Code v2.1.224+, Git 2.24+, Linux/macOS or a Linux container, outbound connectivity and repository credentials; native Windows, ZDR and HIPAA organizations are excluded. Remote Control on an own always-on machine and Desktop SSH are separate routes. A named VPS provider/image and exact native-phone build combination remain unknown.",
           "evidenceIds": [
-            "selfhost",
-            "remote-control"
+            "ade559-cc-selfhost",
+            "ade559-cc-selfhost-quick",
+            "ade559-cc-remote",
+            "ade559-cc-desktop"
           ]
         }
       },
       "limitations": [
         "Onboarding was read from documentation, not timed hands-on.",
-        "Self-hosted environments are public beta and exclude ZDR and HIPAA organizations."
+        "Self-hosted environments are public beta and exclude ZDR and HIPAA organizations.",
+        "Customer runners: Team/Enterprise public beta, off by default, Owner enablement, Claude Code v2.1.224+, Git 2.24+, Linux/macOS or Linux container, outbound connectivity and repository credentials. Native Windows runners, ZDR and HIPAA organizations are excluded.",
+        "Generic own-host and runner setup does not establish a named VPS image/provider and minimum native-phone build combination."
       ],
-      "unknownReason": "None for the declared atomic questions; hands-on behaviour is untested.",
+      "unknownReason": "Exact phone/build/host combinations and hands-on behavior remain unverified where stated in the answers.",
       "evidenceIds": [
         "overview",
         "auth",
@@ -467,15 +491,21 @@
         "whats-new",
         "setup",
         "web-quickstart",
-        "selfhost",
-        "remote-control",
-        "cloud-env-nov07"
+        "cloud-env-nov07",
+        "ade559-cc-selfhost",
+        "ade559-cc-selfhost-quick",
+        "ade559-cc-remote",
+        "ade559-cc-desktop"
       ],
       "checkedAt": "2026-11-07",
       "nextReviewAt": "2026-11-21",
-      "researcher": "researcher-69",
-      "publication": "public-candidate",
-      "review": null,
+      "researcher": "remote-author-582",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-583",
+        "date": "2026-12-14",
+        "contentHash": "569f476421aca7fed9f1f2f73493572d863b3ab37c165a089f63a5a667a9ba8f"
+      },
       "contradictions": []
     },
     {
@@ -2421,23 +2451,25 @@
     {
       "id": "claude-code:RUN-01",
       "criterionId": "RUN-01",
-      "answer": "Claude Code runs locally by default; cloud sessions run on Anthropic VMs (4 vCPU, 16 GB, 30 GB) with no separate compute charge; cloud sessions are available on Pro, Max, Ultra and Team plans, and for Enterprise users with premium seats or Chat + Claude Code seats, optionally on customer-run self-hosted runners (Team/Enterprise beta); Remote Control lets other devices drive a local session.",
+      "answer": "Claude Code runs locally, in Anthropic-managed cloud VMs, or on customer infrastructure. Remote Control exposes an awake own-host process; Desktop SSH uses a separate remote helper. Team/Enterprise beta customer runners execute cloud sessions while Anthropic retains orchestration, queueing and the interface. Cloud work can outlive the controlling client; Desktop SSH continuity has credential and tool limits.",
       "support": "partial",
       "availability": "unknown",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
           "cli",
-          "web"
+          "web",
+          "desktop"
         ],
-        "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319",
+        "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319 Selected phone, own-host and recovery documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
         "plan": "Cloud: Pro, Max, Ultra, Team, Enterprise; self-hosted: Team, Enterprise (public beta)",
         "os": [],
         "executionModes": [
           "local",
           "managed-cloud",
           "self-hosted-runner",
-          "remote-control"
+          "remote-control",
+          "SSH"
         ],
         "region": null,
         "harness": null
@@ -2451,18 +2483,20 @@
           ]
         },
         "byo_remote": {
-          "support": "partial",
-          "answer": "Remote Control on an own always-on machine; Desktop supports configured SSH sessions.",
+          "support": "supported",
+          "answer": "Claude Code can run on a customer runner, on an always-on own machine controlled remotely, or on a remote machine through Desktop SSH. The Remote Control guide explicitly recommends tmux/screen when starting claude over remote SSH. These are distinct host paths; Desktop SSH has authentication and tool limits during client disconnection.",
           "evidenceIds": [
-            "selfhost-nov07",
-            "settings-nov07"
+            "ade559-cc-selfhost",
+            "ade559-cc-remote",
+            "ade559-cc-desktop"
           ]
         },
         "self_hosted": {
           "support": "supported",
-          "answer": "Self-hosted environments run cloud sessions on customer runners (public beta, Team/Enterprise, not with ZDR/HIPAA).",
+          "answer": "Team/Enterprise public-beta self-hosted environments execute cloud sessions on customer-operated runners; mobile/web/desktop/terminal can route sessions there. Anthropic still hosts orchestration, the queue, session stream and claude.ai interface. This worker feature is separate from running the installed CLI core and from self-hosting the full cloud service.",
           "evidenceIds": [
-            "selfhost-nov07"
+            "ade559-cc-selfhost",
+            "ade559-cc-selfhost-quick"
           ]
         },
         "managed_cloud": {
@@ -2470,15 +2504,19 @@
           "answer": "Cloud sessions run in Anthropic-managed Ubuntu 24.04 VMs.",
           "evidenceIds": [
             "web-nov07",
-            "cloud-env-nov07"
+            "cloud-env-nov07",
+            "ade559-cc-web",
+            "ade559-cc-env"
           ]
         },
         "hybrid": {
           "support": "partial",
-          "answer": "Projects threads can run on the user computer via Remote Control; claude --cloud and /teleport move work between terminal and cloud (one direction each).",
+          "answer": "Projects can run threads on the user computer through Remote Control. CLI --teleport pulls a cloud session locally; --cloud with a task starts a new cloud session rather than pushing the existing terminal conversation. Desktop separately offers Continue in cloud.",
           "evidenceIds": [
             "projects-nov07",
-            "web-nov07"
+            "ade559-cc-web",
+            "ade559-cc-remote",
+            "ade559-cc-desktop"
           ]
         },
         "provisioning": {
@@ -2516,45 +2554,55 @@
           ]
         },
         "client_disconnect": {
-          "support": "supported",
-          "answer": "Cloud sessions continue after disconnect; Remote Control and local sessions need the machine on.",
+          "support": "partial",
+          "answer": "Cloud sessions continue after the client disconnects, including generic mobile sessions routed to Team/Enterprise beta customer runners while the runner remains available. Remote Control needs its host and claude process running; use tmux/screen for a terminal started over SSH. Desktop SSH can continue after client sleep or quit on Desktop v2.31226.0+, but its Claude-account token may expire within minutes and tools may wait or fail. Full runner-network outages do not guarantee inference/tool progress or lossless recovery.",
           "evidenceIds": [
-            "platforms-nov07",
-            "web-nov07"
+            "ade559-cc-web",
+            "ade559-cc-mobile",
+            "ade559-cc-selfhost",
+            "ade559-cc-remote",
+            "ade559-cc-desktop"
           ]
         },
         "other_device_continuation": {
           "support": "supported",
-          "answer": "Cloud sessions are reachable from browser and phone; Remote Control exposes a local session to claude.ai/code and the app.",
+          "answer": "Cloud sessions are reachable across supported browser, native-phone, Desktop and terminal clients. Remote Control exposes the same running own-host session to phone or browser. Team/Enterprise public-beta customer runners explicitly accept mobile-started cloud sessions while Anthropic retains orchestration and the session stream.",
           "evidenceIds": [
-            "mobile-nov07",
-            "remote-control-nov07"
+            "ade559-cc-mobile",
+            "ade559-cc-remote",
+            "ade559-cc-selfhost",
+            "ade559-cc-selfhost-quick"
           ]
         }
       },
       "limitations": [
-        "Region and exact idle-expiry durations were not found."
+        "Region and exact idle-expiry durations were not found.",
+        "Customer runners are Team/Enterprise public beta, off by default and Owner-enabled; ZDR/HIPAA are excluded. They require a healthy running host, Claude Code v2.1.224+, Git 2.24+, connectivity and repository credentials.",
+        "Customer-runner sessions retain generic mobile modes, review access and revision messages, while exact native dialog and inline-comment parity remains unknown.",
+        "Desktop SSH disconnect behavior requires Desktop v2.31226.0+. Claude-account credentials may expire within minutes without connected Desktop; worktrees, folder restrictions, workflows, connectors and remote-host settings have separate limits."
       ],
-      "unknownReason": "Reread the cited first-party sources on 2026-11-07. Remaining atomic questions are not established for the named surface and version; no installed-client or authenticated scenario was run.",
+      "unknownReason": "Not established: region. Exact phone/build/host combinations and hands-on behavior remain unverified where stated in the answers.",
       "evidenceIds": [
         "overview-nov07",
-        "selfhost-nov07",
-        "settings-nov07",
+        "ade559-cc-selfhost",
+        "ade559-cc-remote",
+        "ade559-cc-desktop",
+        "ade559-cc-selfhost-quick",
         "web-nov07",
         "cloud-env-nov07",
+        "ade559-cc-web",
+        "ade559-cc-env",
         "projects-nov07",
-        "platforms-nov07",
-        "mobile-nov07",
-        "remote-control-nov07"
+        "ade559-cc-mobile"
       ],
       "checkedAt": "2026-11-07",
       "nextReviewAt": "2026-11-21",
-      "researcher": "reviewer-45",
+      "researcher": "remote-author-582",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-47",
-        "date": "2026-11-07",
-        "contentHash": "6690178d1da63dbdcc652ef02d10681bbe3dee35d324936ca5f2e9cb15d91912"
+        "reviewer": "remote-review-583",
+        "date": "2026-12-14",
+        "contentHash": "a1538c75fd44c704ef2fbc01f59333e57bc497df2ff959d43df0b6e45a733a70"
       },
       "contradictions": []
     },
@@ -2707,50 +2755,62 @@
     {
       "id": "claude-code:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Sessions persist as local transcripts and resume; cloud sessions restore history after VM reclamation but lose background processes; Remote Control reconnects after sleep, and server mode gives up after roughly 10 minutes without network; background local sessions survive sleep but not shutdown.",
+      "answer": "Saved conversation history, a rejoined live process and restarted work have different recovery limits. Remote Control documents mode-specific child recovery and stopped-server reattachment. Desktop SSH rejoin depends on versions, credentials and its helper; remote-host restart ends the live task. Reclaimed cloud VMs restore history and MCP tracking, without restoring pending processes.",
       "support": "partial",
       "availability": "unknown",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
           "cli",
-          "web"
+          "web",
+          "desktop"
         ],
-        "version": "Claude Code v2.1.295 (released 2026-10-08); official docs and pricing page read 2026-10-09",
+        "version": "Claude Code v2.1.295 (released 2026-10-08); official docs and pricing page read 2026-10-09 Selected phone, own-host and recovery documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
         "plan": null,
         "os": [],
         "executionModes": [
           "local",
           "managed-cloud",
-          "remote-control"
+          "remote-control",
+          "self-hosted-runner",
+          "SSH"
         ],
         "region": null,
         "harness": null
       },
       "subanswers": {
         "client_disconnect": {
-          "support": "supported",
-          "answer": "Cloud sessions keep running. Remote Control reconnects after a brief network loss; in server mode Claude Code gives up after roughly 10 minutes and the claude remote-control process exits. Local sessions need the machine.",
+          "support": "partial",
+          "answer": "Cloud sessions continue after client closure. Remote Control needs the execution host and process running; server mode exits after roughly ten minutes offline, while interactive mode retries until a reported failure. Desktop SSH has separate helper, credential and tool limits after client sleep, network loss or quit.",
           "evidenceIds": [
-            "web",
-            "remote-control"
+            "ade559-cc-web",
+            "ade559-cc-remote",
+            "ade559-cc-desktop"
           ]
         },
         "worker_crash": {
-          "support": "unknown",
-          "answer": "Worker crash: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "In multi-session Remote Control server mode, messaging a crashed session serves it again on v2.1.238+. With --spawn=session, --continue or --session-id the server exits and needs restarting. Customer runners retry failed polls; a lost lease expires after about 60 seconds and requeue can take minutes or longer. These behaviors do not guarantee inference/tool progress through a full network outage or lossless reconstruction of an interrupted turn.",
+          "evidenceIds": [
+            "ade559-cc-remote",
+            "ade559-cc-selfhost"
+          ]
         },
         "service_restart": {
-          "support": "unknown",
-          "answer": "Service restart: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "A stopped Remote Control server can reattach served sessions from the same directory for about four hours, with documented exceptions; interactive/Desktop/VS Code sessions use their own resume path. Desktop SSH client quit/restart/update can rejoin a live process only when task-start versions and helper compatibility allow it. Remote-machine restart ends the live task and nothing restarts it while Desktop is disconnected; later continuation from history starts another process. Automatic OS-reboot recovery is not established.",
+          "evidenceIds": [
+            "ade559-cc-remote",
+            "ade559-cc-desktop"
+          ]
         },
         "expiry": {
-          "support": "supported",
-          "answer": "Cloud VMs are reclaimed after inactivity; conversation history is restored on reopen but running background work is not.",
+          "support": "partial",
+          "answer": "Hosted VMs pause after a few idle minutes and may later be reclaimed. Reopening restores conversation history and MCP task tracking, without pending shell commands, subagents or session schedules; waiting for MCP approval/sign-in counts as inactivity. No universal reclamation deadline is given. Separately, Desktop SSH credentials may expire within minutes without connected Desktop; its Linux/macOS helper ends processes after 30 days without a Desktop connection, or an earlier administrator-set limit.",
           "evidenceIds": [
-            "web"
+            "ade559-cc-env",
+            "ade559-cc-web",
+            "ade559-cc-desktop"
           ]
         },
         "transcript_reload": {
@@ -2762,11 +2822,13 @@
           ]
         },
         "process_reconnect": {
-          "support": "supported",
-          "answer": "claude attach re-enters a running background session; Remote Control reconnects.",
+          "support": "partial",
+          "answer": "claude attach rejoins a running background session; transcript reload is different. Remote Control retries temporary loss, with separate server and interactive failure rules. Desktop SSH can rejoin a still-running process after client sleep/network loss if login needs no prompt. Rejoin after quit depends on task-start floors: Windows Desktop v3.1623.0+, or third-party-provider macOS/Linux v2.42304.0+, plus helper compatibility. Otherwise it starts a process from history and pending approvals/questions can be lost.",
           "evidenceIds": [
             "agent-view",
-            "remote-control"
+            "ade559-cc-sessions",
+            "ade559-cc-remote",
+            "ade559-cc-desktop"
           ]
         },
         "task_resume": {
@@ -2780,10 +2842,12 @@
         },
         "state_reconstruction": {
           "support": "partial",
-          "answer": "Background subagents, shell commands and workflows that ended with the previous process appear as notes in the resumed transcript; in-process teammates are not restored.",
+          "answer": "Local transcript resumption records unfinished prior-process background work as notes; in-process teammates are not restored. Cloud VM reclamation restores history and MCP task tracking rather than running shell commands, subagents or session schedules. Runner requeueing is not evidence that every file, in-flight tool or process state is reconstructed.",
           "evidenceIds": [
-            "sessions",
-            "teams"
+            "ade559-cc-sessions",
+            "teams",
+            "ade559-cc-web",
+            "ade559-cc-selfhost"
           ]
         },
         "context_loss": {
@@ -2799,9 +2863,13 @@
           "evidenceIds": []
         },
         "manual_repair": {
-          "support": "unknown",
-          "answer": "Manual repair: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Documented repair depends on the event: message a crashed multi-session Remote Control child; restart a stopped server in the same directory within its reattachment window; run /remote-control after a failed reconnect; or ask Claude to rerun/continue work lost to cloud VM reclamation. Exact automatic recovery for every restart remains unverified.",
+          "evidenceIds": [
+            "ade559-cc-remote",
+            "ade559-cc-web",
+            "ade559-cc-desktop"
+          ]
         },
         "multi_day_continuity": {
           "support": "partial",
@@ -2814,15 +2882,24 @@
         }
       },
       "limitations": [
-        "No crash or restart experiments were run; claims are from documentation."
+        "No crash or restart experiments were run; claims are from documentation.",
+        "Remote Control child recovery requires v2.1.238+ multi-session server mode; stopped-server reattachment is host-side, same-directory and limited to about four hours, with documented exceptions.",
+        "Desktop SSH disconnect behavior requires Desktop v2.31226.0+. Rejoin depends on the version used to start the task: Windows v3.1623.0+, or third-party-provider macOS/Linux v2.42304.0+, with helper compatibility still required.",
+        "Remote-host restart ends the live SSH task. Credential expiry, helper expiry and Desktop-provided tools can stop or block work independently; a later process from history does not preserve pending approvals or questions.",
+        "Disconnected file operations under folder restrictions need Desktop v6.6395.0+ and a Linux/macOS remote host. Windows remote hosts or older Desktop versions need Desktop connected; worktree edits, new workflows and connectors have separate checks that can wait or fail.",
+        "Runner poll retries and a roughly 60-second lease timeout do not guarantee inference/tool progress through a full network outage or lossless recovery of an interrupted turn."
       ],
-      "unknownReason": "worker_crash, service_restart, duplicate_actions and manual_repair were not established.",
+      "unknownReason": "Not established: duplicate actions. Exact phone/build/host combinations and hands-on behavior remain unverified where stated in the answers.",
       "evidenceIds": [
-        "web",
-        "remote-control",
+        "ade559-cc-web",
+        "ade559-cc-remote",
+        "ade559-cc-desktop",
+        "ade559-cc-selfhost",
+        "ade559-cc-env",
         "sessions",
         "checkpointing",
         "agent-view",
+        "ade559-cc-sessions",
         "scheduled",
         "subagents",
         "teams",
@@ -2832,12 +2909,12 @@
       ],
       "checkedAt": "2026-10-09",
       "nextReviewAt": "2026-11-08",
-      "researcher": "researcher-22",
+      "researcher": "remote-author-582",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-45",
-        "date": "2026-11-07",
-        "contentHash": "894024d05d355bd59d81acab0736d4c0ff74ece9bc8c7c644671b48656deda7b"
+        "reviewer": "remote-review-583",
+        "date": "2026-12-14",
+        "contentHash": "82eb454362a8563a988f929d870c9f52010a2a3d8cf37b6227b6c38d3ea846d3"
       },
       "contradictions": []
     },
@@ -3921,16 +3998,17 @@
     {
       "id": "claude-code:TEAM-05",
       "criterionId": "TEAM-05",
-      "answer": "Review is available through /diff, Desktop diff view with inline comments, local /code-review, and managed GitHub PR Code Review (Team/Enterprise) whose findings do not block merges. The Team and Enterprise review feature is not available for organizations with Zero Data Retention or the HIPAA configuration (code-review page). Batch review UX was not established.",
+      "answer": "Review includes CLI and Desktop diffs and the separately scoped managed GitHub Code Review service. Remote Control exposes a git diff on connected phones and browsers, and mobile cloud sessions have review access. Exact native inline comments, artifact annotation and formal PR-review controls remain unknown; narrow-screen usability was not measured.",
       "support": "partial",
       "availability": "unknown",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
           "cli",
-          "desktop"
+          "desktop",
+          "web"
         ],
-        "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319",
+        "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319 Selected phone, own-host and recovery documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
         "plan": null,
         "os": [],
         "executionModes": [
@@ -3997,9 +4075,16 @@
           "evidenceIds": []
         },
         "narrow_screen": {
-          "support": "unknown",
-          "answer": "Narrow screen: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Native-phone and browser Remote Control clients show the conversation and a git diff. Mobile cloud sessions, including generic Team/Enterprise beta customer-runner sessions, have review access, but exact native Changes-pane and inline-comment parity remains unknown. Artifact pages, agent PR monitoring and GitHub Approvals are separate objects; native annotation, formal human PR-review controls and measured mobile usability are not established.",
+          "evidenceIds": [
+            "ade559-cc-mobile",
+            "ade559-cc-remote",
+            "ade559-cc-selfhost",
+            "ade559-cc-web",
+            "ade559-cc-artifacts",
+            "ade559-cc-approvals"
+          ]
         },
         "context_switching": {
           "support": "unknown",
@@ -4018,20 +4103,32 @@
         }
       },
       "limitations": [
-        "No review experience test; effort, keyboard and narrow-screen behaviour were not examined.",
-        "Managed Code Review also excludes organizations using customer-managed encryption keys; the current page no longer labels it research preview."
+        "Managed Code Review also excludes organizations using customer-managed encryption keys; the current page no longer labels it research preview.",
+        "Phone/cloud review access does not establish every native Changes-pane or inline-comment control. Generic customer-runner mobile review remains limited to the documented same-experience route.",
+        "Agent PR monitoring, Claude Approvals policy checks, ordinary agent revision messages and a human formal PR verdict are different actions.",
+        "No review usability test was run; effort, keyboard and other unknown questions retain their recorded source gaps."
       ],
-      "unknownReason": "Reread the cited first-party sources on 2026-11-07. Remaining atomic questions are not established for the named surface and version; no installed-client or authenticated scenario was run.",
+      "unknownReason": "Not established: change understanding, evidence navigation, effort, missed evidence, keyboard, context switching, roles, retained context. Exact phone/build/host combinations and hands-on behavior remain unverified where stated in the answers.",
       "evidenceIds": [
         "commands-nov07",
         "code-review-nov07",
-        "desktop-nov07"
+        "desktop-nov07",
+        "ade559-cc-mobile",
+        "ade559-cc-remote",
+        "ade559-cc-selfhost",
+        "ade559-cc-web",
+        "ade559-cc-artifacts",
+        "ade559-cc-approvals"
       ],
       "checkedAt": "2026-11-07",
       "nextReviewAt": "2026-11-21",
-      "researcher": "researcher-69",
-      "publication": "public-candidate",
-      "review": null,
+      "researcher": "remote-author-582",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-583",
+        "date": "2026-12-14",
+        "contentHash": "534036612ebc281e6f7a3b4c86588b2b95edfeaba8e88d5f7e1d5915944d4057"
+      },
       "contradictions": []
     },
     {
@@ -4872,7 +4969,7 @@
         "surfaceIds": [
           "cli"
         ],
-        "version": "Claude Code CLI headless documentation checked 2026-11-13 for local-core self-hosting. Other atomic answers retain their individually dated source scope.",
+        "version": "Claude Code CLI headless documentation checked 2026-11-13 for local-core self-hosting. Other atomic answers retain their individually dated source scope. Selected CLI core-hosting documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
         "plan": null,
         "os": [],
         "executionModes": [
@@ -4886,7 +4983,8 @@
           "support": "supported",
           "answer": "The CLI runs the full Claude Code agent loop and tools locally through claude -p, including user-managed scripts and CI/CD.",
           "evidenceIds": [
-            "gap-local-core"
+            "gap-local-core",
+            "ade559-cc-headless"
           ]
         },
         "vendor_dependencies": {
@@ -4953,13 +5051,18 @@
         "sessions",
         "memory",
         "pricing",
-        "gap-local-core"
+        "gap-local-core",
+        "ade559-cc-headless"
       ],
       "checkedAt": "2026-11-13",
       "nextReviewAt": "2027-05-12",
-      "researcher": "researcher-ade36",
-      "publication": "public-candidate",
-      "review": null,
+      "researcher": "remote-author-582",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-583",
+        "date": "2026-12-14",
+        "contentHash": "a7b1b12d67803f1f56b29b032bc0f2da27544d458f80ad7783426c8b4452a4dd"
+      },
       "contradictions": []
     },
     {
@@ -7596,6 +7699,201 @@
       "sourceDate": null,
       "retrievedAt": "2026-11-24",
       "finding": "Usage metrics are on by default with the Claude API (DISABLE_TELEMETRY=1 to disable). Error reports are on for Pro, Max and Ultra sign-ins on v2.1.198+ (DISABLE_ERROR_REPORTING=1). CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC disables all nonessential traffic. Everything is off by default on Bedrock, Agent Platform, Foundry and Claude Platform on AWS. The documented controls are environment variables only.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-mobile",
+      "url": "https://code.claude.com/docs/en/mobile.md",
+      "title": "Claude Code on mobile",
+      "locator": "Get the app; Work from your phone; cloud sessions; Remote Control; limitations; MD lines 15–70,102–107",
+      "sourceDate": null,
+      "finding": "The first-party iOS/Android Code tab starts cloud tasks, answers questions and steers work. Remote Control stays on its execution host; the phone is a client.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-remote",
+      "url": "https://code.claude.com/docs/en/remote-control.md",
+      "title": "Continue local sessions with Remote Control",
+      "locator": "Requirements; What connected devices see; server recovery; Connection/security; Limitations; MD lines 17–46,186–198,242–257,268–276,376–399",
+      "sourceDate": null,
+      "finding": "Phone/browser clients forward messages, permission prompts and questions to the local process and show a git diff. Recovery differs for network loss, stopped server, crashed child and expired dialogs.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-web",
+      "url": "https://code.claude.com/docs/en/claude-code-on-the-web.md",
+      "title": "Use Claude Code in the cloud",
+      "locator": "Plans and surfaces, MD lines 15–32; task handoff 88–112; Review changes 291–307; Environment expired 502–512",
+      "sourceDate": null,
+      "finding": "Cloud sessions persist after closing the laptop and consume subscription usage. Cloud expiry restores conversation and MCP tracking, not pending shell commands, subagents or session schedules.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-env",
+      "url": "https://code.claude.com/docs/en/cloud-environments.md",
+      "title": "Configure cloud environments",
+      "locator": "Set environment variables; Installed tools; Time limits; Environment caching; MD lines 85–94,452–461,491–504",
+      "sourceDate": null,
+      "finding": "Idle hosted VMs pause with files saved and can later be reclaimed. Filesystem snapshots are distinct from running processes. Command/setup timeouts are not the VM reclamation deadline.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-selfhost",
+      "url": "https://code.claude.com/docs/en/self-hosted-environments.md",
+      "title": "Self-hosted environments",
+      "locator": "How it works; Availability; session lease/lifecycle; data boundaries; MD lines 15–58,95–123,143–147",
+      "sourceDate": null,
+      "finding": "Public-beta Team/Enterprise customer runners accept sessions from mobile as well as web/desktop/CLI. Anthropic retains queueing, session orchestration and the web interface; model inference is a separate dependency.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-selfhost-quick",
+      "url": "https://code.claude.com/docs/en/self-hosted-environments-quickstart.md",
+      "title": "Self-hosted environment quickstart",
+      "locator": "Prerequisites; guided/manual setup; runner start; MD lines 25–80",
+      "sourceDate": null,
+      "finding": "A first-party guided/manual runner setup requires Claude Code v2.1.224+, Linux/macOS or a Linux container, Git 2.24+, organization enablement and outbound connectivity. Native Windows runners are excluded.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-desktop",
+      "url": "https://code.claude.com/docs/en/desktop.md",
+      "title": "Use Claude Code Desktop",
+      "locator": "Sessions from Dispatch, lines 660–662; SSH sessions 1064–1115; disconnect/recovery 1434–1584",
+      "sourceDate": null,
+      "finding": "Dispatch is retired. Desktop SSH runs on a remote host, but Claude-account sign-in renewal needs connected Desktop; token expiry, helpers, tools and relaunch/version rules limit continuity.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-sessions",
+      "url": "https://code.claude.com/docs/en/sessions.md",
+      "title": "Manage Claude Code sessions",
+      "locator": "Resume a session; What a resumed session restores; MD lines 19–70",
+      "sourceDate": null,
+      "finding": "Transcript resumption restores saved conversation state, not finished background processes. Rejoining a still-running background session differs from loading a transcript.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-changelog",
+      "url": "https://code.claude.com/docs/en/changelog.md",
+      "title": "Claude Code changelog",
+      "locator": "Versions 2.1.319–2.1.346, selected remote/control/runner entries; latest entry December 11",
+      "sourceDate": "2026-12-11",
+      "finding": "Current release notes include permission/remote fixes, runner recovery changes and cloud Stop replay fixes. Latest listed version is 2.1.346; this is not a mobile or desktop app version.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-whatsnew",
+      "url": "https://code.claude.com/docs/en/whats-new/index.md",
+      "title": "Claude Code weekly digest index",
+      "locator": "Latest visible Week 37, September 7–11, 2026",
+      "sourceDate": "2026-09-11",
+      "finding": "The digest index trails the current changelog. It does not establish that later releases or selected remote capabilities are absent.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-headless",
+      "url": "https://code.claude.com/docs/en/headless.md",
+      "title": "Run Claude Code programmatically",
+      "locator": "Intro; Basic usage; MD lines 13–29",
+      "sourceDate": null,
+      "finding": "The installed claude -p CLI runs the product agent loop/tools/context in user-managed scripts and CI. A third-party wrapper using that harness is a separate product.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-permissions",
+      "url": "https://code.claude.com/docs/en/permission-modes.md",
+      "title": "Claude Code permission modes",
+      "locator": "Web/mobile controls, MD lines 261–266; Review and approve a plan, lines 302–330",
+      "sourceDate": null,
+      "finding": "Web and native mobile offer the documented cloud and Remote Control mode selectors. Eligible Auto is conditional; selecting Plan does not establish every native proposed-plan response control, and native Bypass permissions selection is unavailable.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-artifacts",
+      "url": "https://code.claude.com/docs/en/artifacts.md",
+      "title": "Share session output as artifacts",
+      "locator": "Intro; Availability, MD lines 13–21,440–452",
+      "sourceDate": null,
+      "finding": "Artifacts are browser pages with separate publishing eligibility. User-started remote-control sessions may publish on v2.1.281+; this is not proof of phone-native artifact review or annotation parity.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-approvals",
+      "url": "https://code.claude.com/docs/en/approvals.md",
+      "title": "Claude Approvals",
+      "locator": "Overview; Availability; GitHub rules; MD lines 13–27,77–99",
+      "sourceDate": null,
+      "finding": "The Team/Enterprise public-beta GitHub policy/check may emit an approving PR review. It is separate from phone permission approval, chat revision requests and native phone review UI.",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "ade559-cc-issue-restart",
+      "url": "https://api.github.com/repos/anthropics/claude-code/issues/111672",
+      "title": "Public report: Remote Control reattachment after PC restart",
+      "locator": "Issue 111672 title/body/environment/state; created 2026-11-22, updated 2026-12-13",
+      "sourceDate": "2026-11-22",
+      "finding": "An open Windows/iOS report describes restart reattachment trouble on older CLI releases. It qualifies confidence in automatic recovery; it does not prove all current releases fail.",
+      "kind": "vendor-claimed",
+      "retrievedAt": "2026-12-14",
       "visibility": "public",
       "commit": null,
       "path": null
@@ -16923,6 +17221,1537 @@
       "evidenceIds": [
         "tel-2611-data-usage"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "author": "remote-author-582",
+      "type": "research-correction",
+      "summary": "Clarify phone clients, own-host execution, cloud continuity and event-specific recovery from current scoped sources; preserve unrelated findings and older check dates.",
+      "claimIds": [
+        "claude-code:ACC-01",
+        "claude-code:ACC-04",
+        "claude-code:RUN-01",
+        "claude-code:RUN-03",
+        "claude-code:TEAM-05",
+        "claude-code:OWN-02"
+      ],
+      "before": {
+        "ACC-01": {
+          "answer": "Claude Code has CLI, Desktop, IDE, browser and mobile clients. Execution is local or cloud by surface; mobile is a client only. Desktop Linux is beta; 3P Desktop has separately documented provider and Console-key routes.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "desktop",
+              "web",
+              "ide"
+            ],
+            "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319",
+            "plan": "Pro, Max, Ultra, Team and Enterprise. Desktop, web and mobile need a claude.ai subscription, except the Desktop exception: gateway routing can be configured in the app or by an administrator; Enterprise deployments can route Desktop to Google Cloud Agent Platform or a gateway via managed settings; and Claude Desktop on 3P runs the Code tab on Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry or a self-hosted LLM gateway (feature-availability).",
+            "os": [
+              "macOS",
+              "Windows",
+              "Linux"
+            ],
+            "executionModes": [
+              "local",
+              "managed-cloud",
+              "remote-control"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "desktop_os": {
+              "support": "supported",
+              "answer": "CLI supports macOS, Windows and Linux; Desktop supports macOS/Windows with Linux beta on Ubuntu/Debian. Direct CLI --desktop launch and managed 3P Desktop are separate auth paths.",
+              "evidenceIds": [
+                "setup-nov07",
+                "desktop-nov07",
+                "desktop-linux-nov07",
+                "feature-availability-nov07"
+              ]
+            },
+            "mobile_apps": {
+              "support": "supported",
+              "answer": "Claude iOS and Android apps (iPad uses the iOS app) have a Code tab for cloud sessions, projects, Remote Control and Dispatch; code never runs on the phone.",
+              "evidenceIds": [
+                "mobile-nov07"
+              ]
+            },
+            "browser": {
+              "support": "supported",
+              "answer": "Cloud sessions run from claude.ai/code on desktop browsers.",
+              "evidenceIds": [
+                "overview-nov07",
+                "web-nov07"
+              ]
+            },
+            "mobile_browser": {
+              "support": "supported",
+              "answer": "A phone browser can open the Remote Control session at claude.ai/code and send instructions. An eligible subscription and an awake local host are required.",
+              "evidenceIds": [
+                "gap-mobile-web"
+              ]
+            },
+            "cli": {
+              "support": "supported",
+              "answer": "CLI: macOS 13+, Windows 10 1809+/Server 2019+, Ubuntu 20.04+, Debian 10+, Alpine 3.19+, x64 or ARM64, 4 GB+ RAM; the built-in sandbox works on macOS, Linux and WSL2 only.",
+              "evidenceIds": [
+                "setup-nov07",
+                "sandboxing-nov07"
+              ]
+            },
+            "editor_extensions": {
+              "support": "supported",
+              "answer": "VS Code extension (VS Code 1.94.0+, also Cursor) and a JetBrains plugin that drives the separately installed CLI.",
+              "evidenceIds": [
+                "vscode-nov07",
+                "jetbrains-nov07"
+              ]
+            },
+            "task_actions": {
+              "support": "partial",
+              "answer": "Mobile reaches cloud sessions, Remote Control local sessions, or Desktop Dispatch. Dispatch is on Pro/Max/Ultra; the host must stay awake for local execution.",
+              "evidenceIds": [
+                "mobile-nov07",
+                "platforms-nov07"
+              ]
+            },
+            "notifications": {
+              "support": "supported",
+              "answer": "Push notifications to the phone when Remote Control is active (task finished or decision needed), Dispatch notifications, terminal bell/desktop notification settings in the CLI, and a Notification hook.",
+              "evidenceIds": [
+                "mobile-nov07",
+                "settings-nov07",
+                "hooks-nov07"
+              ]
+            },
+            "cross_device_continuity": {
+              "support": "partial",
+              "answer": "Cloud sessions persist across devices; Remote Control continues a local CLI/Desktop/VS Code session from phone or browser while the machine stays on; /teleport pulls a cloud session into the terminal; /desktop continues a CLI session in Desktop. A terminal session cannot be pushed to the cloud (handoff is one-way); a desktop-to-phone move was not tested.",
+              "evidenceIds": [
+                "mobile-nov07",
+                "remote-control-nov07",
+                "web-nov07",
+                "commands-nov07"
+              ]
+            }
+          },
+          "limitations": [
+            "Capabilities and authentication differ across CLI, Desktop, IDE, mobile and cloud.",
+            "No installed-client or authenticated scenario was run.",
+            "Desktop 3P supports the documented Console-key route; mobile/cloud still require eligible claude.ai accounts."
+          ],
+          "unknownReason": "Reread the cited first-party sources on 2026-11-07. Remaining atomic questions are not established for the named surface and version; no installed-client or authenticated scenario was run.",
+          "evidenceIds": [
+            "overview-nov07",
+            "desktop-linux-nov07",
+            "mobile-nov07",
+            "web-nov07",
+            "setup-nov07",
+            "sandboxing-nov07",
+            "vscode-nov07",
+            "jetbrains-nov07",
+            "desktop-nov07",
+            "remote-control-nov07",
+            "settings-nov07",
+            "hooks-nov07",
+            "commands-nov07",
+            "feature-availability-nov07",
+            "platforms-nov07",
+            "gap-mobile-web"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-11-21",
+          "researcher": "researcher-ade36",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "ACC-04": {
+          "answer": "CLI onboarding is one install command plus browser login, and works in any directory. Worktree isolation needs git; cloud sessions need GitHub (or a local bundle). Self-hosted runners exist for Team/Enterprise. Remote Control is off by default on Team and Enterprise plans until an Owner enables it.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "web"
+            ],
+            "version": "Current first-party documentation read 2026-11-07; changelog through v2.1.319",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "managed-cloud",
+              "self-hosted-runner"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "first_task_setup": {
+              "support": "supported",
+              "answer": "Install with one command (curl/irm/brew/winget), run claude in a project and log in; the first task can start immediately.",
+              "evidenceIds": [
+                "overview",
+                "auth"
+              ]
+            },
+            "no_git": {
+              "support": "partial",
+              "answer": "The local CLI runs in any directory, but --worktree needs a git repository (hooks can substitute) and parallel background sessions in a non-git directory edit the same files without isolation.",
+              "evidenceIds": [
+                "worktrees",
+                "agent-view"
+              ]
+            },
+            "local_git_without_remote": {
+              "support": "supported",
+              "answer": "For cloud sessions, claude --cloud bundles a local repository with no remote (bundle under 100 MB); local CLI use needs no remote.",
+              "evidenceIds": [
+                "web"
+              ]
+            },
+            "hosted_git": {
+              "support": "partial",
+              "answer": "Cloud sessions clone from GitHub (GitHub App or /web-setup), GitHub Enterprise Server on Team/Enterprise; GitLab and Bitbucket repos only as local bundle; GitLab merge request URLs work with --worktree and claude agents, and GitLab CI/CD is documented.",
+              "evidenceIds": [
+                "web",
+                "ghe",
+                "whats-new",
+                "overview"
+              ]
+            },
+            "prerequisite_guidance": {
+              "support": "supported",
+              "answer": "System requirements and install troubleshooting are documented; Git for Windows is recommended on native Windows.",
+              "evidenceIds": [
+                "setup",
+                "overview"
+              ]
+            },
+            "managed_cloud_setup": {
+              "support": "supported",
+              "answer": "Browser onboarding connects GitHub. Pro/Max/Ultra get a Default environment automatically; Team/Enterprise can need the environment-creation form unless an Owner enabled Quick setup.",
+              "evidenceIds": [
+                "web-quickstart",
+                "web",
+                "cloud-env-nov07"
+              ]
+            },
+            "byo_vps_onboarding": {
+              "support": "partial",
+              "answer": "Self-hosted environments (public beta, Team/Enterprise) run cloud sessions on customer runners; Remote Control server mode on an own always-on machine is documented for Pro and above.",
+              "evidenceIds": [
+                "selfhost",
+                "remote-control"
+              ]
+            }
+          },
+          "limitations": [
+            "Onboarding was read from documentation, not timed hands-on.",
+            "Self-hosted environments are public beta and exclude ZDR and HIPAA organizations."
+          ],
+          "unknownReason": "None for the declared atomic questions; hands-on behaviour is untested.",
+          "evidenceIds": [
+            "overview",
+            "auth",
+            "worktrees",
+            "agent-view",
+            "web",
+            "ghe",
+            "whats-new",
+            "setup",
+            "web-quickstart",
+            "selfhost",
+            "remote-control",
+            "cloud-env-nov07"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-11-21",
+          "researcher": "researcher-69",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "RUN-01": {
+          "answer": "Claude Code runs locally by default; cloud sessions run on Anthropic VMs (4 vCPU, 16 GB, 30 GB) with no separate compute charge; cloud sessions are available on Pro, Max, Ultra and Team plans, and for Enterprise users with premium seats or Chat + Claude Code seats, optionally on customer-run self-hosted runners (Team/Enterprise beta); Remote Control lets other devices drive a local session.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "web"
+            ],
+            "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319",
+            "plan": "Cloud: Pro, Max, Ultra, Team, Enterprise; self-hosted: Team, Enterprise (public beta)",
+            "os": [],
+            "executionModes": [
+              "local",
+              "managed-cloud",
+              "self-hosted-runner",
+              "remote-control"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "local": {
+              "support": "supported",
+              "answer": "The CLI runs on the user machine.",
+              "evidenceIds": [
+                "overview-nov07"
+              ]
+            },
+            "byo_remote": {
+              "support": "partial",
+              "answer": "Remote Control on an own always-on machine; Desktop supports configured SSH sessions.",
+              "evidenceIds": [
+                "selfhost-nov07",
+                "settings-nov07"
+              ]
+            },
+            "self_hosted": {
+              "support": "supported",
+              "answer": "Self-hosted environments run cloud sessions on customer runners (public beta, Team/Enterprise, not with ZDR/HIPAA).",
+              "evidenceIds": [
+                "selfhost-nov07"
+              ]
+            },
+            "managed_cloud": {
+              "support": "supported",
+              "answer": "Cloud sessions run in Anthropic-managed Ubuntu 24.04 VMs.",
+              "evidenceIds": [
+                "web-nov07",
+                "cloud-env-nov07"
+              ]
+            },
+            "hybrid": {
+              "support": "partial",
+              "answer": "Projects threads can run on the user computer via Remote Control; claude --cloud and /teleport move work between terminal and cloud (one direction each).",
+              "evidenceIds": [
+                "projects-nov07",
+                "web-nov07"
+              ]
+            },
+            "provisioning": {
+              "support": "supported",
+              "answer": "Fresh VM per session with a cached setup-script snapshot.",
+              "evidenceIds": [
+                "cloud-env-nov07"
+              ]
+            },
+            "payer": {
+              "support": "supported",
+              "answer": "Cloud VM use has no separate compute charge; it consumes the account subscription limits.",
+              "evidenceIds": [
+                "web-nov07"
+              ]
+            },
+            "resources": {
+              "support": "supported",
+              "answer": "Anthropic-hosted environments: 4 vCPUs, 16 GB RAM, 30 GB disk.",
+              "evidenceIds": [
+                "cloud-env-nov07"
+              ]
+            },
+            "region": {
+              "support": "unknown",
+              "answer": "Region: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "supported",
+              "answer": "Idle VMs pause after a few minutes and can later be reclaimed; reopening provisions a fresh VM with history restored.",
+              "evidenceIds": [
+                "cloud-env-nov07",
+                "web-nov07"
+              ]
+            },
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "Cloud sessions continue after disconnect; Remote Control and local sessions need the machine on.",
+              "evidenceIds": [
+                "platforms-nov07",
+                "web-nov07"
+              ]
+            },
+            "other_device_continuation": {
+              "support": "supported",
+              "answer": "Cloud sessions are reachable from browser and phone; Remote Control exposes a local session to claude.ai/code and the app.",
+              "evidenceIds": [
+                "mobile-nov07",
+                "remote-control-nov07"
+              ]
+            }
+          },
+          "limitations": [
+            "Region and exact idle-expiry durations were not found."
+          ],
+          "unknownReason": "Reread the cited first-party sources on 2026-11-07. Remaining atomic questions are not established for the named surface and version; no installed-client or authenticated scenario was run.",
+          "evidenceIds": [
+            "overview-nov07",
+            "selfhost-nov07",
+            "settings-nov07",
+            "web-nov07",
+            "cloud-env-nov07",
+            "projects-nov07",
+            "platforms-nov07",
+            "mobile-nov07",
+            "remote-control-nov07"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-11-21",
+          "researcher": "reviewer-45",
+          "publication": "public-reviewed",
+          "review": {
+            "reviewer": "reviewer-47",
+            "date": "2026-11-07",
+            "contentHash": "6690178d1da63dbdcc652ef02d10681bbe3dee35d324936ca5f2e9cb15d91912"
+          }
+        },
+        "RUN-03": {
+          "answer": "Sessions persist as local transcripts and resume; cloud sessions restore history after VM reclamation but lose background processes; Remote Control reconnects after sleep, and server mode gives up after roughly 10 minutes without network; background local sessions survive sleep but not shutdown.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "web"
+            ],
+            "version": "Claude Code v2.1.295 (released 2026-10-08); official docs and pricing page read 2026-10-09",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "managed-cloud",
+              "remote-control"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "Cloud sessions keep running. Remote Control reconnects after a brief network loss; in server mode Claude Code gives up after roughly 10 minutes and the claude remote-control process exits. Local sessions need the machine.",
+              "evidenceIds": [
+                "web",
+                "remote-control"
+              ]
+            },
+            "worker_crash": {
+              "support": "unknown",
+              "answer": "Worker crash: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "service_restart": {
+              "support": "unknown",
+              "answer": "Service restart: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "supported",
+              "answer": "Cloud VMs are reclaimed after inactivity; conversation history is restored on reopen but running background work is not.",
+              "evidenceIds": [
+                "web"
+              ]
+            },
+            "transcript_reload": {
+              "support": "supported",
+              "answer": "Local transcripts reload with --continue/--resume; /rewind restores code and conversation checkpoints.",
+              "evidenceIds": [
+                "sessions",
+                "checkpointing"
+              ]
+            },
+            "process_reconnect": {
+              "support": "supported",
+              "answer": "claude attach re-enters a running background session; Remote Control reconnects.",
+              "evidenceIds": [
+                "agent-view",
+                "remote-control"
+              ]
+            },
+            "task_resume": {
+              "support": "supported",
+              "answer": "Sessions, /loop tasks (unless expired) and stopped subagents can be resumed.",
+              "evidenceIds": [
+                "sessions",
+                "scheduled",
+                "subagents"
+              ]
+            },
+            "state_reconstruction": {
+              "support": "partial",
+              "answer": "Background subagents, shell commands and workflows that ended with the previous process appear as notes in the resumed transcript; in-process teammates are not restored.",
+              "evidenceIds": [
+                "sessions",
+                "teams"
+              ]
+            },
+            "context_loss": {
+              "support": "partial",
+              "answer": "Compaction can lose detail; a 2.1.293 fix addressed Claude redoing finished work after compaction.",
+              "evidenceIds": [
+                "changelog"
+              ]
+            },
+            "duplicate_actions": {
+              "support": "unknown",
+              "answer": "Duplicate actions: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "manual_repair": {
+              "support": "unknown",
+              "answer": "Manual repair: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "multi_day_continuity": {
+              "support": "partial",
+              "answer": "Local CLI transcripts are kept 30 days by default (cleanupPeriodDays); memory files are excluded from the sweep. Transcripts of sessions started or most recently continued in Claude Desktop or Cowork are exempt from the 30-day cleanup by default (data-usage page).",
+              "evidenceIds": [
+                "data-usage",
+                "memory",
+                "data-usage"
+              ]
+            }
+          },
+          "limitations": [
+            "No crash or restart experiments were run; claims are from documentation."
+          ],
+          "unknownReason": "worker_crash, service_restart, duplicate_actions and manual_repair were not established.",
+          "evidenceIds": [
+            "web",
+            "remote-control",
+            "sessions",
+            "checkpointing",
+            "agent-view",
+            "scheduled",
+            "subagents",
+            "teams",
+            "changelog",
+            "data-usage",
+            "memory"
+          ],
+          "checkedAt": "2026-10-09",
+          "nextReviewAt": "2026-11-08",
+          "researcher": "researcher-22",
+          "publication": "public-reviewed",
+          "review": {
+            "reviewer": "reviewer-45",
+            "date": "2026-11-07",
+            "contentHash": "894024d05d355bd59d81acab0736d4c0ff74ece9bc8c7c644671b48656deda7b"
+          }
+        },
+        "TEAM-05": {
+          "answer": "Review is available through /diff, Desktop diff view with inline comments, local /code-review, and managed GitHub PR Code Review (Team/Enterprise) whose findings do not block merges. The Team and Enterprise review feature is not available for organizations with Zero Data Retention or the HIPAA configuration (code-review page). Batch review UX was not established.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "desktop"
+            ],
+            "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "managed-cloud"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "pending_reviews": {
+              "support": "partial",
+              "answer": "/diff shows working-tree changes; managed Code Review posts findings on PRs.",
+              "evidenceIds": [
+                "commands-nov07",
+                "code-review-nov07"
+              ]
+            },
+            "change_understanding": {
+              "support": "unknown",
+              "answer": "Change understanding: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "evidence_navigation": {
+              "support": "unknown",
+              "answer": "Evidence navigation: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "comments": {
+              "support": "supported",
+              "answer": "Code Review posts inline PR comments; Desktop supports commenting on diffs.",
+              "evidenceIds": [
+                "code-review-nov07",
+                "desktop-nov07"
+              ]
+            },
+            "request_changes": {
+              "support": "partial",
+              "answer": "Code Review findings are tagged by severity and do not approve or block PRs.",
+              "evidenceIds": [
+                "code-review-nov07"
+              ]
+            },
+            "shipping_guidance": {
+              "support": "partial",
+              "answer": "Review focus can be tuned with CLAUDE.md or REVIEW.md.",
+              "evidenceIds": [
+                "code-review-nov07"
+              ]
+            },
+            "effort": {
+              "support": "unknown",
+              "answer": "Effort: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "missed_evidence": {
+              "support": "unknown",
+              "answer": "Missed evidence: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "keyboard": {
+              "support": "unknown",
+              "answer": "Keyboard: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "narrow_screen": {
+              "support": "unknown",
+              "answer": "Narrow screen: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "context_switching": {
+              "support": "unknown",
+              "answer": "Context switching: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "roles": {
+              "support": "unknown",
+              "answer": "Roles: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "retained_context": {
+              "support": "unknown",
+              "answer": "Retained context: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "No review experience test; effort, keyboard and narrow-screen behaviour were not examined.",
+            "Managed Code Review also excludes organizations using customer-managed encryption keys; the current page no longer labels it research preview."
+          ],
+          "unknownReason": "Reread the cited first-party sources on 2026-11-07. Remaining atomic questions are not established for the named surface and version; no installed-client or authenticated scenario was run.",
+          "evidenceIds": [
+            "commands-nov07",
+            "code-review-nov07",
+            "desktop-nov07"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-11-21",
+          "researcher": "researcher-69",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "OWN-02": {
+          "answer": "The installed Claude Code CLI can run its full agent loop, tools and context management on user-controlled infrastructure, including scripts and CI/CD. Model inference/authentication still uses Anthropic or a supported provider. This does not self-host the Claude web/desktop cloud control plane; cloud self-hosted runners are a separate worker feature.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli"
+            ],
+            "version": "Claude Code CLI headless documentation checked 2026-11-13 for local-core self-hosting. Other atomic answers retain their individually dated source scope.",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "user-controlled CLI core"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "self_hosting": {
+              "support": "supported",
+              "answer": "The CLI runs the full Claude Code agent loop and tools locally through claude -p, including user-managed scripts and CI/CD.",
+              "evidenceIds": [
+                "gap-local-core"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "supported",
+              "answer": "Requires Anthropic API or a supported cloud provider and internet access; cloud features need claude.ai.",
+              "evidenceIds": [
+                "setup",
+                "feature-availability"
+              ]
+            },
+            "export": {
+              "support": "supported",
+              "answer": "/export writes plain text; transcripts are JSONL files under ~/.claude/projects.",
+              "evidenceIds": [
+                "commands",
+                "sessions"
+              ]
+            },
+            "import": {
+              "support": "partial",
+              "answer": "/import brings configuration from Codex, Gemini CLI or Cursor; session-history import was not described.",
+              "evidenceIds": [
+                "commands"
+              ]
+            },
+            "formats": {
+              "support": "supported",
+              "answer": "JSONL transcripts, plain-text export, markdown memory and settings JSON.",
+              "evidenceIds": [
+                "sessions",
+                "memory"
+              ]
+            },
+            "cancellation": {
+              "support": "supported",
+              "answer": "Cancellation (pricing FAQ, retrieved 2026-10-09): cancel at least 24 hours before renewal; the plan stays active to the end of the billing period. Web or desktop subscriptions cancel under Settings > Billing; App Store or Google Play subscriptions cancel in that store. Team and self-serve Enterprise Owners cancel under Organization settings > Billing; sales-assisted Enterprise cancels through its Anthropic contact or sales.",
+              "evidenceIds": [
+                "pricing"
+              ]
+            },
+            "account_independence": {
+              "support": "partial",
+              "answer": "Console API keys and Bedrock/Agent Platform/Foundry credentials work without a claude.ai subscription for the CLI.",
+              "evidenceIds": [
+                "feature-availability"
+              ]
+            },
+            "history_portability": {
+              "support": "unknown",
+              "answer": "History portability: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "The mapping covers the local CLI core only; hosted cloud/desktop service self-hosting is not established."
+          ],
+          "unknownReason": "History portability across accounts was not established. Cancellation timing, billing-channel procedures and access through the billing-period end are documented in the pricing FAQ.",
+          "evidenceIds": [
+            "selfhost",
+            "auth",
+            "setup",
+            "feature-availability",
+            "commands",
+            "sessions",
+            "memory",
+            "pricing",
+            "gap-local-core"
+          ],
+          "checkedAt": "2026-11-13",
+          "nextReviewAt": "2027-05-12",
+          "researcher": "researcher-ade36",
+          "publication": "public-candidate",
+          "review": null
+        }
+      },
+      "after": {
+        "ACC-01": {
+          "answer": "Claude Code has CLI, Desktop, IDE, browser and native iOS/Android clients. Phones can use cloud sessions or Remote Control of an awake execution host; Dispatch is retired. Cloud, own-host and customer-runner access have separate account and policy requirements. Desktop Linux is beta; Desktop has separately documented provider and Console-key routes.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "desktop",
+              "web",
+              "ide"
+            ],
+            "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319 Selected phone, own-host and recovery documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
+            "plan": "Pro, Max, Ultra, Team and Enterprise. Desktop, web and mobile need a claude.ai subscription, except the Desktop exception: gateway routing can be configured in the app or by an administrator; Enterprise deployments can route Desktop to Google Cloud Agent Platform or a gateway via managed settings; and Claude Desktop on 3P runs the Code tab on Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry or a self-hosted LLM gateway (feature-availability).",
+            "os": [
+              "macOS",
+              "Windows",
+              "Linux"
+            ],
+            "executionModes": [
+              "local",
+              "managed-cloud",
+              "remote-control"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "desktop_os": {
+              "support": "supported",
+              "answer": "CLI supports macOS, Windows and Linux; Desktop supports macOS/Windows with Linux beta on Ubuntu/Debian. Direct CLI --desktop launch and managed 3P Desktop are separate auth paths.",
+              "evidenceIds": [
+                "setup-nov07",
+                "desktop-nov07",
+                "desktop-linux-nov07",
+                "feature-availability-nov07"
+              ]
+            },
+            "mobile_apps": {
+              "support": "supported",
+              "answer": "The first-party Claude iOS and Android apps, including the iOS app on iPad, have a Code tab for cloud sessions, projects and Remote Control. Execution stays in the cloud or on the connected computer. Dispatch is retired and is not a current phone execution route.",
+              "evidenceIds": [
+                "ade559-cc-mobile",
+                "ade559-cc-desktop"
+              ]
+            },
+            "browser": {
+              "support": "supported",
+              "answer": "Cloud sessions run from claude.ai/code on desktop browsers.",
+              "evidenceIds": [
+                "overview-nov07",
+                "web-nov07"
+              ]
+            },
+            "mobile_browser": {
+              "support": "supported",
+              "answer": "A phone browser can open the Remote Control session at claude.ai/code, send instructions, answer forwarded questions and permission prompts, inspect a git diff and select the documented session modes. An eligible subscription and a running, online execution host are required; exact browser/phone OS floors and browser push delivery remain unknown.",
+              "evidenceIds": [
+                "gap-mobile-web",
+                "ade559-cc-remote",
+                "ade559-cc-permissions"
+              ]
+            },
+            "cli": {
+              "support": "supported",
+              "answer": "CLI: macOS 13+, Windows 10 1809+/Server 2019+, Ubuntu 20.04+, Debian 10+, Alpine 3.19+, x64 or ARM64, 4 GB+ RAM; the built-in sandbox works on macOS, Linux and WSL2 only.",
+              "evidenceIds": [
+                "setup-nov07",
+                "sandboxing-nov07"
+              ]
+            },
+            "editor_extensions": {
+              "support": "supported",
+              "answer": "VS Code extension (VS Code 1.94.0+, also Cursor) and a JetBrains plugin that drives the separately installed CLI.",
+              "evidenceIds": [
+                "vscode-nov07",
+                "jetbrains-nov07"
+              ]
+            },
+            "task_actions": {
+              "support": "partial",
+              "answer": "Native clients start Anthropic-managed cloud tasks, check progress, answer questions and send new directions. Remote Control forwards questions and permission prompts and shows a git diff. Cloud offers Accept edits, Plan and eligible Auto; Remote Control also offers Manual through app/browser mode controls. Native apps cannot select Bypass permissions. Mode selection is separate from approving a proposed plan. Team/Enterprise beta customer runners retain generic mobile modes, review access and revision messages. Exact runner dialog and inline-comment parity, native artifact annotation and formal PR-review controls remain unknown.",
+              "evidenceIds": [
+                "ade559-cc-mobile",
+                "ade559-cc-remote",
+                "ade559-cc-permissions",
+                "ade559-cc-selfhost",
+                "ade559-cc-web"
+              ]
+            },
+            "notifications": {
+              "support": "supported",
+              "answer": "With Remote Control active, phone push can announce task completion or a needed decision; the terminal has separate toggles for agent-chosen pushes and action-required pushes. The previously documented CLI bell/desktop notification settings and Notification hook remain in scope. Dispatch notifications are not a current route because Dispatch is retired.",
+              "evidenceIds": [
+                "ade559-cc-mobile",
+                "ade559-cc-remote",
+                "ade559-cc-desktop",
+                "settings-nov07",
+                "hooks-nov07"
+              ]
+            },
+            "cross_device_continuity": {
+              "support": "partial",
+              "answer": "Cloud sessions persist across devices; Remote Control reaches the same running host process from phone or browser. CLI --teleport pulls a cloud session locally, whereas --cloud with a task starts a new cloud session rather than pushing an existing terminal conversation. Desktop separately offers Continue in cloud. Server reattachment, transcript reload and live process reconnection have different limits.",
+              "evidenceIds": [
+                "ade559-cc-mobile",
+                "ade559-cc-remote",
+                "ade559-cc-web",
+                "ade559-cc-sessions"
+              ]
+            }
+          },
+          "limitations": [
+            "Capabilities and authentication differ across CLI, Desktop, IDE, mobile and cloud.",
+            "No installed-client or authenticated scenario was run.",
+            "Desktop 3P supports the documented Console-key route; mobile/cloud still require eligible claude.ai accounts.",
+            "Remote Control requires an eligible claude.ai subscription and a running, online execution host; API-key, third-party-provider and gateway routes do not establish this access. Team/Enterprise require Owner enablement and applicable roles; ZDR/HIPAA organizations cannot enable it.",
+            "Cloud and Remote Control mode selection differs from approving a proposed plan. Exact native dialog, artifact and formal PR-review parity remains unknown."
+          ],
+          "unknownReason": "Exact phone/build/host combinations and hands-on behavior remain unverified where stated in the answers.",
+          "evidenceIds": [
+            "setup-nov07",
+            "desktop-nov07",
+            "desktop-linux-nov07",
+            "feature-availability-nov07",
+            "ade559-cc-mobile",
+            "ade559-cc-desktop",
+            "overview-nov07",
+            "web-nov07",
+            "gap-mobile-web",
+            "ade559-cc-remote",
+            "ade559-cc-permissions",
+            "sandboxing-nov07",
+            "vscode-nov07",
+            "jetbrains-nov07",
+            "ade559-cc-selfhost",
+            "ade559-cc-web",
+            "settings-nov07",
+            "hooks-nov07",
+            "ade559-cc-sessions"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-11-21",
+          "researcher": "remote-author-582",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "ACC-04": {
+          "answer": "Install the CLI and log in; local work can use any directory, while worktrees require Git. Cloud sessions can use GitHub or a local repository bundle. Customer runners have guided/manual setup on Team and Enterprise public beta, with Owner enablement and host requirements. Remote Control on an own always-on machine and Desktop SSH are separate setup paths; an exact phone/VPS/build combination is not established.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "web",
+              "desktop"
+            ],
+            "version": "Current first-party documentation read 2026-11-07; changelog through v2.1.319 Selected phone, own-host and recovery documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "managed-cloud",
+              "self-hosted-runner",
+              "remote-control",
+              "SSH"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "first_task_setup": {
+              "support": "supported",
+              "answer": "Install with one command (curl/irm/brew/winget), run claude in a project and log in; the first task can start immediately.",
+              "evidenceIds": [
+                "overview",
+                "auth"
+              ]
+            },
+            "no_git": {
+              "support": "partial",
+              "answer": "The local CLI runs in any directory, but --worktree needs a git repository (hooks can substitute) and parallel background sessions in a non-git directory edit the same files without isolation.",
+              "evidenceIds": [
+                "worktrees",
+                "agent-view"
+              ]
+            },
+            "local_git_without_remote": {
+              "support": "supported",
+              "answer": "For cloud sessions, claude --cloud bundles a local repository with no remote (bundle under 100 MB); local CLI use needs no remote.",
+              "evidenceIds": [
+                "web"
+              ]
+            },
+            "hosted_git": {
+              "support": "partial",
+              "answer": "Cloud sessions clone from GitHub (GitHub App or /web-setup), GitHub Enterprise Server on Team/Enterprise; GitLab and Bitbucket repos only as local bundle; GitLab merge request URLs work with --worktree and claude agents, and GitLab CI/CD is documented.",
+              "evidenceIds": [
+                "web",
+                "ghe",
+                "whats-new",
+                "overview"
+              ]
+            },
+            "prerequisite_guidance": {
+              "support": "supported",
+              "answer": "System requirements and install troubleshooting are documented; Git for Windows is recommended on native Windows.",
+              "evidenceIds": [
+                "setup",
+                "overview"
+              ]
+            },
+            "managed_cloud_setup": {
+              "support": "supported",
+              "answer": "Browser onboarding connects GitHub. Pro/Max/Ultra get a Default environment automatically; Team/Enterprise can need the environment-creation form unless an Owner enabled Quick setup.",
+              "evidenceIds": [
+                "web-quickstart",
+                "web",
+                "cloud-env-nov07"
+              ]
+            },
+            "byo_vps_onboarding": {
+              "support": "partial",
+              "answer": "Team/Enterprise public-beta customer runners have guided/manual setup, off by default until an Owner enables it. Requirements include Claude Code v2.1.224+, Git 2.24+, Linux/macOS or a Linux container, outbound connectivity and repository credentials; native Windows, ZDR and HIPAA organizations are excluded. Remote Control on an own always-on machine and Desktop SSH are separate routes. A named VPS provider/image and exact native-phone build combination remain unknown.",
+              "evidenceIds": [
+                "ade559-cc-selfhost",
+                "ade559-cc-selfhost-quick",
+                "ade559-cc-remote",
+                "ade559-cc-desktop"
+              ]
+            }
+          },
+          "limitations": [
+            "Onboarding was read from documentation, not timed hands-on.",
+            "Self-hosted environments are public beta and exclude ZDR and HIPAA organizations.",
+            "Customer runners: Team/Enterprise public beta, off by default, Owner enablement, Claude Code v2.1.224+, Git 2.24+, Linux/macOS or Linux container, outbound connectivity and repository credentials. Native Windows runners, ZDR and HIPAA organizations are excluded.",
+            "Generic own-host and runner setup does not establish a named VPS image/provider and minimum native-phone build combination."
+          ],
+          "unknownReason": "Exact phone/build/host combinations and hands-on behavior remain unverified where stated in the answers.",
+          "evidenceIds": [
+            "overview",
+            "auth",
+            "worktrees",
+            "agent-view",
+            "web",
+            "ghe",
+            "whats-new",
+            "setup",
+            "web-quickstart",
+            "cloud-env-nov07",
+            "ade559-cc-selfhost",
+            "ade559-cc-selfhost-quick",
+            "ade559-cc-remote",
+            "ade559-cc-desktop"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-11-21",
+          "researcher": "remote-author-582",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "RUN-01": {
+          "answer": "Claude Code runs locally, in Anthropic-managed cloud VMs, or on customer infrastructure. Remote Control exposes an awake own-host process; Desktop SSH uses a separate remote helper. Team/Enterprise beta customer runners execute cloud sessions while Anthropic retains orchestration, queueing and the interface. Cloud work can outlive the controlling client; Desktop SSH continuity has credential and tool limits.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "web",
+              "desktop"
+            ],
+            "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319 Selected phone, own-host and recovery documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
+            "plan": "Cloud: Pro, Max, Ultra, Team, Enterprise; self-hosted: Team, Enterprise (public beta)",
+            "os": [],
+            "executionModes": [
+              "local",
+              "managed-cloud",
+              "self-hosted-runner",
+              "remote-control",
+              "SSH"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "local": {
+              "support": "supported",
+              "answer": "The CLI runs on the user machine.",
+              "evidenceIds": [
+                "overview-nov07"
+              ]
+            },
+            "byo_remote": {
+              "support": "supported",
+              "answer": "Claude Code can run on a customer runner, on an always-on own machine controlled remotely, or on a remote machine through Desktop SSH. The Remote Control guide explicitly recommends tmux/screen when starting claude over remote SSH. These are distinct host paths; Desktop SSH has authentication and tool limits during client disconnection.",
+              "evidenceIds": [
+                "ade559-cc-selfhost",
+                "ade559-cc-remote",
+                "ade559-cc-desktop"
+              ]
+            },
+            "self_hosted": {
+              "support": "supported",
+              "answer": "Team/Enterprise public-beta self-hosted environments execute cloud sessions on customer-operated runners; mobile/web/desktop/terminal can route sessions there. Anthropic still hosts orchestration, the queue, session stream and claude.ai interface. This worker feature is separate from running the installed CLI core and from self-hosting the full cloud service.",
+              "evidenceIds": [
+                "ade559-cc-selfhost",
+                "ade559-cc-selfhost-quick"
+              ]
+            },
+            "managed_cloud": {
+              "support": "supported",
+              "answer": "Cloud sessions run in Anthropic-managed Ubuntu 24.04 VMs.",
+              "evidenceIds": [
+                "web-nov07",
+                "cloud-env-nov07",
+                "ade559-cc-web",
+                "ade559-cc-env"
+              ]
+            },
+            "hybrid": {
+              "support": "partial",
+              "answer": "Projects can run threads on the user computer through Remote Control. CLI --teleport pulls a cloud session locally; --cloud with a task starts a new cloud session rather than pushing the existing terminal conversation. Desktop separately offers Continue in cloud.",
+              "evidenceIds": [
+                "projects-nov07",
+                "ade559-cc-web",
+                "ade559-cc-remote",
+                "ade559-cc-desktop"
+              ]
+            },
+            "provisioning": {
+              "support": "supported",
+              "answer": "Fresh VM per session with a cached setup-script snapshot.",
+              "evidenceIds": [
+                "cloud-env-nov07"
+              ]
+            },
+            "payer": {
+              "support": "supported",
+              "answer": "Cloud VM use has no separate compute charge; it consumes the account subscription limits.",
+              "evidenceIds": [
+                "web-nov07"
+              ]
+            },
+            "resources": {
+              "support": "supported",
+              "answer": "Anthropic-hosted environments: 4 vCPUs, 16 GB RAM, 30 GB disk.",
+              "evidenceIds": [
+                "cloud-env-nov07"
+              ]
+            },
+            "region": {
+              "support": "unknown",
+              "answer": "Region: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "supported",
+              "answer": "Idle VMs pause after a few minutes and can later be reclaimed; reopening provisions a fresh VM with history restored.",
+              "evidenceIds": [
+                "cloud-env-nov07",
+                "web-nov07"
+              ]
+            },
+            "client_disconnect": {
+              "support": "partial",
+              "answer": "Cloud sessions continue after the client disconnects, including generic mobile sessions routed to Team/Enterprise beta customer runners while the runner remains available. Remote Control needs its host and claude process running; use tmux/screen for a terminal started over SSH. Desktop SSH can continue after client sleep or quit on Desktop v2.31226.0+, but its Claude-account token may expire within minutes and tools may wait or fail. Full runner-network outages do not guarantee inference/tool progress or lossless recovery.",
+              "evidenceIds": [
+                "ade559-cc-web",
+                "ade559-cc-mobile",
+                "ade559-cc-selfhost",
+                "ade559-cc-remote",
+                "ade559-cc-desktop"
+              ]
+            },
+            "other_device_continuation": {
+              "support": "supported",
+              "answer": "Cloud sessions are reachable across supported browser, native-phone, Desktop and terminal clients. Remote Control exposes the same running own-host session to phone or browser. Team/Enterprise public-beta customer runners explicitly accept mobile-started cloud sessions while Anthropic retains orchestration and the session stream.",
+              "evidenceIds": [
+                "ade559-cc-mobile",
+                "ade559-cc-remote",
+                "ade559-cc-selfhost",
+                "ade559-cc-selfhost-quick"
+              ]
+            }
+          },
+          "limitations": [
+            "Region and exact idle-expiry durations were not found.",
+            "Customer runners are Team/Enterprise public beta, off by default and Owner-enabled; ZDR/HIPAA are excluded. They require a healthy running host, Claude Code v2.1.224+, Git 2.24+, connectivity and repository credentials.",
+            "Customer-runner sessions retain generic mobile modes, review access and revision messages, while exact native dialog and inline-comment parity remains unknown.",
+            "Desktop SSH disconnect behavior requires Desktop v2.31226.0+. Claude-account credentials may expire within minutes without connected Desktop; worktrees, folder restrictions, workflows, connectors and remote-host settings have separate limits."
+          ],
+          "unknownReason": "Not established: region. Exact phone/build/host combinations and hands-on behavior remain unverified where stated in the answers.",
+          "evidenceIds": [
+            "overview-nov07",
+            "ade559-cc-selfhost",
+            "ade559-cc-remote",
+            "ade559-cc-desktop",
+            "ade559-cc-selfhost-quick",
+            "web-nov07",
+            "cloud-env-nov07",
+            "ade559-cc-web",
+            "ade559-cc-env",
+            "projects-nov07",
+            "ade559-cc-mobile"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-11-21",
+          "researcher": "remote-author-582",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "RUN-03": {
+          "answer": "Saved conversation history, a rejoined live process and restarted work have different recovery limits. Remote Control documents mode-specific child recovery and stopped-server reattachment. Desktop SSH rejoin depends on versions, credentials and its helper; remote-host restart ends the live task. Reclaimed cloud VMs restore history and MCP tracking, without restoring pending processes.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "web",
+              "desktop"
+            ],
+            "version": "Claude Code v2.1.295 (released 2026-10-08); official docs and pricing page read 2026-10-09 Selected phone, own-host and recovery documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "managed-cloud",
+              "remote-control",
+              "self-hosted-runner",
+              "SSH"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "client_disconnect": {
+              "support": "partial",
+              "answer": "Cloud sessions continue after client closure. Remote Control needs the execution host and process running; server mode exits after roughly ten minutes offline, while interactive mode retries until a reported failure. Desktop SSH has separate helper, credential and tool limits after client sleep, network loss or quit.",
+              "evidenceIds": [
+                "ade559-cc-web",
+                "ade559-cc-remote",
+                "ade559-cc-desktop"
+              ]
+            },
+            "worker_crash": {
+              "support": "partial",
+              "answer": "In multi-session Remote Control server mode, messaging a crashed session serves it again on v2.1.238+. With --spawn=session, --continue or --session-id the server exits and needs restarting. Customer runners retry failed polls; a lost lease expires after about 60 seconds and requeue can take minutes or longer. These behaviors do not guarantee inference/tool progress through a full network outage or lossless reconstruction of an interrupted turn.",
+              "evidenceIds": [
+                "ade559-cc-remote",
+                "ade559-cc-selfhost"
+              ]
+            },
+            "service_restart": {
+              "support": "partial",
+              "answer": "A stopped Remote Control server can reattach served sessions from the same directory for about four hours, with documented exceptions; interactive/Desktop/VS Code sessions use their own resume path. Desktop SSH client quit/restart/update can rejoin a live process only when task-start versions and helper compatibility allow it. Remote-machine restart ends the live task and nothing restarts it while Desktop is disconnected; later continuation from history starts another process. Automatic OS-reboot recovery is not established.",
+              "evidenceIds": [
+                "ade559-cc-remote",
+                "ade559-cc-desktop"
+              ]
+            },
+            "expiry": {
+              "support": "partial",
+              "answer": "Hosted VMs pause after a few idle minutes and may later be reclaimed. Reopening restores conversation history and MCP task tracking, without pending shell commands, subagents or session schedules; waiting for MCP approval/sign-in counts as inactivity. No universal reclamation deadline is given. Separately, Desktop SSH credentials may expire within minutes without connected Desktop; its Linux/macOS helper ends processes after 30 days without a Desktop connection, or an earlier administrator-set limit.",
+              "evidenceIds": [
+                "ade559-cc-env",
+                "ade559-cc-web",
+                "ade559-cc-desktop"
+              ]
+            },
+            "transcript_reload": {
+              "support": "supported",
+              "answer": "Local transcripts reload with --continue/--resume; /rewind restores code and conversation checkpoints.",
+              "evidenceIds": [
+                "sessions",
+                "checkpointing"
+              ]
+            },
+            "process_reconnect": {
+              "support": "partial",
+              "answer": "claude attach rejoins a running background session; transcript reload is different. Remote Control retries temporary loss, with separate server and interactive failure rules. Desktop SSH can rejoin a still-running process after client sleep/network loss if login needs no prompt. Rejoin after quit depends on task-start floors: Windows Desktop v3.1623.0+, or third-party-provider macOS/Linux v2.42304.0+, plus helper compatibility. Otherwise it starts a process from history and pending approvals/questions can be lost.",
+              "evidenceIds": [
+                "agent-view",
+                "ade559-cc-sessions",
+                "ade559-cc-remote",
+                "ade559-cc-desktop"
+              ]
+            },
+            "task_resume": {
+              "support": "supported",
+              "answer": "Sessions, /loop tasks (unless expired) and stopped subagents can be resumed.",
+              "evidenceIds": [
+                "sessions",
+                "scheduled",
+                "subagents"
+              ]
+            },
+            "state_reconstruction": {
+              "support": "partial",
+              "answer": "Local transcript resumption records unfinished prior-process background work as notes; in-process teammates are not restored. Cloud VM reclamation restores history and MCP task tracking rather than running shell commands, subagents or session schedules. Runner requeueing is not evidence that every file, in-flight tool or process state is reconstructed.",
+              "evidenceIds": [
+                "ade559-cc-sessions",
+                "teams",
+                "ade559-cc-web",
+                "ade559-cc-selfhost"
+              ]
+            },
+            "context_loss": {
+              "support": "partial",
+              "answer": "Compaction can lose detail; a 2.1.293 fix addressed Claude redoing finished work after compaction.",
+              "evidenceIds": [
+                "changelog"
+              ]
+            },
+            "duplicate_actions": {
+              "support": "unknown",
+              "answer": "Duplicate actions: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "manual_repair": {
+              "support": "partial",
+              "answer": "Documented repair depends on the event: message a crashed multi-session Remote Control child; restart a stopped server in the same directory within its reattachment window; run /remote-control after a failed reconnect; or ask Claude to rerun/continue work lost to cloud VM reclamation. Exact automatic recovery for every restart remains unverified.",
+              "evidenceIds": [
+                "ade559-cc-remote",
+                "ade559-cc-web",
+                "ade559-cc-desktop"
+              ]
+            },
+            "multi_day_continuity": {
+              "support": "partial",
+              "answer": "Local CLI transcripts are kept 30 days by default (cleanupPeriodDays); memory files are excluded from the sweep. Transcripts of sessions started or most recently continued in Claude Desktop or Cowork are exempt from the 30-day cleanup by default (data-usage page).",
+              "evidenceIds": [
+                "data-usage",
+                "memory",
+                "data-usage"
+              ]
+            }
+          },
+          "limitations": [
+            "No crash or restart experiments were run; claims are from documentation.",
+            "Remote Control child recovery requires v2.1.238+ multi-session server mode; stopped-server reattachment is host-side, same-directory and limited to about four hours, with documented exceptions.",
+            "Desktop SSH disconnect behavior requires Desktop v2.31226.0+. Rejoin depends on the version used to start the task: Windows v3.1623.0+, or third-party-provider macOS/Linux v2.42304.0+, with helper compatibility still required.",
+            "Remote-host restart ends the live SSH task. Credential expiry, helper expiry and Desktop-provided tools can stop or block work independently; a later process from history does not preserve pending approvals or questions.",
+            "Disconnected file operations under folder restrictions need Desktop v6.6395.0+ and a Linux/macOS remote host. Windows remote hosts or older Desktop versions need Desktop connected; worktree edits, new workflows and connectors have separate checks that can wait or fail.",
+            "Runner poll retries and a roughly 60-second lease timeout do not guarantee inference/tool progress through a full network outage or lossless recovery of an interrupted turn."
+          ],
+          "unknownReason": "Not established: duplicate actions. Exact phone/build/host combinations and hands-on behavior remain unverified where stated in the answers.",
+          "evidenceIds": [
+            "ade559-cc-web",
+            "ade559-cc-remote",
+            "ade559-cc-desktop",
+            "ade559-cc-selfhost",
+            "ade559-cc-env",
+            "sessions",
+            "checkpointing",
+            "agent-view",
+            "ade559-cc-sessions",
+            "scheduled",
+            "subagents",
+            "teams",
+            "changelog",
+            "data-usage",
+            "memory"
+          ],
+          "checkedAt": "2026-10-09",
+          "nextReviewAt": "2026-11-08",
+          "researcher": "remote-author-582",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "TEAM-05": {
+          "answer": "Review includes CLI and Desktop diffs and the separately scoped managed GitHub Code Review service. Remote Control exposes a git diff on connected phones and browsers, and mobile cloud sessions have review access. Exact native inline comments, artifact annotation and formal PR-review controls remain unknown; narrow-screen usability was not measured.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "desktop",
+              "web"
+            ],
+            "version": "First-party public docs reread 2026-11-07; changelog through v2.1.319 Selected phone, own-host and recovery documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "managed-cloud"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "pending_reviews": {
+              "support": "partial",
+              "answer": "/diff shows working-tree changes; managed Code Review posts findings on PRs.",
+              "evidenceIds": [
+                "commands-nov07",
+                "code-review-nov07"
+              ]
+            },
+            "change_understanding": {
+              "support": "unknown",
+              "answer": "Change understanding: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "evidence_navigation": {
+              "support": "unknown",
+              "answer": "Evidence navigation: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "comments": {
+              "support": "supported",
+              "answer": "Code Review posts inline PR comments; Desktop supports commenting on diffs.",
+              "evidenceIds": [
+                "code-review-nov07",
+                "desktop-nov07"
+              ]
+            },
+            "request_changes": {
+              "support": "partial",
+              "answer": "Code Review findings are tagged by severity and do not approve or block PRs.",
+              "evidenceIds": [
+                "code-review-nov07"
+              ]
+            },
+            "shipping_guidance": {
+              "support": "partial",
+              "answer": "Review focus can be tuned with CLAUDE.md or REVIEW.md.",
+              "evidenceIds": [
+                "code-review-nov07"
+              ]
+            },
+            "effort": {
+              "support": "unknown",
+              "answer": "Effort: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "missed_evidence": {
+              "support": "unknown",
+              "answer": "Missed evidence: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "keyboard": {
+              "support": "unknown",
+              "answer": "Keyboard: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "narrow_screen": {
+              "support": "partial",
+              "answer": "Native-phone and browser Remote Control clients show the conversation and a git diff. Mobile cloud sessions, including generic Team/Enterprise beta customer-runner sessions, have review access, but exact native Changes-pane and inline-comment parity remains unknown. Artifact pages, agent PR monitoring and GitHub Approvals are separate objects; native annotation, formal human PR-review controls and measured mobile usability are not established.",
+              "evidenceIds": [
+                "ade559-cc-mobile",
+                "ade559-cc-remote",
+                "ade559-cc-selfhost",
+                "ade559-cc-web",
+                "ade559-cc-artifacts",
+                "ade559-cc-approvals"
+              ]
+            },
+            "context_switching": {
+              "support": "unknown",
+              "answer": "Context switching: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "roles": {
+              "support": "unknown",
+              "answer": "Roles: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            },
+            "retained_context": {
+              "support": "unknown",
+              "answer": "Retained context: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Managed Code Review also excludes organizations using customer-managed encryption keys; the current page no longer labels it research preview.",
+            "Phone/cloud review access does not establish every native Changes-pane or inline-comment control. Generic customer-runner mobile review remains limited to the documented same-experience route.",
+            "Agent PR monitoring, Claude Approvals policy checks, ordinary agent revision messages and a human formal PR verdict are different actions.",
+            "No review usability test was run; effort, keyboard and other unknown questions retain their recorded source gaps."
+          ],
+          "unknownReason": "Not established: change understanding, evidence navigation, effort, missed evidence, keyboard, context switching, roles, retained context. Exact phone/build/host combinations and hands-on behavior remain unverified where stated in the answers.",
+          "evidenceIds": [
+            "commands-nov07",
+            "code-review-nov07",
+            "desktop-nov07",
+            "ade559-cc-mobile",
+            "ade559-cc-remote",
+            "ade559-cc-selfhost",
+            "ade559-cc-web",
+            "ade559-cc-artifacts",
+            "ade559-cc-approvals"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-11-21",
+          "researcher": "remote-author-582",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "OWN-02": {
+          "answer": "The installed Claude Code CLI can run its full agent loop, tools and context management on user-controlled infrastructure, including scripts and CI/CD. Model inference/authentication still uses Anthropic or a supported provider. This does not self-host the Claude web/desktop cloud control plane; cloud self-hosted runners are a separate worker feature.",
+          "support": "partial",
+          "scope": {
+            "surfaceIds": [
+              "cli"
+            ],
+            "version": "Claude Code CLI headless documentation checked 2026-11-13 for local-core self-hosting. Other atomic answers retain their individually dated source scope. Selected CLI core-hosting documentation checked 2026-12-14; other cited findings keep their recorded source-check dates.",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "user-controlled CLI core"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "self_hosting": {
+              "support": "supported",
+              "answer": "The CLI runs the full Claude Code agent loop and tools locally through claude -p, including user-managed scripts and CI/CD.",
+              "evidenceIds": [
+                "gap-local-core",
+                "ade559-cc-headless"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "supported",
+              "answer": "Requires Anthropic API or a supported cloud provider and internet access; cloud features need claude.ai.",
+              "evidenceIds": [
+                "setup",
+                "feature-availability"
+              ]
+            },
+            "export": {
+              "support": "supported",
+              "answer": "/export writes plain text; transcripts are JSONL files under ~/.claude/projects.",
+              "evidenceIds": [
+                "commands",
+                "sessions"
+              ]
+            },
+            "import": {
+              "support": "partial",
+              "answer": "/import brings configuration from Codex, Gemini CLI or Cursor; session-history import was not described.",
+              "evidenceIds": [
+                "commands"
+              ]
+            },
+            "formats": {
+              "support": "supported",
+              "answer": "JSONL transcripts, plain-text export, markdown memory and settings JSON.",
+              "evidenceIds": [
+                "sessions",
+                "memory"
+              ]
+            },
+            "cancellation": {
+              "support": "supported",
+              "answer": "Cancellation (pricing FAQ, retrieved 2026-10-09): cancel at least 24 hours before renewal; the plan stays active to the end of the billing period. Web or desktop subscriptions cancel under Settings > Billing; App Store or Google Play subscriptions cancel in that store. Team and self-serve Enterprise Owners cancel under Organization settings > Billing; sales-assisted Enterprise cancels through its Anthropic contact or sales.",
+              "evidenceIds": [
+                "pricing"
+              ]
+            },
+            "account_independence": {
+              "support": "partial",
+              "answer": "Console API keys and Bedrock/Agent Platform/Foundry credentials work without a claude.ai subscription for the CLI.",
+              "evidenceIds": [
+                "feature-availability"
+              ]
+            },
+            "history_portability": {
+              "support": "unknown",
+              "answer": "History portability: not established by the first-party docs, pricing page, changelog and repository checked on 2026-10-09; no hands-on test was run.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "The mapping covers the local CLI core only; hosted cloud/desktop service self-hosting is not established."
+          ],
+          "unknownReason": "History portability across accounts was not established. Cancellation timing, billing-channel procedures and access through the billing-period end are documented in the pricing FAQ.",
+          "evidenceIds": [
+            "selfhost",
+            "auth",
+            "setup",
+            "feature-availability",
+            "commands",
+            "sessions",
+            "memory",
+            "pricing",
+            "gap-local-core",
+            "ade559-cc-headless"
+          ],
+          "checkedAt": "2026-11-13",
+          "nextReviewAt": "2027-05-12",
+          "researcher": "remote-author-582",
+          "publication": "public-candidate",
+          "review": null
+        }
+      },
+      "evidenceIds": [
+        "ade559-cc-mobile",
+        "ade559-cc-desktop",
+        "ade559-cc-remote",
+        "ade559-cc-permissions",
+        "ade559-cc-selfhost",
+        "ade559-cc-web",
+        "ade559-cc-sessions",
+        "ade559-cc-selfhost-quick",
+        "ade559-cc-env",
+        "ade559-cc-artifacts",
+        "ade559-cc-approvals",
+        "ade559-cc-headless"
+      ]
     }
   ],
   "context": {
@@ -16954,24 +18783,35 @@
       "Resolve remaining unknown atomic questions with product access (tracker features, review queue, scenario costs, Trust Center documents)."
     ],
     "roadmapReview": {
-      "checkedAt": "2026-11-13",
+      "checkedAt": "2026-12-14",
       "locations": [
         {
-          "url": "https://code.claude.com/docs/en/remote-control",
-          "result": "Read current phone/browser access and subscription/host restrictions."
-        },
-        {
           "url": "https://code.claude.com/docs/en/changelog",
-          "result": "Current changelog checked for Remote Control changes."
+          "result": "Read current release head and selected phone/remote/daemon or runner changes. No full criterion rerun."
         },
         {
-          "url": "https://github.com/anthropics/claude-code/issues",
-          "result": "Current public issue page checked for browser access reports; reports do not establish availability."
+          "url": "https://code.claude.com/docs/en/whats-new/index",
+          "result": "Weekly digest index ends at Week 37; current changelog separately reaches 2.1.346 on 2026-12-11."
+        },
+        {
+          "url": "https://github.com/anthropics/claude-code/issues/111672",
+          "result": "Bounded public issue inspection; user-reported control disconnections/restart problems are leads, not proof of universal failure or successful current recovery."
+        },
+        {
+          "url": "https://code.claude.com/docs/en/self-hosted-environments",
+          "result": "Current selected documentation and linked deployment/continuity paths inspected."
+        },
+        {
+          "url": null,
+          "result": "Bounded official-domain roadmap search found no dedicated public roadmap for these selected workflows. Release notes and current docs are the recorded change sources."
         }
       ],
       "announced": [],
       "gaps": [
-        "No public core application source; shared prompting by separate humans and self-hosted control-plane coverage remain unestablished."
+        "No standalone public roadmap was located in the bounded official-domain search; this is not a claim that none exists.",
+        "No private beta, account, installed-product or successful hands-on workflow inspection.",
+        "App minimum versions and exact CLI/desktop/native store parity are unestablished where null.",
+        "Self-hosted overview has an undated note that Code Review/Security routing follows separately; no shipped support was inferred from it."
       ]
     },
     "gapFillReview": {
@@ -17331,6 +19171,71 @@
       "leadCount": 2,
       "answered": 2,
       "unresolved": []
+    },
+    "roadmapReviewHistory": [
+      {
+        "checkedAt": "2026-11-13",
+        "locations": [
+          {
+            "url": "https://code.claude.com/docs/en/remote-control",
+            "result": "Read current phone/browser access and subscription/host restrictions."
+          },
+          {
+            "url": "https://code.claude.com/docs/en/changelog",
+            "result": "Current changelog checked for Remote Control changes."
+          },
+          {
+            "url": "https://github.com/anthropics/claude-code/issues",
+            "result": "Current public issue page checked for browser access reports; reports do not establish availability."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "No public core application source; shared prompting by separate humans and self-hosted control-plane coverage remain unestablished."
+        ]
+      }
+    ],
+    "remoteWorkflowReview": {
+      "checkedAt": "2026-12-14",
+      "method": "Selected first-party documentation, release and pinned-source findings, with independent scope corrections. No installed-product or authenticated scenario was run.",
+      "gaps": [
+        "Dispatch is explicitly retired, with no exact retirement date in the inspected source. This does not imply Claude Code itself is retired.",
+        "Generic own always-on Remote Control and customer-runner routes are documented. Exact named VPS provider/image/native-phone build tuples remain unknown.",
+        "Phone permission replies, question replies and permission-mode selection are separate actions. Exact plan approval UI remains unestablished in the selected native-client sources.",
+        "Remote Control process reattachment, Desktop SSH helper rejoin and cloud VM reclamation are different recovery events. Do not copy one route’s timeout to another.",
+        "Customer runners keep the Anthropic control plane and session stream; local CLI core hosting remains a separate retained fact. External model inference is not vendor agent compute.",
+        "Native phone artifact annotation and formal GitHub review/merge controls remain unknown. Claude Approvals is a separate Team/Enterprise public-beta GitHub policy/check object.",
+        "No universal fixed cloud VM reclamation timer or lossless runner crash recovery was found."
+      ],
+      "sourceQualifications": [
+        {
+          "id": "claude-restart-confidence",
+          "kind": "documented-behavior-vs-public-report",
+          "sources": [
+            "ade559-cc-remote",
+            "ade559-cc-issue-restart"
+          ],
+          "detail": "Current docs describe mode-specific reattachment and repair. An open older Windows/iOS report describes reboot reattachment failures. It does not disprove every current release; candidates avoid promising automatic reboot recovery."
+        }
+      ],
+      "evidenceIds": [
+        "ade559-cc-mobile",
+        "ade559-cc-remote",
+        "ade559-cc-web",
+        "ade559-cc-env",
+        "ade559-cc-selfhost",
+        "ade559-cc-selfhost-quick",
+        "ade559-cc-desktop",
+        "ade559-cc-sessions",
+        "ade559-cc-changelog",
+        "ade559-cc-whatsnew",
+        "ade559-cc-headless",
+        "ade559-cc-permissions",
+        "ade559-cc-artifacts",
+        "ade559-cc-approvals",
+        "ade559-cc-issue-restart"
+      ],
+      "datePolicy": "The criterion check and due dates are retained because unchanged atomic answers were not rechecked. New source retrieval dates and the selected update scope are recorded separately."
     }
   }
 }

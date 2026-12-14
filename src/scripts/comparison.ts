@@ -110,7 +110,7 @@ function addColumn(c: Column) {
   th.append(remove)
   head.insertBefore(th, beforeSlots(head))
   const mobile = root.querySelector('.cmp-mobile tr')!
-  const cell = el('td', { hidden: true }, el('a', { href: `/ade/${c.id}/#remote`, textContent: c.mobile || 'Check client and host requirements' }))
+  const cell = el('td', { hidden: true }, el('a', { href: `/ade/${c.id}/#${c.mobile ? 'receipt-any-phone-client' : 'remote'}`, textContent: c.mobile || 'Check client and host requirements' }))
   cell.dataset.columnId = c.id
   mobile.insertBefore(cell, beforeSlots(mobile))
   const shots = root.querySelector('.cmp-shots tr')

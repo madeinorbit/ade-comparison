@@ -30,13 +30,18 @@
       "id": "cli",
       "name": "cloudcli service CLI",
       "type": "cli"
+    },
+    {
+      "id": "phone-web",
+      "name": "CloudCLI phone browser and PWA",
+      "type": "web"
     }
   ],
   "claims": [
     {
       "id": "cloudcli:ACC-01",
       "criterionId": "ACC-01",
-      "answer": "Desktop companion v1.37.9 assets include macOS arm64 DMG, Windows x64 EXE and Linux amd64 DEB. These installers are a separate component from newer UI/service releases. The browser UI connects to local, operator-hosted or CloudCLI Cloud services. Responsive phone/tablet/PWA access is documented; this does not establish a native phone application. The npm package exposes a cloudcli command that starts/manages the service; coding agents have their own separate CLIs. Users start/resume provider chats, inspect files and diff content, stage/commit changes, schedule messages and confirm local worktree merges. Desktop companion opens the workbench; exact action parity by client/build is not established.",
+      "answer": "Desktop companion 1.37.9 remains available for macOS, Windows and Linux. Phone access uses Safari/Chrome and a browser PWA; no released native phone app is established. The phone UI documents chats, saved conversations and diffs. Inspected self-hosted 1.37.13 also handles Claude permission and question responses; hosted structured-question parity is unknown. Phone and remote details were checked on 2026-12-14.",
       "support": "partial",
       "availability": "source-only",
       "delivery": "native",
@@ -44,17 +49,20 @@
         "surfaceIds": [
           "web",
           "desktop",
-          "cli"
+          "cli",
+          "phone-web"
         ],
-        "version": "commit de4c768b04a162aa81667086e5599cab5713699a",
-        "plan": "AGPL UI self-hosting; paid CloudCLI Cloud is separate",
+        "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+        "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
         "os": [],
         "executionModes": [
           "local/own-server service",
-          "optional managed cloud"
+          "optional managed cloud",
+          "operator local or separate VPS Node service",
+          "vendor-managed cloud container (hosted atoms only)"
         ],
         "region": null,
-        "harness": null
+        "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
       },
       "subanswers": {
         "desktop_os": {
@@ -67,8 +75,11 @@
         },
         "mobile_apps": {
           "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass. Only the cited client and actions are established. Other selected client types or minimum OS requirements were not established in the bounded sources.",
-          "evidenceIds": []
+          "answer": "Current first-party mobile documentation and the v1.37.13 README say a native app is in development. No released native iOS/Android channel or native build was established; PWA installation remains browser access.",
+          "evidenceIds": [
+            "c-mobile-doc",
+            "c-readme"
+          ]
         },
         "browser": {
           "support": "supported",
@@ -79,9 +90,13 @@
           ]
         },
         "mobile_browser": {
-          "support": "unknown",
-          "answer": "Mobile browser: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The responsive web UI supports phone-browser access and home-screen PWA installation through iOS Safari and Android Chrome. Chat, shell, files/editor, Git and session management are documented for touch; self-hosted LAN and CloudCLI Cloud entry paths are distinguished. Minimum mobile OS/browser versions are unverified.",
+          "evidenceIds": [
+            "c-mobile-doc",
+            "c-chat-doc",
+            "c-git-doc"
+          ]
         },
         "cli": {
           "support": "supported",
@@ -98,8 +113,15 @@
         },
         "task_actions": {
           "support": "partial",
-          "answer": "Users start/resume provider chats, inspect files and diff content, stage/commit changes, schedule messages and confirm local worktree merges. Desktop companion opens the workbench; exact action parity by client/build is not established.",
+          "answer": "The documented phone web UI can start chats, send follow-up prompts, resume saved conversations and review changed-file diffs. In the inspected public self-hosted v1.37.13 source, Claude pending tool requests can be granted/denied and structured questions answered through the shared composer. Current chat/mobile documentation also establishes generic inline tool approval for the responsive hosted UI; exact hosted structured-question deployment and remembered-allow parity are unverified. Git stage/commit is separate from permission approval and a formal change-request/merge gate; mid-turn steering parity remains unverified. The earlier web/desktop workflow also documents scheduled messages and separately confirmed local worktree merges; phone parity for those controls is unverified.",
           "evidenceIds": [
+            "c-mobile-doc",
+            "c-chat-doc",
+            "c-git-doc",
+            "c-chat-ui",
+            "c-permission-ui",
+            "c-question-ui",
+            "c-chatws",
             "readme",
             "git-ui",
             "schedule-source",
@@ -112,16 +134,25 @@
           "evidenceIds": []
         },
         "cross_device_continuity": {
-          "support": "unknown",
-          "answer": "Cross device continuity: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Cloud phone/browser/IDE clients are documented to return to the same vendor environment and running session; a self-hosted phone instead reaches the same operator service. The execution host must stay alive. Running-turn resubscription differs from saved-history reload. The inspected self-hosted v1.37.13 source and its public issue report establish a bounded background follow-up replay gap after reconnect; applicability to an unknown hosted deployment is unverified.",
+          "evidenceIds": [
+            "c-cross",
+            "c-mobile-doc",
+            "c-sessions-doc",
+            "c-chatws",
+            "c-runregistry",
+            "c-issue1969"
+          ]
         }
       },
       "limitations": [
-        "This bounded pass investigates only the declared atomic keys. Unselected questions remain unknown. A selected question also remains unknown when the recorded public sources do not establish it, with specific access, search, source-only or hosted-service limitations. Documentation and pinned source inspection do not establish hands-on behavior. Images show appearance and workflow context only. No product or benchmark is executed.",
-        "Only the cited client and actions are established. Other selected client types or minimum OS requirements were not established in the bounded sources."
+        "Phone OS/browser minimums, native release/build, hosted deployment identity and full provider/action parity are unknown.",
+        "Self-hosted Claude question/permission source behavior does not identify a live hosted deployment.",
+        "A phone reconnect can miss background follow-up output in the inspected self-hosted version.",
+        "Other atomic questions remain unestablished where marked unknown."
       ],
-      "unknownReason": "Only the cited client and actions are established. Other selected client types or minimum OS requirements were not established in the bounded sources.",
+      "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
       "evidenceIds": [
         "readme",
         "releases",
@@ -129,16 +160,28 @@
         "desktop-manifest",
         "git-ui",
         "schedule-source",
-        "merge-ui"
+        "merge-ui",
+        "c-mobile-doc",
+        "c-readme",
+        "c-chat-doc",
+        "c-git-doc",
+        "c-chat-ui",
+        "c-permission-ui",
+        "c-question-ui",
+        "c-chatws",
+        "c-cross",
+        "c-sessions-doc",
+        "c-runregistry",
+        "c-issue1969"
       ],
       "checkedAt": "2026-11-28",
       "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
+      "researcher": "remote-author-584",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-322-01",
-        "date": "2026-11-28",
-        "contentHash": "a082afb875b1ce76f0b99d88328f5d1daf54fa658dad3414a368aeb8fd200bb0"
+        "reviewer": "remote-review-585",
+        "date": "2026-12-14",
+        "contentHash": "a22d434b8300c3dc499cdcf9a986673db2725a0e0669891e51771552b0e08916"
       },
       "contradictions": []
     },
@@ -327,24 +370,36 @@
     {
       "id": "cloudcli:ACC-04",
       "criterionId": "ACC-04",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Self-hosted setup requires Node 22+ and an authenticated coding agent. The manual VPS guide covers package installation, PM2, login and HTTPS. Vendor Cloud separately provisions agent environments from a blank project or repository, with provider access supplied by the user.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web",
+          "cli",
+          "phone-web"
+        ],
+        "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+        "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "operator local or separate VPS Node service",
+          "vendor-managed cloud container (hosted atoms only)"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
       },
       "subanswers": {
         "first_task_setup": {
-          "support": "unknown",
-          "answer": "First task setup: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Self-hosted setup requires Node22+ and an installed/authenticated provider, then npx or global npm install and cloudcli. Open the service and create the local installation account. CloudCLI Cloud instead provisions a managed environment from a blank project or repository, with the user supplying provider access.",
+          "evidenceIds": [
+            "c-prereqs",
+            "c-readme",
+            "c-global",
+            "c-home"
+          ]
         },
         "no_git": {
           "support": "unknown",
@@ -362,29 +417,56 @@
           "evidenceIds": []
         },
         "prerequisite_guidance": {
-          "support": "unknown",
-          "answer": "Prerequisite guidance: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Self-hosting requires Node22+ and at least one installed/authenticated coding agent on the execution host. The remote guide documents local login, HTTPS reverse proxy and background-service setup. It does not supply a complete Mac/Linux/Windows host OS or minimum-version matrix.",
+          "evidenceIds": [
+            "c-prereqs",
+            "c-remote-doc2",
+            "c-global"
+          ]
         },
         "managed_cloud_setup": {
-          "support": "unknown",
-          "answer": "Managed cloud setup: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The managed route creates a vendor-hosted project environment from a blank project or GitHub repository, with agents installed. Users bring provider login/API keys; local machine installation is unnecessary. Paid plans and trial lifetime differ.",
+          "evidenceIds": [
+            "c-home",
+            "c-environments",
+            "c-prereqs"
+          ]
         },
         "byo_vps_onboarding": {
-          "support": "unknown",
-          "answer": "Byo vps onboarding: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The first-party Remote Server guide explicitly names VPS providers, Node22+, global package install, PM2 auto-start, browser URL and HTTPS proxy. The operator provisions the server and authenticates a coding agent. This is a supported manual VPS recipe, not automatic VPS provisioning.",
+          "evidenceIds": [
+            "c-remote-doc2",
+            "c-prereqs",
+            "c-global"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "The VPS setup is manual; no automatic server provisioner or complete host OS/provider compatibility matrix is established.",
+        "Agent/provider authentication and charges remain separate.",
+        "Other atomic questions remain unestablished where marked unknown."
+      ],
+      "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
+      "evidenceIds": [
+        "c-prereqs",
+        "c-readme",
+        "c-global",
+        "c-home",
+        "c-remote-doc2",
+        "c-environments"
+      ],
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-02-12",
+      "researcher": "remote-author-584",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-585",
+        "date": "2026-12-14",
+        "contentHash": "023f2d2363ac00942c13b2b7a1654ae105ad7753287fed86a2e12be50940a403"
+      },
       "contradictions": []
     },
     {
@@ -1802,7 +1884,7 @@
     {
       "id": "cloudcli:RUN-01",
       "criterionId": "RUN-01",
-      "answer": "The self-hosted Node service can run at localhost3001 and use the machine’s installed provider sessions. The desktop Local CloudCLI path uses or starts that service. The source UI is self-hostable on the operator’s own server, with browser access and native coding agents on that host. CloudCLI Cloud rents persistent vendor-hosted Docker environments. Documentation says paid environments keep running after laptop/browser disconnection; environment rent and provider model charges are separate.",
+      "answer": "Agent execution can run on a local machine, a separate user VPS, or vendor Cloud containers. A separate awake VPS or paid Cloud environment can keep working when the controlling laptop sleeps. Paid Cloud has no advertised idle/runtime cap; its trial stops after 24 runtime hours within two days. Continued execution does not guarantee complete UI replay or recovery after a service restart. Phone and remote details were checked on 2026-12-14.",
       "support": "partial",
       "availability": "source-only",
       "delivery": "native",
@@ -1810,17 +1892,20 @@
         "surfaceIds": [
           "web",
           "desktop",
-          "cli"
+          "cli",
+          "phone-web"
         ],
-        "version": "commit de4c768b04a162aa81667086e5599cab5713699a",
-        "plan": "AGPL UI self-hosting; paid CloudCLI Cloud is separate",
+        "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+        "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
         "os": [],
         "executionModes": [
           "local/own-server service",
-          "optional managed cloud"
+          "optional managed cloud",
+          "operator local or separate VPS Node service",
+          "vendor-managed cloud container (hosted atoms only)"
         ],
         "region": null,
-        "harness": null
+        "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
       },
       "subanswers": {
         "local": {
@@ -1832,21 +1917,30 @@
         },
         "byo_remote": {
           "support": "supported",
-          "answer": "The source UI is self-hostable on the operator’s own server, with browser access and native coding agents on that host.",
+          "answer": "The first-party remote-server path explicitly runs the same CloudCLI core UI/service and host-installed agent on an operator VPS. A phone browser/PWA reaches that service through its network/HTTPS configuration while the separate server stays running. The source does not establish a complete execution-host OS/provider matrix.",
           "evidenceIds": [
-            "readme"
+            "c-remote-doc2",
+            "c-prereqs",
+            "c-mobile-doc",
+            "c-install-doc"
           ]
         },
         "self_hosted": {
-          "support": "unknown",
-          "answer": "Self hosted: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The core open-source browser UI and Node agent-facing service run on an operator machine or VPS, with chat/files/Git/shell/plugins. This does not establish self-hosting the commercial CloudCLI Cloud provisioning/team infrastructure.",
+          "evidenceIds": [
+            "c-opensource",
+            "c-readme",
+            "c-remote-doc2"
+          ]
         },
         "managed_cloud": {
           "support": "supported",
-          "answer": "CloudCLI Cloud rents persistent vendor-hosted Docker environments. Documentation says paid environments keep running after laptop/browser disconnection; environment rent and provider model charges are separate.",
+          "answer": "CloudCLI Cloud runs coding agents, files and shells in vendor-managed persistent containers. Paid Hobby/Growth/Team environments advertise continued execution without an awake laptop; trial lifetime is restricted separately. This is agent compute, with external model/provider charges, rather than a relay or just a hosted UI.",
           "evidenceIds": [
-            "home"
+            "c-home",
+            "c-environments",
+            "c-cross"
           ]
         },
         "hybrid": {
@@ -1875,38 +1969,67 @@
           "evidenceIds": []
         },
         "expiry": {
-          "support": "unknown",
-          "answer": "Expiry: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Paid cloud plans advertise no runtime-hours cap and no idle shutdown. Trial allowance is 24 hours of runtime within two days; expiry stops the environment. Unsubscribed trial environments are later deleted, but the exact deletion grace period is unspecified. These are hosted terms, not a lifetime for operator-owned services.",
+          "evidenceIds": [
+            "c-home"
+          ]
         },
         "client_disconnect": {
-          "support": "unknown",
-          "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Paid CloudCLI Cloud runs agent work on vendor containers independently of a sleeping laptop or locked phone. A self-hosted chat socket can detach without aborting its host-side run while the host/service stay running. In the inspected self-hosted v1.37.13 path, reconnect can miss background follow-up output/questions; continued execution and reliable UI catch-up are distinct.",
+          "evidenceIds": [
+            "c-home",
+            "c-environments",
+            "c-chatws",
+            "c-runregistry",
+            "c-issue1969"
+          ]
         },
         "other_device_continuation": {
-          "support": "unknown",
-          "answer": "Other device continuation: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Cloud clients are documented to return to the same running container/session from phone, browser or SSH/IDE. Self-hosted clients access the same service and saved sessions on their execution host. In the inspected self-hosted v1.37.13 path, live socket reattachment is implemented for running work, but the background-follow-up gap can require transcript reload. Exact hosted replay behavior is unverified.",
+          "evidenceIds": [
+            "c-cross",
+            "c-mobile-doc",
+            "c-sessions-doc",
+            "c-chatws",
+            "c-issue1969"
+          ]
         }
       },
       "limitations": [
-        "This bounded pass investigates only the declared atomic keys. Unselected questions remain unknown. A selected question also remains unknown when the recorded public sources do not establish it, with specific access, search, source-only or hosted-service limitations. Documentation and pinned source inspection do not establish hands-on behavior. Images show appearance and workflow context only. No product or benchmark is executed.",
-        "Execution modes not explicitly established in the selected documentation or launch code remain unknown. A browser client does not establish vendor-cloud execution."
+        "Self-hosted execution requires its own machine and service awake and running; a relay or PM2 does not move agent execution.",
+        "Paid Cloud persistence, trial expiry, UI replay and live-process restart recovery are distinct.",
+        "The exact trial deletion grace period and complete host OS/provider matrix are unknown.",
+        "Other atomic questions remain unestablished where marked unknown."
       ],
-      "unknownReason": "Execution modes not explicitly established in the selected documentation or launch code remain unknown. A browser client does not establish vendor-cloud execution.",
+      "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
       "evidenceIds": [
         "readme",
-        "home"
+        "home",
+        "c-remote-doc2",
+        "c-prereqs",
+        "c-mobile-doc",
+        "c-install-doc",
+        "c-opensource",
+        "c-readme",
+        "c-home",
+        "c-environments",
+        "c-cross",
+        "c-chatws",
+        "c-runregistry",
+        "c-issue1969",
+        "c-sessions-doc"
       ],
       "checkedAt": "2026-11-28",
       "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
+      "researcher": "remote-author-584",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-322-01",
-        "date": "2026-11-28",
-        "contentHash": "bf5e0194b39094a786556ddd3f861df484588f942ddd2258ece143705fb16afc"
+        "reviewer": "remote-review-585",
+        "date": "2026-12-14",
+        "contentHash": "dc2967300196abb7e323ccb6462128ee4ffd94f7b37155d29b75bface8bb0881"
       },
       "contradictions": []
     },
@@ -2030,24 +2153,36 @@
     {
       "id": "cloudcli:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "Saved conversation reload, attachment to a still-running agent and recovery after restart are separate. Self-hosted 1.37.13 has bounded stream replay and a reported background follow-up gap. PM2 restarting the UI server does not establish agent recovery. Hosted paid persistence and trial expiry have separate terms; the hosted implementation version is unknown.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web",
+          "cli",
+          "phone-web"
+        ],
+        "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+        "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "operator local or separate VPS Node service",
+          "vendor-managed cloud container (hosted atoms only)"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
       },
       "subanswers": {
         "client_disconnect": {
-          "support": "unknown",
-          "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Vendor documentation says its cloud environment continues when the browser disconnects. In the inspected self-hosted v1.37.13 path, the host-side run can continue and a running chat can re-subscribe, but replay is gated on a running turn. An open report for that source version describes missed autonomous background follow-up answers/questions after reconnect. Applicability to the unknown hosted deployment and reconstruction after restart remain unverified; no hands-on verification is claimed.",
+          "evidenceIds": [
+            "c-chatws",
+            "c-runregistry",
+            "c-issue1969",
+            "c-cross"
+          ]
         },
         "worker_crash": {
           "support": "unknown",
@@ -2056,28 +2191,44 @@
         },
         "service_restart": {
           "support": "unknown",
-          "answer": "Service restart: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "answer": "PM2 can restart the UI service after reboot, but the guide explicitly says background service setup keeps the UI server alive, not agent sessions. General cloud copy about surviving reboots does not specify service/worker process restoration. Live agent recovery after execution-host/service restart remains unverified.",
+          "evidenceIds": [
+            "c-global",
+            "c-sessions-doc"
+          ]
         },
         "expiry": {
-          "support": "unknown",
-          "answer": "Expiry: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Hosted trial expiry stops its environment after 24 runtime hours or the two-day use window; later unsubscribed deletion has an unspecified grace period. Paid cloud plans advertise no idle shutdown/runtime-hours cap. A stopped/deleted environment must not be treated as the same live process.",
+          "evidenceIds": [
+            "c-home"
+          ]
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Saved conversations and full history can be loaded/resumed through the documented UI. In the inspected self-hosted v1.37.13 path, completed-run history is read from the provider transcript over REST, separate from active-run event replay. The hosted implementation is unverified, and a reloaded transcript does not prove that the old process survived.",
+          "evidenceIds": [
+            "c-sessions-doc",
+            "c-chatws"
+          ]
         },
         "process_reconnect": {
-          "support": "unknown",
-          "answer": "Process reconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "In the inspected self-hosted v1.37.13 source, while the Node service and agent remain alive, another socket attaches to the running stream with sequence-based replay. The buffer is bounded to 5000 events; completed runs are retained five minutes but ordinary replay is gated on isProcessing. This is same-process attachment, not restoring that process after host/service restart.",
+          "evidenceIds": [
+            "c-chatws",
+            "c-runregistry",
+            "c-issue1969"
+          ]
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The UI can resume a previous conversation and send another prompt; cloud documentation also describes reopening a still-running environment. These are different routes. Exact reconstruction of interrupted live execution after a server/container restart is unverified.",
+          "evidenceIds": [
+            "c-sessions-doc",
+            "c-cross",
+            "c-global"
+          ]
         },
         "state_reconstruction": {
           "support": "unknown",
@@ -2105,14 +2256,31 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Only the inspected self-hosted 1.37.13 implementation establishes the replay mechanism; the hosted deployment version is unknown.",
+        "The running-stream buffer holds at most 5000 events; completed runs remain in that cache for five minutes. Saved transcript storage is separate.",
+        "Live agent recovery after service/worker/container restart, full background replay and the later trial deletion deadline remain unverified.",
+        "Other atomic questions remain unestablished where marked unknown."
+      ],
+      "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
+      "evidenceIds": [
+        "c-chatws",
+        "c-runregistry",
+        "c-issue1969",
+        "c-cross",
+        "c-global",
+        "c-sessions-doc",
+        "c-home"
+      ],
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-02-12",
+      "researcher": "remote-author-584",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-585",
+        "date": "2026-12-14",
+        "contentHash": "9345e1821680119a7c2b70dbe7dd4f3a704685a8566df71c6afa08129d17fcc0"
+      },
       "contradictions": []
     },
     {
@@ -2880,7 +3048,7 @@
     {
       "id": "cloudcli:TEAM-05",
       "criterionId": "TEAM-05",
-      "answer": "The Git panel renders actual added/removed patch lines for a selected file, with bounded-output limits. Local merge/squash is a separately confirmed action.",
+      "answer": "Phone Git tools display changed-file diffs and expose stage/commit operations. The inspected self-hosted 1.37.13 renderer limits each preview to 200000 characters or 1500 lines. Local merge/squash remains a separately confirmed action; these controls do not establish a formal change-request or PR approval gate. Phone and remote details were checked on 2026-12-14.",
       "support": "partial",
       "availability": "source-only",
       "delivery": "native",
@@ -2888,17 +3056,20 @@
         "surfaceIds": [
           "web",
           "desktop",
-          "cli"
+          "cli",
+          "phone-web"
         ],
-        "version": "commit de4c768b04a162aa81667086e5599cab5713699a",
-        "plan": "AGPL UI self-hosting; paid CloudCLI Cloud is separate",
+        "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+        "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
         "os": [],
         "executionModes": [
           "local/own-server service",
-          "optional managed cloud"
+          "optional managed cloud",
+          "operator local or separate VPS Node service",
+          "vendor-managed cloud container (hosted atoms only)"
         ],
         "region": null,
-        "harness": null
+        "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
       },
       "subanswers": {
         "pending_reviews": {
@@ -2907,9 +3078,11 @@
           "evidenceIds": []
         },
         "change_understanding": {
-          "support": "supported",
-          "answer": "The Git panel renders actual added/removed patch lines for a selected file, with bounded-output limits. Local merge/squash is a separately confirmed action.",
+          "support": "partial",
+          "answer": "The phone-accessible Git explorer displays changed-file diffs after an agent works, followed by stage/commit actions. The inspected self-hosted v1.37.13 renderer caps each preview at 200000 characters or 1500 lines. This is reviewable code display, not a formal pending-review/change-request/PR merge approval workflow. The earlier local merge/squash action remains separately confirmed.",
           "evidenceIds": [
+            "c-git-doc",
+            "c-diff-ui",
             "git-ui",
             "merge-ui"
           ]
@@ -2950,9 +3123,13 @@
           "evidenceIds": []
         },
         "narrow_screen": {
-          "support": "unknown",
-          "answer": "Narrow screen: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Phone documentation describes touch navigation to Chat, Files and Git, including diff, stage, commit and branch operations. The inspected self-hosted v1.37.13 renderer adds mobile wrapping and bounded large-diff previews; the hosted renderer version is unknown.",
+          "evidenceIds": [
+            "c-mobile-doc",
+            "c-git-doc",
+            "c-diff-ui"
+          ]
         },
         "context_switching": {
           "support": "unknown",
@@ -2971,22 +3148,26 @@
         }
       },
       "limitations": [
-        "This bounded pass investigates only the declared atomic keys. Unselected questions remain unknown. A selected question also remains unknown when the recorded public sources do not establish it, with specific access, search, source-only or hosted-service limitations. Documentation and pinned source inspection do not establish hands-on behavior. Images show appearance and workflow context only. No product or benchmark is executed.",
-        "Only displayed code/diff review is within this pass. A complete guided review workflow and its unselected controls are not established."
+        "Renderer preview limits belong to inspected self-hosted 1.37.13; hosted renderer parity is unknown.",
+        "Diff display and stage/commit do not establish formal PR approval, request-changes or a merge gate.",
+        "Other atomic questions remain unestablished where marked unknown."
       ],
-      "unknownReason": "Only displayed code/diff review is within this pass. A complete guided review workflow and its unselected controls are not established.",
+      "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
       "evidenceIds": [
         "git-ui",
-        "merge-ui"
+        "merge-ui",
+        "c-git-doc",
+        "c-diff-ui",
+        "c-mobile-doc"
       ],
       "checkedAt": "2026-11-28",
       "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
+      "researcher": "remote-author-584",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-322-01",
-        "date": "2026-11-28",
-        "contentHash": "325bbca13a2fddae35590946c836eee1fb4a7e0c997a15fe8b67b3e340cec4e9"
+        "reviewer": "remote-review-585",
+        "date": "2026-12-14",
+        "contentHash": "06990eafc1583304d7fdd79b108dd5a7844711d462b219f7bbe3a91ecbd63b05"
       },
       "contradictions": []
     },
@@ -3694,29 +3875,45 @@
     {
       "id": "cloudcli:OWN-02",
       "criterionId": "OWN-02",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The complete browser UI and Node agent service can run on user infrastructure, including a VPS. Managed hosting is optional; the operator still supplies its host and authenticated agent/provider access. Self-hosting the commercial Cloud provisioning and team infrastructure is unestablished.",
+      "support": "partial",
+      "availability": "source-only",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
+        "surfaceIds": [
+          "web",
+          "cli",
+          "phone-web"
+        ],
+        "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+        "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "operator local or separate VPS Node service",
+          "vendor-managed cloud container (hosted atoms only)"
+        ],
         "region": null,
-        "harness": null
+        "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
       },
       "subanswers": {
         "self_hosting": {
-          "support": "unknown",
-          "answer": "Self hosting: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The core CloudCLI UI and its Node service can be run on operator infrastructure, including VPS, with chat/file/Git/shell/plugin features available. This is broader than an execution worker alone. Commercial CloudCLI Cloud provisioning/control-plane self-hosting is unestablished.",
+          "evidenceIds": [
+            "c-opensource",
+            "c-readme",
+            "c-remote-doc2"
+          ]
         },
         "vendor_dependencies": {
-          "support": "unknown",
-          "answer": "Vendor dependencies: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Managed Cloud hosting is optional for the self-hosted core UI/service; users supply the host, Node runtime and authenticated coding agents/provider access. A local installation account protects that UI. The commercial hosted environment/team infrastructure remains a separate service.",
+          "evidenceIds": [
+            "c-opensource",
+            "c-prereqs",
+            "c-remote-doc2",
+            "c-global"
+          ]
         },
         "export": {
           "support": "unknown",
@@ -3749,14 +3946,28 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-11-28",
-      "nextReviewAt": "2027-03-28",
-      "researcher": "researcher-322-01",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Core self-hosting does not establish self-hosting the separate commercial Cloud provisioning/team service.",
+        "Coding-agent/provider access and operator host costs remain prerequisites.",
+        "Other atomic questions remain unestablished where marked unknown."
+      ],
+      "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
+      "evidenceIds": [
+        "c-opensource",
+        "c-readme",
+        "c-remote-doc2",
+        "c-prereqs",
+        "c-global"
+      ],
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-06-12",
+      "researcher": "remote-author-584",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-585",
+        "date": "2026-12-14",
+        "contentHash": "62c5d6274da16e80098a413ee0a0b5ef1bd4c60b886d757a54311e31d24ba7d2"
+      },
       "contradictions": []
     },
     {
@@ -4742,6 +4953,266 @@
       "retrievedAt": "2026-11-28",
       "finding": "#1881 fix(browser-use): let agent browser sessions pass Google sign-in [open, created 2026-11-28T10:26:37Z]; #1880 feat(plugins): let plugin UIs archive or delete projects and sessions [open, created 2026-11-28T03:09:58Z]; #1879 Resumed Claude Code session is indexed under the old session id, so live updates go to the old session [open, created 2026-11-27T16:30:11Z]; #1878 fix(sidebar): keep conversation order current during live activity [open, created 2026-11-27T13:18:43Z]; #1877 Chat is capped at 80% width on mobile since #1830 [closed, created 2026-11-27T11:12:47Z]; #1876 fix(chat): restore full-width composer on narrow panes and align activity tabs [closed, created 2026-11-27T10:38:32Z]; #1875 i18n: complete Simplified Chinese (zh-CN) translations [closed, created 2026-11-27T07:07:53Z]; #1874 feat(chat): add floating toast and sidebar badges for awaiting answers [open, created 2026-11-27T05:02:28Z]; #1873 feat(chat): pin a single-line previous user message bar above the transcript [open, created 2026-11-27T02:30:05Z]; #1872 fix(claude): keep harness queued_command deliveries out of user rows [open, created 2026-11-26T15:38:51Z]",
       "visibility": "public"
+    },
+    {
+      "id": "c-readme",
+      "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/5223ff3b33912658a9a379082f6acdcdef07b33e/README.md",
+      "title": "CloudCLI v1.37.13 README",
+      "locator": "README.md Features; Self-Hosted; Which option is right for you?; phone FAQ",
+      "sourceDate": null,
+      "finding": "The public UI runs as a Node service on the chosen host and exposes responsive browser access. Self-hosted/local or sandbox machines must stay on; CloudCLI Cloud is separate vendor compute. README mobile-app wording coexists with a native-app-in-development FAQ, so it does not prove a native release.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-mobile-doc",
+      "url": "https://cloudcli.ai/docs/features/mobile-app",
+      "title": "CloudCLI mobile access",
+      "locator": "Accessing on Mobile; Add to Home Screen; Supported Features",
+      "sourceDate": "2026-12-01",
+      "finding": "Documentation explicitly supports self-hosted LAN browser access and cloud browser access, iOS Safari/Android Chrome PWA installation, and touch chat/files/Git/session management. It states a native app is in development. Minimum browser/OS versions and any native release are not established.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-chat-doc",
+      "url": "https://cloudcli.ai/docs/features/chat-interface",
+      "title": "CloudCLI phone/desktop chat",
+      "locator": "Chat Mode; Shell Mode",
+      "sourceDate": "2026-12-01",
+      "finding": "Responsive chat supports new sessions, conversation resume and inline tool grant/deny. Shell is a separate raw CLI surface; its persistence must not be inferred from chat continuity.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-git-doc",
+      "url": "https://cloudcli.ai/docs/features/git-explorer",
+      "title": "CloudCLI mobile Git review",
+      "locator": "Typical Workflow With an Agent; Accessing Git on Mobile",
+      "sourceDate": "2026-12-01",
+      "finding": "The documented review flow opens changed-file diffs after an agent works, then stages and commits. Mobile bottom navigation exposes the Git explorer and touch operations. This is code review, separate from a tool permission or a formal requested-changes/merge approval gate.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-sessions-doc",
+      "url": "https://cloudcli.ai/docs/features/session-management",
+      "title": "CloudCLI saved sessions and devices",
+      "locator": "Managing Sessions; Cross-Device Access",
+      "sourceDate": "2026-12-01",
+      "finding": "Users can reload history and resume prior conversations. Self-hosted data belongs to its machine; cloud data belongs to the environment. The page broadly says cloud sessions survive reboots/sleep/network changes but does not specify live process restoration after cloud host replacement.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-cross",
+      "url": "https://cloudcli.ai/cross-device",
+      "title": "CloudCLI cross-device cloud workflow",
+      "locator": "Your sessions stay in the cloud environment; FAQ phone/PWA, state, devices",
+      "sourceDate": null,
+      "finding": "Phones and other clients open the same cloud container/running session, with files, terminal state and context kept there. The documented cloud route does not require the originating laptop to stay awake. This is vendor documentation, not a process-continuity experiment.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-home",
+      "url": "https://cloudcli.ai/",
+      "title": "CloudCLI managed environment plans and expiry",
+      "locator": "How an environment works; paid persistence; plan cards; trial FAQ",
+      "sourceDate": null,
+      "finding": "Hobby/Growth/Team paid cloud environments use vendor servers and advertise no runtime-hours cap/idle shutdown. Trial use is 24 runtime hours within two days; at expiry the environment stops, later unsubscribed deletion has no exact deadline. Provider access is paid separately.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-environments",
+      "url": "https://cloudcli.ai/cloud-environments",
+      "title": "CloudCLI vendor compute boundary",
+      "locator": "Persistent containers; Do my agents keep running when I close my laptop?",
+      "sourceDate": null,
+      "finding": "Vendor-managed containers host the actual agents, files and shells; the page explicitly documents continued work after a laptop closes and reconnection from phone/browser/IDE. This is compute, unlike a relay.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-remote-doc2",
+      "url": "https://cloudcli.ai/docs/installation/remote-server",
+      "title": "CloudCLI explicit VPS setup",
+      "locator": "Self-hosting on a Remote Server; Setup; Security",
+      "sourceDate": "2026-11-30",
+      "finding": "The guide names a VPS (Hetzner/DigitalOcean/Linode), Node22+, global install and PM2 background service, browser access from any device, local login and HTTPS proxy setup. It requires manual server/provider setup rather than an integrated VPS provisioner.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-global",
+      "url": "https://cloudcli.ai/docs/installation/global-installation",
+      "title": "CloudCLI background service semantics",
+      "locator": "Running as a Background Service and note below PM2 commands",
+      "sourceDate": "2026-11-30",
+      "finding": "PM2 keeps/restarts the UI server and can start it on machine boot. The guide explicitly warns this keeps the UI server alive, not agent sessions. It does not establish recovery of a previously running agent process after service or worker restart.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-prereqs",
+      "url": "https://cloudcli.ai/docs/prerequisites",
+      "title": "CloudCLI host prerequisites",
+      "locator": "Node.js; At Least One AI Coding Agent",
+      "sourceDate": "2026-11-30",
+      "finding": "The self-hosted service requires Node22+ and at least one installed/authenticated agent on that execution host. Provider subscriptions or keys are separate. A complete host OS/minimum version matrix is not specified.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-install-doc",
+      "url": "https://cloudcli.ai/docs/open-source-self-hosting/open-source-overview",
+      "title": "CloudCLI local versus remote install modes",
+      "locator": "Options at a Glance; Choosing the right option",
+      "sourceDate": null,
+      "finding": "Each path starts the same web UI. The remote-server path is explicitly for access without keeping the laptop on. Foreground npx closes with its terminal; PM2 is an always-on server mechanism, not preservation of live agent processes.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-opensource",
+      "url": "https://cloudcli.ai/open-source",
+      "title": "CloudCLI core UI/service self-hosting",
+      "locator": "Run the full UI for free; Self-host with npx; FAQ hosted version",
+      "sourceDate": null,
+      "finding": "The complete chat/file/Git/shell/plugin UI can be self-hosted, with no hosted-only UI feature paywall. Vendor Cloud provisioning/managed infrastructure is a separate service; this does not establish self-hosting the whole commercial cloud control plane.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "c-permission-ui",
+      "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/5223ff3b33912658a9a379082f6acdcdef07b33e/src/modules/chat/composer/PermissionRequestsBanner.tsx",
+      "title": "CloudCLI pending tool request controls",
+      "locator": "src/modules/chat/composer/PermissionRequestsBanner.tsx lines 20-31,48-85,149-181",
+      "sourceDate": null,
+      "finding": "The chat composer exposes deny, allow once and remembered-allow controls, and dispatches structured question requests to a question panel. Scope the confirmed question/permission workflow here to Claude; UI code for other providers is not a full provider parity review.",
+      "visibility": "public",
+      "kind": "source-inspected",
+      "retrievedAt": "2026-12-14",
+      "commit": "5223ff3b33912658a9a379082f6acdcdef07b33e",
+      "path": "src/modules/chat/composer/PermissionRequestsBanner.tsx"
+    },
+    {
+      "id": "c-question-ui",
+      "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/5223ff3b33912658a9a379082f6acdcdef07b33e/src/modules/chat/tools/InteractiveRenderers/AskUserQuestionPanel.tsx",
+      "title": "CloudCLI structured question responses",
+      "locator": "src/modules/chat/tools/InteractiveRenderers/AskUserQuestionPanel.tsx lines 60-129,260-368",
+      "sourceDate": null,
+      "finding": "The panel collects selected or permitted typed answers and returns updatedInput.answers through onDecision; skip behavior differs by provider. A Claude question response is distinct from approving a tool or accepting completed changes.",
+      "visibility": "public",
+      "kind": "source-inspected",
+      "retrievedAt": "2026-12-14",
+      "commit": "5223ff3b33912658a9a379082f6acdcdef07b33e",
+      "path": "src/modules/chat/tools/InteractiveRenderers/AskUserQuestionPanel.tsx"
+    },
+    {
+      "id": "c-chat-ui",
+      "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/5223ff3b33912658a9a379082f6acdcdef07b33e/src/modules/chat/ChatInterface.tsx",
+      "title": "CloudCLI accessible chat wiring",
+      "locator": "src/modules/chat/ChatInterface.tsx lines 305-342,612-744",
+      "sourceDate": null,
+      "finding": "The normal chat surface passes pending permission requests, decision handlers and submission actions into its composer. Mobile accessibility is separately documented; this file does not establish a native phone binary.",
+      "visibility": "public",
+      "kind": "source-inspected",
+      "retrievedAt": "2026-12-14",
+      "commit": "5223ff3b33912658a9a379082f6acdcdef07b33e",
+      "path": "src/modules/chat/ChatInterface.tsx"
+    },
+    {
+      "id": "c-chatws",
+      "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/5223ff3b33912658a9a379082f6acdcdef07b33e/server/modules/websocket/services/chat-websocket.service.ts",
+      "title": "CloudCLI live chat subscription/decision boundary",
+      "locator": "server/modules/websocket/services/chat-websocket.service.ts lines 608-655,749-832,974-977",
+      "sourceDate": null,
+      "finding": "Client close removes the socket without aborting the chat run. Running sessions can attach another socket and replay missed events; pending permissions are returned. The handler forwards allow/updatedInput decisions. Replay is gated on isProcessing, leaving completed-background follow-up gaps.",
+      "visibility": "public",
+      "kind": "source-inspected",
+      "retrievedAt": "2026-12-14",
+      "commit": "5223ff3b33912658a9a379082f6acdcdef07b33e",
+      "path": "server/modules/websocket/services/chat-websocket.service.ts"
+    },
+    {
+      "id": "c-runregistry",
+      "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/5223ff3b33912658a9a379082f6acdcdef07b33e/server/modules/websocket/services/chat-run-registry.service.ts",
+      "title": "CloudCLI in-memory live-run and transcript boundary",
+      "locator": "server/modules/websocket/services/chat-run-registry.service.ts lines 12-58,307-340",
+      "sourceDate": null,
+      "finding": "Active runs track provider identity and a bounded event buffer; sockets attach independently. Buffer cap is 5000 events and completed-run retention five minutes. These are live event-cache limits, not deletion of saved conversations or proof of service-restart recovery.",
+      "visibility": "public",
+      "kind": "source-inspected",
+      "retrievedAt": "2026-12-14",
+      "commit": "5223ff3b33912658a9a379082f6acdcdef07b33e",
+      "path": "server/modules/websocket/services/chat-run-registry.service.ts"
+    },
+    {
+      "id": "c-diff-ui",
+      "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/5223ff3b33912658a9a379082f6acdcdef07b33e/src/modules/git-panel/GitDiffViewer.tsx",
+      "title": "CloudCLI phone diff rendering bounds",
+      "locator": "src/modules/git-panel/GitDiffViewer.tsx lines 3-10,18-35,45-72",
+      "sourceDate": null,
+      "finding": "The Git panel renders added/removed patch lines with mobile wrapping. Preview is capped at 200000 characters or 1500 lines; larger changes need another review route. This display does not approve or merge a completed change.",
+      "visibility": "public",
+      "kind": "source-inspected",
+      "retrievedAt": "2026-12-14",
+      "commit": "5223ff3b33912658a9a379082f6acdcdef07b33e",
+      "path": "src/modules/git-panel/GitDiffViewer.tsx"
+    },
+    {
+      "id": "c-issue1969",
+      "url": "https://api.github.com/repos/siteboon/claudecodeui/issues/1969",
+      "title": "CloudCLI reconnect/background follow-up report",
+      "locator": "Issue #1969 body Cause; Environment (v1.37.13 at 5223ff3b)",
+      "sourceDate": "2026-12-11",
+      "finding": "An open report against the same pinned version describes background follow-up replies/questions not delivered after reconnect although a page reload finds them in the transcript. Inspected subscription replay/attachment guards corroborate the bounded mechanism; the report itself was not reproduced.",
+      "visibility": "public",
+      "kind": "documented",
+      "retrievedAt": "2026-12-14",
+      "commit": null,
+      "path": null
     }
   ],
   "changes": [
@@ -4801,6 +5272,850 @@
         "commit",
         "releases",
         "issues"
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "author": "remote-author-584",
+      "type": "research-correction",
+      "summary": "Expand reviewed phone-browser, remote execution and persistence findings while preserving older client and local-workflow evidence.",
+      "claimIds": [
+        "cloudcli:ACC-01",
+        "cloudcli:ACC-04",
+        "cloudcli:RUN-01",
+        "cloudcli:RUN-03",
+        "cloudcli:OWN-02",
+        "cloudcli:TEAM-05"
+      ],
+      "before": {
+        "ACC-01": {
+          "answer": "Desktop companion v1.37.9 assets include macOS arm64 DMG, Windows x64 EXE and Linux amd64 DEB. These installers are a separate component from newer UI/service releases. The browser UI connects to local, operator-hosted or CloudCLI Cloud services. Responsive phone/tablet/PWA access is documented; this does not establish a native phone application. The npm package exposes a cloudcli command that starts/manages the service; coding agents have their own separate CLIs. Users start/resume provider chats, inspect files and diff content, stage/commit changes, schedule messages and confirm local worktree merges. Desktop companion opens the workbench; exact action parity by client/build is not established.",
+          "scope": {
+            "surfaceIds": [
+              "web",
+              "desktop",
+              "cli"
+            ],
+            "version": "commit de4c768b04a162aa81667086e5599cab5713699a",
+            "plan": "AGPL UI self-hosting; paid CloudCLI Cloud is separate",
+            "os": [],
+            "executionModes": [
+              "local/own-server service",
+              "optional managed cloud"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "limitations": [
+            "This bounded pass investigates only the declared atomic keys. Unselected questions remain unknown. A selected question also remains unknown when the recorded public sources do not establish it, with specific access, search, source-only or hosted-service limitations. Documentation and pinned source inspection do not establish hands-on behavior. Images show appearance and workflow context only. No product or benchmark is executed.",
+            "Only the cited client and actions are established. Other selected client types or minimum OS requirements were not established in the bounded sources."
+          ],
+          "unknownReason": "Only the cited client and actions are established. Other selected client types or minimum OS requirements were not established in the bounded sources.",
+          "evidenceIds": [
+            "readme",
+            "releases",
+            "home",
+            "desktop-manifest",
+            "git-ui",
+            "schedule-source",
+            "merge-ui"
+          ],
+          "researcher": "researcher-322-01",
+          "publication": "public-reviewed",
+          "subanswers": {
+            "mobile_apps": {
+              "support": "unknown",
+              "answer": "This selected question was not established by the bounded source pass. Only the cited client and actions are established. Other selected client types or minimum OS requirements were not established in the bounded sources.",
+              "evidenceIds": []
+            },
+            "mobile_browser": {
+              "support": "unknown",
+              "answer": "Mobile browser: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "task_actions": {
+              "support": "partial",
+              "answer": "Users start/resume provider chats, inspect files and diff content, stage/commit changes, schedule messages and confirm local worktree merges. Desktop companion opens the workbench; exact action parity by client/build is not established.",
+              "evidenceIds": [
+                "readme",
+                "git-ui",
+                "schedule-source",
+                "merge-ui"
+              ]
+            },
+            "cross_device_continuity": {
+              "support": "unknown",
+              "answer": "Cross device continuity: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          }
+        },
+        "ACC-04": {
+          "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+          "support": "unknown",
+          "availability": "unknown",
+          "delivery": "unknown",
+          "scope": {
+            "surfaceIds": [],
+            "version": null,
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "limitations": [],
+          "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
+          "evidenceIds": [],
+          "checkedAt": "2026-11-28",
+          "nextReviewAt": "2027-03-28",
+          "researcher": "researcher-322-01",
+          "publication": "internal-only",
+          "subanswers": {
+            "first_task_setup": {
+              "support": "unknown",
+              "answer": "First task setup: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "prerequisite_guidance": {
+              "support": "unknown",
+              "answer": "Prerequisite guidance: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "managed_cloud_setup": {
+              "support": "unknown",
+              "answer": "Managed cloud setup: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "byo_vps_onboarding": {
+              "support": "unknown",
+              "answer": "Byo vps onboarding: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          }
+        },
+        "RUN-01": {
+          "answer": "The self-hosted Node service can run at localhost3001 and use the machine’s installed provider sessions. The desktop Local CloudCLI path uses or starts that service. The source UI is self-hostable on the operator’s own server, with browser access and native coding agents on that host. CloudCLI Cloud rents persistent vendor-hosted Docker environments. Documentation says paid environments keep running after laptop/browser disconnection; environment rent and provider model charges are separate.",
+          "scope": {
+            "surfaceIds": [
+              "web",
+              "desktop",
+              "cli"
+            ],
+            "version": "commit de4c768b04a162aa81667086e5599cab5713699a",
+            "plan": "AGPL UI self-hosting; paid CloudCLI Cloud is separate",
+            "os": [],
+            "executionModes": [
+              "local/own-server service",
+              "optional managed cloud"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "limitations": [
+            "This bounded pass investigates only the declared atomic keys. Unselected questions remain unknown. A selected question also remains unknown when the recorded public sources do not establish it, with specific access, search, source-only or hosted-service limitations. Documentation and pinned source inspection do not establish hands-on behavior. Images show appearance and workflow context only. No product or benchmark is executed.",
+            "Execution modes not explicitly established in the selected documentation or launch code remain unknown. A browser client does not establish vendor-cloud execution."
+          ],
+          "unknownReason": "Execution modes not explicitly established in the selected documentation or launch code remain unknown. A browser client does not establish vendor-cloud execution.",
+          "evidenceIds": [
+            "readme",
+            "home"
+          ],
+          "researcher": "researcher-322-01",
+          "publication": "public-reviewed",
+          "subanswers": {
+            "byo_remote": {
+              "support": "supported",
+              "answer": "The source UI is self-hostable on the operator’s own server, with browser access and native coding agents on that host.",
+              "evidenceIds": [
+                "readme"
+              ]
+            },
+            "self_hosted": {
+              "support": "unknown",
+              "answer": "Self hosted: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "managed_cloud": {
+              "support": "supported",
+              "answer": "CloudCLI Cloud rents persistent vendor-hosted Docker environments. Documentation says paid environments keep running after laptop/browser disconnection; environment rent and provider model charges are separate.",
+              "evidenceIds": [
+                "home"
+              ]
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "Expiry: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "client_disconnect": {
+              "support": "unknown",
+              "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "other_device_continuation": {
+              "support": "unknown",
+              "answer": "Other device continuation: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          }
+        },
+        "RUN-03": {
+          "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+          "support": "unknown",
+          "availability": "unknown",
+          "delivery": "unknown",
+          "scope": {
+            "surfaceIds": [],
+            "version": null,
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "limitations": [],
+          "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
+          "evidenceIds": [],
+          "checkedAt": "2026-11-28",
+          "nextReviewAt": "2027-03-28",
+          "researcher": "researcher-322-01",
+          "publication": "internal-only",
+          "subanswers": {
+            "client_disconnect": {
+              "support": "unknown",
+              "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "service_restart": {
+              "support": "unknown",
+              "answer": "Service restart: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "Expiry: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "transcript_reload": {
+              "support": "unknown",
+              "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "process_reconnect": {
+              "support": "unknown",
+              "answer": "Process reconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "task_resume": {
+              "support": "unknown",
+              "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          }
+        },
+        "TEAM-05": {
+          "answer": "The Git panel renders actual added/removed patch lines for a selected file, with bounded-output limits. Local merge/squash is a separately confirmed action.",
+          "scope": {
+            "surfaceIds": [
+              "web",
+              "desktop",
+              "cli"
+            ],
+            "version": "commit de4c768b04a162aa81667086e5599cab5713699a",
+            "plan": "AGPL UI self-hosting; paid CloudCLI Cloud is separate",
+            "os": [],
+            "executionModes": [
+              "local/own-server service",
+              "optional managed cloud"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "limitations": [
+            "This bounded pass investigates only the declared atomic keys. Unselected questions remain unknown. A selected question also remains unknown when the recorded public sources do not establish it, with specific access, search, source-only or hosted-service limitations. Documentation and pinned source inspection do not establish hands-on behavior. Images show appearance and workflow context only. No product or benchmark is executed.",
+            "Only displayed code/diff review is within this pass. A complete guided review workflow and its unselected controls are not established."
+          ],
+          "unknownReason": "Only displayed code/diff review is within this pass. A complete guided review workflow and its unselected controls are not established.",
+          "evidenceIds": [
+            "git-ui",
+            "merge-ui"
+          ],
+          "researcher": "researcher-322-01",
+          "publication": "public-reviewed",
+          "subanswers": {
+            "change_understanding": {
+              "support": "supported",
+              "answer": "The Git panel renders actual added/removed patch lines for a selected file, with bounded-output limits. Local merge/squash is a separately confirmed action.",
+              "evidenceIds": [
+                "git-ui",
+                "merge-ui"
+              ]
+            },
+            "narrow_screen": {
+              "support": "unknown",
+              "answer": "Narrow screen: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          }
+        },
+        "OWN-02": {
+          "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+          "support": "unknown",
+          "availability": "unknown",
+          "delivery": "unknown",
+          "scope": {
+            "surfaceIds": [],
+            "version": null,
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "limitations": [],
+          "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
+          "evidenceIds": [],
+          "checkedAt": "2026-11-28",
+          "nextReviewAt": "2027-03-28",
+          "researcher": "researcher-322-01",
+          "publication": "internal-only",
+          "subanswers": {
+            "self_hosting": {
+              "support": "unknown",
+              "answer": "Self hosting: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "vendor_dependencies": {
+              "support": "unknown",
+              "answer": "Vendor dependencies: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          }
+        }
+      },
+      "after": {
+        "ACC-01": {
+          "answer": "Desktop companion 1.37.9 remains available for macOS, Windows and Linux. Phone access uses Safari/Chrome and a browser PWA; no released native phone app is established. The phone UI documents chats, saved conversations and diffs. Inspected self-hosted 1.37.13 also handles Claude permission and question responses; hosted structured-question parity is unknown. Phone and remote details were checked on 2026-12-14.",
+          "scope": {
+            "surfaceIds": [
+              "web",
+              "desktop",
+              "cli",
+              "phone-web"
+            ],
+            "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+            "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
+            "os": [],
+            "executionModes": [
+              "local/own-server service",
+              "optional managed cloud",
+              "operator local or separate VPS Node service",
+              "vendor-managed cloud container (hosted atoms only)"
+            ],
+            "region": null,
+            "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
+          },
+          "limitations": [
+            "Phone OS/browser minimums, native release/build, hosted deployment identity and full provider/action parity are unknown.",
+            "Self-hosted Claude question/permission source behavior does not identify a live hosted deployment.",
+            "A phone reconnect can miss background follow-up output in the inspected self-hosted version.",
+            "Other atomic questions remain unestablished where marked unknown."
+          ],
+          "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
+          "evidenceIds": [
+            "readme",
+            "releases",
+            "home",
+            "desktop-manifest",
+            "git-ui",
+            "schedule-source",
+            "merge-ui",
+            "c-mobile-doc",
+            "c-readme",
+            "c-chat-doc",
+            "c-git-doc",
+            "c-chat-ui",
+            "c-permission-ui",
+            "c-question-ui",
+            "c-chatws",
+            "c-cross",
+            "c-sessions-doc",
+            "c-runregistry",
+            "c-issue1969"
+          ],
+          "researcher": "remote-author-584",
+          "publication": "public-candidate",
+          "subanswers": {
+            "mobile_apps": {
+              "support": "unknown",
+              "answer": "Current first-party mobile documentation and the v1.37.13 README say a native app is in development. No released native iOS/Android channel or native build was established; PWA installation remains browser access.",
+              "evidenceIds": [
+                "c-mobile-doc",
+                "c-readme"
+              ]
+            },
+            "mobile_browser": {
+              "support": "supported",
+              "answer": "The responsive web UI supports phone-browser access and home-screen PWA installation through iOS Safari and Android Chrome. Chat, shell, files/editor, Git and session management are documented for touch; self-hosted LAN and CloudCLI Cloud entry paths are distinguished. Minimum mobile OS/browser versions are unverified.",
+              "evidenceIds": [
+                "c-mobile-doc",
+                "c-chat-doc",
+                "c-git-doc"
+              ]
+            },
+            "task_actions": {
+              "support": "partial",
+              "answer": "The documented phone web UI can start chats, send follow-up prompts, resume saved conversations and review changed-file diffs. In the inspected public self-hosted v1.37.13 source, Claude pending tool requests can be granted/denied and structured questions answered through the shared composer. Current chat/mobile documentation also establishes generic inline tool approval for the responsive hosted UI; exact hosted structured-question deployment and remembered-allow parity are unverified. Git stage/commit is separate from permission approval and a formal change-request/merge gate; mid-turn steering parity remains unverified. The earlier web/desktop workflow also documents scheduled messages and separately confirmed local worktree merges; phone parity for those controls is unverified.",
+              "evidenceIds": [
+                "c-mobile-doc",
+                "c-chat-doc",
+                "c-git-doc",
+                "c-chat-ui",
+                "c-permission-ui",
+                "c-question-ui",
+                "c-chatws",
+                "readme",
+                "git-ui",
+                "schedule-source",
+                "merge-ui"
+              ]
+            },
+            "cross_device_continuity": {
+              "support": "partial",
+              "answer": "Cloud phone/browser/IDE clients are documented to return to the same vendor environment and running session; a self-hosted phone instead reaches the same operator service. The execution host must stay alive. Running-turn resubscription differs from saved-history reload. The inspected self-hosted v1.37.13 source and its public issue report establish a bounded background follow-up replay gap after reconnect; applicability to an unknown hosted deployment is unverified.",
+              "evidenceIds": [
+                "c-cross",
+                "c-mobile-doc",
+                "c-sessions-doc",
+                "c-chatws",
+                "c-runregistry",
+                "c-issue1969"
+              ]
+            }
+          }
+        },
+        "ACC-04": {
+          "answer": "Self-hosted setup requires Node 22+ and an authenticated coding agent. The manual VPS guide covers package installation, PM2, login and HTTPS. Vendor Cloud separately provisions agent environments from a blank project or repository, with provider access supplied by the user.",
+          "support": "partial",
+          "availability": "source-only",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "web",
+              "cli",
+              "phone-web"
+            ],
+            "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+            "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
+            "os": [],
+            "executionModes": [
+              "operator local or separate VPS Node service",
+              "vendor-managed cloud container (hosted atoms only)"
+            ],
+            "region": null,
+            "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
+          },
+          "limitations": [
+            "The VPS setup is manual; no automatic server provisioner or complete host OS/provider compatibility matrix is established.",
+            "Agent/provider authentication and charges remain separate.",
+            "Other atomic questions remain unestablished where marked unknown."
+          ],
+          "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
+          "evidenceIds": [
+            "c-prereqs",
+            "c-readme",
+            "c-global",
+            "c-home",
+            "c-remote-doc2",
+            "c-environments"
+          ],
+          "checkedAt": "2026-12-14",
+          "nextReviewAt": "2027-02-12",
+          "researcher": "remote-author-584",
+          "publication": "public-candidate",
+          "subanswers": {
+            "first_task_setup": {
+              "support": "supported",
+              "answer": "Self-hosted setup requires Node22+ and an installed/authenticated provider, then npx or global npm install and cloudcli. Open the service and create the local installation account. CloudCLI Cloud instead provisions a managed environment from a blank project or repository, with the user supplying provider access.",
+              "evidenceIds": [
+                "c-prereqs",
+                "c-readme",
+                "c-global",
+                "c-home"
+              ]
+            },
+            "prerequisite_guidance": {
+              "support": "supported",
+              "answer": "Self-hosting requires Node22+ and at least one installed/authenticated coding agent on the execution host. The remote guide documents local login, HTTPS reverse proxy and background-service setup. It does not supply a complete Mac/Linux/Windows host OS or minimum-version matrix.",
+              "evidenceIds": [
+                "c-prereqs",
+                "c-remote-doc2",
+                "c-global"
+              ]
+            },
+            "managed_cloud_setup": {
+              "support": "supported",
+              "answer": "The managed route creates a vendor-hosted project environment from a blank project or GitHub repository, with agents installed. Users bring provider login/API keys; local machine installation is unnecessary. Paid plans and trial lifetime differ.",
+              "evidenceIds": [
+                "c-home",
+                "c-environments",
+                "c-prereqs"
+              ]
+            },
+            "byo_vps_onboarding": {
+              "support": "supported",
+              "answer": "The first-party Remote Server guide explicitly names VPS providers, Node22+, global package install, PM2 auto-start, browser URL and HTTPS proxy. The operator provisions the server and authenticates a coding agent. This is a supported manual VPS recipe, not automatic VPS provisioning.",
+              "evidenceIds": [
+                "c-remote-doc2",
+                "c-prereqs",
+                "c-global"
+              ]
+            }
+          }
+        },
+        "RUN-01": {
+          "answer": "Agent execution can run on a local machine, a separate user VPS, or vendor Cloud containers. A separate awake VPS or paid Cloud environment can keep working when the controlling laptop sleeps. Paid Cloud has no advertised idle/runtime cap; its trial stops after 24 runtime hours within two days. Continued execution does not guarantee complete UI replay or recovery after a service restart. Phone and remote details were checked on 2026-12-14.",
+          "scope": {
+            "surfaceIds": [
+              "web",
+              "desktop",
+              "cli",
+              "phone-web"
+            ],
+            "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+            "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
+            "os": [],
+            "executionModes": [
+              "local/own-server service",
+              "optional managed cloud",
+              "operator local or separate VPS Node service",
+              "vendor-managed cloud container (hosted atoms only)"
+            ],
+            "region": null,
+            "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
+          },
+          "limitations": [
+            "Self-hosted execution requires its own machine and service awake and running; a relay or PM2 does not move agent execution.",
+            "Paid Cloud persistence, trial expiry, UI replay and live-process restart recovery are distinct.",
+            "The exact trial deletion grace period and complete host OS/provider matrix are unknown.",
+            "Other atomic questions remain unestablished where marked unknown."
+          ],
+          "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
+          "evidenceIds": [
+            "readme",
+            "home",
+            "c-remote-doc2",
+            "c-prereqs",
+            "c-mobile-doc",
+            "c-install-doc",
+            "c-opensource",
+            "c-readme",
+            "c-home",
+            "c-environments",
+            "c-cross",
+            "c-chatws",
+            "c-runregistry",
+            "c-issue1969",
+            "c-sessions-doc"
+          ],
+          "researcher": "remote-author-584",
+          "publication": "public-candidate",
+          "subanswers": {
+            "byo_remote": {
+              "support": "supported",
+              "answer": "The first-party remote-server path explicitly runs the same CloudCLI core UI/service and host-installed agent on an operator VPS. A phone browser/PWA reaches that service through its network/HTTPS configuration while the separate server stays running. The source does not establish a complete execution-host OS/provider matrix.",
+              "evidenceIds": [
+                "c-remote-doc2",
+                "c-prereqs",
+                "c-mobile-doc",
+                "c-install-doc"
+              ]
+            },
+            "self_hosted": {
+              "support": "supported",
+              "answer": "The core open-source browser UI and Node agent-facing service run on an operator machine or VPS, with chat/files/Git/shell/plugins. This does not establish self-hosting the commercial CloudCLI Cloud provisioning/team infrastructure.",
+              "evidenceIds": [
+                "c-opensource",
+                "c-readme",
+                "c-remote-doc2"
+              ]
+            },
+            "managed_cloud": {
+              "support": "supported",
+              "answer": "CloudCLI Cloud runs coding agents, files and shells in vendor-managed persistent containers. Paid Hobby/Growth/Team environments advertise continued execution without an awake laptop; trial lifetime is restricted separately. This is agent compute, with external model/provider charges, rather than a relay or just a hosted UI.",
+              "evidenceIds": [
+                "c-home",
+                "c-environments",
+                "c-cross"
+              ]
+            },
+            "expiry": {
+              "support": "partial",
+              "answer": "Paid cloud plans advertise no runtime-hours cap and no idle shutdown. Trial allowance is 24 hours of runtime within two days; expiry stops the environment. Unsubscribed trial environments are later deleted, but the exact deletion grace period is unspecified. These are hosted terms, not a lifetime for operator-owned services.",
+              "evidenceIds": [
+                "c-home"
+              ]
+            },
+            "client_disconnect": {
+              "support": "partial",
+              "answer": "Paid CloudCLI Cloud runs agent work on vendor containers independently of a sleeping laptop or locked phone. A self-hosted chat socket can detach without aborting its host-side run while the host/service stay running. In the inspected self-hosted v1.37.13 path, reconnect can miss background follow-up output/questions; continued execution and reliable UI catch-up are distinct.",
+              "evidenceIds": [
+                "c-home",
+                "c-environments",
+                "c-chatws",
+                "c-runregistry",
+                "c-issue1969"
+              ]
+            },
+            "other_device_continuation": {
+              "support": "partial",
+              "answer": "Cloud clients are documented to return to the same running container/session from phone, browser or SSH/IDE. Self-hosted clients access the same service and saved sessions on their execution host. In the inspected self-hosted v1.37.13 path, live socket reattachment is implemented for running work, but the background-follow-up gap can require transcript reload. Exact hosted replay behavior is unverified.",
+              "evidenceIds": [
+                "c-cross",
+                "c-mobile-doc",
+                "c-sessions-doc",
+                "c-chatws",
+                "c-issue1969"
+              ]
+            }
+          }
+        },
+        "RUN-03": {
+          "answer": "Saved conversation reload, attachment to a still-running agent and recovery after restart are separate. Self-hosted 1.37.13 has bounded stream replay and a reported background follow-up gap. PM2 restarting the UI server does not establish agent recovery. Hosted paid persistence and trial expiry have separate terms; the hosted implementation version is unknown.",
+          "support": "partial",
+          "availability": "source-only",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "web",
+              "cli",
+              "phone-web"
+            ],
+            "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+            "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
+            "os": [],
+            "executionModes": [
+              "operator local or separate VPS Node service",
+              "vendor-managed cloud container (hosted atoms only)"
+            ],
+            "region": null,
+            "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
+          },
+          "limitations": [
+            "Only the inspected self-hosted 1.37.13 implementation establishes the replay mechanism; the hosted deployment version is unknown.",
+            "The running-stream buffer holds at most 5000 events; completed runs remain in that cache for five minutes. Saved transcript storage is separate.",
+            "Live agent recovery after service/worker/container restart, full background replay and the later trial deletion deadline remain unverified.",
+            "Other atomic questions remain unestablished where marked unknown."
+          ],
+          "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
+          "evidenceIds": [
+            "c-chatws",
+            "c-runregistry",
+            "c-issue1969",
+            "c-cross",
+            "c-global",
+            "c-sessions-doc",
+            "c-home"
+          ],
+          "checkedAt": "2026-12-14",
+          "nextReviewAt": "2027-02-12",
+          "researcher": "remote-author-584",
+          "publication": "public-candidate",
+          "subanswers": {
+            "client_disconnect": {
+              "support": "partial",
+              "answer": "Vendor documentation says its cloud environment continues when the browser disconnects. In the inspected self-hosted v1.37.13 path, the host-side run can continue and a running chat can re-subscribe, but replay is gated on a running turn. An open report for that source version describes missed autonomous background follow-up answers/questions after reconnect. Applicability to the unknown hosted deployment and reconstruction after restart remain unverified; no hands-on verification is claimed.",
+              "evidenceIds": [
+                "c-chatws",
+                "c-runregistry",
+                "c-issue1969",
+                "c-cross"
+              ]
+            },
+            "service_restart": {
+              "support": "unknown",
+              "answer": "PM2 can restart the UI service after reboot, but the guide explicitly says background service setup keeps the UI server alive, not agent sessions. General cloud copy about surviving reboots does not specify service/worker process restoration. Live agent recovery after execution-host/service restart remains unverified.",
+              "evidenceIds": [
+                "c-global",
+                "c-sessions-doc"
+              ]
+            },
+            "expiry": {
+              "support": "partial",
+              "answer": "Hosted trial expiry stops its environment after 24 runtime hours or the two-day use window; later unsubscribed deletion has an unspecified grace period. Paid cloud plans advertise no idle shutdown/runtime-hours cap. A stopped/deleted environment must not be treated as the same live process.",
+              "evidenceIds": [
+                "c-home"
+              ]
+            },
+            "transcript_reload": {
+              "support": "supported",
+              "answer": "Saved conversations and full history can be loaded/resumed through the documented UI. In the inspected self-hosted v1.37.13 path, completed-run history is read from the provider transcript over REST, separate from active-run event replay. The hosted implementation is unverified, and a reloaded transcript does not prove that the old process survived.",
+              "evidenceIds": [
+                "c-sessions-doc",
+                "c-chatws"
+              ]
+            },
+            "process_reconnect": {
+              "support": "partial",
+              "answer": "In the inspected self-hosted v1.37.13 source, while the Node service and agent remain alive, another socket attaches to the running stream with sequence-based replay. The buffer is bounded to 5000 events; completed runs are retained five minutes but ordinary replay is gated on isProcessing. This is same-process attachment, not restoring that process after host/service restart.",
+              "evidenceIds": [
+                "c-chatws",
+                "c-runregistry",
+                "c-issue1969"
+              ]
+            },
+            "task_resume": {
+              "support": "partial",
+              "answer": "The UI can resume a previous conversation and send another prompt; cloud documentation also describes reopening a still-running environment. These are different routes. Exact reconstruction of interrupted live execution after a server/container restart is unverified.",
+              "evidenceIds": [
+                "c-sessions-doc",
+                "c-cross",
+                "c-global"
+              ]
+            }
+          }
+        },
+        "TEAM-05": {
+          "answer": "Phone Git tools display changed-file diffs and expose stage/commit operations. The inspected self-hosted 1.37.13 renderer limits each preview to 200000 characters or 1500 lines. Local merge/squash remains a separately confirmed action; these controls do not establish a formal change-request or PR approval gate. Phone and remote details were checked on 2026-12-14.",
+          "scope": {
+            "surfaceIds": [
+              "web",
+              "desktop",
+              "cli",
+              "phone-web"
+            ],
+            "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+            "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
+            "os": [],
+            "executionModes": [
+              "local/own-server service",
+              "optional managed cloud",
+              "operator local or separate VPS Node service",
+              "vendor-managed cloud container (hosted atoms only)"
+            ],
+            "region": null,
+            "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
+          },
+          "limitations": [
+            "Renderer preview limits belong to inspected self-hosted 1.37.13; hosted renderer parity is unknown.",
+            "Diff display and stage/commit do not establish formal PR approval, request-changes or a merge gate.",
+            "Other atomic questions remain unestablished where marked unknown."
+          ],
+          "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
+          "evidenceIds": [
+            "git-ui",
+            "merge-ui",
+            "c-git-doc",
+            "c-diff-ui",
+            "c-mobile-doc"
+          ],
+          "researcher": "remote-author-584",
+          "publication": "public-candidate",
+          "subanswers": {
+            "change_understanding": {
+              "support": "partial",
+              "answer": "The phone-accessible Git explorer displays changed-file diffs after an agent works, followed by stage/commit actions. The inspected self-hosted v1.37.13 renderer caps each preview at 200000 characters or 1500 lines. This is reviewable code display, not a formal pending-review/change-request/PR merge approval workflow. The earlier local merge/squash action remains separately confirmed.",
+              "evidenceIds": [
+                "c-git-doc",
+                "c-diff-ui",
+                "git-ui",
+                "merge-ui"
+              ]
+            },
+            "narrow_screen": {
+              "support": "supported",
+              "answer": "Phone documentation describes touch navigation to Chat, Files and Git, including diff, stage, commit and branch operations. The inspected self-hosted v1.37.13 renderer adds mobile wrapping and bounded large-diff previews; the hosted renderer version is unknown.",
+              "evidenceIds": [
+                "c-mobile-doc",
+                "c-git-doc",
+                "c-diff-ui"
+              ]
+            }
+          }
+        },
+        "OWN-02": {
+          "answer": "The complete browser UI and Node agent service can run on user infrastructure, including a VPS. Managed hosting is optional; the operator still supplies its host and authenticated agent/provider access. Self-hosting the commercial Cloud provisioning and team infrastructure is unestablished.",
+          "support": "partial",
+          "availability": "source-only",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "web",
+              "cli",
+              "phone-web"
+            ],
+            "version": "Retained 2026-11-28 evidence at de4c768b04a162aa81667086e5599cab5713699a (desktop companion 1.37.9 where cited); new self-hosted source 1.37.13 / 5223ff3b33912658a9a379082f6acdcdef07b33e and documentation checked 2026-12-14; hosted deployment version unknown.",
+            "plan": "Free self-hosted core; separate paid Hobby/Growth/Team Cloud and limited trial. Operator host and provider access cost separately.",
+            "os": [],
+            "executionModes": [
+              "operator local or separate VPS Node service",
+              "vendor-managed cloud container (hosted atoms only)"
+            ],
+            "region": null,
+            "harness": "Installed/authenticated provider required for self-hosting; inspected question/permission handlers cover Claude. Other provider and hosted deployment parity is unverified."
+          },
+          "limitations": [
+            "Core self-hosting does not establish self-hosting the separate commercial Cloud provisioning/team service.",
+            "Coding-agent/provider access and operator host costs remain prerequisites.",
+            "Other atomic questions remain unestablished where marked unknown."
+          ],
+          "unknownReason": "Remaining unknown questions and exact client/host/plan/version combinations were not established by the cited documentation and pinned source.",
+          "evidenceIds": [
+            "c-opensource",
+            "c-readme",
+            "c-remote-doc2",
+            "c-prereqs",
+            "c-global"
+          ],
+          "checkedAt": "2026-12-14",
+          "nextReviewAt": "2027-06-12",
+          "researcher": "remote-author-584",
+          "publication": "public-candidate",
+          "subanswers": {
+            "self_hosting": {
+              "support": "supported",
+              "answer": "The core CloudCLI UI and its Node service can be run on operator infrastructure, including VPS, with chat/file/Git/shell/plugin features available. This is broader than an execution worker alone. Commercial CloudCLI Cloud provisioning/control-plane self-hosting is unestablished.",
+              "evidenceIds": [
+                "c-opensource",
+                "c-readme",
+                "c-remote-doc2"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "partial",
+              "answer": "Managed Cloud hosting is optional for the self-hosted core UI/service; users supply the host, Node runtime and authenticated coding agents/provider access. A local installation account protects that UI. The commercial hosted environment/team infrastructure remains a separate service.",
+              "evidenceIds": [
+                "c-opensource",
+                "c-prereqs",
+                "c-remote-doc2",
+                "c-global"
+              ]
+            }
+          }
+        }
+      },
+      "evidenceIds": [
+        "c-mobile-doc",
+        "c-readme",
+        "c-chat-doc",
+        "c-git-doc",
+        "c-chat-ui",
+        "c-permission-ui",
+        "c-question-ui",
+        "c-chatws",
+        "c-cross",
+        "c-sessions-doc",
+        "c-runregistry",
+        "c-issue1969",
+        "c-prereqs",
+        "c-global",
+        "c-home",
+        "c-remote-doc2",
+        "c-environments",
+        "c-install-doc",
+        "c-opensource",
+        "c-diff-ui"
       ]
     }
   ],
@@ -4905,30 +6220,97 @@
       ]
     },
     "roadmapReview": {
-      "checkedAt": "2026-11-28",
+      "checkedAt": "2026-12-14",
       "locations": [
         {
-          "url": "https://api.github.com/repos/siteboon/claudecodeui/releases?per_page=20",
-          "result": "Checked release rows ordered by published_at. Recent release metadata is preserved in maintenanceSnapshot, with components and prerelease channels kept separate."
+          "url": "https://cloudcli.ai/docs",
+          "result": "Current docs navigation checked for mobile, remote-server, configuration and session pages."
         },
         {
-          "url": "https://api.github.com/repos/siteboon/claudecodeui/issues?state=all&per_page=10",
-          "result": "Checked the ten most recently created issue/PR rows across all states. A bounded current issue/PR sample, not a complete roadmap or resolved behavior audit."
+          "url": "https://cloudcli.ai/docs/features/mobile-app",
+          "result": "Dated mobile browser/PWA inventory; native app described as in development."
         },
         {
-          "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/de4c768b04a162aa81667086e5599cab5713699a/CHANGELOG.md",
-          "result": "Checked current change history and compared UI, desktop companion and local-server release components."
+          "url": "https://cloudcli.ai/docs/installation/remote-server",
+          "result": "Explicit manual VPS/Node/PM2 path found; host OS matrix remains incomplete."
         },
         {
-          "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/de4c768b04a162aa81667086e5599cab5713699a/README.md",
-          "result": "Checked optional plugins, experimental Docker Sandboxes and desktop/native-phone wording. Responsive mobile/PWA is not a native-phone release."
+          "url": "https://api.github.com/repos/siteboon/claudecodeui/releases?per_page=5",
+          "result": "Five recent release entries checked; web/source 1.37.13 and desktop companion 1.37.9 are different channels."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/siteboon/claudecodeui/5223ff3b33912658a9a379082f6acdcdef07b33e/CHANGELOG.md",
+          "result": "Bounded mobile/question/permission/reconnect-adjacent changes at current releases; not a full criterion rerun."
+        },
+        {
+          "url": "https://api.github.com/search/issues?q=repo%3Asiteboon%2Fclaudecodeui+is%3Aissue+mobile&sort=updated&order=desc&per_page=5",
+          "result": "Dated bounded GitHub is:issue search; first 5 updated results of 67 matches: 653,1925,1921,1877,1855. Requests/reports are not product promises."
+        },
+        {
+          "url": "https://api.github.com/search/issues?q=repo%3Asiteboon%2Fclaudecodeui+is%3Aissue+reconnect&sort=updated&order=desc&per_page=5",
+          "result": "Dated bounded GitHub is:issue search; first 5 updated results of 23 matches: 1969,1575,1641,953,582. Requests/reports are not product promises."
+        },
+        {
+          "url": "https://api.github.com/search/issues?q=repo%3Asiteboon%2Fclaudecodeui+is%3Aissue+roadmap&sort=updated&order=desc&per_page=5",
+          "result": "Dated bounded GitHub is:issue search; first 4 updated results of 4 matches: 976,775,382,68. Requests/reports are not product promises."
         }
       ],
-      "announced": [],
+      "announced": [
+        {
+          "criterionId": "ACC-01",
+          "summary": "Mobile documentation updated 2026-12-01 says a native app is in development; no OS-specific released channel or date established.",
+          "sourceDate": "2026-12-01",
+          "targetDate": null,
+          "evidenceIds": [
+            "c-mobile-doc"
+          ]
+        }
+      ],
       "gaps": [
-        "No separate dated official future roadmap was established beyond the recorded README/changelog/release locations. Optional TaskMaster, community cron plugins and n8n are separate activation paths, not evidence of a built-in autonomous coordinator.",
-        "The preserved original image is an older Claude Code UI-branded2025 view; it is not proof of current CloudCLI feature parity."
+        "No standalone roadmap file was found in the pinned repository path inventory; roadmap-named issue search and first-party future-work wording were checked. This is not an exhaustive issue/discussion search.",
+        "Hosted service implementation/deployed build is not fully inspectable; absence outside checked sources remains unknown."
       ]
+    },
+    "remoteWorkflowReview": {
+      "checkedAt": "2026-12-14",
+      "sourceTask": "ADE-550",
+      "priorReviewTask": "ADE-553",
+      "acceptedCorrections": [
+        "cloudcli-source-hosted-scope",
+        "cloudcli-hosted-only-scope",
+        "cloudcli-laptop-facet-vps-citations",
+        "cloudcli-hosted-tool-wording"
+      ],
+      "limits": {
+        "ACC-01": [
+          "Phone OS/browser minimums, native release/build, hosted deployment identity and full provider/action parity are unknown.",
+          "Self-hosted Claude question/permission source behavior does not identify a live hosted deployment.",
+          "A phone reconnect can miss background follow-up output in the inspected self-hosted version."
+        ],
+        "ACC-04": [
+          "The VPS setup is manual; no automatic server provisioner or complete host OS/provider compatibility matrix is established.",
+          "Agent/provider authentication and charges remain separate."
+        ],
+        "RUN-01": [
+          "Self-hosted execution requires its own machine and service awake and running; a relay or PM2 does not move agent execution.",
+          "Paid Cloud persistence, trial expiry, UI replay and live-process restart recovery are distinct.",
+          "The exact trial deletion grace period and complete host OS/provider matrix are unknown."
+        ],
+        "RUN-03": [
+          "Only the inspected self-hosted 1.37.13 implementation establishes the replay mechanism; the hosted deployment version is unknown.",
+          "The running-stream buffer holds at most 5000 events; completed runs remain in that cache for five minutes. Saved transcript storage is separate.",
+          "Live agent recovery after service/worker/container restart, full background replay and the later trial deletion deadline remain unverified."
+        ],
+        "OWN-02": [
+          "Core self-hosting does not establish self-hosting the separate commercial Cloud provisioning/team service.",
+          "Coding-agent/provider access and operator host costs remain prerequisites."
+        ],
+        "TEAM-05": [
+          "Renderer preview limits belong to inspected self-hosted 1.37.13; hosted renderer parity is unknown.",
+          "Diff display and stage/commit do not establish formal PR approval, request-changes or a merge gate."
+        ]
+      },
+      "canonicalCandidateAuthor": "remote-author-584"
     }
   }
 }

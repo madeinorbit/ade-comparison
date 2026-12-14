@@ -37,13 +37,28 @@
       "id": "console",
       "name": "OpenCode Console workspace and model gateway",
       "type": "web"
+    },
+    {
+      "id": "mobile-ios",
+      "name": "OpenCode iPhone App Store app",
+      "type": "mobile"
+    },
+    {
+      "id": "mobile-android",
+      "name": "OpenCode Android app",
+      "type": "mobile"
+    },
+    {
+      "id": "web",
+      "name": "OpenCode browser client",
+      "type": "web"
     }
   ],
   "claims": [
     {
       "id": "opencode:ACC-01",
       "criterionId": "ACC-01",
-      "answer": "OpenCode has desktop (macOS, Windows, Linux) and terminal clients, a password-protected browser UI and a mobile remote: an iPhone public TestFlight beta and an Android app on Google Play. The web session client has a narrow-screen layout below 768px. At v2.3.2 a VS Code extension opens the terminal UI inside the editor; its docs are V1 (previous-version) pages.",
+      "answer": "OpenCode has desktop clients for macOS, Windows and Linux, a terminal client, and a password-protected browser UI with a phone layout. Public native options include iPhone App Store 1.0.2 (iOS 26+) and Android v0.9.5 APK (Android 13+); both control work on a reachable computer or server. The seller documents iPhone prompts and permission/answer responses; Android release source also implements these actions. Exact iOS/core compatibility and full native diff-review parity remain unknown. The v2.3.2 VS Code extension opens the terminal UI inside the editor; its docs describe V1.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
@@ -51,15 +66,19 @@
         "surfaceIds": [
           "desktop",
           "cli",
-          "mobile",
-          "server"
+          "server",
+          "web",
+          "mobile-ios",
+          "mobile-android"
         ],
-        "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Batch 08 recheck 2026-11-21: opencode.ai docs, Console pages and privacy policy (2026-11-09); code at v2.3.2 (c0ad18b). Mobile page, V1 IDE page and sdks/vscode at v2.3.2 reread 2026-11-22.",
+        "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Batch 08 recheck 2026-11-21: opencode.ai docs, Console pages and privacy policy (2026-11-09); code at v2.3.2 (c0ad18b). Mobile page, V1 IDE page and sdks/vscode at v2.3.2 reread 2026-11-22. Phone and remote-host findings checked 2026-12-14: core v2.5.1 (d98c6c183c72d0f9aa66108721b2a27c04936df2), Android v0.9.5 (bdcbb71c76036f1cc018ff04bfc40f5f39e08881), and seller-documented iPhone App Store 1.0.2. Exact iPhone/core-version compatibility remains unknown; older unchanged answers keep their cited revisions and dates.",
         "plan": null,
         "os": [
           "macOS",
           "Windows",
-          "Linux"
+          "Linux",
+          "iOS",
+          "Android"
         ],
         "executionModes": [],
         "region": null,
@@ -78,10 +97,12 @@
         },
         "mobile_apps": {
           "support": "supported",
-          "answer": "iPhone through a public TestFlight beta and Android through Google Play (ai.opencode.mobilecode); both are remotes for OpenCode running on the user's computer.",
+          "answer": "The official mobile page links an iPhone App Store app and Android Google Play. Apple identifies iPhone version 1.0.2 (2026-11-29), requiring iOS 26+. A public Android v0.9.5 release APK is available; its README requires Android 13+ and separately describes Google Play internal-team testing. Both mobile clients are remotes for OpenCode execution on a user computer/server; do not equate public APK access with universal Play eligibility.",
           "evidenceIds": [
-            "b08-mobile",
-            "b08r-mobile"
+            "oc-mobile",
+            "oc-appstore",
+            "oc-mobile-releases",
+            "oc-android-readme-release"
           ]
         },
         "browser": {
@@ -120,32 +141,52 @@
           ]
         },
         "task_actions": {
-          "support": "supported",
-          "answer": "The iPhone and Android apps can start and steer sessions on the connected computer.",
+          "support": "partial",
+          "answer": "Current official phone documentation describes starting, steering and reopening sessions. The current iPhone App Store listing (version 1.0.2, iOS 26+) additionally documents responding when the agent needs permission or an answer, and connecting to a reachable compatible V2 computer/server by pairing code or server details. These are vendor-documented actions; exact store-binary wire compatibility with core v2.5.1 is uninspected. Public Android v0.9.5 source targets its configured server for sessions, prompts and permission decisions, previews pending file-permission patches, and submits validated question/form answers. Full completed-task native diff review, formal request-changes state and native-client feature parity remain unestablished. In the phone browser layout of v2.5.1, you can reject a permission request, allow it once or save an always-allow decision. The browser sends the decision to the connected server.",
           "evidenceIds": [
-            "b08-mobile",
-            "b08r-mobile"
+            "oc-mobile",
+            "oc-android-readme-release",
+            "oc-android-server",
+            "oc-android-sessions",
+            "oc-android-prompts",
+            "oc-android-dock",
+            "oc-android-live-requests",
+            "oc-android-permission-release",
+            "oc-appstore",
+            "oc-android-requests",
+            "r-android-request-answer",
+            "oc-layout",
+            "oc-web-permission",
+            "oc-permission-model"
           ]
         },
         "notifications": {
-          "support": "unknown",
-          "answer": "Notifications: The November first-party documentation and repository pass did not establish client access at the rubric's required scope. No installed-product fixture was run.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Android v0.9.5 source can register for server notifications, conditional on a Firebase-enabled build, notification permission, supported server and relay registration. The public mobile repo documents APNs/FCM callback delivery, separate from the server’s agent compute. Embedded configuration in the release APK and exact iOS 1.0.2 notification linkage were not inspected, so unconditional shipped push support is not established.",
+          "evidenceIds": [
+            "oc-android-notify-release",
+            "oc-mobile-relay"
+          ]
         },
         "cross_device_continuity": {
-          "support": "supported",
-          "answer": "Browser/app pairing connects to the server-owned sessions; successful cross-device task handoff was not tested.",
+          "support": "partial",
+          "answer": "Paired apps and browsers connect to server-owned sessions. Core v2.5.1 docs say pair links work once and expire in five minutes; paired sign-ins last until the server password changes, while browser cookies expire after 400 days. Pairing requires the shared service. Android v0.9.5 documents manual server entry and targets that configured URL. The current iPhone App Store listing also documents a reachable compatible V2 computer/server and connection by manual details. Existing-session continuation is distinct from recovering a crashed worker.",
           "evidenceIds": [
-            "gap-web"
+            "oc-web-pinned",
+            "oc-cli-pinned",
+            "oc-android-readme-release",
+            "oc-android-server",
+            "oc-appstore"
           ]
         }
       },
       "limitations": [
-        "Only the named atomic answers are established by this source pass. Remaining atomic answers retain their documented gaps.",
-        "Unknown after the 2026-11-21 first-party documentation, release and public-code recheck: notifications.",
-        "Documentation, release and public-code recheck only (2026-11-21); no configured product fixture was run."
+        "The public Android APK establishes availability; Google Play eligibility is unclear because the release README describes internal-team testing.",
+        "iPhone actions are seller-documented for a compatible V2 server. App Store 1.0.2 is not linked to the inspected development source or exact core v2.5.1.",
+        "Android notification code requires a Firebase-enabled build, permission, compatible server and relay. APK configuration and iPhone push delivery were not verified.",
+        "Permission patch previews are narrower than completed-change review. Full native diff review and formal request-changes controls remain unknown."
       ],
-      "unknownReason": "Unknown after the 2026-11-21 recheck of first-party docs, releases and public code: notifications. Each unknown atomic answer names its source or access gap.",
+      "unknownReason": "Exact iOS store/core compatibility, complete native review parity, unconditional shipped push and post-failure recovery remain unestablished.",
       "evidenceIds": [
         "nov07-desktop",
         "nov07-mobile",
@@ -161,16 +202,35 @@
         "b08r-webdoc",
         "b08r-code-mobile-layout",
         "b08r-code-vscode",
-        "b08r-ide-v1"
+        "b08r-ide-v1",
+        "oc-mobile",
+        "oc-appstore",
+        "oc-mobile-releases",
+        "oc-android-readme-release",
+        "oc-android-server",
+        "oc-android-sessions",
+        "oc-android-prompts",
+        "oc-android-dock",
+        "oc-android-live-requests",
+        "oc-android-permission-release",
+        "oc-android-requests",
+        "r-android-request-answer",
+        "oc-web-pinned",
+        "oc-cli-pinned",
+        "oc-android-notify-release",
+        "oc-mobile-relay",
+        "oc-layout",
+        "oc-web-permission",
+        "oc-permission-model"
       ],
       "checkedAt": "2026-11-21",
       "nextReviewAt": "2027-03-21",
-      "researcher": "researcher-ade164",
+      "researcher": "remote-author-576",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-ade145",
-        "date": "2026-11-22",
-        "contentHash": "2b55812b28502dbe84dfa523a99ac29149d0e86ad3b90e9b740cbca13572e5ba"
+        "reviewer": "remote-review-577",
+        "date": "2026-12-14",
+        "contentHash": "12b5afbde359affcfcddd2ae1fe43d54f2e668f08714813a4d88c64c4c5de3f9"
       },
       "contradictions": []
     },
@@ -347,7 +407,7 @@
     {
       "id": "opencode:ACC-04",
       "criterionId": "ACC-04",
-      "answer": "Docs describe installing the CLI and connecting a provider.",
+      "answer": "Install the CLI and connect model credentials. For an always-on user server, the docs provide manual opencode serve, systemd and Docker setup; the user supplies the host, credentials, networking and persistent storage.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
@@ -355,10 +415,12 @@
         "surfaceIds": [
           "desktop",
           "cli",
-          "mobile",
-          "server"
+          "server",
+          "web",
+          "mobile-ios",
+          "mobile-android"
         ],
-        "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision.",
+        "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Phone and remote-host findings checked 2026-12-14: core v2.5.1 (d98c6c183c72d0f9aa66108721b2a27c04936df2), Android v0.9.5 (bdcbb71c76036f1cc018ff04bfc40f5f39e08881), and seller-documented iPhone App Store 1.0.2. Exact iPhone/core-version compatibility remains unknown; older unchanged answers keep their cited revisions and dates.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -403,27 +465,33 @@
           "evidenceIds": []
         },
         "byo_vps_onboarding": {
-          "support": "unknown",
-          "answer": "Byo vps onboarding: The November first-party documentation and repository pass did not establish onboarding and project prerequisites at the rubric's required scope. No installed-product fixture was run.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Current and v2.5.1 docs provide manual setup for a shared/always-on/remote host using opencode serve, systemd or Docker, with host address, password, model credentials and persistent data/config mounts supplied by the user. This is documented remote-host deployment guidance; a first-class VPS provisioner or product installer/onboarding flow for a new VPS account was not established.",
+          "evidenceIds": [
+            "oc-web",
+            "oc-web-pinned"
+          ]
         }
       },
       "limitations": [
-        "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test."
+        "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test.",
+        "Manual remote deployment is documented; a first-class VPS provisioner or new-account installation flow remains unknown."
       ],
       "unknownReason": "See unknown atomic answers for the source and test gaps.",
       "evidenceIds": [
         "nov07-readme",
-        "nov07-providers"
+        "nov07-providers",
+        "oc-web",
+        "oc-web-pinned"
       ],
       "checkedAt": "2026-11-07",
       "nextReviewAt": "2026-12-07",
-      "researcher": "researcher-75",
+      "researcher": "remote-author-576",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-46",
-        "date": "2026-11-07",
-        "contentHash": "d919a5d06e14d19d0614341ae1d91631a0ac2e5c29acf6972ecfdca676b88c1c"
+        "reviewer": "remote-review-577",
+        "date": "2026-12-14",
+        "contentHash": "c7a21209fa762e056ca5c54c96e0dd6d9582bc354c467fd5e390bca41dd4eae3"
       },
       "contradictions": []
     },
@@ -1999,7 +2067,7 @@
     {
       "id": "opencode:RUN-01",
       "criterionId": "RUN-01",
-      "answer": "OpenCode supports a local service and a standalone runtime on a user-owned always-on or remote host. Separately, the Console surface runs OpenCode agents hosted by OpenCode in a sandbox; only their session retention is documented.",
+      "answer": "OpenCode runs locally or on a user-operated always-on server. A separate awake execution server can keep working when the controlling laptop disconnects. Android v0.9.5 supports manual server entry, and the iPhone seller documents connecting to a compatible V2 computer/server. Console-hosted agent sandboxes are described separately, without a verified public phone setup or plan.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
@@ -2007,11 +2075,13 @@
         "surfaceIds": [
           "desktop",
           "cli",
-          "mobile",
           "server",
-          "console"
+          "console",
+          "web",
+          "mobile-ios",
+          "mobile-android"
         ],
-        "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Batch 08 recheck 2026-11-21: opencode.ai docs, Console pages and privacy policy (2026-11-09); code at v2.3.2 (c0ad18b).",
+        "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Batch 08 recheck 2026-11-21: opencode.ai docs, Console pages and privacy policy (2026-11-09); code at v2.3.2 (c0ad18b). Phone and remote-host findings checked 2026-12-14: core v2.5.1 (d98c6c183c72d0f9aa66108721b2a27c04936df2), Android v0.9.5 (bdcbb71c76036f1cc018ff04bfc40f5f39e08881), and seller-documented iPhone App Store 1.0.2. Exact iPhone/core-version compatibility remains unknown; older unchanged answers keep their cited revisions and dates.",
         "plan": null,
         "os": [],
         "executionModes": [
@@ -2032,12 +2102,15 @@
           ]
         },
         "byo_remote": {
-          "support": "partial",
-          "answer": "Explicit server URL is supported; remote host setup was not exercised.",
+          "support": "supported",
+          "answer": "The same V2 server is explicitly documented for a user-operated shared, always-on or remote host, supervised by systemd/Docker or another process manager. Browser/TUI clients connect to it; Android v0.9.5 supports manual server entry and directs session/prompt/permission requests to that configured endpoint. Host provisioning, uptime, credentials and network reachability remain the user’s responsibility.",
           "evidenceIds": [
-            "nov07-cli",
-            "nov07-mobile",
-            "b08r-webdoc"
+            "oc-web-pinned",
+            "oc-android-readme-release",
+            "oc-android-server",
+            "oc-android-sessions",
+            "oc-android-prompts",
+            "oc-android-live-requests"
           ]
         },
         "self_hosted": {
@@ -2089,42 +2162,59 @@
           "evidenceIds": []
         },
         "client_disconnect": {
-          "support": "unknown",
-          "answer": "Client disconnect: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The shared background server owns sessions and tool execution independently of its clients; the mobile product page says sessions keep running on the computer. On the documented user-operated always-on remote host, the controlling laptop can disconnect while that host remains running and reachable. This does not establish survival of execution-host sleep, worker crash or compute replacement.",
+          "evidenceIds": [
+            "oc-cli-pinned",
+            "oc-mobile",
+            "oc-web-pinned"
+          ]
         },
         "other_device_continuation": {
           "support": "partial",
-          "answer": "The iPhone (TestFlight beta) and Android apps pair with the computer running OpenCode and open its sessions to pick up where they left off; the sessions keep running on that computer.",
+          "answer": "Current iPhone and Android clients open server-owned sessions, and the desktop page describes picking them up from desktop, terminal or phone. Android v0.9.5 source targets a manually configured user server. The current iPhone App Store description likewise documents continuing conversations on a reachable compatible V2 computer/server connected by pairing or manual details. These vendor-documented iOS actions do not establish exact core-version wire compatibility, full native approval/review parity or live-process recovery after server failure.",
           "evidenceIds": [
-            "nov07-cli",
-            "b08r-mobile"
+            "oc-mobile",
+            "oc-desktop",
+            "oc-android-readme-release",
+            "oc-android-server",
+            "oc-appstore"
           ]
         }
       },
       "limitations": [
-        "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test.",
-        "Only the named atomic facts are established by documentation. Remaining rubric scenarios and unknown answers were not demonstrated.",
-        "Unknown after the 2026-11-21 first-party documentation, release and public-code recheck: hybrid, payer, resources, region, expiry, client_disconnect.",
-        "Documentation, release and public-code recheck only (2026-11-21); no configured product fixture was run."
+        "The execution server must remain running and reachable independently of the controlling laptop; a sleeping laptop cannot be its worker or network proxy.",
+        "iPhone server actions are seller-documented, with exact core version, host OS and plan limits unknown. Android source does not certify every server version.",
+        "Console session deletion 30 days after activity is retention, not a continuous compute lifetime. Public managed-agent setup and the phone connection remain unknown.",
+        "Worker failure, host sleep and compute replacement are separate from client disconnection. Resource, region and general task-expiry limits remain unknown."
       ],
-      "unknownReason": "Unknown after the 2026-11-21 recheck of first-party docs, releases and public code: hybrid, payer, resources, region, expiry, client_disconnect. Each unknown atomic answer names its source or access gap.",
+      "unknownReason": "Hybrid operation, payer details, resources, region, general task expiry, exact iPhone/core compatibility and failure recovery remain unestablished.",
       "evidenceIds": [
         "nov07-cli",
         "nov07-mobile",
         "gap-web",
         "b08-privacy",
         "b08r-mobile",
-        "b08r-webdoc"
+        "b08r-webdoc",
+        "oc-web-pinned",
+        "oc-android-readme-release",
+        "oc-android-server",
+        "oc-android-sessions",
+        "oc-android-prompts",
+        "oc-android-live-requests",
+        "oc-cli-pinned",
+        "oc-mobile",
+        "oc-desktop",
+        "oc-appstore"
       ],
       "checkedAt": "2026-11-21",
       "nextReviewAt": "2027-03-21",
-      "researcher": "researcher-ade164",
+      "researcher": "remote-author-576",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-ade145",
-        "date": "2026-11-22",
-        "contentHash": "2d415bf578c31009d0097a8e368827f8602a5188e832205f8b1f5fa76f9281fc"
+        "reviewer": "remote-review-577",
+        "date": "2026-12-14",
+        "contentHash": "3229538c43405e09980d943b54ac4083f345c445fb031d67de8a4831827fdd38"
       },
       "contradictions": []
     },
@@ -3290,15 +3380,17 @@
     {
       "id": "opencode:TEAM-05",
       "criterionId": "TEAM-05",
-      "answer": "Desktop documents diff review and line comments.",
+      "answer": "Desktop supports file diffs and line comments. Released core v2.5.1 also renders unified diffs and line comments in its narrow browser layout. Android v0.9.5 can preview a pending permission patch; full native completed-change review and formal request-changes controls remain unknown.",
       "support": "partial",
       "availability": "beta",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
-          "desktop"
+          "desktop",
+          "web",
+          "mobile-android"
         ],
-        "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision.",
+        "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Phone and remote-host findings checked 2026-12-14: core v2.5.1 (d98c6c183c72d0f9aa66108721b2a27c04936df2), Android v0.9.5 (bdcbb71c76036f1cc018ff04bfc40f5f39e08881), and seller-documented iPhone App Store 1.0.2. Exact iPhone/core-version compatibility remains unknown; older unchanged answers keep their cited revisions and dates.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -3331,9 +3423,11 @@
           ]
         },
         "request_changes": {
-          "support": "unknown",
-          "answer": "Request changes: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "On Android v0.9.5 you can ask for revisions by sending a follow-up prompt to the connected server. A formal request-changes review action is unverified.",
+          "evidenceIds": [
+            "oc-android-prompts"
+          ]
         },
         "shipping_guidance": {
           "support": "unknown",
@@ -3356,9 +3450,15 @@
           "evidenceIds": []
         },
         "narrow_screen": {
-          "support": "unknown",
-          "answer": "Narrow screen: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "In released core v2.5.1, the browser session switches below 768px and the built-in narrow-screen review renders unified file diffs with line-comment handlers. Android v0.9.5 natively previews a pending permission’s file patch or command. Those are distinct scopes: native iOS1.0.2 completed-change diff review, a guided phone review queue and formal request-changes remain unestablished.",
+          "evidenceIds": [
+            "oc-layout",
+            "oc-review-renderer",
+            "oc-web-review",
+            "oc-android-dock",
+            "oc-android-permission-release"
+          ]
         },
         "context_switching": {
           "support": "unknown",
@@ -3377,18 +3477,29 @@
         }
       },
       "limitations": [
-        "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test."
+        "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test.",
+        "Browser review, native permission preview and completed-change native review are separate capabilities; browser controls do not establish native parity."
       ],
       "unknownReason": "See unknown atomic answers for the source and test gaps.",
       "evidenceIds": [
         "nov07-desktop",
-        "nov07-readme"
+        "nov07-readme",
+        "oc-layout",
+        "oc-review-renderer",
+        "oc-web-review",
+        "oc-android-dock",
+        "oc-android-permission-release",
+        "oc-android-prompts"
       ],
       "checkedAt": "2026-11-07",
       "nextReviewAt": "2026-12-07",
-      "researcher": "reviewer-46",
-      "publication": "public-candidate",
-      "review": null,
+      "researcher": "remote-author-576",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-577",
+        "date": "2026-12-14",
+        "contentHash": "ae7a82f8733998b06dbb271fe1f1347ad4bfcf6607a333894ab6a6f0f9e453bb"
+      },
       "contradictions": []
     },
     {
@@ -4088,16 +4199,19 @@
     {
       "id": "opencode:OWN-02",
       "criterionId": "OWN-02",
-      "answer": "The user-operated runtime (shared or standalone server) supports JSON session export/import, and uninstall keeps session data.",
+      "answer": "The user-operated core owns sessions, permissions and tool execution, with JSON session export/import and retained data after uninstall. Optional remote tunnels and mobile push use separate relay services; self-hosting the core does not establish account-free operation of every client.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
           "cli",
-          "server"
+          "server",
+          "web",
+          "mobile-ios",
+          "mobile-android"
         ],
-        "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision.",
+        "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Phone and remote-host findings checked 2026-12-14: core v2.5.1 (d98c6c183c72d0f9aa66108721b2a27c04936df2), Android v0.9.5 (bdcbb71c76036f1cc018ff04bfc40f5f39e08881), and seller-documented iPhone App Store 1.0.2. Exact iPhone/core-version compatibility remains unknown; older unchanged answers keep their cited revisions and dates.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -4113,9 +4227,14 @@
           ]
         },
         "vendor_dependencies": {
-          "support": "unknown",
-          "answer": "Vendor dependencies: The November first-party documentation and repository pass did not establish hosting and exit at the rubric's required scope. No installed-product fixture was run.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The self-operated core server owns sessions, configuration, permissions and tool execution. Default remote pairing uses the OpenTunnel relay, with a documented option to operate a different relay; direct configured-server access is separately supported. Mobile notification delivery has a relay/push-service dependency. These hosted connectivity services are not evidence that agent work runs in vendor cloud compute; complete account-free operation of every product surface is unestablished.",
+          "evidenceIds": [
+            "oc-cli-pinned",
+            "oc-web-pinned",
+            "oc-android-server",
+            "oc-mobile-relay"
+          ]
         },
         "export": {
           "support": "supported",
@@ -4158,21 +4277,26 @@
       },
       "limitations": [
         "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test.",
-        "Only the named atomic facts are established by documentation. Remaining rubric scenarios and unknown answers were not demonstrated."
+        "Only the named atomic facts are established by documentation. Remaining rubric scenarios and unknown answers were not demonstrated.",
+        "Direct server access and optional tunnels differ from notification delivery; relay hosting does not establish vendor agent compute."
       ],
       "unknownReason": "Remaining unknown atomic answers were checked against the first-party locations in context.gapFillReview. Sources did not establish those answers; no installed-product fixture was run.",
       "evidenceIds": [
         "nov07-cli",
-        "gap-cli"
+        "gap-cli",
+        "oc-cli-pinned",
+        "oc-web-pinned",
+        "oc-android-server",
+        "oc-mobile-relay"
       ],
       "checkedAt": "2026-11-07",
       "nextReviewAt": "2026-12-07",
-      "researcher": "reviewer-51",
+      "researcher": "remote-author-576",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-60",
-        "date": "2026-11-11",
-        "contentHash": "e96829c31b2d0e00199a339a596b0803ca368818a75dc6b547133ff67d5c999f"
+        "reviewer": "remote-review-577",
+        "date": "2026-12-14",
+        "contentHash": "dac63ec8de3fa469aa5d399e979b7ded40480b796d55374e51e788333cc33931"
       },
       "contradictions": []
     },
@@ -5999,6 +6123,305 @@
       "visibility": "public",
       "commit": "6f0514052a3c859894ad01bb14cc14dda1e44b96",
       "path": "packages/desktop/src/renderer/startup/sentry.ts"
+    },
+    {
+      "id": "oc-mobile",
+      "kind": "documented",
+      "url": "https://opencode.ai/mobile",
+      "title": "Current OpenCode Mobile page",
+      "locator": "Features; Download; Connect your phone",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Official page links iPhone App Store and Android Google Play; start/steer, voice, existing sessions and result summary run on the user computer. Pair link/QR is one-use and five minutes. Current page does not document approvals or full diff review.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "oc-appstore",
+      "kind": "documented",
+      "url": "https://itunes.apple.com/lookup?id=6788226734",
+      "title": "Apple lookup for official OpenCode app",
+      "locator": "results[0]: sellerName, version, minimumOsVersion, currentVersionReleaseDate and description",
+      "sourceDate": "2026-11-29",
+      "retrievedAt": "2026-12-14",
+      "finding": "Apple identifies OpenCode by Anomaly Innovations, Inc. as version 1.0.2 released 2026-11-29, requiring iOS 26+. Its current seller description documents a native companion for a reachable compatible V2 computer/server: continue conversations, send prompts, respond to permissions or answers, and connect by pairing code or server details. This is vendor documentation, not observed operation or proof of the newer source commit in the store binary.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "oc-mobile-releases",
+      "kind": "documented",
+      "url": "https://api.github.com/repos/anomalyco/opencode-mobile/releases?per_page=5",
+      "title": "Official mobile release metadata",
+      "locator": "android/v0.9.5 published 2026-12-14; assets[opencode-android.apk]",
+      "sourceDate": "2026-12-14",
+      "retrievedAt": "2026-12-14",
+      "finding": "Public Android v0.9.5 release offers APK (71,915,105 bytes); asset was not downloaded. Public APK distribution is distinct from Google Play internal-team distribution described in repo README.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "oc-android-readme-release",
+      "kind": "documented",
+      "url": "https://github.com/anomalyco/opencode-mobile/blob/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/README.md",
+      "title": "Android v0.9.5 README",
+      "locator": "Try it on Android",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Public APK runs on Android 13+. Pair with computer or enter a server manually. Google Play instructions here require an Anomaly-team internal-test account, conflicting with the public product page’s unrestricted-looking Play link; public APK access is established.",
+      "visibility": "public",
+      "commit": "bdcbb71c76036f1cc018ff04bfc40f5f39e08881",
+      "path": "android/README.md"
+    },
+    {
+      "id": "oc-android-server",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode-mobile/blob/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/server/src/main/kotlin/ai/opencode/server/OpenCodeServer.kt",
+      "title": "Android v0.9.5 server address/auth model",
+      "locator": "L18-34; L137-145; L192-219",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Manual URL, username/password and optional headers define the server. Every request goes to that configured HTTP(S) URL; endpoint and Basic auth construction do not require a separate originating laptop.",
+      "visibility": "public",
+      "commit": "bdcbb71c76036f1cc018ff04bfc40f5f39e08881",
+      "path": "android/server/src/main/kotlin/ai/opencode/server/OpenCodeServer.kt"
+    },
+    {
+      "id": "oc-android-sessions",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode-mobile/blob/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/server/src/main/kotlin/ai/opencode/server/live/LiveSessions.kt",
+      "title": "Android v0.9.5 session operations",
+      "locator": "L138-139; L244-253",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Creates a session via POST /api/session with its server-side location; requests use the configured server. Inspecting this release connects phone action to the same remote execution server configuration.",
+      "visibility": "public",
+      "commit": "bdcbb71c76036f1cc018ff04bfc40f5f39e08881",
+      "path": "android/server/src/main/kotlin/ai/opencode/server/live/LiveSessions.kt"
+    },
+    {
+      "id": "oc-android-prompts",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode-mobile/blob/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/server/src/main/kotlin/ai/opencode/server/live/LivePrompts.kt",
+      "title": "Android v0.9.5 prompt operations",
+      "locator": "L24-63",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Sends prompts directly to the configured server at POST /api/session/{id}/prompt with an idempotent message ID.",
+      "visibility": "public",
+      "commit": "bdcbb71c76036f1cc018ff04bfc40f5f39e08881",
+      "path": "android/server/src/main/kotlin/ai/opencode/server/live/LivePrompts.kt"
+    },
+    {
+      "id": "oc-android-dock",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode-mobile/blob/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/feature/composer/src/main/kotlin/ai/opencode/feature/composer/RequestDockView.kt",
+      "title": "Android v0.9.5 request UI",
+      "locator": "L181-189; L1007-1013; L1082-1126",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Permission dock expands a pending command/file patch preview and dispatches Allow Once and Always Allow actions. These are permission decisions, not completed-task diff acceptance.",
+      "visibility": "public",
+      "commit": "bdcbb71c76036f1cc018ff04bfc40f5f39e08881",
+      "path": "android/feature/composer/src/main/kotlin/ai/opencode/feature/composer/RequestDockView.kt"
+    },
+    {
+      "id": "oc-android-live-requests",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode-mobile/blob/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/server/src/main/kotlin/ai/opencode/server/live/LiveRequests.kt",
+      "title": "Android v0.9.5 permission wire handler",
+      "locator": "L103-118",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Permission reply is POSTed to the configured server at /api/session/{id}/permission/{id}/reply and uses a decision field; it does not use the legacy reply field reported in an old iOS bug.",
+      "visibility": "public",
+      "commit": "bdcbb71c76036f1cc018ff04bfc40f5f39e08881",
+      "path": "android/server/src/main/kotlin/ai/opencode/server/live/LiveRequests.kt"
+    },
+    {
+      "id": "oc-android-permission-release",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode-mobile/blob/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/feature/composer/src/main/kotlin/ai/opencode/feature/composer/PermissionPanelParts.kt",
+      "title": "Android v0.9.5 pending permission preview",
+      "locator": "L176-201",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "For file permissions the native preview renders the proposed patch, otherwise command/resources. This limited review is not a browsable completed-change diff gallery.",
+      "visibility": "public",
+      "commit": "bdcbb71c76036f1cc018ff04bfc40f5f39e08881",
+      "path": "android/feature/composer/src/main/kotlin/ai/opencode/feature/composer/PermissionPanelParts.kt"
+    },
+    {
+      "id": "oc-android-requests",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode-mobile/blob/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/feature/session/src/main/kotlin/ai/opencode/feature/session/SessionFeatureRequests.kt",
+      "title": "Android v0.9.5 session request reducer",
+      "locator": "L208-209",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "PermissionReplyTapped dispatches the request reply action from the native session; approval is distinct from generic prompt sending.",
+      "visibility": "public",
+      "commit": "bdcbb71c76036f1cc018ff04bfc40f5f39e08881",
+      "path": "android/feature/session/src/main/kotlin/ai/opencode/feature/session/SessionFeatureRequests.kt"
+    },
+    {
+      "id": "r-android-request-answer",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode-mobile/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/feature/composer/src/main/kotlin/ai/opencode/feature/composer/RequestAnswer.kt",
+      "title": "OpenCode Android request answer implementation",
+      "locator": "L534-579, L607-642, L690-715",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "At Android v0.9.5, the native answer bar validates question/form choices and submits the answer through RequestReplies using state.server. The configured compatible server receives the form reply; this is source inspection, not a product test or a cross-version compatibility guarantee.",
+      "visibility": "public",
+      "commit": "bdcbb71c76036f1cc018ff04bfc40f5f39e08881",
+      "path": "android/feature/composer/src/main/kotlin/ai/opencode/feature/composer/RequestAnswer.kt"
+    },
+    {
+      "id": "oc-web-pinned",
+      "kind": "documented",
+      "url": "https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/services/site/src/docs/content/cli/web.mdx",
+      "title": "OpenCode v2.5.1 Web docs",
+      "locator": "L6-25; L55-97; L126-190",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Pinned release documentation supports remote/shared/always-on hosts, fixed-password standalone serve and persistent Docker data/config. Default tunnel relay is separate from execution and can be self-operated.",
+      "visibility": "public",
+      "commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+      "path": "services/site/src/docs/content/cli/web.mdx"
+    },
+    {
+      "id": "oc-cli-pinned",
+      "kind": "documented",
+      "url": "https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/services/site/src/docs/content/cli/index.mdx",
+      "title": "OpenCode v2.5.1 CLI intro",
+      "locator": "Background service section",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Release-pinned counterpart for the shared service, private standalone and explicit server choices. Pairing is unavailable with shared service disabled.",
+      "visibility": "public",
+      "commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+      "path": "services/site/src/docs/content/cli/index.mdx"
+    },
+    {
+      "id": "oc-android-notify-release",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode-mobile/blob/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/feature/system/src/main/kotlin/ai/opencode/feature/system/notifications/SessionNotifications.kt",
+      "title": "Android v0.9.5 notification registration",
+      "locator": "L115-128; L156-180; L401-417; L447-477",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Phone notification support is conditional on Firebase configuration, relay and server offering it. Callback registration uses a vendor relay; it is not vendor agent compute. APK embedded Firebase configuration was not inspected.",
+      "visibility": "public",
+      "commit": "bdcbb71c76036f1cc018ff04bfc40f5f39e08881",
+      "path": "android/feature/system/src/main/kotlin/ai/opencode/feature/system/notifications/SessionNotifications.kt"
+    },
+    {
+      "id": "oc-mobile-relay",
+      "kind": "documented",
+      "url": "https://github.com/anomalyco/opencode-mobile/blob/acb37b69462152c842d736695c1f8b36c96f13cf/relay/README.md",
+      "title": "Mobile notification relay README",
+      "locator": "L3-24; L42-67; L85-97",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Relay forwards completion callbacks to APNs/FCM. Phone contacts its OpenCode server separately, and notification rollout/app/plugin versions and permissions affect support. Relay hosting does not establish vendor agent execution.",
+      "visibility": "public",
+      "commit": "acb37b69462152c842d736695c1f8b36c96f13cf",
+      "path": "relay/README.md"
+    },
+    {
+      "id": "oc-layout",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/packages/app/src/session/model.ts",
+      "title": "OpenCode v2.5.1 session layout",
+      "locator": "L22-29; L79-120",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The actual session model switches layout at a 768px minimum-width desktop query; desktop width is not required for all session controls.",
+      "visibility": "public",
+      "commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+      "path": "packages/app/src/session/model.ts"
+    },
+    {
+      "id": "oc-web",
+      "kind": "documented",
+      "url": "https://opencode.ai/docs/cli/web/",
+      "title": "Current OpenCode Web docs",
+      "locator": "Access; Over SSH; Remote access; Standalone; Docker",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Same server serves web/TUI; remote access, user-supervised standalone host and Docker are explicit. Pairing sessions remain signed in until password changes; browser cookie max age 400 days is not task lifetime.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "oc-desktop",
+      "kind": "documented",
+      "url": "https://opencode.ai/desktop",
+      "title": "Current OpenCode Desktop page",
+      "locator": "On every device; Changelog v2.5.1/v2.5.0",
+      "sourceDate": "2026-12-09",
+      "retrievedAt": "2026-12-14",
+      "finding": "Desktop/terminal/phone can pick up sessions; desktop diff/comments are described. This is not proof of equivalent native-phone review actions.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "oc-review-renderer",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/packages/gui-plugins/src/review/renderer.tsx",
+      "title": "Review built-in plugin renderer",
+      "locator": "L199-218; L258-272",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Built-in review panel registers and renders the narrow-screen MobileReview component, linking inspected code to an accessible web UI feature.",
+      "visibility": "public",
+      "commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+      "path": "packages/gui-plugins/src/review/renderer.tsx"
+    },
+    {
+      "id": "oc-web-review",
+      "kind": "source-inspected",
+      "url": "https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/packages/gui-plugins/src/review/mobile.tsx",
+      "title": "OpenCode v2.5.1 narrow-screen review",
+      "locator": "L9-25; L47-89",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Narrow-screen review renders unified per-file diffs, changed-file summary and line comment add/update/remove handlers.",
+      "visibility": "public",
+      "commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+      "path": "packages/gui-plugins/src/review/mobile.tsx"
+    },
+    {
+      "id": "oc-web-permission",
+      "url": "https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/packages/app/src/session/requests/session-permission-dock.tsx",
+      "title": "Web permission dock",
+      "kind": "source-inspected",
+      "locator": "L13-17; L48-67",
+      "sourceDate": null,
+      "visibility": "public",
+      "finding": "Shared browser permission dock offers reject, allow once, and saved allow-always decisions. It is not evidence of native iOS 1.0.2.",
+      "commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+      "path": "packages/app/src/session/requests/session-permission-dock.tsx",
+      "retrievedAt": "2026-12-14"
+    },
+    {
+      "id": "oc-permission-model",
+      "url": "https://github.com/anomalyco/opencode/blob/d98c6c183c72d0f9aa66108721b2a27c04936df2/packages/app/src/session/requests/model.ts",
+      "title": "Web permission request model",
+      "kind": "source-inspected",
+      "locator": "L281-285; L297-335",
+      "sourceDate": null,
+      "visibility": "public",
+      "finding": "Web permission decisions call the active server API with sessionID/requestID/decision; no desktop-only gate in this decision path.",
+      "commit": "d98c6c183c72d0f9aa66108721b2a27c04936df2",
+      "path": "packages/app/src/session/requests/model.ts",
+      "retrievedAt": "2026-12-14"
     }
   ],
   "changes": [
@@ -9520,6 +9943,1169 @@
       "evidenceIds": [
         "tel-2611-desktop-sentry"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "author": "remote-author-576",
+      "type": "research-correction",
+      "summary": "Updated public native-phone access, manual server deployment, cross-device continuity and browser review, with explicit version, host-state and notification limits.",
+      "claimIds": [
+        "opencode:ACC-01",
+        "opencode:ACC-04",
+        "opencode:RUN-01",
+        "opencode:TEAM-05",
+        "opencode:OWN-02"
+      ],
+      "before": {
+        "ACC-01": {
+          "answer": "OpenCode has desktop (macOS, Windows, Linux) and terminal clients, a password-protected browser UI and a mobile remote: an iPhone public TestFlight beta and an Android app on Google Play. The web session client has a narrow-screen layout below 768px. At v2.3.2 a VS Code extension opens the terminal UI inside the editor; its docs are V1 (previous-version) pages.",
+          "support": "partial",
+          "availability": "generally-available",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "cli",
+              "mobile",
+              "server"
+            ],
+            "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Batch 08 recheck 2026-11-21: opencode.ai docs, Console pages and privacy policy (2026-11-09); code at v2.3.2 (c0ad18b). Mobile page, V1 IDE page and sdks/vscode at v2.3.2 reread 2026-11-22.",
+            "plan": null,
+            "os": [
+              "macOS",
+              "Windows",
+              "Linux"
+            ],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "desktop_os": {
+              "support": "supported",
+              "answer": "macOS, Windows and Linux.",
+              "evidenceIds": [
+                "nov07-desktop",
+                "nov07-mobile",
+                "nov07-cli",
+                "b08-desktop-page"
+              ]
+            },
+            "mobile_apps": {
+              "support": "supported",
+              "answer": "iPhone through a public TestFlight beta and Android through Google Play (ai.opencode.mobilecode); both are remotes for OpenCode running on the user's computer.",
+              "evidenceIds": [
+                "b08-mobile",
+                "b08r-mobile"
+              ]
+            },
+            "browser": {
+              "support": "supported",
+              "answer": "Web UI is served by the same server that powers the TUI, paired through one-use expiring links.",
+              "evidenceIds": [
+                "gap-web",
+                "b08r-webdoc"
+              ]
+            },
+            "mobile_browser": {
+              "support": "supported",
+              "answer": "The actual browser session UI adapts to phone-width screens at a 768px breakpoint.",
+              "evidenceIds": [
+                "gap39-mobile-layout",
+                "b08r-code-mobile-layout"
+              ]
+            },
+            "cli": {
+              "support": "supported",
+              "answer": "Terminal client.",
+              "evidenceIds": [
+                "nov07-desktop",
+                "nov07-mobile",
+                "nov07-cli",
+                "b08r-webdoc"
+              ]
+            },
+            "editor_extensions": {
+              "support": "supported",
+              "answer": "At v2.3.2 the repository ships a VS Code extension (sdks/vscode: name opencode, version 2.3.2, publisher sst-dev) with commands to open OpenCode in an integrated terminal, open a new tab and insert the current file path. Its documentation, which also names Cursor, Windsurf and VSCodium, is a V1 page marked as a previous version of the docs. Zed and other ACP clients run OpenCode through opencode acp (current docs).",
+              "evidenceIds": [
+                "b08r-code-vscode",
+                "b08r-ide-v1",
+                "b08-acp"
+              ]
+            },
+            "task_actions": {
+              "support": "supported",
+              "answer": "The iPhone and Android apps can start and steer sessions on the connected computer.",
+              "evidenceIds": [
+                "b08-mobile",
+                "b08r-mobile"
+              ]
+            },
+            "notifications": {
+              "support": "unknown",
+              "answer": "Notifications: The November first-party documentation and repository pass did not establish client access at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "cross_device_continuity": {
+              "support": "supported",
+              "answer": "Browser/app pairing connects to the server-owned sessions; successful cross-device task handoff was not tested.",
+              "evidenceIds": [
+                "gap-web"
+              ]
+            }
+          },
+          "limitations": [
+            "Only the named atomic answers are established by this source pass. Remaining atomic answers retain their documented gaps.",
+            "Unknown after the 2026-11-21 first-party documentation, release and public-code recheck: notifications.",
+            "Documentation, release and public-code recheck only (2026-11-21); no configured product fixture was run."
+          ],
+          "unknownReason": "Unknown after the 2026-11-21 recheck of first-party docs, releases and public code: notifications. Each unknown atomic answer names its source or access gap.",
+          "evidenceIds": [
+            "nov07-desktop",
+            "nov07-mobile",
+            "nov07-cli",
+            "gap-web",
+            "nov07-readme",
+            "gap39-mobile-layout",
+            "b08-ide",
+            "b08-acp",
+            "b08-desktop-page",
+            "b08-mobile",
+            "b08r-mobile",
+            "b08r-webdoc",
+            "b08r-code-mobile-layout",
+            "b08r-code-vscode",
+            "b08r-ide-v1"
+          ],
+          "checkedAt": "2026-11-21",
+          "nextReviewAt": "2027-03-21",
+          "researcher": "researcher-ade164",
+          "publication": "public-reviewed"
+        },
+        "ACC-04": {
+          "answer": "Docs describe installing the CLI and connecting a provider.",
+          "support": "partial",
+          "availability": "generally-available",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "cli",
+              "mobile",
+              "server"
+            ],
+            "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "first_task_setup": {
+              "support": "partial",
+              "answer": "Install, /connect, then /models. No installation timing was measured.",
+              "evidenceIds": [
+                "nov07-readme",
+                "nov07-providers"
+              ]
+            },
+            "no_git": {
+              "support": "unknown",
+              "answer": "No git: The November first-party documentation and repository pass did not establish onboarding and project prerequisites at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "local_git_without_remote": {
+              "support": "unknown",
+              "answer": "Local git without remote: The November first-party documentation and repository pass did not establish onboarding and project prerequisites at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "hosted_git": {
+              "support": "unknown",
+              "answer": "Hosted git: The November first-party documentation and repository pass did not establish onboarding and project prerequisites at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "prerequisite_guidance": {
+              "support": "supported",
+              "answer": "Provider credentials or eligible subscription.",
+              "evidenceIds": [
+                "nov07-readme",
+                "nov07-providers"
+              ]
+            },
+            "managed_cloud_setup": {
+              "support": "unknown",
+              "answer": "Managed cloud setup: The November first-party documentation and repository pass did not establish onboarding and project prerequisites at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "byo_vps_onboarding": {
+              "support": "unknown",
+              "answer": "Byo vps onboarding: The November first-party documentation and repository pass did not establish onboarding and project prerequisites at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test."
+          ],
+          "unknownReason": "See unknown atomic answers for the source and test gaps.",
+          "evidenceIds": [
+            "nov07-readme",
+            "nov07-providers"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-12-07",
+          "researcher": "researcher-75",
+          "publication": "public-reviewed"
+        },
+        "RUN-01": {
+          "answer": "OpenCode supports a local service and a standalone runtime on a user-owned always-on or remote host. Separately, the Console surface runs OpenCode agents hosted by OpenCode in a sandbox; only their session retention is documented.",
+          "support": "partial",
+          "availability": "generally-available",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "cli",
+              "mobile",
+              "server",
+              "console"
+            ],
+            "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Batch 08 recheck 2026-11-21: opencode.ai docs, Console pages and privacy policy (2026-11-09); code at v2.3.2 (c0ad18b).",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "user-hosted-server"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "local": {
+              "support": "supported",
+              "answer": "Computer-hosted service.",
+              "evidenceIds": [
+                "nov07-cli",
+                "nov07-mobile",
+                "b08r-mobile"
+              ]
+            },
+            "byo_remote": {
+              "support": "partial",
+              "answer": "Explicit server URL is supported; remote host setup was not exercised.",
+              "evidenceIds": [
+                "nov07-cli",
+                "nov07-mobile",
+                "b08r-webdoc"
+              ]
+            },
+            "self_hosted": {
+              "support": "supported",
+              "answer": "serve can run on a shared always-on or remote host under systemd/Docker/supervisor.",
+              "evidenceIds": [
+                "gap-web",
+                "b08r-webdoc"
+              ]
+            },
+            "managed_cloud": {
+              "support": "partial",
+              "answer": "Console surface only: the privacy policy describes OpenCode agents hosted by OpenCode Console (Slack, GitHub, Discord, email, Console) that run commands in a sandbox and keep sessions until 30 days after last activity. No public docs describe their setup, pricing, compute, region or lifetime beyond that.",
+              "evidenceIds": [
+                "b08-privacy"
+              ]
+            },
+            "hybrid": {
+              "support": "unknown",
+              "answer": "Hybrid: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "provisioning": {
+              "support": "supported",
+              "answer": "Configure hostname, port, password and CORS; user supplies remote host and supervisor.",
+              "evidenceIds": [
+                "gap-web",
+                "b08r-webdoc"
+              ]
+            },
+            "payer": {
+              "support": "unknown",
+              "answer": "Payer: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "resources": {
+              "support": "unknown",
+              "answer": "Resources: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "region": {
+              "support": "unknown",
+              "answer": "Region: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "Expiry: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "client_disconnect": {
+              "support": "unknown",
+              "answer": "Client disconnect: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "other_device_continuation": {
+              "support": "partial",
+              "answer": "The iPhone (TestFlight beta) and Android apps pair with the computer running OpenCode and open its sessions to pick up where they left off; the sessions keep running on that computer.",
+              "evidenceIds": [
+                "nov07-cli",
+                "b08r-mobile"
+              ]
+            }
+          },
+          "limitations": [
+            "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test.",
+            "Only the named atomic facts are established by documentation. Remaining rubric scenarios and unknown answers were not demonstrated.",
+            "Unknown after the 2026-11-21 first-party documentation, release and public-code recheck: hybrid, payer, resources, region, expiry, client_disconnect.",
+            "Documentation, release and public-code recheck only (2026-11-21); no configured product fixture was run."
+          ],
+          "unknownReason": "Unknown after the 2026-11-21 recheck of first-party docs, releases and public code: hybrid, payer, resources, region, expiry, client_disconnect. Each unknown atomic answer names its source or access gap.",
+          "evidenceIds": [
+            "nov07-cli",
+            "nov07-mobile",
+            "gap-web",
+            "b08-privacy",
+            "b08r-mobile",
+            "b08r-webdoc"
+          ],
+          "checkedAt": "2026-11-21",
+          "nextReviewAt": "2027-03-21",
+          "researcher": "researcher-ade164",
+          "publication": "public-reviewed"
+        },
+        "TEAM-05": {
+          "answer": "Desktop documents diff review and line comments.",
+          "support": "partial",
+          "availability": "beta",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "desktop"
+            ],
+            "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "pending_reviews": {
+              "support": "unknown",
+              "answer": "Pending reviews: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "change_understanding": {
+              "support": "supported",
+              "answer": "View file diffs.",
+              "evidenceIds": [
+                "nov07-desktop"
+              ]
+            },
+            "evidence_navigation": {
+              "support": "unknown",
+              "answer": "Evidence navigation: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "comments": {
+              "support": "supported",
+              "answer": "Comment on a changed line.",
+              "evidenceIds": [
+                "nov07-desktop"
+              ]
+            },
+            "request_changes": {
+              "support": "unknown",
+              "answer": "Request changes: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "shipping_guidance": {
+              "support": "unknown",
+              "answer": "Shipping guidance: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "effort": {
+              "support": "unknown",
+              "answer": "Effort: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "missed_evidence": {
+              "support": "unknown",
+              "answer": "Missed evidence: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "keyboard": {
+              "support": "unknown",
+              "answer": "Keyboard: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "narrow_screen": {
+              "support": "unknown",
+              "answer": "Narrow screen: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "context_switching": {
+              "support": "unknown",
+              "answer": "Context switching: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "roles": {
+              "support": "unknown",
+              "answer": "Roles: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "retained_context": {
+              "support": "unknown",
+              "answer": "Retained context: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test."
+          ],
+          "unknownReason": "See unknown atomic answers for the source and test gaps.",
+          "evidenceIds": [
+            "nov07-desktop",
+            "nov07-readme"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-12-07",
+          "researcher": "reviewer-46",
+          "publication": "public-candidate"
+        },
+        "OWN-02": {
+          "answer": "The user-operated runtime (shared or standalone server) supports JSON session export/import, and uninstall keeps session data.",
+          "support": "partial",
+          "availability": "generally-available",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "server"
+            ],
+            "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "self_hosting": {
+              "support": "supported",
+              "answer": "Shared or standalone local service.",
+              "evidenceIds": [
+                "nov07-cli"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "unknown",
+              "answer": "Vendor dependencies: The November first-party documentation and repository pass did not establish hosting and exit at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "export": {
+              "support": "supported",
+              "answer": "opencode session export generates JSON, optionally sanitized.",
+              "evidenceIds": [
+                "gap-cli"
+              ]
+            },
+            "import": {
+              "support": "supported",
+              "answer": "session import accepts a JSON file or URL, optionally assigning a target directory.",
+              "evidenceIds": [
+                "gap-cli"
+              ]
+            },
+            "formats": {
+              "support": "supported",
+              "answer": "JSON session records; auth export separately contains credentials and is sensitive.",
+              "evidenceIds": [
+                "gap-cli"
+              ]
+            },
+            "cancellation": {
+              "support": "unknown",
+              "answer": "Cancellation: The November first-party documentation and repository pass did not establish hosting and exit at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "account_independence": {
+              "support": "unknown",
+              "answer": "Account independence: The November first-party documentation and repository pass did not establish hosting and exit at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "history_portability": {
+              "support": "partial",
+              "answer": "Uninstall preserves session data, configuration and state. Import into another product was not verified.",
+              "evidenceIds": [
+                "nov07-cli"
+              ]
+            }
+          },
+          "limitations": [
+            "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test.",
+            "Only the named atomic facts are established by documentation. Remaining rubric scenarios and unknown answers were not demonstrated."
+          ],
+          "unknownReason": "Remaining unknown atomic answers were checked against the first-party locations in context.gapFillReview. Sources did not establish those answers; no installed-product fixture was run.",
+          "evidenceIds": [
+            "nov07-cli",
+            "gap-cli"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-12-07",
+          "researcher": "reviewer-51",
+          "publication": "public-reviewed"
+        }
+      },
+      "after": {
+        "ACC-01": {
+          "answer": "OpenCode has desktop clients for macOS, Windows and Linux, a terminal client, and a password-protected browser UI with a phone layout. Public native options include iPhone App Store 1.0.2 (iOS 26+) and Android v0.9.5 APK (Android 13+); both control work on a reachable computer or server. The seller documents iPhone prompts and permission/answer responses; Android release source also implements these actions. Exact iOS/core compatibility and full native diff-review parity remain unknown. The v2.3.2 VS Code extension opens the terminal UI inside the editor; its docs describe V1.",
+          "support": "partial",
+          "availability": "generally-available",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "cli",
+              "server",
+              "web",
+              "mobile-ios",
+              "mobile-android"
+            ],
+            "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Batch 08 recheck 2026-11-21: opencode.ai docs, Console pages and privacy policy (2026-11-09); code at v2.3.2 (c0ad18b). Mobile page, V1 IDE page and sdks/vscode at v2.3.2 reread 2026-11-22. Phone and remote-host findings checked 2026-12-14: core v2.5.1 (d98c6c183c72d0f9aa66108721b2a27c04936df2), Android v0.9.5 (bdcbb71c76036f1cc018ff04bfc40f5f39e08881), and seller-documented iPhone App Store 1.0.2. Exact iPhone/core-version compatibility remains unknown; older unchanged answers keep their cited revisions and dates.",
+            "plan": null,
+            "os": [
+              "macOS",
+              "Windows",
+              "Linux",
+              "iOS",
+              "Android"
+            ],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "desktop_os": {
+              "support": "supported",
+              "answer": "macOS, Windows and Linux.",
+              "evidenceIds": [
+                "nov07-desktop",
+                "nov07-mobile",
+                "nov07-cli",
+                "b08-desktop-page"
+              ]
+            },
+            "mobile_apps": {
+              "support": "supported",
+              "answer": "The official mobile page links an iPhone App Store app and Android Google Play. Apple identifies iPhone version 1.0.2 (2026-11-29), requiring iOS 26+. A public Android v0.9.5 release APK is available; its README requires Android 13+ and separately describes Google Play internal-team testing. Both mobile clients are remotes for OpenCode execution on a user computer/server; do not equate public APK access with universal Play eligibility.",
+              "evidenceIds": [
+                "oc-mobile",
+                "oc-appstore",
+                "oc-mobile-releases",
+                "oc-android-readme-release"
+              ]
+            },
+            "browser": {
+              "support": "supported",
+              "answer": "Web UI is served by the same server that powers the TUI, paired through one-use expiring links.",
+              "evidenceIds": [
+                "gap-web",
+                "b08r-webdoc"
+              ]
+            },
+            "mobile_browser": {
+              "support": "supported",
+              "answer": "The actual browser session UI adapts to phone-width screens at a 768px breakpoint.",
+              "evidenceIds": [
+                "gap39-mobile-layout",
+                "b08r-code-mobile-layout"
+              ]
+            },
+            "cli": {
+              "support": "supported",
+              "answer": "Terminal client.",
+              "evidenceIds": [
+                "nov07-desktop",
+                "nov07-mobile",
+                "nov07-cli",
+                "b08r-webdoc"
+              ]
+            },
+            "editor_extensions": {
+              "support": "supported",
+              "answer": "At v2.3.2 the repository ships a VS Code extension (sdks/vscode: name opencode, version 2.3.2, publisher sst-dev) with commands to open OpenCode in an integrated terminal, open a new tab and insert the current file path. Its documentation, which also names Cursor, Windsurf and VSCodium, is a V1 page marked as a previous version of the docs. Zed and other ACP clients run OpenCode through opencode acp (current docs).",
+              "evidenceIds": [
+                "b08r-code-vscode",
+                "b08r-ide-v1",
+                "b08-acp"
+              ]
+            },
+            "task_actions": {
+              "support": "partial",
+              "answer": "Current official phone documentation describes starting, steering and reopening sessions. The current iPhone App Store listing (version 1.0.2, iOS 26+) additionally documents responding when the agent needs permission or an answer, and connecting to a reachable compatible V2 computer/server by pairing code or server details. These are vendor-documented actions; exact store-binary wire compatibility with core v2.5.1 is uninspected. Public Android v0.9.5 source targets its configured server for sessions, prompts and permission decisions, previews pending file-permission patches, and submits validated question/form answers. Full completed-task native diff review, formal request-changes state and native-client feature parity remain unestablished. In the phone browser layout of v2.5.1, you can reject a permission request, allow it once or save an always-allow decision. The browser sends the decision to the connected server.",
+              "evidenceIds": [
+                "oc-mobile",
+                "oc-android-readme-release",
+                "oc-android-server",
+                "oc-android-sessions",
+                "oc-android-prompts",
+                "oc-android-dock",
+                "oc-android-live-requests",
+                "oc-android-permission-release",
+                "oc-appstore",
+                "oc-android-requests",
+                "r-android-request-answer",
+                "oc-layout",
+                "oc-web-permission",
+                "oc-permission-model"
+              ]
+            },
+            "notifications": {
+              "support": "partial",
+              "answer": "Android v0.9.5 source can register for server notifications, conditional on a Firebase-enabled build, notification permission, supported server and relay registration. The public mobile repo documents APNs/FCM callback delivery, separate from the server’s agent compute. Embedded configuration in the release APK and exact iOS 1.0.2 notification linkage were not inspected, so unconditional shipped push support is not established.",
+              "evidenceIds": [
+                "oc-android-notify-release",
+                "oc-mobile-relay"
+              ]
+            },
+            "cross_device_continuity": {
+              "support": "partial",
+              "answer": "Paired apps and browsers connect to server-owned sessions. Core v2.5.1 docs say pair links work once and expire in five minutes; paired sign-ins last until the server password changes, while browser cookies expire after 400 days. Pairing requires the shared service. Android v0.9.5 documents manual server entry and targets that configured URL. The current iPhone App Store listing also documents a reachable compatible V2 computer/server and connection by manual details. Existing-session continuation is distinct from recovering a crashed worker.",
+              "evidenceIds": [
+                "oc-web-pinned",
+                "oc-cli-pinned",
+                "oc-android-readme-release",
+                "oc-android-server",
+                "oc-appstore"
+              ]
+            }
+          },
+          "limitations": [
+            "The public Android APK establishes availability; Google Play eligibility is unclear because the release README describes internal-team testing.",
+            "iPhone actions are seller-documented for a compatible V2 server. App Store 1.0.2 is not linked to the inspected development source or exact core v2.5.1.",
+            "Android notification code requires a Firebase-enabled build, permission, compatible server and relay. APK configuration and iPhone push delivery were not verified.",
+            "Permission patch previews are narrower than completed-change review. Full native diff review and formal request-changes controls remain unknown."
+          ],
+          "unknownReason": "Exact iOS store/core compatibility, complete native review parity, unconditional shipped push and post-failure recovery remain unestablished.",
+          "evidenceIds": [
+            "nov07-desktop",
+            "nov07-mobile",
+            "nov07-cli",
+            "gap-web",
+            "nov07-readme",
+            "gap39-mobile-layout",
+            "b08-ide",
+            "b08-acp",
+            "b08-desktop-page",
+            "b08-mobile",
+            "b08r-mobile",
+            "b08r-webdoc",
+            "b08r-code-mobile-layout",
+            "b08r-code-vscode",
+            "b08r-ide-v1",
+            "oc-mobile",
+            "oc-appstore",
+            "oc-mobile-releases",
+            "oc-android-readme-release",
+            "oc-android-server",
+            "oc-android-sessions",
+            "oc-android-prompts",
+            "oc-android-dock",
+            "oc-android-live-requests",
+            "oc-android-permission-release",
+            "oc-android-requests",
+            "r-android-request-answer",
+            "oc-web-pinned",
+            "oc-cli-pinned",
+            "oc-android-notify-release",
+            "oc-mobile-relay",
+            "oc-layout",
+            "oc-web-permission",
+            "oc-permission-model"
+          ],
+          "checkedAt": "2026-11-21",
+          "nextReviewAt": "2027-03-21",
+          "researcher": "remote-author-576",
+          "publication": "public-candidate"
+        },
+        "ACC-04": {
+          "answer": "Install the CLI and connect model credentials. For an always-on user server, the docs provide manual opencode serve, systemd and Docker setup; the user supplies the host, credentials, networking and persistent storage.",
+          "support": "partial",
+          "availability": "generally-available",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "cli",
+              "server",
+              "web",
+              "mobile-ios",
+              "mobile-android"
+            ],
+            "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Phone and remote-host findings checked 2026-12-14: core v2.5.1 (d98c6c183c72d0f9aa66108721b2a27c04936df2), Android v0.9.5 (bdcbb71c76036f1cc018ff04bfc40f5f39e08881), and seller-documented iPhone App Store 1.0.2. Exact iPhone/core-version compatibility remains unknown; older unchanged answers keep their cited revisions and dates.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "first_task_setup": {
+              "support": "partial",
+              "answer": "Install, /connect, then /models. No installation timing was measured.",
+              "evidenceIds": [
+                "nov07-readme",
+                "nov07-providers"
+              ]
+            },
+            "no_git": {
+              "support": "unknown",
+              "answer": "No git: The November first-party documentation and repository pass did not establish onboarding and project prerequisites at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "local_git_without_remote": {
+              "support": "unknown",
+              "answer": "Local git without remote: The November first-party documentation and repository pass did not establish onboarding and project prerequisites at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "hosted_git": {
+              "support": "unknown",
+              "answer": "Hosted git: The November first-party documentation and repository pass did not establish onboarding and project prerequisites at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "prerequisite_guidance": {
+              "support": "supported",
+              "answer": "Provider credentials or eligible subscription.",
+              "evidenceIds": [
+                "nov07-readme",
+                "nov07-providers"
+              ]
+            },
+            "managed_cloud_setup": {
+              "support": "unknown",
+              "answer": "Managed cloud setup: The November first-party documentation and repository pass did not establish onboarding and project prerequisites at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "byo_vps_onboarding": {
+              "support": "partial",
+              "answer": "Current and v2.5.1 docs provide manual setup for a shared/always-on/remote host using opencode serve, systemd or Docker, with host address, password, model credentials and persistent data/config mounts supplied by the user. This is documented remote-host deployment guidance; a first-class VPS provisioner or product installer/onboarding flow for a new VPS account was not established.",
+              "evidenceIds": [
+                "oc-web",
+                "oc-web-pinned"
+              ]
+            }
+          },
+          "limitations": [
+            "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test.",
+            "Manual remote deployment is documented; a first-class VPS provisioner or new-account installation flow remains unknown."
+          ],
+          "unknownReason": "See unknown atomic answers for the source and test gaps.",
+          "evidenceIds": [
+            "nov07-readme",
+            "nov07-providers",
+            "oc-web",
+            "oc-web-pinned"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-12-07",
+          "researcher": "remote-author-576",
+          "publication": "public-candidate"
+        },
+        "RUN-01": {
+          "answer": "OpenCode runs locally or on a user-operated always-on server. A separate awake execution server can keep working when the controlling laptop disconnects. Android v0.9.5 supports manual server entry, and the iPhone seller documents connecting to a compatible V2 computer/server. Console-hosted agent sandboxes are described separately, without a verified public phone setup or plan.",
+          "support": "partial",
+          "availability": "generally-available",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "cli",
+              "server",
+              "console",
+              "web",
+              "mobile-ios",
+              "mobile-android"
+            ],
+            "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Batch 08 recheck 2026-11-21: opencode.ai docs, Console pages and privacy policy (2026-11-09); code at v2.3.2 (c0ad18b). Phone and remote-host findings checked 2026-12-14: core v2.5.1 (d98c6c183c72d0f9aa66108721b2a27c04936df2), Android v0.9.5 (bdcbb71c76036f1cc018ff04bfc40f5f39e08881), and seller-documented iPhone App Store 1.0.2. Exact iPhone/core-version compatibility remains unknown; older unchanged answers keep their cited revisions and dates.",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "user-hosted-server"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "local": {
+              "support": "supported",
+              "answer": "Computer-hosted service.",
+              "evidenceIds": [
+                "nov07-cli",
+                "nov07-mobile",
+                "b08r-mobile"
+              ]
+            },
+            "byo_remote": {
+              "support": "supported",
+              "answer": "The same V2 server is explicitly documented for a user-operated shared, always-on or remote host, supervised by systemd/Docker or another process manager. Browser/TUI clients connect to it; Android v0.9.5 supports manual server entry and directs session/prompt/permission requests to that configured endpoint. Host provisioning, uptime, credentials and network reachability remain the user’s responsibility.",
+              "evidenceIds": [
+                "oc-web-pinned",
+                "oc-android-readme-release",
+                "oc-android-server",
+                "oc-android-sessions",
+                "oc-android-prompts",
+                "oc-android-live-requests"
+              ]
+            },
+            "self_hosted": {
+              "support": "supported",
+              "answer": "serve can run on a shared always-on or remote host under systemd/Docker/supervisor.",
+              "evidenceIds": [
+                "gap-web",
+                "b08r-webdoc"
+              ]
+            },
+            "managed_cloud": {
+              "support": "partial",
+              "answer": "Console surface only: the privacy policy describes OpenCode agents hosted by OpenCode Console (Slack, GitHub, Discord, email, Console) that run commands in a sandbox and keep sessions until 30 days after last activity. No public docs describe their setup, pricing, compute, region or lifetime beyond that.",
+              "evidenceIds": [
+                "b08-privacy"
+              ]
+            },
+            "hybrid": {
+              "support": "unknown",
+              "answer": "Hybrid: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "provisioning": {
+              "support": "supported",
+              "answer": "Configure hostname, port, password and CORS; user supplies remote host and supervisor.",
+              "evidenceIds": [
+                "gap-web",
+                "b08r-webdoc"
+              ]
+            },
+            "payer": {
+              "support": "unknown",
+              "answer": "Payer: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "resources": {
+              "support": "unknown",
+              "answer": "Resources: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "region": {
+              "support": "unknown",
+              "answer": "Region: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "Expiry: The November first-party documentation and repository pass did not establish laptop-independent execution at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "The shared background server owns sessions and tool execution independently of its clients; the mobile product page says sessions keep running on the computer. On the documented user-operated always-on remote host, the controlling laptop can disconnect while that host remains running and reachable. This does not establish survival of execution-host sleep, worker crash or compute replacement.",
+              "evidenceIds": [
+                "oc-cli-pinned",
+                "oc-mobile",
+                "oc-web-pinned"
+              ]
+            },
+            "other_device_continuation": {
+              "support": "partial",
+              "answer": "Current iPhone and Android clients open server-owned sessions, and the desktop page describes picking them up from desktop, terminal or phone. Android v0.9.5 source targets a manually configured user server. The current iPhone App Store description likewise documents continuing conversations on a reachable compatible V2 computer/server connected by pairing or manual details. These vendor-documented iOS actions do not establish exact core-version wire compatibility, full native approval/review parity or live-process recovery after server failure.",
+              "evidenceIds": [
+                "oc-mobile",
+                "oc-desktop",
+                "oc-android-readme-release",
+                "oc-android-server",
+                "oc-appstore"
+              ]
+            }
+          },
+          "limitations": [
+            "The execution server must remain running and reachable independently of the controlling laptop; a sleeping laptop cannot be its worker or network proxy.",
+            "iPhone server actions are seller-documented, with exact core version, host OS and plan limits unknown. Android source does not certify every server version.",
+            "Console session deletion 30 days after activity is retention, not a continuous compute lifetime. Public managed-agent setup and the phone connection remain unknown.",
+            "Worker failure, host sleep and compute replacement are separate from client disconnection. Resource, region and general task-expiry limits remain unknown."
+          ],
+          "unknownReason": "Hybrid operation, payer details, resources, region, general task expiry, exact iPhone/core compatibility and failure recovery remain unestablished.",
+          "evidenceIds": [
+            "nov07-cli",
+            "nov07-mobile",
+            "gap-web",
+            "b08-privacy",
+            "b08r-mobile",
+            "b08r-webdoc",
+            "oc-web-pinned",
+            "oc-android-readme-release",
+            "oc-android-server",
+            "oc-android-sessions",
+            "oc-android-prompts",
+            "oc-android-live-requests",
+            "oc-cli-pinned",
+            "oc-mobile",
+            "oc-desktop",
+            "oc-appstore"
+          ],
+          "checkedAt": "2026-11-21",
+          "nextReviewAt": "2027-03-21",
+          "researcher": "remote-author-576",
+          "publication": "public-candidate"
+        },
+        "TEAM-05": {
+          "answer": "Desktop supports file diffs and line comments. Released core v2.5.1 also renders unified diffs and line comments in its narrow browser layout. Android v0.9.5 can preview a pending permission patch; full native completed-change review and formal request-changes controls remain unknown.",
+          "support": "partial",
+          "availability": "beta",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "web",
+              "mobile-android"
+            ],
+            "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Phone and remote-host findings checked 2026-12-14: core v2.5.1 (d98c6c183c72d0f9aa66108721b2a27c04936df2), Android v0.9.5 (bdcbb71c76036f1cc018ff04bfc40f5f39e08881), and seller-documented iPhone App Store 1.0.2. Exact iPhone/core-version compatibility remains unknown; older unchanged answers keep their cited revisions and dates.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "pending_reviews": {
+              "support": "unknown",
+              "answer": "Pending reviews: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "change_understanding": {
+              "support": "supported",
+              "answer": "View file diffs.",
+              "evidenceIds": [
+                "nov07-desktop"
+              ]
+            },
+            "evidence_navigation": {
+              "support": "unknown",
+              "answer": "Evidence navigation: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "comments": {
+              "support": "supported",
+              "answer": "Comment on a changed line.",
+              "evidenceIds": [
+                "nov07-desktop"
+              ]
+            },
+            "request_changes": {
+              "support": "partial",
+              "answer": "On Android v0.9.5 you can ask for revisions by sending a follow-up prompt to the connected server. A formal request-changes review action is unverified.",
+              "evidenceIds": [
+                "oc-android-prompts"
+              ]
+            },
+            "shipping_guidance": {
+              "support": "unknown",
+              "answer": "Shipping guidance: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "effort": {
+              "support": "unknown",
+              "answer": "Effort: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "missed_evidence": {
+              "support": "unknown",
+              "answer": "Missed evidence: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "keyboard": {
+              "support": "unknown",
+              "answer": "Keyboard: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "narrow_screen": {
+              "support": "partial",
+              "answer": "In released core v2.5.1, the browser session switches below 768px and the built-in narrow-screen review renders unified file diffs with line-comment handlers. Android v0.9.5 natively previews a pending permission’s file patch or command. Those are distinct scopes: native iOS1.0.2 completed-change diff review, a guided phone review queue and formal request-changes remain unestablished.",
+              "evidenceIds": [
+                "oc-layout",
+                "oc-review-renderer",
+                "oc-web-review",
+                "oc-android-dock",
+                "oc-android-permission-release"
+              ]
+            },
+            "context_switching": {
+              "support": "unknown",
+              "answer": "Context switching: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "roles": {
+              "support": "unknown",
+              "answer": "Roles: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "retained_context": {
+              "support": "unknown",
+              "answer": "Retained context: The November first-party documentation and repository pass did not establish review experience and guidance at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test.",
+            "Browser review, native permission preview and completed-change native review are separate capabilities; browser controls do not establish native parity."
+          ],
+          "unknownReason": "See unknown atomic answers for the source and test gaps.",
+          "evidenceIds": [
+            "nov07-desktop",
+            "nov07-readme",
+            "oc-layout",
+            "oc-review-renderer",
+            "oc-web-review",
+            "oc-android-dock",
+            "oc-android-permission-release",
+            "oc-android-prompts"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-12-07",
+          "researcher": "remote-author-576",
+          "publication": "public-candidate"
+        },
+        "OWN-02": {
+          "answer": "The user-operated core owns sessions, permissions and tool execution, with JSON session export/import and retained data after uninstall. Optional remote tunnels and mobile push use separate relay services; self-hosting the core does not establish account-free operation of every client.",
+          "support": "partial",
+          "availability": "generally-available",
+          "delivery": "native",
+          "scope": {
+            "surfaceIds": [
+              "cli",
+              "server",
+              "web",
+              "mobile-ios",
+              "mobile-android"
+            ],
+            "version": "First-party sources checked 2026-11-07; pinned implementations retain their cited revision. Phone and remote-host findings checked 2026-12-14: core v2.5.1 (d98c6c183c72d0f9aa66108721b2a27c04936df2), Android v0.9.5 (bdcbb71c76036f1cc018ff04bfc40f5f39e08881), and seller-documented iPhone App Store 1.0.2. Exact iPhone/core-version compatibility remains unknown; older unchanged answers keep their cited revisions and dates.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "self_hosting": {
+              "support": "supported",
+              "answer": "Shared or standalone local service.",
+              "evidenceIds": [
+                "nov07-cli"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "partial",
+              "answer": "The self-operated core server owns sessions, configuration, permissions and tool execution. Default remote pairing uses the OpenTunnel relay, with a documented option to operate a different relay; direct configured-server access is separately supported. Mobile notification delivery has a relay/push-service dependency. These hosted connectivity services are not evidence that agent work runs in vendor cloud compute; complete account-free operation of every product surface is unestablished.",
+              "evidenceIds": [
+                "oc-cli-pinned",
+                "oc-web-pinned",
+                "oc-android-server",
+                "oc-mobile-relay"
+              ]
+            },
+            "export": {
+              "support": "supported",
+              "answer": "opencode session export generates JSON, optionally sanitized.",
+              "evidenceIds": [
+                "gap-cli"
+              ]
+            },
+            "import": {
+              "support": "supported",
+              "answer": "session import accepts a JSON file or URL, optionally assigning a target directory.",
+              "evidenceIds": [
+                "gap-cli"
+              ]
+            },
+            "formats": {
+              "support": "supported",
+              "answer": "JSON session records; auth export separately contains credentials and is sensitive.",
+              "evidenceIds": [
+                "gap-cli"
+              ]
+            },
+            "cancellation": {
+              "support": "unknown",
+              "answer": "Cancellation: The November first-party documentation and repository pass did not establish hosting and exit at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "account_independence": {
+              "support": "unknown",
+              "answer": "Account independence: The November first-party documentation and repository pass did not establish hosting and exit at the rubric's required scope. No installed-product fixture was run.",
+              "evidenceIds": []
+            },
+            "history_portability": {
+              "support": "partial",
+              "answer": "Uninstall preserves session data, configuration and state. Import into another product was not verified.",
+              "evidenceIds": [
+                "nov07-cli"
+              ]
+            }
+          },
+          "limitations": [
+            "The remaining atomic questions and the rubric scenario are unverified. Documentation is not a successful product test.",
+            "Only the named atomic facts are established by documentation. Remaining rubric scenarios and unknown answers were not demonstrated.",
+            "Direct server access and optional tunnels differ from notification delivery; relay hosting does not establish vendor agent compute."
+          ],
+          "unknownReason": "Remaining unknown atomic answers were checked against the first-party locations in context.gapFillReview. Sources did not establish those answers; no installed-product fixture was run.",
+          "evidenceIds": [
+            "nov07-cli",
+            "gap-cli",
+            "oc-cli-pinned",
+            "oc-web-pinned",
+            "oc-android-server",
+            "oc-mobile-relay"
+          ],
+          "checkedAt": "2026-11-07",
+          "nextReviewAt": "2026-12-07",
+          "researcher": "remote-author-576",
+          "publication": "public-candidate"
+        }
+      },
+      "evidenceIds": [
+        "oc-mobile",
+        "oc-appstore",
+        "oc-mobile-releases",
+        "oc-android-readme-release",
+        "oc-android-server",
+        "oc-android-sessions",
+        "oc-android-prompts",
+        "oc-android-dock",
+        "oc-android-live-requests",
+        "oc-android-permission-release",
+        "oc-android-requests",
+        "r-android-request-answer",
+        "oc-web-pinned",
+        "oc-cli-pinned",
+        "oc-android-notify-release",
+        "oc-mobile-relay",
+        "oc-layout",
+        "oc-web",
+        "oc-desktop",
+        "oc-review-renderer",
+        "oc-web-review",
+        "oc-web-permission",
+        "oc-permission-model"
+      ]
     }
   ],
   "context": {
@@ -9554,107 +11140,121 @@
     ],
     "sourceRevision": "1364769e516289bcd805dd813c36e68391858ab9",
     "roadmapReview": {
-      "checkedAt": "2026-11-21",
+      "checkedAt": "2026-12-14",
       "locations": [
         {
-          "url": "https://github.com/anomalyco/opencode/releases",
-          "result": "2026-11-21: read v2.3.0 (Nov 13), v1.19.6 (Nov 17), v2.3.1 and v2.3.2 (Nov 18) notes via the desktop page changelog; findings pinned to v2.3.2."
-        },
-        {
-          "url": "https://opencode.ai/llms.txt",
-          "result": "2026-11-21: used the site index to locate Console billing, budgets, Go, models and privacy pages; all reread on this date."
-        },
-        {
-          "url": "https://github.com/anomalyco/opencode/releases",
-          "result": "Read three sampled release entries. v2.2.6 documents shared MCP connections, mobile composer and scripted worktrees. Pinned desktop package remains separately scoped to its source revision."
-        },
-        {
-          "url": "https://github.com/anomalyco/opencode/issues",
-          "result": "Bounded scan of ten latest open issue/PR entries: #62452 limit message; #62448 [FEATURE]: Better provider management settings in the desktop client; #62447 tui: model picker shows only subset of declared custom provider models; #62442 desktop: stuck session stays running; interrupt returns false and delete times out; #62441 mcp: notebooklm-mcp@latest fails to start on Node 26 (ERR_MODULE_NOT_FOUND hono/ws); #62438 Local plugins are re-evaluated per Location, and config plugins receive every Location's events; #62436 [desktop] Group the Home session list by project instead of by date. Requests/reports are not availability proof."
-        },
-        {
-          "url": "https://github.com/anomalyco/opencode/milestones",
-          "result": "No open milestones in the retrieved API response."
-        },
-        {
-          "url": "https://github.com/anomalyco/opencode/blob/07f492b0480c750bdb11485f00db5425a4ac6065/README.md",
-          "result": "Checked OpenCode README, Overview, setup, features and component boundaries. OpenCode provides terminal and desktop installs, describes desktop beta and built-in agent modes. The current source distribution uses MIT; desktop packaging and provider access have separate docs."
-        },
-        {
-          "url": "https://opencode.ai/desktop",
-          "result": "Checked OpenCode desktop, Parallel agents; Desktop changelog. Desktop clients support concurrent sessions, diffs, line comments and a browser. Terminal persistence is documented in v2.2.4 notes."
-        },
-        {
           "url": "https://opencode.ai/mobile",
-          "result": "Checked OpenCode Mobile, Download; Connect your phone. iPhone TestFlight client pairs to the user computer; Android is coming soon. Pairing links are one-use and expire in five minutes."
+          "result": "Current page has App Store/Play links; old Android coming-soon announcement is superseded. Current page lacks approval/diff promise."
         },
         {
-          "url": "https://opencode.ai/docs/providers/",
-          "result": "Checked OpenCode providers, Setup; ChatGPT; Custom; Timeouts. Documents provider credentials, ChatGPT Plus/Pro, custom compatible endpoints, transport timeouts and three retries."
+          "url": "https://itunes.apple.com/lookup?id=6788226734",
+          "result": "Read official app version1.0.2, iOS26+ and Nov29 release metadata."
         },
         {
-          "url": "https://opencode.ai/docs/agents/",
-          "result": "Checked OpenCode agents, Modes; Permissions; Steps. Primary and child sessions have named profiles, model settings and independent permission rules. Steps can bound a model run."
+          "url": "https://opencode.ai/docs/cli/web/",
+          "result": "Read shared/standalone, SSH, pairing, direct remote and Docker documentation."
         },
         {
           "url": "https://opencode.ai/docs/cli/",
-          "result": "Checked OpenCode CLI, Automation; Background service; Paths; Uninstall. CLI run supports scripted prompts. A shared background server owns local sessions and survives client UI lifetime."
+          "result": "Read shared-service execution ownership and pairing restriction."
         },
         {
-          "url": "https://opencode.ai/docs/build/client/",
-          "result": "Checked OpenCode JavaScript client, Create a client; Stream events; Local background service. Typed HTTP client creates and prompts sessions; event streams have no replay or automatic reconnection."
+          "url": "https://opencode.ai/docs/llms.txt",
+          "result": "Bounded docs-index search for remote/VPS/cloud/mobile setup; no dedicated VPS onboarding or native-phone managed-cloud workflow established."
         },
         {
-          "url": "https://opencode.ai/docs/permissions/",
-          "result": "Checked OpenCode permissions, Rules; Defaults; Approvals; Policies. Allow/ask/deny rules, durable project approvals and hard-deny policies are documented; shell uses host-user authority."
+          "url": "https://api.github.com/repos/anomalyco/opencode/releases?per_page=5",
+          "result": "Read five latest core release entries; pinned core v2.5.1."
         },
         {
-          "url": "https://opencode.ai/docs/mcp-servers/",
-          "result": "Checked OpenCode MCP servers, Setup; Local; Remote; OAuth. Local stdio and remote HTTP MCP clients support project/global config, OAuth and headers."
+          "url": "https://api.github.com/repos/anomalyco/opencode-mobile/releases?per_page=5",
+          "result": "Read five latest mobile releases; inspected Android release0.9.5 tag/source, did not download72MB APK."
         },
         {
-          "url": "https://opencode.ai/docs/skills/",
-          "result": "Checked OpenCode skills, Skill discovery and invocation. Documents reusable instruction modules and their discovery."
+          "url": "https://raw.githubusercontent.com/anomalyco/opencode-mobile/acb37b69462152c842d736695c1f8b36c96f13cf/README.md",
+          "result": "Read independently released iOS/Android/relay scope."
         },
         {
-          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.2.6",
-          "result": "Checked OpenCode v2.2.6, Release notes. v2.2.6 documents shared MCP connections, mobile composer and scripted worktrees. Pinned desktop package remains separately scoped to its source revision."
+          "url": "https://raw.githubusercontent.com/anomalyco/opencode-mobile/bdcbb71c76036f1cc018ff04bfc40f5f39e08881/android/README.md",
+          "result": "Read public APK and manual server entry; Play internal-team route remains in conflict with product-page link."
         },
         {
-          "url": "https://github.com/anomalyco/opencode/issues",
-          "result": "Checked current public issue titles and relevant bodies for gaps and restrictions. Requests alone do not establish shipped support."
+          "url": "https://raw.githubusercontent.com/anomalyco/opencode-mobile/acb37b69462152c842d736695c1f8b36c96f13cf/ios/README.md",
+          "result": "Read sessions and release/build warning; latest source cannot be assumed store binary."
         },
         {
-          "url": "https://github.com/anomalyco/opencode/releases",
-          "result": "Checked current release notes for capability changes and fixes."
+          "url": "https://api.github.com/repos/anomalyco/opencode/issues?state=all&sort=updated&direction=desc&per_page=10",
+          "result": "Read 10 recently updated issues."
         },
         {
-          "url": "https://github.com/anomalyco/opencode/releases",
-          "result": "Retrieved 2 current release entries: v2.3.0; process-daemon-v0.5.2. The source pass remains limited to the pinned release and named capabilities; issue requests are not availability proof."
+          "url": "https://api.github.com/search/issues?q=repo%3Aanomalyco%2Fopencode%20is%3Aissue%20%28mobile%20OR%20remote%20OR%20disconnect%29&sort=updated&order=desc&per_page=10",
+          "result": "Read10 of3032 broad mobile/remote/disconnect search results."
         },
         {
-          "url": "https://github.com/anomalyco/opencode/issues",
-          "result": "Retrieved 4 current issue entries: tui: config plugin options not passed to setup() for git-package TUI plugins; test: isolate submenu timing, server config and terminal colors; Upgrade to 2.3.0 re-ran old session!; [FEATURE]: Optional ca in provider settings.tls for self-signed or private CA endpoints. The source pass remains limited to the pinned release and named capabilities; issue requests are not availability proof."
+          "url": "https://api.github.com/repos/anomalyco/opencode/issues/62585",
+          "result": "Checked old core2.2.6/iOS-beta permission mismatch; no fixed store-version proof."
+        },
+        {
+          "url": "https://api.github.com/repos/anomalyco/opencode/issues/68015",
+          "result": "Checked closed iOS1.0.2 picker report; closure alone not shipped proof."
+        },
+        {
+          "url": "https://api.github.com/repos/anomalyco/opencode/milestones?state=open&per_page=10",
+          "result": "No open milestones."
+        },
+        {
+          "url": "https://api.github.com/repos/anomalyco/opencode/git/trees/d98c6c183c72d0f9aa66108721b2a27c04936df2?recursive=1",
+          "result": "Complete pinned core path inventory checked for roadmap-named paths; no dedicated roadmap located."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anomalyco/opencode-mobile/acb37b69462152c842d736695c1f8b36c96f13cf/ios/docs/releasing.md",
+          "result": "Git-derived app versions and ios/v tags are separate from the TestFlight marketing version 9.0.0 and manually selected App Store marketing versions. The App Store archive uses APP_STORE=1 and a separate manually started Xcode Cloud workflow; selecting/submitting its build is a further step. A dev commit or TestFlight tag alone cannot identify App Store 1.0.2."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anomalyco/opencode-mobile/acb37b69462152c842d736695c1f8b36c96f13cf/.github/workflows/ios-release.yml",
+          "result": "The workflow checks out dev and creates an ios/v tag and GitHub release from a git-derived iOS version. Its output says Xcode Cloud builds the tag. This file contains no public association of the App Store 1.0.2 binary with core v2.5.1 or a mobile commit."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anomalyco/opencode-mobile/acb37b69462152c842d736695c1f8b36c96f13cf/ios/Project.swift",
+          "result": "This pinned development source separates APP_STORE from the default TestFlight build and sets appStoreVersion to 1.0. The value is not a match for the current 1.0.2 listing and does not establish a released binary or compatible core revision."
+        },
+        {
+          "url": "https://api.github.com/repos/anomalyco/opencode-mobile/releases/tags/ios%2Fv0.528.1",
+          "result": "The public iOS release is tagged ios/v0.528.1 at commit 246428c2d11069ddac184e84a2802cf412f9e89d, published 2026-12-04. It has no downloadable assets and only a generated compare link. It postdates App Store 1.0.2 and supplies no store-build number or exact compatible-core declaration."
+        },
+        {
+          "url": "https://api.github.com/repos/anomalyco/opencode-mobile/git/matching-refs/tags/",
+          "result": "The matching-refs endpoint returns eight public refs: seven Android refs and ios/v0.528.1. No returned ref names 1.0.2. A missing matching tag leaves linkage unknown; it does not negate existing vendor-documented store capabilities."
+        },
+        {
+          "url": "https://itunes.apple.com/lookup?id=6788226734",
+          "result": "Apple identifies seller Anomaly Innovations, Inc., App Store version 1.0.2, iOS 26+ and release date 2026-11-29. The seller documents sending/continuing prompts, permission or answer responses, and manual or pairing-code connection to a reachable compatible V2 computer/server. It does not identify an exact compatible core release or source commit. Preserve the pilot acceptance of this limited vendor-documented scope."
+        },
+        {
+          "url": "https://github.com/anomalyco/opencode-mobile/blob/acb37b69462152c842d736695c1f8b36c96f13cf/ios/README.md",
+          "result": "The public iOS README warns that a GitHub release does not establish a successful cloud build or an available external beta. Cloud processing, group assignment and Beta App Review must be verified separately. Those steps are not a public App Store 1.0.2 source receipt."
+        },
+        {
+          "url": "https://api.github.com/search/issues?q=repo%3Aanomalyco%2Fopencode-mobile+%221.0.2%22&per_page=10",
+          "result": "The exact 1.0.2 search returns two issue threads. One user compares a recent source tag with the current store page while explicitly lacking the installed build number; neither returned issue body is an authoritative store/source/core compatibility declaration. Do not equate that user association with release provenance."
+        },
+        {
+          "url": "https://api.github.com/repos/anomalyco/opencode/issues/68015/comments?per_page=20",
+          "result": "Comments discuss missing iOS agent UI, report store/server version pairs and route work to the mobile team. They contain no authoritative exact source-to-store mapping or compatible-core release guarantee. User-reported version pairs and tracker closure do not prove parity."
         }
       ],
-      "announced": [
-        {
-          "criterionId": "ACC-01",
-          "summary": "Android is coming soon on the Mobile page; no deadline.",
-          "sourceDate": null,
-          "targetDate": null,
-          "evidenceIds": [
-            "nov07-mobile"
-          ]
-        }
-      ],
+      "announced": [],
       "gaps": [
-        "README still calls desktop beta. Android remains coming soon. Pinned package and latest release feed can differ; no installed parity test was run.",
-        "Direct retrieval gaps: https://opencode.ai/docs/share/, https://api.github.com/repos/anomalyco/opencode. A failure is an access/search gap, never an unsupported capability.",
-        "Current V2 docs, repository releases/issues and Console docs were checked; legacy V1 enterprise/GitHub pages were not used to infer V2 shipped workflow. No separately dated public delivery roadmap located.",
-        "No explicit telemetry-disable control, native Android release, product-owned durable issue tracker, shared prompting, schedule/event dispatch, managed agent cloud execution or enterprise attestation established. Provider Console inference is not agent compute.",
-        "Remote standalone server operation is documented, but no explicit laptop-off process guarantee or disconnect fixture established, so laptop-independent filter remains unknown. Remaining cost/scheduling/specification/security/usability questions lack scoped statements or require fixtures.",
-        "2026-11-21 recheck: Console-hosted agents and the mobile app are not in the public repository; their sandbox, region and push-notification behavior remain undocumented."
+        "No dated forthcoming delivery commitment established; no private roadmap claim.",
+        "New official mobile source is public, superseding baseline closed-source assumption, but App Store1.0.2 is not bound to newer inspected source.",
+        "Google Play public product link vs internal-team README needs channel clarification; public APK availability is established.",
+        "Exact native completed-task diff review and formal change-request state remain unknown; pending-permission patch preview is narrower.",
+        "Core standalone remote setup is explicit; a first-class VPS provisioning installer and public phone-to-Console sandbox plan/setup are unknown.",
+        "No worker-crash/compute-replacement/multi-day continuity guarantee; SDK subscription reconnect semantics are not all-app runtime semantics.",
+        "APK was not downloaded; Firebase/push entitlement/build configuration not inspected.",
+        "No authoritative App Store 1.0.2-to-source/build linkage or exact compatible-core v2.5.1 statement found.",
+        "Xcode Cloud/App Store Connect archive, review and selected-build results are not publicly verified.",
+        "No conditional expansion into full native diff/push paths: exact source/store/core parity remains unestablished."
       ]
     },
     "sourcePass": {
@@ -10673,6 +12273,112 @@
         "Telemetry opt-out remains unknown. Code exposes build-time Sentry selection and narrow V1 AI-SDK span configuration, but no documented end-user control covering official app telemetry.",
         "paid-from remains unknown because paid Go/Console offerings are model access rather than paid ADE application plans."
       ]
-    }
+    },
+    "previousRoadmapReviews": [
+      {
+        "checkedAt": "2026-11-21",
+        "locations": [
+          {
+            "url": "https://github.com/anomalyco/opencode/releases",
+            "result": "2026-11-21: read v2.3.0 (Nov 13), v1.19.6 (Nov 17), v2.3.1 and v2.3.2 (Nov 18) notes via the desktop page changelog; findings pinned to v2.3.2."
+          },
+          {
+            "url": "https://opencode.ai/llms.txt",
+            "result": "2026-11-21: used the site index to locate Console billing, budgets, Go, models and privacy pages; all reread on this date."
+          },
+          {
+            "url": "https://github.com/anomalyco/opencode/releases",
+            "result": "Read three sampled release entries. v2.2.6 documents shared MCP connections, mobile composer and scripted worktrees. Pinned desktop package remains separately scoped to its source revision."
+          },
+          {
+            "url": "https://github.com/anomalyco/opencode/issues",
+            "result": "Bounded scan of ten latest open issue/PR entries: #62452 limit message; #62448 [FEATURE]: Better provider management settings in the desktop client; #62447 tui: model picker shows only subset of declared custom provider models; #62442 desktop: stuck session stays running; interrupt returns false and delete times out; #62441 mcp: notebooklm-mcp@latest fails to start on Node 26 (ERR_MODULE_NOT_FOUND hono/ws); #62438 Local plugins are re-evaluated per Location, and config plugins receive every Location's events; #62436 [desktop] Group the Home session list by project instead of by date. Requests/reports are not availability proof."
+          },
+          {
+            "url": "https://github.com/anomalyco/opencode/milestones",
+            "result": "No open milestones in the retrieved API response."
+          },
+          {
+            "url": "https://github.com/anomalyco/opencode/blob/07f492b0480c750bdb11485f00db5425a4ac6065/README.md",
+            "result": "Checked OpenCode README, Overview, setup, features and component boundaries. OpenCode provides terminal and desktop installs, describes desktop beta and built-in agent modes. The current source distribution uses MIT; desktop packaging and provider access have separate docs."
+          },
+          {
+            "url": "https://opencode.ai/desktop",
+            "result": "Checked OpenCode desktop, Parallel agents; Desktop changelog. Desktop clients support concurrent sessions, diffs, line comments and a browser. Terminal persistence is documented in v2.2.4 notes."
+          },
+          {
+            "url": "https://opencode.ai/mobile",
+            "result": "Checked OpenCode Mobile, Download; Connect your phone. iPhone TestFlight client pairs to the user computer; Android is coming soon. Pairing links are one-use and expire in five minutes."
+          },
+          {
+            "url": "https://opencode.ai/docs/providers/",
+            "result": "Checked OpenCode providers, Setup; ChatGPT; Custom; Timeouts. Documents provider credentials, ChatGPT Plus/Pro, custom compatible endpoints, transport timeouts and three retries."
+          },
+          {
+            "url": "https://opencode.ai/docs/agents/",
+            "result": "Checked OpenCode agents, Modes; Permissions; Steps. Primary and child sessions have named profiles, model settings and independent permission rules. Steps can bound a model run."
+          },
+          {
+            "url": "https://opencode.ai/docs/cli/",
+            "result": "Checked OpenCode CLI, Automation; Background service; Paths; Uninstall. CLI run supports scripted prompts. A shared background server owns local sessions and survives client UI lifetime."
+          },
+          {
+            "url": "https://opencode.ai/docs/build/client/",
+            "result": "Checked OpenCode JavaScript client, Create a client; Stream events; Local background service. Typed HTTP client creates and prompts sessions; event streams have no replay or automatic reconnection."
+          },
+          {
+            "url": "https://opencode.ai/docs/permissions/",
+            "result": "Checked OpenCode permissions, Rules; Defaults; Approvals; Policies. Allow/ask/deny rules, durable project approvals and hard-deny policies are documented; shell uses host-user authority."
+          },
+          {
+            "url": "https://opencode.ai/docs/mcp-servers/",
+            "result": "Checked OpenCode MCP servers, Setup; Local; Remote; OAuth. Local stdio and remote HTTP MCP clients support project/global config, OAuth and headers."
+          },
+          {
+            "url": "https://opencode.ai/docs/skills/",
+            "result": "Checked OpenCode skills, Skill discovery and invocation. Documents reusable instruction modules and their discovery."
+          },
+          {
+            "url": "https://github.com/anomalyco/opencode/releases/tag/v2.2.6",
+            "result": "Checked OpenCode v2.2.6, Release notes. v2.2.6 documents shared MCP connections, mobile composer and scripted worktrees. Pinned desktop package remains separately scoped to its source revision."
+          },
+          {
+            "url": "https://github.com/anomalyco/opencode/issues",
+            "result": "Checked current public issue titles and relevant bodies for gaps and restrictions. Requests alone do not establish shipped support."
+          },
+          {
+            "url": "https://github.com/anomalyco/opencode/releases",
+            "result": "Checked current release notes for capability changes and fixes."
+          },
+          {
+            "url": "https://github.com/anomalyco/opencode/releases",
+            "result": "Retrieved 2 current release entries: v2.3.0; process-daemon-v0.5.2. The source pass remains limited to the pinned release and named capabilities; issue requests are not availability proof."
+          },
+          {
+            "url": "https://github.com/anomalyco/opencode/issues",
+            "result": "Retrieved 4 current issue entries: tui: config plugin options not passed to setup() for git-package TUI plugins; test: isolate submenu timing, server config and terminal colors; Upgrade to 2.3.0 re-ran old session!; [FEATURE]: Optional ca in provider settings.tls for self-signed or private CA endpoints. The source pass remains limited to the pinned release and named capabilities; issue requests are not availability proof."
+          }
+        ],
+        "announced": [
+          {
+            "criterionId": "ACC-01",
+            "summary": "Android is coming soon on the Mobile page; no deadline.",
+            "sourceDate": null,
+            "targetDate": null,
+            "evidenceIds": [
+              "nov07-mobile"
+            ]
+          }
+        ],
+        "gaps": [
+          "README still calls desktop beta. Android remains coming soon. Pinned package and latest release feed can differ; no installed parity test was run.",
+          "Direct retrieval gaps: https://opencode.ai/docs/share/, https://api.github.com/repos/anomalyco/opencode. A failure is an access/search gap, never an unsupported capability.",
+          "Current V2 docs, repository releases/issues and Console docs were checked; legacy V1 enterprise/GitHub pages were not used to infer V2 shipped workflow. No separately dated public delivery roadmap located.",
+          "No explicit telemetry-disable control, native Android release, product-owned durable issue tracker, shared prompting, schedule/event dispatch, managed agent cloud execution or enterprise attestation established. Provider Console inference is not agent compute.",
+          "Remote standalone server operation is documented, but no explicit laptop-off process guarantee or disconnect fixture established, so laptop-independent filter remains unknown. Remaining cost/scheduling/specification/security/usability questions lack scoped statements or require fixtures.",
+          "2026-11-21 recheck: Console-hosted agents and the mobile app are not in the public repository; their sandbox, region and push-notification behavior remain undocumented."
+        ]
+      }
+    ]
   }
 }

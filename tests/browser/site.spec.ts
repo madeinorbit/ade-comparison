@@ -55,6 +55,17 @@ test('Away counts every ADE once and keeps phone limits separate from remote exe
   await page.goBack()
   await expect(entry.locator('h3 a')).toBeFocused()
 })
+test('remote-only searches link directly to the host explanation and its sources', async ({ page }) => {
+  await page.goto('/?must=execution:own-server')
+  await page.locator('#find-name').fill('Podium')
+  const note = page.locator('[data-product-id=podium] .insight')
+  await expect(note).toContainText('unsupported')
+  await note.click()
+  const receipt = page.locator('#receipt-any-phone-client')
+  await expect(receipt).toBeVisible()
+  await expect(receipt.locator('.setup-links a').first()).toHaveAttribute('href', /^https:/)
+  await expect(receipt.locator('..').locator('summary')).toContainText('Unknown')
+})
 test('receipt links for unknown any-of requirements land on a target', async ({ page }) => {
   const { products } = JSON.parse(readFileSync(new URL('../../data/index.json', import.meta.url), 'utf8'))
   const unknown = products.find((p: any) => p.researchStatus === 'covered' &&

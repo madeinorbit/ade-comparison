@@ -23,7 +23,7 @@
     {
       "id": "hapi:ACC-01",
       "criterionId": "ACC-01",
-      "answer": "The current native-app guide lists a paid Mac Catalyst client on Apple silicon macOS14+, separate from browser access. This does not identify the capture environment of the proposed phone-format image. The guide lists paid iOS/iPadOS17+ and Android8+ native apps paired to a user-run hub. Their capabilities and release parity must remain separate from the Web/PWA. The Web/PWA connects to the user's HAPI hub and shares session history with the phone clients. It is a client/control path; coding agents execute on CLI/Runner machines. The free Web/PWA is documented for a phone browser separately from the paid native apps. HAPI has its own CLI, hub and runner commands. hapi <agent> wraps an existing agent CLI; the runner enables client-requested session creation.",
+      "answer": "HAPI documents paid native iOS/Android clients and a free phone Web/PWA for a user-run hub. Phones can create sessions on an online Runner, send messages, answer pending requests and inspect files/diffs. Shared-Codex plan controls and iOS inline review feedback are established for the pinned public source builds; current store-build parity is unknown.",
       "support": "partial",
       "availability": "unknown",
       "delivery": "unknown",
@@ -31,7 +31,7 @@
         "surfaceIds": [
           "core"
         ],
-        "version": "b95e8d1e875d9590e6eec8665294db0614f6d383",
+        "version": "Older retained findings: b95e8d1e875d9590e6eec8665294db0614f6d383. Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -48,9 +48,11 @@
         },
         "mobile_apps": {
           "support": "partial",
-          "answer": "The guide lists paid iOS/iPadOS17+ and Android8+ native apps paired to a user-run hub. Their capabilities and release parity must remain separate from the Web/PWA.",
+          "answer": "HAPI documents paid native iOS/iPadOS17+ and Android8+ apps, connecting to a reachable HTTPS hub and an awake CLI/Runner execution machine. It separately documents public developer source builds with signing/toolchain prerequisites. Native UI capabilities, source head, current store builds and hub protocol versions must be scoped separately.",
           "evidenceIds": [
-            "finding-002"
+            "hapi-e01",
+            "hapi-e02",
+            "hapi-e03"
           ]
         },
         "browser": {
@@ -62,9 +64,12 @@
         },
         "mobile_browser": {
           "support": "supported",
-          "answer": "The free Web/PWA is documented for a phone browser separately from the paid native apps.",
+          "answer": "The free Web/PWA has documented iOS Safari and Android Chrome/Edge phone-install paths. A matched current source-built frontend/hub is distinct from the separately deployed app.hapi.run frontend; the old hub0.36.7 incompatibility report does not mean no phone-browser client exists.",
           "evidenceIds": [
-            "finding-004"
+            "hapi-e11",
+            "hapi-e01",
+            "hapi-e19",
+            "hapi-e20"
           ]
         },
         "cli": {
@@ -80,43 +85,85 @@
           "evidenceIds": []
         },
         "task_actions": {
-          "support": "unknown",
-          "answer": "Task actions: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Current native docs enumerate remote New Session on an online Runner machine, messages, permission replies, question answers, stopping/resuming inactive sessions and file/Git diff inspection. Public source builds additionally document active shared-Codex plan implementation/continue controls distinct from permissions; iOS source has inline diff feedback. Exact store-build parity, all-harness question/plan types and formal PR-review/merge remain unverified. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+          "evidenceIds": [
+            "hapi-e01",
+            "hapi-e12",
+            "hapi-e13",
+            "hapi-e14",
+            "hapi-e15",
+            "hapi-e16",
+            "hapi-e17",
+            "hapi-e18",
+            "hapi-e10"
+          ]
         },
         "notifications": {
-          "support": "unknown",
-          "answer": "Notifications: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Native store builds document encrypted push through the notification relay, including permission Allow/Deny and replies; device OS permission and provider connectivity apply. Self-built Android without Firebase retains sessions but lacks FCM push; self-signed iOS push requires matching configuration/signing. PWA Web Push is a separate opt-in installation path.",
+          "evidenceIds": [
+            "hapi-e01",
+            "hapi-e02",
+            "hapi-e03",
+            "hapi-e11"
+          ]
         },
         "cross_device_continuity": {
-          "support": "unknown",
-          "answer": "Cross device continuity: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Native/web clients connect to the same user-operated hub and share conversations, while agents stay on their CLI/Runner machines. Source-head resume can restore a stopped HAPI-owned Codex thread through an online Runner with the same native store/credentials. This is distinct from uninterrupted process memory, migrating a sleeping laptop session, or external desktop attachment. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+          "evidenceIds": [
+            "hapi-e01",
+            "hapi-e04",
+            "hapi-e05",
+            "hapi-e10"
+          ]
         }
       },
       "limitations": [
         "Only the declared selected atomic keys were investigated. Other criterion parts remain unknown.",
         "Pinned current documentation/source and returned releases are separate; no blanket desktop, phone, server, hosted-service or ancestor parity is asserted.",
-        "Documentation/source inspection only. No product, coding harness, server or benchmark execution."
+        "Documentation/source inspection only. No product, coding harness, server or benchmark execution.",
+        "Issue 2719 reported HTTP 400 sends from app.hapi.run against released Hub 0.36.7. The matched pinned public source gates the problematic send field; current native store availability is documented separately, and the deployed frontend plus all older Hub/store combinations remain unverified.",
+        "Documentation and pinned public source inspection; no hands-on execution was performed.",
+        "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+        "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process.",
+        "Shared-Codex lifecycle and Plan actions require Codex 0.154.0+ and compatible CLI/Runner/Hub. This minimum does not certify every later binary or every RPC feature; async questions require the relevant binary support."
       ],
-      "unknownReason": "Selected gaps and all outside-pass atoms remain unknown; see selectedUnknowns.",
+      "unknownReason": "Exact store/core/deployed-web compatibility and remaining client actions are not established. Not established for the scoped clients and releases: editor_extensions.",
       "evidenceIds": [
         "finding-001",
         "finding-002",
         "finding-003",
         "finding-004",
         "finding-005",
-        "web-hub-compatibility-report"
+        "hapi-e01",
+        "hapi-e02",
+        "hapi-e03",
+        "hapi-e11",
+        "hapi-e19",
+        "hapi-e20",
+        "hapi-e12",
+        "hapi-e13",
+        "hapi-e14",
+        "hapi-e15",
+        "hapi-e16",
+        "hapi-e17",
+        "hapi-e18",
+        "hapi-e10",
+        "hapi-e04",
+        "hapi-e05"
       ],
       "checkedAt": "2026-12-01",
       "nextReviewAt": "2027-03-31",
-      "researcher": "researcher-364-10",
-      "publication": "public-candidate",
-      "review": null,
-      "contradictions": [
-        "An open public issue reports that app.hapi.run sends a default deliveryMode rejected by released hubs. This report is unverified and source/web/released-hub compatibility is unresolved; it does not establish absence of a web client."
-      ]
+      "researcher": "remote-author-578",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "8c4db63526064186de4d9101b0ce76a41d2699923dbfab14b72e5fb817382223"
+      },
+      "contradictions": []
     },
     {
       "id": "hapi:ACC-02",
@@ -270,13 +317,15 @@
     {
       "id": "hapi:ACC-04",
       "criterionId": "ACC-04",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
+      "answer": "Setup requires a user-run hub, an installed/authenticated coding agent and an online Runner on the execution machine. Native pairing needs a reachable HTTPS hub and compatible protocol. Generic remote Runner services are documented; a dedicated VPS provisioner and the exact native-store/VPS/sleeping-laptop setup remain unestablished.",
+      "support": "partial",
+      "availability": "generally-available",
       "delivery": "unknown",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "core"
+        ],
+        "version": "Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -285,9 +334,12 @@
       },
       "subanswers": {
         "first_task_setup": {
-          "support": "unknown",
-          "answer": "First task setup: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The documented route installs HAPI plus an underlying authenticated agent, starts the user hub, starts an agent CLI and pairs a phone to the reachable hub. Starting new work from native/web requires an online Runner on the machine that will execute it; client, hub and underlying agent are separate prerequisites.",
+          "evidenceIds": [
+            "hapi-e06",
+            "hapi-e01"
+          ]
         },
         "no_git": {
           "support": "unknown",
@@ -305,9 +357,14 @@
           "evidenceIds": []
         },
         "prerequisite_guidance": {
-          "support": "unknown",
-          "answer": "Prerequisite guidance: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Native pairing requires the hub HTTPS origin, access token or supported passkey, reachability and equal hub/client protocol version. New Session requires an online Runner and installed/authenticated agent on that execution machine. Public source builds add Bun1.4.4 for core, Xcode27.1+/signing for iOS, or JDK17+/Android SDK/Gradle for Android.",
+          "evidenceIds": [
+            "hapi-e01",
+            "hapi-e06",
+            "hapi-e02",
+            "hapi-e03"
+          ]
         },
         "managed_cloud_setup": {
           "support": "unknown",
@@ -316,18 +373,37 @@
         },
         "byo_vps_onboarding": {
           "support": "unknown",
-          "answer": "Byo vps onboarding: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "answer": "The selected docs explicitly deploy the hub on a VPS and provide generic persistent hub/Runner services, but do not establish dedicated VPS provisioning/onboarding that installs and authenticates a coding Runner there and completes the exact phone-plus-sleeping-originating-laptop workflow. A remote hub is not enough.",
+          "evidenceIds": [
+            "hapi-e06",
+            "hapi-e07",
+            "hapi-e05"
+          ]
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-12-01",
-      "nextReviewAt": "2027-03-31",
-      "researcher": "researcher-364-10",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Documentation and pinned public source inspection; no hands-on execution was performed.",
+        "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+        "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process."
+      ],
+      "unknownReason": "Not established for the scoped clients and releases: no_git, local_git_without_remote, hosted_git, managed_cloud_setup, byo_vps_onboarding.",
+      "evidenceIds": [
+        "hapi-e06",
+        "hapi-e01",
+        "hapi-e02",
+        "hapi-e03",
+        "hapi-e07",
+        "hapi-e05"
+      ],
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-02-12",
+      "researcher": "remote-author-578",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "d867a0e0274db0d25f11b2f0f807322b966424f2e65a9790f4bcb5a409ee17ad"
+      },
       "contradictions": []
     },
     {
@@ -1671,7 +1747,7 @@
     {
       "id": "hapi:RUN-01",
       "criterionId": "RUN-01",
-      "answer": "Agents execute on the user's CLI/Runner machines, with local-only hub and CLI setup documented. The browser and optional relay are not managed agent execution. The hub can run locally or on a user-controlled remote host. This establishes self-hosted control/history, not where every agent workload runs.",
+      "answer": "Agents run on the user’s selected CLI/Runner machine, including a separate remote Runner. Hosting only the hub on a VPS does not move laptop execution. In the pinned public source build, web-created/resumed HAPI-owned Codex work can outlive the controlling laptop frontend when its separate execution host remains awake; compatible CLI/Runner/Hub, Codex 0.154.0+ are required; resume also needs the same native store/credentials.",
       "support": "partial",
       "availability": "unknown",
       "delivery": "unknown",
@@ -1679,25 +1755,37 @@
         "surfaceIds": [
           "core"
         ],
-        "version": "b95e8d1e875d9590e6eec8665294db0614f6d383",
+        "version": "Older retained findings: b95e8d1e875d9590e6eec8665294db0614f6d383. Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local",
+          "user-remote",
+          "self-hosted"
+        ],
         "region": null,
         "harness": null
       },
       "subanswers": {
         "local": {
           "support": "supported",
-          "answer": "Agents execute on the user's CLI/Runner machines, with local-only hub and CLI setup documented. The browser and optional relay are not managed agent execution.",
+          "answer": "Coding agents execute on the selected user CLI/Runner machine, not on the phone or optional network relay. The execution machine must stay awake and online for new commands. Hosting the hub elsewhere does not move an existing laptop session.",
           "evidenceIds": [
-            "finding-009"
+            "hapi-e04",
+            "hapi-e05"
           ]
         },
         "byo_remote": {
-          "support": "unknown",
-          "answer": "Not established in the selected pinned files and bounded documentation. Missing evidence is not a negative.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "HAPI can spawn installed/authenticated coding agents on a separately installed remote Runner. Its Linux systemd recipe keeps that Runner supervised; native/web clients select an online execution machine. This establishes generic own-server execution, separately from hub placement. A dedicated VPS provisioner and the exact native-store phone/VPS/sleeping-laptop combination are not established.",
+          "evidenceIds": [
+            "hapi-e06",
+            "hapi-e09",
+            "hapi-e08",
+            "hapi-e05",
+            "hapi-e07",
+            "hapi-e01"
+          ]
         },
         "self_hosted": {
           "support": "partial",
@@ -1742,34 +1830,56 @@
           "evidenceIds": []
         },
         "client_disconnect": {
-          "support": "unknown",
-          "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "For HAPI-owned shared Codex sessions, execution lifetime follows the original terminal or Runner wrapper, not frontend count. A web-created/resumed execution needs no primary terminal and can continue through client/hub outage while its execution host stays alive. Closing the terminal that owns a terminal-created execution stops that engine; host sleep is separate. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+          "evidenceIds": [
+            "hapi-e10",
+            "hapi-e05"
+          ]
         },
         "other_device_continuation": {
-          "support": "unknown",
-          "answer": "Other device continuation: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "A second phone/native/web client can see the same hub conversation and operate its online session. Inactive HAPI-owned Codex threads require explicit resume through an online Runner with the same native store/credentials; a session ID can change in some native resume flows. This does not migrate execution off a sleeping laptop. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+          "evidenceIds": [
+            "hapi-e01",
+            "hapi-e10",
+            "hapi-e02",
+            "hapi-e03"
+          ]
         }
       },
       "limitations": [
         "Only the declared selected atomic keys were investigated. Other criterion parts remain unknown.",
         "Pinned current documentation/source and returned releases are separate; no blanket desktop, phone, server, hosted-service or ancestor parity is asserted.",
-        "Documentation/source inspection only. No product, coding harness, server or benchmark execution."
+        "Documentation/source inspection only. No product, coding harness, server or benchmark execution.",
+        "Documentation and pinned public source inspection; no hands-on execution was performed.",
+        "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+        "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process.",
+        "Shared-Codex lifecycle and Plan actions require Codex 0.154.0+ and compatible CLI/Runner/Hub. This minimum does not certify every later binary or every RPC feature; async questions require the relevant binary support."
       ],
-      "unknownReason": "Selected gaps and all outside-pass atoms remain unknown; see selectedUnknowns.",
+      "unknownReason": "Not established for the scoped clients and releases: managed_cloud, hybrid, provisioning, payer, resources, region, expiry.",
       "evidenceIds": [
         "finding-009",
-        "finding-010"
+        "finding-010",
+        "hapi-e04",
+        "hapi-e05",
+        "hapi-e06",
+        "hapi-e09",
+        "hapi-e08",
+        "hapi-e07",
+        "hapi-e01",
+        "hapi-e10",
+        "hapi-e02",
+        "hapi-e03"
       ],
       "checkedAt": "2026-12-01",
       "nextReviewAt": "2027-03-31",
-      "researcher": "researcher-364-10",
+      "researcher": "remote-author-578",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-364-10",
-        "date": "2026-12-01",
-        "contentHash": "825e797cd15578d3082da78a0df1ebb5b42c5f7fe9f46c01305c1d7969d690b8"
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "bb9427853248f1c1001e02e2a0a446803f27add8ff72276167a2fb960cc4fb1e"
       },
       "contradictions": []
     },
@@ -1864,54 +1974,84 @@
     {
       "id": "hapi:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "support": "unknown",
-      "availability": "unknown",
+      "answer": "HAPI-owned shared Codex work follows its terminal or Runner process, rather than the number of open clients. Reconnect restores history and pending state; cold resume uses durable history, not old process memory. Configured Linux Runner restarts can preserve detached agents, but execution-host sleep/shutdown is excluded and uncertain writes are not automatically replayed.",
+      "support": "partial",
+      "availability": "generally-available",
       "delivery": "unknown",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "core"
+        ],
+        "version": "Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local",
+          "user-remote",
+          "self-hosted"
+        ],
         "region": null,
         "harness": null
       },
       "subanswers": {
         "client_disconnect": {
-          "support": "unknown",
-          "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "For owned shared Codex, losing a frontend or hub connection does not define execution lifetime: the original terminal/Runner wrapper does. Existing threads continue during hub outage and reconcile history/pending state on reconnect. An offline phone Web/PWA can display cached content but does not queue offline actions. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+          "evidenceIds": [
+            "hapi-e10",
+            "hapi-e11"
+          ]
         },
         "worker_crash": {
-          "support": "unknown",
-          "answer": "Worker crash: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The owned shared-Codex recovery docs explicitly avoid automatic replay of accepted or uncertain writes after wrapper/app-server crash. Cold resume checks process generations; a live orphan or unverifiable generation blocks recovery until inspected/stopped. Durable history recovery is not the former process memory or automatic completion of interrupted actions. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+          "evidenceIds": [
+            "hapi-e10"
+          ]
         },
         "service_restart": {
-          "support": "unknown",
-          "answer": "Service restart: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "With the documented Linux systemd Runner KillMode=process configuration, detached agent sessions can survive a Runner restart/upgrade. The docs explicitly exclude OS shutdown/sleep from this preservation. Hub outage and Codex cold resume have separate history-reconciliation behavior; automatic service startup after reboot is not unchanged task-process continuation. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+          "evidenceIds": [
+            "hapi-e07",
+            "hapi-e10",
+            "hapi-e08"
+          ]
         },
         "expiry": {
           "support": "unknown",
-          "answer": "Expiry: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "answer": "No general coding-session/sandbox maximum lifetime or expiry was established for these exact phone workflows. PWA API cache durations, pending Android-share retention and scheduled-send limits are not execution lifetime.",
+          "evidenceIds": [
+            "hapi-e11",
+            "hapi-e01"
+          ]
         },
         "transcript_reload": {
-          "support": "unknown",
-          "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The user-operated hub stores session history, and native/web clients share that history. Offline PWA can display previously loaded messages; owned shared-Codex cold resume restores durable native history. Transcript display/reload alone does not establish a live process or complete action replay. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+          "evidenceIds": [
+            "hapi-e01",
+            "hapi-e04",
+            "hapi-e11",
+            "hapi-e10"
+          ]
         },
         "process_reconnect": {
-          "support": "unknown",
-          "answer": "Process reconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Owned shared-Codex reconnect reconciles history, queue and pending state with stable identifiers. Blocking-question controls are withdrawn on disconnect and native pending requests are replayed on reconnect. Terminal-owned engine exit or a crash instead needs the separate resume/recovery path; external desktop attach is not included. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+          "evidenceIds": [
+            "hapi-e10"
+          ]
         },
         "task_resume": {
-          "support": "unknown",
-          "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "A web-created/resumed HAPI-owned Codex execution uses the ordinary Runner wrapper. Restoring an inactive root requires an online Runner with the same native store and credentials; it restores durable history, not old process memory, and does not blindly replay in-flight/uncertain writes. Native docs separately document sending/reopening inactive sessions; store-build parity remains unverified. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+          "evidenceIds": [
+            "hapi-e10",
+            "hapi-e01",
+            "hapi-e02",
+            "hapi-e03"
+          ]
         },
         "state_reconstruction": {
           "support": "unknown",
@@ -1939,14 +2079,32 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
-      "evidenceIds": [],
-      "checkedAt": "2026-12-01",
-      "nextReviewAt": "2027-03-31",
-      "researcher": "researcher-364-10",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Documentation and pinned public source inspection; no hands-on execution was performed.",
+        "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+        "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process.",
+        "Shared-Codex lifecycle and Plan actions require Codex 0.154.0+ and compatible CLI/Runner/Hub. This minimum does not certify every later binary or every RPC feature; async questions require the relevant binary support."
+      ],
+      "unknownReason": "Not established for the scoped clients and releases: expiry, state_reconstruction, context_loss, duplicate_actions, manual_repair, multi_day_continuity.",
+      "evidenceIds": [
+        "hapi-e10",
+        "hapi-e11",
+        "hapi-e07",
+        "hapi-e08",
+        "hapi-e01",
+        "hapi-e04",
+        "hapi-e02",
+        "hapi-e03"
+      ],
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-02-12",
+      "researcher": "remote-author-578",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "505839dde6dcdb3b1102b911db24f3ba9c2d5851124542eeaff95596bead6366"
+      },
       "contradictions": []
     },
     {
@@ -2714,13 +2872,15 @@
     {
       "id": "hapi:TEAM-05",
       "criterionId": "TEAM-05",
-      "answer": "This selected question was not established by the bounded source pass.",
-      "support": "unknown",
-      "availability": "unknown",
+      "answer": "Native phones and the web client expose files and Git diffs. The pinned public iOS source build also sends persistent inline review drafts as feedback to the agent. Ordinary phone chat can ask for revisions; formal PR verdicts, completed fixes and Android/store parity for inline comments are unestablished.",
+      "support": "partial",
+      "availability": "generally-available",
       "delivery": "unknown",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
+        "surfaceIds": [
+          "core"
+        ],
+        "version": "Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -2734,9 +2894,12 @@
           "evidenceIds": []
         },
         "change_understanding": {
-          "support": "unknown",
-          "answer": "This selected question was not established by the bounded source pass.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Both native phone clients document Session files with browsing, Git status and changed-file diffs; the web session also has Files/diffs. This establishes code-change inspection, independently of permission approval, without establishing a guided formal PR review/merge workflow.",
+          "evidenceIds": [
+            "hapi-e01",
+            "hapi-e05"
+          ]
         },
         "evidence_navigation": {
           "support": "unknown",
@@ -2744,14 +2907,27 @@
           "evidenceIds": []
         },
         "comments": {
-          "support": "unknown",
-          "answer": "Comments: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "At the pinned public iOS source build, selecting a diff line opens a comment editor, stores per-session review drafts and sends a structured review-feedback prompt through the actual message path. Failed delivery retains drafts. Exact App Store availability, Android inline-comment parity and GitHub PR comments are not established.",
+          "evidenceIds": [
+            "hapi-e16",
+            "hapi-e17",
+            "hapi-e18",
+            "hapi-e02"
+          ]
         },
         "request_changes": {
-          "support": "unknown",
-          "answer": "Request changes: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Native chat can send ordinary text asking the coding agent for revisions. The pinned public iOS source build can send path/line/snippet review feedback asking the coding agent to address comments. That is a request to the agent, not a formal pull-request verdict or proof the revision was completed. Store-build and Android parity are unverified.",
+          "evidenceIds": [
+            "hapi-e17",
+            "hapi-e18",
+            "hapi-e16",
+            "hapi-e02",
+            "hapi-e01",
+            "hapi-e04",
+            "hapi-e05"
+          ]
         },
         "shipping_guidance": {
           "support": "unknown",
@@ -2774,9 +2950,13 @@
           "evidenceIds": []
         },
         "narrow_screen": {
-          "support": "unknown",
-          "answer": "Narrow screen: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Native iOS/Android and phone Web/PWA clients document files and Git diffs. Narrow-screen change inspection is separate from pending permission/question replies and from formal PR acceptance; exact store/source feature parity remains unverified.",
+          "evidenceIds": [
+            "hapi-e01",
+            "hapi-e05",
+            "hapi-e11"
+          ]
         },
         "context_switching": {
           "support": "unknown",
@@ -2794,14 +2974,31 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "This selected question was not established by the bounded source pass.",
-      "evidenceIds": [],
-      "checkedAt": "2026-12-01",
-      "nextReviewAt": "2027-03-31",
-      "researcher": "researcher-364-10",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Documentation and pinned public source inspection; no hands-on execution was performed.",
+        "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+        "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process."
+      ],
+      "unknownReason": "Not established for the scoped clients and releases: pending_reviews, evidence_navigation, shipping_guidance, effort, missed_evidence, keyboard, context_switching, roles, retained_context.",
+      "evidenceIds": [
+        "hapi-e01",
+        "hapi-e05",
+        "hapi-e16",
+        "hapi-e17",
+        "hapi-e18",
+        "hapi-e02",
+        "hapi-e04",
+        "hapi-e11"
+      ],
+      "checkedAt": "2026-12-14",
+      "nextReviewAt": "2027-02-12",
+      "researcher": "remote-author-578",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "ab0b7a91eec384c45757af041feb1a1fd4a0993d02fb310cc14f1618aea33a66"
+      },
       "contradictions": []
     },
     {
@@ -3441,7 +3638,7 @@
     {
       "id": "hapi:OWN-02",
       "criterionId": "OWN-02",
-      "answer": "The user runs the HAPI hub, CLI/Runner machines and history store. Native clients connect to that hub; optional relay, push and configured provider dependencies have separate policies.",
+      "answer": "Users run the HAPI hub, history store and CLI/Runner execution hosts. Alternate HTTPS transport is documented. Model-provider access, optional passkeys and native push retain separate service, signing and connectivity requirements.",
       "support": "partial",
       "availability": "unknown",
       "delivery": "unknown",
@@ -3449,10 +3646,14 @@
         "surfaceIds": [
           "core"
         ],
-        "version": "b95e8d1e875d9590e6eec8665294db0614f6d383",
+        "version": "Older retained findings: b95e8d1e875d9590e6eec8665294db0614f6d383. Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
         "plan": null,
         "os": [],
-        "executionModes": [],
+        "executionModes": [
+          "local",
+          "user-remote",
+          "self-hosted"
+        ],
         "region": null,
         "harness": null
       },
@@ -3465,9 +3666,13 @@
           ]
         },
         "vendor_dependencies": {
-          "support": "unknown",
-          "answer": "Vendor dependencies: Outside the declared comparison questions for this source pass. This question has not been established.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The core hub/history and CLI/Runner run under the user’s control. Model agents still use their configured providers. The official network relay can be replaced by an HTTPS reverse proxy/tunnel; native encrypted push is a separate service with APNs/FCM/signing requirements, and optional passkeys use the documented shared relying party. This is not a promise of independence from every vendor service.",
+          "evidenceIds": [
+            "hapi-e05",
+            "hapi-e07",
+            "hapi-e01"
+          ]
         },
         "export": {
           "support": "unknown",
@@ -3503,20 +3708,26 @@
       "limitations": [
         "Only the declared selected atomic keys were investigated. Other criterion parts remain unknown.",
         "Pinned current documentation/source and returned releases are separate; no blanket desktop, phone, server, hosted-service or ancestor parity is asserted.",
-        "Documentation/source inspection only. No product, coding harness, server or benchmark execution."
+        "Documentation/source inspection only. No product, coding harness, server or benchmark execution.",
+        "Documentation and pinned public source inspection; no hands-on execution was performed.",
+        "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+        "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process."
       ],
-      "unknownReason": "Selected gaps and all outside-pass atoms remain unknown; see selectedUnknowns.",
+      "unknownReason": "Not established for the scoped clients and releases: export, import, formats, cancellation, account_independence, history_portability.",
       "evidenceIds": [
-        "finding-013"
+        "finding-013",
+        "hapi-e05",
+        "hapi-e07",
+        "hapi-e01"
       ],
       "checkedAt": "2026-12-01",
       "nextReviewAt": "2027-05-30",
-      "researcher": "researcher-364-10",
+      "researcher": "remote-author-578",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-364-10",
-        "date": "2026-12-01",
-        "contentHash": "1a33f6b54ed5cc908f6babc2b32e997874846ca7ba68676e2b3049cac51eca1f"
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "4a84d16b7c2a1a5e288efecd612d7f99dfe09809afc464a621c0fa7f0e34cfb1"
       },
       "contradictions": []
     },
@@ -4383,6 +4594,305 @@
       "retrievedAt": "2026-12-01",
       "finding": "An open public issue reports that app.hapi.run sends a default deliveryMode rejected by released hubs. This report is unverified and source/web/released-hub compatibility is unresolved; it does not establish absence of a web client.",
       "visibility": "public"
+    },
+    {
+      "id": "hapi-e01",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/docs/guide/native-apps.md",
+      "title": "HAPI native-app guide (pinned)",
+      "locator": "docs/guide/native-apps.md:7–34,36–105,180–232",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Paid native iOS17+/Android8+ clients and a free phone Web/PWA are documented separately. Native phones select an online Runner machine for new sessions and offer approvals, questions, messages, file/Git diffs and inactive-session resume. Pairing needs a reachable HTTPS hub and matching protocol; native/hosted-web/source-build parity is not guaranteed.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e02",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/ios/README.md",
+      "title": "HAPI iOS development build/readme (pinned)",
+      "locator": "ios/README.md:7–8,49–76,151–163,274–295,637–688",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The project documents publicly accessible iOS source builds with Xcode27.1+, shared Hapi scheme, iOS17 deployment target and signing for devices. The source-head README separately describes questions and shared-Codex plan actions. Self-signed push needs matching credentials/entitlements, not the store default push setup.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e03",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/android/README.md",
+      "title": "HAPI Android development build/readme (pinned)",
+      "locator": "android/README.md:8–19,57–72,250–282,386–416",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Public Android source builds require JDK17+, Android SDK and Gradle wrapper; assembleDebug/installDebug are documented. Current source-head plan controls differ from tool approvals. Official signed workflow artifacts are not automatically published to Google Play; no source-head-to-store parity is established.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e04",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/docs/guide/how-it-works.md",
+      "title": "HAPI architecture and phone flows (pinned)",
+      "locator": "docs/guide/how-it-works.md:11–22,26–39,100–125,168–220",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "HAPI separates CLI/agent and Runner execution from the hub/SQLite store and phone clients. The hub may be on a VPS; a phone permission goes through the hub to the executing CLI. Remote mode continues on the same working machine rather than moving its agent elsewhere.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e05",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/docs/guide/faq.md",
+      "title": "HAPI FAQ phone actions and host sleep (pinned)",
+      "locator": "docs/guide/faq.md:33–78,82–117,145–151,167–175",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Phone/native/web setup, permission replies, Runner-created sessions and file/Git diffs are documented. The FAQ explicitly says the CLI/Runner execution machine must remain awake; a hub elsewhere can still load while that machine is unavailable, and a VPS hub does not migrate a laptop session.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e06",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/docs/guide/installation.md",
+      "title": "HAPI installation and multi-machine Runner setup (pinned)",
+      "locator": "docs/guide/installation.md:11–45,108–130,254–262,274–315,339–343",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "HAPI requires an installed/authenticated underlying agent, its own hub and per-machine CLI. Source builds require Bun1.4.4. Remote hub on a VPS, multiple runners, online-machine session spawning and separate hub URL/token configuration are documented. A server-hosted hub alone is not agent execution there; no dedicated VPS agent provisioning wizard is shown.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e07",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/docs/guide/deployment.md",
+      "title": "HAPI persistent-service deployment (pinned)",
+      "locator": "docs/guide/deployment.md:7–18,27–94,122–178,270–336",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The guide provides background/supervised hub/runner services, Linux systemd and alternatives to the official network relay. KillMode=process preserves detached agent children through Runner restarts/upgrades, explicitly not OS shutdown/sleep. Restarting a service at boot is not continuing its previous process memory.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e08",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/cli/src/runner/README.md",
+      "title": "HAPI Runner lifecycle documentation (pinned)",
+      "locator": "cli/src/runner/README.md:3–5,25–28,44–65,112–134,563–567",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The persistent Runner starts phone/web-requested detached HAPI session processes. Version handoff and resume-process tracking are documented. The Runner is not a vendor execution service and does not download/install packages on remote machines by itself.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e09",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/cli/README.md",
+      "title": "HAPI CLI agent prerequisites (pinned)",
+      "locator": "cli/README.md:375–380",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The CLI explicitly documents Grok Build device-code login on headless Runner machines and underlying agent installation/authentication. This is a headless execution lead, not a complete phone + VPS + sleeping-originating-laptop recipe for every harness.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e10",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/docs/guide/codex-shared-sessions.md",
+      "title": "HAPI Codex lifecycle and recovery (pinned)",
+      "locator": "docs/guide/codex-shared-sessions.md:7–23,143–215,242–259",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Codex 0.154.0+ and compatible CLI/Runner/Hub are required; async questions also need the relevant binary request type. For HAPI-owned shared Codex executions, lifetime follows the original terminal or Runner wrapper, not frontend count. Web-created/resumed work needs no primary terminal; terminal-owned exit stops its app-server. Cold resume restores durable native history using an online Runner with the same store/credentials, not old process memory. Accepted/uncertain writes are not blindly replayed; blocking and async questions have distinct reconciliation semantics.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e11",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/docs/guide/pwa.md",
+      "title": "HAPI PWA installation/offline behavior (pinned)",
+      "locator": "docs/guide/pwa.md:7–11,24–45,55–64,130–150",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The free phone PWA has documented Android Chrome/Edge and iOS Safari install paths. Offline mode can show cached lists/messages but explicitly does not queue offline actions. Native store push and PWA web push are separate channels.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e12",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/ios/Hapi/Features/Chat/Blocks/PermissionActionViews.swift",
+      "title": "HAPI iOS permission/question dispatch (pinned source)",
+      "locator": "ios/Hapi/Features/Chat/Blocks/PermissionActionViews.swift:8–28,33–54,97–109,136–169",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The live pending-permission footer selects a question form for question tools, otherwise permission actions, and dispatches requestId/action through ChatInteractor.resolvePermission. Ordinary Allow/Deny and extended action gates are distinct from plans. Connected to the accessible source-build app and native chat documented in the iOS/native guides.",
+      "visibility": "public",
+      "commit": "4e171e54c6828e4aac9b8e6bcfea080f2c285fc8",
+      "path": "ios/Hapi/Features/Chat/Blocks/PermissionActionViews.swift"
+    },
+    {
+      "id": "hapi-e13",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/android/app/src/main/kotlin/app/hapi/companion/feature/chat/blocks/PermissionActionViews.kt",
+      "title": "HAPI Android permission/question dispatch (pinned source)",
+      "locator": "android/app/src/main/kotlin/app/hapi/companion/feature/chat/blocks/PermissionActionViews.kt:40–84,87–100,130–173",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The native footer routes question tools to QuestionAnswerFormView and other pending calls to flavor-gated permission actions. Cursor plan creation has a one-shot Allow/Deny rule, distinct from shared Codex plan implementation. Connected to the documented source-build/native chat path.",
+      "visibility": "public",
+      "commit": "4e171e54c6828e4aac9b8e6bcfea080f2c285fc8",
+      "path": "android/app/src/main/kotlin/app/hapi/companion/feature/chat/blocks/PermissionActionViews.kt"
+    },
+    {
+      "id": "hapi-e14",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/ios/Hapi/Features/Chat/Blocks/CodexPlanActionsView.swift",
+      "title": "HAPI iOS shared Codex plan action UI (pinned source)",
+      "locator": "ios/Hapi/Features/Chat/Blocks/CodexPlanActionsView.swift:13–60; paired with ios/README.md:637–648",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The UI invokes implementCodexPlan or continueCodexPlan and disables unavailable/pending actions. The README binds availability to the current session proposal ID, distinguishes the dedicated plan endpoint from permissions and leaves historic/withdrawn/child plans read-only. This is public source-build scope; current App Store version equivalence is unverified.",
+      "visibility": "public",
+      "commit": "4e171e54c6828e4aac9b8e6bcfea080f2c285fc8",
+      "path": "ios/Hapi/Features/Chat/Blocks/CodexPlanActionsView.swift"
+    },
+    {
+      "id": "hapi-e15",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/android/app/src/main/kotlin/app/hapi/companion/feature/chat/blocks/CodexPlanActionsView.kt",
+      "title": "HAPI Android shared Codex plan action UI (pinned source)",
+      "locator": "android/app/src/main/kotlin/app/hapi/companion/feature/chat/blocks/CodexPlanActionsView.kt; android/README.md:386–399",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The source-build UI exposes separate Implement plan / Continue planning callbacks gated by CodexPlanActionState. The README explains current-proposal matching and the dedicated plan endpoint. This does not establish a formal permission or PR verdict, nor Play version parity.",
+      "visibility": "public",
+      "commit": "4e171e54c6828e4aac9b8e6bcfea080f2c285fc8",
+      "path": "android/app/src/main/kotlin/app/hapi/companion/feature/chat/blocks/CodexPlanActionsView.kt"
+    },
+    {
+      "id": "hapi-e16",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/ios/Hapi/Features/Files/FileViewerView.swift",
+      "title": "HAPI iOS file-viewer inline diff review (pinned source)",
+      "locator": "ios/Hapi/Features/Files/FileViewerView.swift:83–84,104–132,260–278",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The accessible file/diff viewer installs the review bar and opens a comment sheet from a selected diff line, persisting comments into the hub session review store. Native docs identify Session files as the user entry. This establishes source-build UI wiring, not a new screenshot review or store-build parity.",
+      "visibility": "public",
+      "commit": "4e171e54c6828e4aac9b8e6bcfea080f2c285fc8",
+      "path": "ios/Hapi/Features/Files/FileViewerView.swift"
+    },
+    {
+      "id": "hapi-e17",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/ios/Packages/HapiKit/Sources/HapiClient/Files/DiffReviewStore.swift",
+      "title": "HAPI iOS review draft persistence/send semantics (pinned source)",
+      "locator": "ios/Packages/HapiKit/Sources/HapiClient/Files/DiffReviewStore.swift:53–68,167–193,195–236",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Inline comments are stored per session; a structured prompt groups paths/lines/snippets and asks the agent to address them. Successful delivery removes only the submitted unchanged snapshot; failed delivery retains the draft. This is review feedback to the agent, not a GitHub PR review or proof the agent fixes every comment.",
+      "visibility": "public",
+      "commit": "4e171e54c6828e4aac9b8e6bcfea080f2c285fc8",
+      "path": "ios/Packages/HapiKit/Sources/HapiClient/Files/DiffReviewStore.swift"
+    },
+    {
+      "id": "hapi-e18",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/ios/Hapi/Models/HubSession.swift",
+      "title": "HAPI iOS review send bridge (pinned source)",
+      "locator": "ios/Hapi/Models/HubSession.swift:168–178; called from DiffReviewViews.swift:204–207",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The review bar calls HubSession.sendDiffReview, which invokes the supplied sender or api.sendMessage; failure reports unaccepted so review drafts remain. This connects the inspected review UI/store to an actual message action in the public source-build client.",
+      "visibility": "public",
+      "commit": "4e171e54c6828e4aac9b8e6bcfea080f2c285fc8",
+      "path": "ios/Hapi/Models/HubSession.swift"
+    },
+    {
+      "id": "hapi-e19",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/web/src/api/client.ts",
+      "title": "HAPI current web send compatibility guard (pinned source)",
+      "locator": "web/src/api/client.ts:912–925,1261–1279",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Current source resolves an unspecified send mode from the hub followUpDefault capability, falling back to queue when absent or a probe fails. This avoids the specific old unconditional-default serialization path described by issue2719 in this source build. It does not identify the currently deployed app.hapi.run frontend or validate all older hubs.",
+      "visibility": "public",
+      "commit": "4e171e54c6828e4aac9b8e6bcfea080f2c285fc8",
+      "path": "web/src/api/client.ts"
+    },
+    {
+      "id": "hapi-e20",
+      "kind": "documented",
+      "url": "https://api.github.com/repos/tiann/hapi/issues/2719",
+      "title": "HAPI historical web/hub compatibility issue2719",
+      "locator": "Issue body; state=closed; closed_at=2026-12-02T00:15:14Z",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The report scoped HTTP400 sends to hosted web using default mode against hub0.36.7. Its closed state is not independent proof of a release fix; current source evidence is recorded separately. Preserve this history rather than treating it as absence of clients or clearing every distribution/version conflict.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e21",
+      "kind": "documented",
+      "url": "https://api.github.com/repos/tiann/hapi/releases?per_page=3",
+      "title": "HAPI bounded current release notes",
+      "locator": "Three returned releases v0.37.1–0.37.3; v0.37.3 published 2026-12-07",
+      "sourceDate": "2026-12-07",
+      "retrievedAt": "2026-12-14",
+      "finding": "The latest returned release is v0.37.3, with Android improvements and Cursor plan/question event fixes among its notes. Current source-head app features are not automatically in this release or current stores.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e22",
+      "kind": "documented",
+      "url": "https://api.github.com/repos/tiann/hapi/issues?state=open&per_page=8",
+      "title": "HAPI bounded current open issue/PR index",
+      "locator": "Eight returned entries, numbers 2929–2937",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The current index includes sidebar reopen changes, Codex logging, peer-reply reports and proposed Grok steering. Open issues/PRs are leads, not shipped capabilities.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "hapi-e23",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/README.md",
+      "title": "HAPI identity/current README (pinned)",
+      "locator": "README.md identity, architecture and client links",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "This is tiann/hapi at hapi.run, a local-first/self-hosted remote-control layer. Its hub and relay are distinct from the installed underlying coding harness and execution machine. No standalone dated official roadmap was established in the selected README/tree/docs locations.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
     }
   ],
   "changes": [
@@ -4429,49 +4939,1259 @@
         "finding-019",
         "web-hub-compatibility-report"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "author": "remote-author-578",
+      "type": "research-correction",
+      "summary": "Clarify phone clients, remote execution hosts and recovery from reviewed documentation/source evidence; preserve older findings and check dates.",
+      "claimIds": [
+        "hapi:ACC-01",
+        "hapi:ACC-04",
+        "hapi:RUN-01",
+        "hapi:RUN-03",
+        "hapi:OWN-02",
+        "hapi:TEAM-05"
+      ],
+      "evidenceIds": [
+        "hapi-e01",
+        "hapi-e02",
+        "hapi-e03",
+        "hapi-e04",
+        "hapi-e05",
+        "hapi-e06",
+        "hapi-e07",
+        "hapi-e08",
+        "hapi-e09",
+        "hapi-e10",
+        "hapi-e11",
+        "hapi-e12",
+        "hapi-e13",
+        "hapi-e14",
+        "hapi-e15",
+        "hapi-e16",
+        "hapi-e17",
+        "hapi-e18",
+        "hapi-e19",
+        "hapi-e20",
+        "hapi-e21",
+        "hapi-e22",
+        "hapi-e23"
+      ],
+      "before": {
+        "ACC-01": {
+          "answer": "The current native-app guide lists a paid Mac Catalyst client on Apple silicon macOS14+, separate from browser access. This does not identify the capture environment of the proposed phone-format image. The guide lists paid iOS/iPadOS17+ and Android8+ native apps paired to a user-run hub. Their capabilities and release parity must remain separate from the Web/PWA. The Web/PWA connects to the user's HAPI hub and shares session history with the phone clients. It is a client/control path; coding agents execute on CLI/Runner machines. The free Web/PWA is documented for a phone browser separately from the paid native apps. HAPI has its own CLI, hub and runner commands. hapi <agent> wraps an existing agent CLI; the runner enables client-requested session creation.",
+          "scope": {
+            "surfaceIds": [
+              "core"
+            ],
+            "version": "b95e8d1e875d9590e6eec8665294db0614f6d383",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "desktop_os": {
+              "support": "partial",
+              "answer": "The current native-app guide lists a paid Mac Catalyst client on Apple silicon macOS14+, separate from browser access. This does not identify the capture environment of the proposed phone-format image.",
+              "evidenceIds": [
+                "finding-001"
+              ]
+            },
+            "mobile_apps": {
+              "support": "partial",
+              "answer": "The guide lists paid iOS/iPadOS17+ and Android8+ native apps paired to a user-run hub. Their capabilities and release parity must remain separate from the Web/PWA.",
+              "evidenceIds": [
+                "finding-002"
+              ]
+            },
+            "browser": {
+              "support": "supported",
+              "answer": "The Web/PWA connects to the user's HAPI hub and shares session history with the phone clients. It is a client/control path; coding agents execute on CLI/Runner machines.",
+              "evidenceIds": [
+                "finding-003"
+              ]
+            },
+            "mobile_browser": {
+              "support": "supported",
+              "answer": "The free Web/PWA is documented for a phone browser separately from the paid native apps.",
+              "evidenceIds": [
+                "finding-004"
+              ]
+            },
+            "cli": {
+              "support": "supported",
+              "answer": "HAPI has its own CLI, hub and runner commands. hapi <agent> wraps an existing agent CLI; the runner enables client-requested session creation.",
+              "evidenceIds": [
+                "finding-005"
+              ]
+            },
+            "editor_extensions": {
+              "support": "unknown",
+              "answer": "Editor extensions: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "task_actions": {
+              "support": "unknown",
+              "answer": "Task actions: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "notifications": {
+              "support": "unknown",
+              "answer": "Notifications: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "cross_device_continuity": {
+              "support": "unknown",
+              "answer": "Cross device continuity: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Only the declared selected atomic keys were investigated. Other criterion parts remain unknown.",
+            "Pinned current documentation/source and returned releases are separate; no blanket desktop, phone, server, hosted-service or ancestor parity is asserted.",
+            "Documentation/source inspection only. No product, coding harness, server or benchmark execution."
+          ],
+          "unknownReason": "Selected gaps and all outside-pass atoms remain unknown; see selectedUnknowns.",
+          "evidenceIds": [
+            "finding-001",
+            "finding-002",
+            "finding-003",
+            "finding-004",
+            "finding-005",
+            "web-hub-compatibility-report"
+          ],
+          "researcher": "researcher-364-10",
+          "contradictions": [
+            "An open public issue reports that app.hapi.run sends a default deliveryMode rejected by released hubs. This report is unverified and source/web/released-hub compatibility is unresolved; it does not establish absence of a web client."
+          ]
+        },
+        "ACC-04": {
+          "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+          "support": "unknown",
+          "availability": "unknown",
+          "scope": {
+            "surfaceIds": [],
+            "version": null,
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "first_task_setup": {
+              "support": "unknown",
+              "answer": "First task setup: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "no_git": {
+              "support": "unknown",
+              "answer": "No git: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "local_git_without_remote": {
+              "support": "unknown",
+              "answer": "Local git without remote: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "hosted_git": {
+              "support": "unknown",
+              "answer": "Hosted git: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "prerequisite_guidance": {
+              "support": "unknown",
+              "answer": "Prerequisite guidance: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "managed_cloud_setup": {
+              "support": "unknown",
+              "answer": "Managed cloud setup: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "byo_vps_onboarding": {
+              "support": "unknown",
+              "answer": "Byo vps onboarding: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [],
+          "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
+          "evidenceIds": [],
+          "checkedAt": "2026-12-01",
+          "nextReviewAt": "2027-03-31",
+          "researcher": "researcher-364-10",
+          "publication": "internal-only"
+        },
+        "RUN-01": {
+          "answer": "Agents execute on the user's CLI/Runner machines, with local-only hub and CLI setup documented. The browser and optional relay are not managed agent execution. The hub can run locally or on a user-controlled remote host. This establishes self-hosted control/history, not where every agent workload runs.",
+          "scope": {
+            "surfaceIds": [
+              "core"
+            ],
+            "version": "b95e8d1e875d9590e6eec8665294db0614f6d383",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "local": {
+              "support": "supported",
+              "answer": "Agents execute on the user's CLI/Runner machines, with local-only hub and CLI setup documented. The browser and optional relay are not managed agent execution.",
+              "evidenceIds": [
+                "finding-009"
+              ]
+            },
+            "byo_remote": {
+              "support": "unknown",
+              "answer": "Not established in the selected pinned files and bounded documentation. Missing evidence is not a negative.",
+              "evidenceIds": []
+            },
+            "self_hosted": {
+              "support": "partial",
+              "answer": "The hub can run locally or on a user-controlled remote host. This establishes self-hosted control/history, not where every agent workload runs.",
+              "evidenceIds": [
+                "finding-010"
+              ]
+            },
+            "managed_cloud": {
+              "support": "unknown",
+              "answer": "Not established in the selected pinned files and bounded documentation. Missing evidence is not a negative.",
+              "evidenceIds": []
+            },
+            "hybrid": {
+              "support": "unknown",
+              "answer": "Hybrid: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "provisioning": {
+              "support": "unknown",
+              "answer": "Provisioning: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "payer": {
+              "support": "unknown",
+              "answer": "Payer: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "resources": {
+              "support": "unknown",
+              "answer": "Resources: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "region": {
+              "support": "unknown",
+              "answer": "Region: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "Expiry: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "client_disconnect": {
+              "support": "unknown",
+              "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "other_device_continuation": {
+              "support": "unknown",
+              "answer": "Other device continuation: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Only the declared selected atomic keys were investigated. Other criterion parts remain unknown.",
+            "Pinned current documentation/source and returned releases are separate; no blanket desktop, phone, server, hosted-service or ancestor parity is asserted.",
+            "Documentation/source inspection only. No product, coding harness, server or benchmark execution."
+          ],
+          "unknownReason": "Selected gaps and all outside-pass atoms remain unknown; see selectedUnknowns.",
+          "evidenceIds": [
+            "finding-009",
+            "finding-010"
+          ],
+          "researcher": "researcher-364-10",
+          "publication": "public-reviewed",
+          "review": {
+            "reviewer": "reviewer-364-10",
+            "date": "2026-12-01",
+            "contentHash": "825e797cd15578d3082da78a0df1ebb5b42c5f7fe9f46c01305c1d7969d690b8"
+          }
+        },
+        "RUN-03": {
+          "answer": "Outside the declared comparison questions for this source pass. This question has not been established.",
+          "support": "unknown",
+          "availability": "unknown",
+          "scope": {
+            "surfaceIds": [],
+            "version": null,
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "client_disconnect": {
+              "support": "unknown",
+              "answer": "Client disconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "worker_crash": {
+              "support": "unknown",
+              "answer": "Worker crash: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "service_restart": {
+              "support": "unknown",
+              "answer": "Service restart: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "Expiry: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "transcript_reload": {
+              "support": "unknown",
+              "answer": "Transcript reload: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "process_reconnect": {
+              "support": "unknown",
+              "answer": "Process reconnect: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "task_resume": {
+              "support": "unknown",
+              "answer": "Task resume: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "state_reconstruction": {
+              "support": "unknown",
+              "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "context_loss": {
+              "support": "unknown",
+              "answer": "Context loss: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "duplicate_actions": {
+              "support": "unknown",
+              "answer": "Duplicate actions: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "manual_repair": {
+              "support": "unknown",
+              "answer": "Manual repair: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "multi_day_continuity": {
+              "support": "unknown",
+              "answer": "Multi day continuity: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [],
+          "unknownReason": "Outside the declared comparison questions for this source pass. This question has not been established.",
+          "evidenceIds": [],
+          "checkedAt": "2026-12-01",
+          "nextReviewAt": "2027-03-31",
+          "researcher": "researcher-364-10",
+          "publication": "internal-only"
+        },
+        "OWN-02": {
+          "answer": "The user runs the HAPI hub, CLI/Runner machines and history store. Native clients connect to that hub; optional relay, push and configured provider dependencies have separate policies.",
+          "scope": {
+            "surfaceIds": [
+              "core"
+            ],
+            "version": "b95e8d1e875d9590e6eec8665294db0614f6d383",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "self_hosting": {
+              "support": "partial",
+              "answer": "The user runs the HAPI hub, CLI/Runner machines and history store. Native clients connect to that hub; optional relay, push and configured provider dependencies have separate policies.",
+              "evidenceIds": [
+                "finding-013"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "unknown",
+              "answer": "Vendor dependencies: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "export": {
+              "support": "unknown",
+              "answer": "Export: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "import": {
+              "support": "unknown",
+              "answer": "Import: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "formats": {
+              "support": "unknown",
+              "answer": "Formats: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "cancellation": {
+              "support": "unknown",
+              "answer": "Cancellation: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "account_independence": {
+              "support": "unknown",
+              "answer": "Account independence: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "history_portability": {
+              "support": "unknown",
+              "answer": "History portability: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Only the declared selected atomic keys were investigated. Other criterion parts remain unknown.",
+            "Pinned current documentation/source and returned releases are separate; no blanket desktop, phone, server, hosted-service or ancestor parity is asserted.",
+            "Documentation/source inspection only. No product, coding harness, server or benchmark execution."
+          ],
+          "unknownReason": "Selected gaps and all outside-pass atoms remain unknown; see selectedUnknowns.",
+          "evidenceIds": [
+            "finding-013"
+          ],
+          "researcher": "researcher-364-10",
+          "publication": "public-reviewed",
+          "review": {
+            "reviewer": "reviewer-364-10",
+            "date": "2026-12-01",
+            "contentHash": "1a33f6b54ed5cc908f6babc2b32e997874846ca7ba68676e2b3049cac51eca1f"
+          }
+        },
+        "TEAM-05": {
+          "answer": "This selected question was not established by the bounded source pass.",
+          "support": "unknown",
+          "availability": "unknown",
+          "scope": {
+            "surfaceIds": [],
+            "version": null,
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "pending_reviews": {
+              "support": "unknown",
+              "answer": "Pending reviews: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "change_understanding": {
+              "support": "unknown",
+              "answer": "This selected question was not established by the bounded source pass.",
+              "evidenceIds": []
+            },
+            "evidence_navigation": {
+              "support": "unknown",
+              "answer": "Evidence navigation: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "comments": {
+              "support": "unknown",
+              "answer": "Comments: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "request_changes": {
+              "support": "unknown",
+              "answer": "Request changes: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "shipping_guidance": {
+              "support": "unknown",
+              "answer": "Shipping guidance: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "effort": {
+              "support": "unknown",
+              "answer": "Effort: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "missed_evidence": {
+              "support": "unknown",
+              "answer": "Missed evidence: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "keyboard": {
+              "support": "unknown",
+              "answer": "Keyboard: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "narrow_screen": {
+              "support": "unknown",
+              "answer": "Narrow screen: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "context_switching": {
+              "support": "unknown",
+              "answer": "Context switching: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "roles": {
+              "support": "unknown",
+              "answer": "Roles: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "retained_context": {
+              "support": "unknown",
+              "answer": "Retained context: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [],
+          "unknownReason": "This selected question was not established by the bounded source pass.",
+          "evidenceIds": [],
+          "checkedAt": "2026-12-01",
+          "nextReviewAt": "2027-03-31",
+          "researcher": "researcher-364-10",
+          "publication": "internal-only"
+        }
+      },
+      "after": {
+        "ACC-01": {
+          "answer": "HAPI documents paid native iOS/Android clients and a free phone Web/PWA for a user-run hub. Phones can create sessions on an online Runner, send messages, answer pending requests and inspect files/diffs. Shared-Codex plan controls and iOS inline review feedback are established for the pinned public source builds; current store-build parity is unknown.",
+          "scope": {
+            "surfaceIds": [
+              "core"
+            ],
+            "version": "Older retained findings: b95e8d1e875d9590e6eec8665294db0614f6d383. Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "desktop_os": {
+              "support": "partial",
+              "answer": "The current native-app guide lists a paid Mac Catalyst client on Apple silicon macOS14+, separate from browser access. This does not identify the capture environment of the proposed phone-format image.",
+              "evidenceIds": [
+                "finding-001"
+              ]
+            },
+            "mobile_apps": {
+              "support": "partial",
+              "answer": "HAPI documents paid native iOS/iPadOS17+ and Android8+ apps, connecting to a reachable HTTPS hub and an awake CLI/Runner execution machine. It separately documents public developer source builds with signing/toolchain prerequisites. Native UI capabilities, source head, current store builds and hub protocol versions must be scoped separately.",
+              "evidenceIds": [
+                "hapi-e01",
+                "hapi-e02",
+                "hapi-e03"
+              ]
+            },
+            "browser": {
+              "support": "supported",
+              "answer": "The Web/PWA connects to the user's HAPI hub and shares session history with the phone clients. It is a client/control path; coding agents execute on CLI/Runner machines.",
+              "evidenceIds": [
+                "finding-003"
+              ]
+            },
+            "mobile_browser": {
+              "support": "supported",
+              "answer": "The free Web/PWA has documented iOS Safari and Android Chrome/Edge phone-install paths. A matched current source-built frontend/hub is distinct from the separately deployed app.hapi.run frontend; the old hub0.36.7 incompatibility report does not mean no phone-browser client exists.",
+              "evidenceIds": [
+                "hapi-e11",
+                "hapi-e01",
+                "hapi-e19",
+                "hapi-e20"
+              ]
+            },
+            "cli": {
+              "support": "supported",
+              "answer": "HAPI has its own CLI, hub and runner commands. hapi <agent> wraps an existing agent CLI; the runner enables client-requested session creation.",
+              "evidenceIds": [
+                "finding-005"
+              ]
+            },
+            "editor_extensions": {
+              "support": "unknown",
+              "answer": "Editor extensions: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "task_actions": {
+              "support": "partial",
+              "answer": "Current native docs enumerate remote New Session on an online Runner machine, messages, permission replies, question answers, stopping/resuming inactive sessions and file/Git diff inspection. Public source builds additionally document active shared-Codex plan implementation/continue controls distinct from permissions; iOS source has inline diff feedback. Exact store-build parity, all-harness question/plan types and formal PR-review/merge remain unverified. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+              "evidenceIds": [
+                "hapi-e01",
+                "hapi-e12",
+                "hapi-e13",
+                "hapi-e14",
+                "hapi-e15",
+                "hapi-e16",
+                "hapi-e17",
+                "hapi-e18",
+                "hapi-e10"
+              ]
+            },
+            "notifications": {
+              "support": "partial",
+              "answer": "Native store builds document encrypted push through the notification relay, including permission Allow/Deny and replies; device OS permission and provider connectivity apply. Self-built Android without Firebase retains sessions but lacks FCM push; self-signed iOS push requires matching configuration/signing. PWA Web Push is a separate opt-in installation path.",
+              "evidenceIds": [
+                "hapi-e01",
+                "hapi-e02",
+                "hapi-e03",
+                "hapi-e11"
+              ]
+            },
+            "cross_device_continuity": {
+              "support": "partial",
+              "answer": "Native/web clients connect to the same user-operated hub and share conversations, while agents stay on their CLI/Runner machines. Source-head resume can restore a stopped HAPI-owned Codex thread through an online Runner with the same native store/credentials. This is distinct from uninterrupted process memory, migrating a sleeping laptop session, or external desktop attachment. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+              "evidenceIds": [
+                "hapi-e01",
+                "hapi-e04",
+                "hapi-e05",
+                "hapi-e10"
+              ]
+            }
+          },
+          "limitations": [
+            "Only the declared selected atomic keys were investigated. Other criterion parts remain unknown.",
+            "Pinned current documentation/source and returned releases are separate; no blanket desktop, phone, server, hosted-service or ancestor parity is asserted.",
+            "Documentation/source inspection only. No product, coding harness, server or benchmark execution.",
+            "Issue 2719 reported HTTP 400 sends from app.hapi.run against released Hub 0.36.7. The matched pinned public source gates the problematic send field; current native store availability is documented separately, and the deployed frontend plus all older Hub/store combinations remain unverified.",
+            "Documentation and pinned public source inspection; no hands-on execution was performed.",
+            "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+            "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process.",
+            "Shared-Codex lifecycle and Plan actions require Codex 0.154.0+ and compatible CLI/Runner/Hub. This minimum does not certify every later binary or every RPC feature; async questions require the relevant binary support."
+          ],
+          "unknownReason": "Exact store/core/deployed-web compatibility and remaining client actions are not established. Not established for the scoped clients and releases: editor_extensions.",
+          "evidenceIds": [
+            "finding-001",
+            "finding-002",
+            "finding-003",
+            "finding-004",
+            "finding-005",
+            "hapi-e01",
+            "hapi-e02",
+            "hapi-e03",
+            "hapi-e11",
+            "hapi-e19",
+            "hapi-e20",
+            "hapi-e12",
+            "hapi-e13",
+            "hapi-e14",
+            "hapi-e15",
+            "hapi-e16",
+            "hapi-e17",
+            "hapi-e18",
+            "hapi-e10",
+            "hapi-e04",
+            "hapi-e05"
+          ],
+          "researcher": "remote-author-578",
+          "contradictions": []
+        },
+        "ACC-04": {
+          "answer": "Setup requires a user-run hub, an installed/authenticated coding agent and an online Runner on the execution machine. Native pairing needs a reachable HTTPS hub and compatible protocol. Generic remote Runner services are documented; a dedicated VPS provisioner and the exact native-store/VPS/sleeping-laptop setup remain unestablished.",
+          "support": "partial",
+          "availability": "generally-available",
+          "scope": {
+            "surfaceIds": [
+              "core"
+            ],
+            "version": "Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "first_task_setup": {
+              "support": "supported",
+              "answer": "The documented route installs HAPI plus an underlying authenticated agent, starts the user hub, starts an agent CLI and pairs a phone to the reachable hub. Starting new work from native/web requires an online Runner on the machine that will execute it; client, hub and underlying agent are separate prerequisites.",
+              "evidenceIds": [
+                "hapi-e06",
+                "hapi-e01"
+              ]
+            },
+            "no_git": {
+              "support": "unknown",
+              "answer": "No git: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "local_git_without_remote": {
+              "support": "unknown",
+              "answer": "Local git without remote: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "hosted_git": {
+              "support": "unknown",
+              "answer": "Hosted git: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "prerequisite_guidance": {
+              "support": "supported",
+              "answer": "Native pairing requires the hub HTTPS origin, access token or supported passkey, reachability and equal hub/client protocol version. New Session requires an online Runner and installed/authenticated agent on that execution machine. Public source builds add Bun1.4.4 for core, Xcode27.1+/signing for iOS, or JDK17+/Android SDK/Gradle for Android.",
+              "evidenceIds": [
+                "hapi-e01",
+                "hapi-e06",
+                "hapi-e02",
+                "hapi-e03"
+              ]
+            },
+            "managed_cloud_setup": {
+              "support": "unknown",
+              "answer": "Managed cloud setup: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "byo_vps_onboarding": {
+              "support": "unknown",
+              "answer": "The selected docs explicitly deploy the hub on a VPS and provide generic persistent hub/Runner services, but do not establish dedicated VPS provisioning/onboarding that installs and authenticates a coding Runner there and completes the exact phone-plus-sleeping-originating-laptop workflow. A remote hub is not enough.",
+              "evidenceIds": [
+                "hapi-e06",
+                "hapi-e07",
+                "hapi-e05"
+              ]
+            }
+          },
+          "limitations": [
+            "Documentation and pinned public source inspection; no hands-on execution was performed.",
+            "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+            "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process."
+          ],
+          "unknownReason": "Not established for the scoped clients and releases: no_git, local_git_without_remote, hosted_git, managed_cloud_setup, byo_vps_onboarding.",
+          "evidenceIds": [
+            "hapi-e06",
+            "hapi-e01",
+            "hapi-e02",
+            "hapi-e03",
+            "hapi-e07",
+            "hapi-e05"
+          ],
+          "checkedAt": "2026-12-14",
+          "nextReviewAt": "2027-02-12",
+          "researcher": "remote-author-578",
+          "publication": "public-candidate"
+        },
+        "RUN-01": {
+          "answer": "Agents run on the user’s selected CLI/Runner machine, including a separate remote Runner. Hosting only the hub on a VPS does not move laptop execution. In the pinned public source build, web-created/resumed HAPI-owned Codex work can outlive the controlling laptop frontend when its separate execution host remains awake; compatible CLI/Runner/Hub, Codex 0.154.0+ are required; resume also needs the same native store/credentials.",
+          "scope": {
+            "surfaceIds": [
+              "core"
+            ],
+            "version": "Older retained findings: b95e8d1e875d9590e6eec8665294db0614f6d383. Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "user-remote",
+              "self-hosted"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "local": {
+              "support": "supported",
+              "answer": "Coding agents execute on the selected user CLI/Runner machine, not on the phone or optional network relay. The execution machine must stay awake and online for new commands. Hosting the hub elsewhere does not move an existing laptop session.",
+              "evidenceIds": [
+                "hapi-e04",
+                "hapi-e05"
+              ]
+            },
+            "byo_remote": {
+              "support": "partial",
+              "answer": "HAPI can spawn installed/authenticated coding agents on a separately installed remote Runner. Its Linux systemd recipe keeps that Runner supervised; native/web clients select an online execution machine. This establishes generic own-server execution, separately from hub placement. A dedicated VPS provisioner and the exact native-store phone/VPS/sleeping-laptop combination are not established.",
+              "evidenceIds": [
+                "hapi-e06",
+                "hapi-e09",
+                "hapi-e08",
+                "hapi-e05",
+                "hapi-e07",
+                "hapi-e01"
+              ]
+            },
+            "self_hosted": {
+              "support": "partial",
+              "answer": "The hub can run locally or on a user-controlled remote host. This establishes self-hosted control/history, not where every agent workload runs.",
+              "evidenceIds": [
+                "finding-010"
+              ]
+            },
+            "managed_cloud": {
+              "support": "unknown",
+              "answer": "Not established in the selected pinned files and bounded documentation. Missing evidence is not a negative.",
+              "evidenceIds": []
+            },
+            "hybrid": {
+              "support": "unknown",
+              "answer": "Hybrid: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "provisioning": {
+              "support": "unknown",
+              "answer": "Provisioning: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "payer": {
+              "support": "unknown",
+              "answer": "Payer: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "resources": {
+              "support": "unknown",
+              "answer": "Resources: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "region": {
+              "support": "unknown",
+              "answer": "Region: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "Expiry: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "client_disconnect": {
+              "support": "partial",
+              "answer": "For HAPI-owned shared Codex sessions, execution lifetime follows the original terminal or Runner wrapper, not frontend count. A web-created/resumed execution needs no primary terminal and can continue through client/hub outage while its execution host stays alive. Closing the terminal that owns a terminal-created execution stops that engine; host sleep is separate. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+              "evidenceIds": [
+                "hapi-e10",
+                "hapi-e05"
+              ]
+            },
+            "other_device_continuation": {
+              "support": "partial",
+              "answer": "A second phone/native/web client can see the same hub conversation and operate its online session. Inactive HAPI-owned Codex threads require explicit resume through an online Runner with the same native store/credentials; a session ID can change in some native resume flows. This does not migrate execution off a sleeping laptop. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+              "evidenceIds": [
+                "hapi-e01",
+                "hapi-e10",
+                "hapi-e02",
+                "hapi-e03"
+              ]
+            }
+          },
+          "limitations": [
+            "Only the declared selected atomic keys were investigated. Other criterion parts remain unknown.",
+            "Pinned current documentation/source and returned releases are separate; no blanket desktop, phone, server, hosted-service or ancestor parity is asserted.",
+            "Documentation/source inspection only. No product, coding harness, server or benchmark execution.",
+            "Documentation and pinned public source inspection; no hands-on execution was performed.",
+            "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+            "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process.",
+            "Shared-Codex lifecycle and Plan actions require Codex 0.154.0+ and compatible CLI/Runner/Hub. This minimum does not certify every later binary or every RPC feature; async questions require the relevant binary support."
+          ],
+          "unknownReason": "Not established for the scoped clients and releases: managed_cloud, hybrid, provisioning, payer, resources, region, expiry.",
+          "evidenceIds": [
+            "finding-009",
+            "finding-010",
+            "hapi-e04",
+            "hapi-e05",
+            "hapi-e06",
+            "hapi-e09",
+            "hapi-e08",
+            "hapi-e07",
+            "hapi-e01",
+            "hapi-e10",
+            "hapi-e02",
+            "hapi-e03"
+          ],
+          "researcher": "remote-author-578",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "RUN-03": {
+          "answer": "HAPI-owned shared Codex work follows its terminal or Runner process, rather than the number of open clients. Reconnect restores history and pending state; cold resume uses durable history, not old process memory. Configured Linux Runner restarts can preserve detached agents, but execution-host sleep/shutdown is excluded and uncertain writes are not automatically replayed.",
+          "support": "partial",
+          "availability": "generally-available",
+          "scope": {
+            "surfaceIds": [
+              "core"
+            ],
+            "version": "Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "user-remote",
+              "self-hosted"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "client_disconnect": {
+              "support": "partial",
+              "answer": "For owned shared Codex, losing a frontend or hub connection does not define execution lifetime: the original terminal/Runner wrapper does. Existing threads continue during hub outage and reconcile history/pending state on reconnect. An offline phone Web/PWA can display cached content but does not queue offline actions. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+              "evidenceIds": [
+                "hapi-e10",
+                "hapi-e11"
+              ]
+            },
+            "worker_crash": {
+              "support": "partial",
+              "answer": "The owned shared-Codex recovery docs explicitly avoid automatic replay of accepted or uncertain writes after wrapper/app-server crash. Cold resume checks process generations; a live orphan or unverifiable generation blocks recovery until inspected/stopped. Durable history recovery is not the former process memory or automatic completion of interrupted actions. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+              "evidenceIds": [
+                "hapi-e10"
+              ]
+            },
+            "service_restart": {
+              "support": "partial",
+              "answer": "With the documented Linux systemd Runner KillMode=process configuration, detached agent sessions can survive a Runner restart/upgrade. The docs explicitly exclude OS shutdown/sleep from this preservation. Hub outage and Codex cold resume have separate history-reconciliation behavior; automatic service startup after reboot is not unchanged task-process continuation. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+              "evidenceIds": [
+                "hapi-e07",
+                "hapi-e10",
+                "hapi-e08"
+              ]
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "No general coding-session/sandbox maximum lifetime or expiry was established for these exact phone workflows. PWA API cache durations, pending Android-share retention and scheduled-send limits are not execution lifetime.",
+              "evidenceIds": [
+                "hapi-e11",
+                "hapi-e01"
+              ]
+            },
+            "transcript_reload": {
+              "support": "supported",
+              "answer": "The user-operated hub stores session history, and native/web clients share that history. Offline PWA can display previously loaded messages; owned shared-Codex cold resume restores durable native history. Transcript display/reload alone does not establish a live process or complete action replay. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+              "evidenceIds": [
+                "hapi-e01",
+                "hapi-e04",
+                "hapi-e11",
+                "hapi-e10"
+              ]
+            },
+            "process_reconnect": {
+              "support": "partial",
+              "answer": "Owned shared-Codex reconnect reconciles history, queue and pending state with stable identifiers. Blocking-question controls are withdrawn on disconnect and native pending requests are replayed on reconnect. Terminal-owned engine exit or a crash instead needs the separate resume/recovery path; external desktop attach is not included. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+              "evidenceIds": [
+                "hapi-e10"
+              ]
+            },
+            "task_resume": {
+              "support": "partial",
+              "answer": "A web-created/resumed HAPI-owned Codex execution uses the ordinary Runner wrapper. Restoring an inactive root requires an online Runner with the same native store and credentials; it restores durable history, not old process memory, and does not blindly replay in-flight/uncertain writes. Native docs separately document sending/reopening inactive sessions; store-build parity remains unverified. Shared-Codex behavior is scoped to the pinned public source build with Codex 0.154.0+ and compatible CLI/Runner/Hub; async questions additionally require a binary exposing that request type.",
+              "evidenceIds": [
+                "hapi-e10",
+                "hapi-e01",
+                "hapi-e02",
+                "hapi-e03"
+              ]
+            },
+            "state_reconstruction": {
+              "support": "unknown",
+              "answer": "State reconstruction: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "context_loss": {
+              "support": "unknown",
+              "answer": "Context loss: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "duplicate_actions": {
+              "support": "unknown",
+              "answer": "Duplicate actions: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "manual_repair": {
+              "support": "unknown",
+              "answer": "Manual repair: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "multi_day_continuity": {
+              "support": "unknown",
+              "answer": "Multi day continuity: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Documentation and pinned public source inspection; no hands-on execution was performed.",
+            "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+            "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process.",
+            "Shared-Codex lifecycle and Plan actions require Codex 0.154.0+ and compatible CLI/Runner/Hub. This minimum does not certify every later binary or every RPC feature; async questions require the relevant binary support."
+          ],
+          "unknownReason": "Not established for the scoped clients and releases: expiry, state_reconstruction, context_loss, duplicate_actions, manual_repair, multi_day_continuity.",
+          "evidenceIds": [
+            "hapi-e10",
+            "hapi-e11",
+            "hapi-e07",
+            "hapi-e08",
+            "hapi-e01",
+            "hapi-e04",
+            "hapi-e02",
+            "hapi-e03"
+          ],
+          "checkedAt": "2026-12-14",
+          "nextReviewAt": "2027-02-12",
+          "researcher": "remote-author-578",
+          "publication": "public-candidate"
+        },
+        "OWN-02": {
+          "answer": "Users run the HAPI hub, history store and CLI/Runner execution hosts. Alternate HTTPS transport is documented. Model-provider access, optional passkeys and native push retain separate service, signing and connectivity requirements.",
+          "scope": {
+            "surfaceIds": [
+              "core"
+            ],
+            "version": "Older retained findings: b95e8d1e875d9590e6eec8665294db0614f6d383. Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "user-remote",
+              "self-hosted"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "self_hosting": {
+              "support": "partial",
+              "answer": "The user runs the HAPI hub, CLI/Runner machines and history store. Native clients connect to that hub; optional relay, push and configured provider dependencies have separate policies.",
+              "evidenceIds": [
+                "finding-013"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "partial",
+              "answer": "The core hub/history and CLI/Runner run under the user’s control. Model agents still use their configured providers. The official network relay can be replaced by an HTTPS reverse proxy/tunnel; native encrypted push is a separate service with APNs/FCM/signing requirements, and optional passkeys use the documented shared relying party. This is not a promise of independence from every vendor service.",
+              "evidenceIds": [
+                "hapi-e05",
+                "hapi-e07",
+                "hapi-e01"
+              ]
+            },
+            "export": {
+              "support": "unknown",
+              "answer": "Export: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "import": {
+              "support": "unknown",
+              "answer": "Import: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "formats": {
+              "support": "unknown",
+              "answer": "Formats: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "cancellation": {
+              "support": "unknown",
+              "answer": "Cancellation: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "account_independence": {
+              "support": "unknown",
+              "answer": "Account independence: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "history_portability": {
+              "support": "unknown",
+              "answer": "History portability: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Only the declared selected atomic keys were investigated. Other criterion parts remain unknown.",
+            "Pinned current documentation/source and returned releases are separate; no blanket desktop, phone, server, hosted-service or ancestor parity is asserted.",
+            "Documentation/source inspection only. No product, coding harness, server or benchmark execution.",
+            "Documentation and pinned public source inspection; no hands-on execution was performed.",
+            "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+            "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process."
+          ],
+          "unknownReason": "Not established for the scoped clients and releases: export, import, formats, cancellation, account_independence, history_portability.",
+          "evidenceIds": [
+            "finding-013",
+            "hapi-e05",
+            "hapi-e07",
+            "hapi-e01"
+          ],
+          "researcher": "remote-author-578",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "TEAM-05": {
+          "answer": "Native phones and the web client expose files and Git diffs. The pinned public iOS source build also sends persistent inline review drafts as feedback to the agent. Ordinary phone chat can ask for revisions; formal PR verdicts, completed fixes and Android/store parity for inline comments are unestablished.",
+          "support": "partial",
+          "availability": "generally-available",
+          "scope": {
+            "surfaceIds": [
+              "core"
+            ],
+            "version": "Remote/client updates checked 2026-12-14 at public source 4e171e54c6828e4aac9b8e6bcfea080f2c285fc8; latest fetched release v0.37.3 is separate. Shared Codex requires 0.154.0+ and compatible CLI/Runner/Hub; exact store and deployed frontend builds unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "pending_reviews": {
+              "support": "unknown",
+              "answer": "Pending reviews: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "change_understanding": {
+              "support": "supported",
+              "answer": "Both native phone clients document Session files with browsing, Git status and changed-file diffs; the web session also has Files/diffs. This establishes code-change inspection, independently of permission approval, without establishing a guided formal PR review/merge workflow.",
+              "evidenceIds": [
+                "hapi-e01",
+                "hapi-e05"
+              ]
+            },
+            "evidence_navigation": {
+              "support": "unknown",
+              "answer": "Evidence navigation: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "comments": {
+              "support": "partial",
+              "answer": "At the pinned public iOS source build, selecting a diff line opens a comment editor, stores per-session review drafts and sends a structured review-feedback prompt through the actual message path. Failed delivery retains drafts. Exact App Store availability, Android inline-comment parity and GitHub PR comments are not established.",
+              "evidenceIds": [
+                "hapi-e16",
+                "hapi-e17",
+                "hapi-e18",
+                "hapi-e02"
+              ]
+            },
+            "request_changes": {
+              "support": "partial",
+              "answer": "Native chat can send ordinary text asking the coding agent for revisions. The pinned public iOS source build can send path/line/snippet review feedback asking the coding agent to address comments. That is a request to the agent, not a formal pull-request verdict or proof the revision was completed. Store-build and Android parity are unverified.",
+              "evidenceIds": [
+                "hapi-e17",
+                "hapi-e18",
+                "hapi-e16",
+                "hapi-e02",
+                "hapi-e01",
+                "hapi-e04",
+                "hapi-e05"
+              ]
+            },
+            "shipping_guidance": {
+              "support": "unknown",
+              "answer": "Shipping guidance: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "effort": {
+              "support": "unknown",
+              "answer": "Effort: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "missed_evidence": {
+              "support": "unknown",
+              "answer": "Missed evidence: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "keyboard": {
+              "support": "unknown",
+              "answer": "Keyboard: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "narrow_screen": {
+              "support": "partial",
+              "answer": "Native iOS/Android and phone Web/PWA clients document files and Git diffs. Narrow-screen change inspection is separate from pending permission/question replies and from formal PR acceptance; exact store/source feature parity remains unverified.",
+              "evidenceIds": [
+                "hapi-e01",
+                "hapi-e05",
+                "hapi-e11"
+              ]
+            },
+            "context_switching": {
+              "support": "unknown",
+              "answer": "Context switching: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "roles": {
+              "support": "unknown",
+              "answer": "Roles: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            },
+            "retained_context": {
+              "support": "unknown",
+              "answer": "Retained context: Outside the declared comparison questions for this source pass. This question has not been established.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Documentation and pinned public source inspection; no hands-on execution was performed.",
+            "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+            "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process."
+          ],
+          "unknownReason": "Not established for the scoped clients and releases: pending_reviews, evidence_navigation, shipping_guidance, effort, missed_evidence, keyboard, context_switching, roles, retained_context.",
+          "evidenceIds": [
+            "hapi-e01",
+            "hapi-e05",
+            "hapi-e16",
+            "hapi-e17",
+            "hapi-e18",
+            "hapi-e02",
+            "hapi-e04",
+            "hapi-e11"
+          ],
+          "checkedAt": "2026-12-14",
+          "nextReviewAt": "2027-02-12",
+          "researcher": "remote-author-578",
+          "publication": "public-candidate"
+        }
+      }
     }
   ],
   "context": {
     "roadmapReview": {
-      "checkedAt": "2026-12-01",
+      "checkedAt": "2026-12-14",
       "locations": [
         {
-          "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/README.md",
-          "result": "Read selected scope/client/workflow sections and searched headings for official roadmap links."
+          "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/README.md",
+          "result": "Confirmed identity, source/client/docs entry points and roadmap leads."
+        },
+        {
+          "url": "https://api.github.com/repos/tiann/hapi/git/trees/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8?recursive=1",
+          "result": "Located selected docs and source files; no standalone dated official roadmap file established."
         },
         {
           "url": "https://api.github.com/repos/tiann/hapi/releases?per_page=3",
-          "result": "Read returned metadata and notes for at most three releases; channels and dates remain separate from source-head capabilities."
+          "result": "Read three latest releases, keeping v0.37.3 separate from later source head and store builds."
         },
         {
-          "url": "https://api.github.com/repos/tiann/hapi/issues?state=open&per_page=5",
-          "result": "Read at most five returned open issue/PR entries. Requests and proposed fixes are not vendor roadmap promises or shipped features."
+          "url": "https://api.github.com/repos/tiann/hapi/issues?state=open&per_page=8",
+          "result": "Read eight returned current open issues/PRs; no report/PR treated as a shipped capability."
         },
         {
-          "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/docs/guide/native-apps.md",
-          "result": "Relevant selected documentation/build source checked; source index preserves exact locator/pin/hash."
+          "url": "https://api.github.com/repos/tiann/hapi/issues/2719",
+          "result": "Rechecked old issue2719: closed December 2; historical hub0.36.7/hosted-web send mismatch remains scoped."
         },
         {
-          "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/docs/guide/installation.md",
-          "result": "Relevant selected documentation/build source checked; source index preserves exact locator/pin/hash."
+          "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/docs/guide/native-apps.md",
+          "result": "Read current phone actions, pairing, OS/distribution and push boundaries."
         },
         {
-          "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/docs/privacy.md",
-          "result": "Relevant selected documentation/build source checked; source index preserves exact locator/pin/hash."
+          "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/docs/guide/deployment.md",
+          "result": "Read persistent-service and self-hosted transport paths."
         },
         {
-          "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/package.json",
-          "result": "Relevant selected documentation/build source checked; source index preserves exact locator/pin/hash."
-        },
-        {
-          "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/docs/guide/agents.md",
-          "result": "Relevant selected documentation/build source checked; source index preserves exact locator/pin/hash."
+          "url": "https://raw.githubusercontent.com/tiann/hapi/4e171e54c6828e4aac9b8e6bcfea080f2c285fc8/docs/guide/faq.md",
+          "result": "Read explicit awake execution-host and remote-hub distinction."
         }
       ],
       "announced": [],
       "gaps": [
-        "No standalone official roadmap file/link was established in the bounded README/tree/docs locations. No confirmed dated vendor future commitment was promoted from public requests.",
-        "Issues search is bounded and may contain pull requests. Source head, release channels and deployed/closed components were not exhaustively compared."
+        "No dated official future commitment was adopted; open PRs/issues are not release evidence.",
+        "Source head is newer than latest fetched hub/CLI release; native store versions were not matched to it.",
+        "Initial seamless-handoff.md path returned 404; the actual current how-it-works.md Seamless Handoff section was read instead.",
+        "The bounded current index is eight entries and may contain PRs; no exhaustive bug/release compatibility survey."
       ]
     },
     "benchmarkReview": {
@@ -4484,6 +6204,58 @@
       "limitations": [
         "Identity matching only against the retained published snapshot. No new upstream fetch, measurements, completeness or shared-engine/client parity claim. A missing match is not a failed benchmark."
       ]
+    },
+    "remoteWorkflowReview": {
+      "checkedAt": "2026-12-14",
+      "method": "Expansion of independently reviewed pinned documentation/source evidence; no new research sweep or hands-on testing.",
+      "previousRoadmapReview": {
+        "checkedAt": "2026-12-01",
+        "locations": [
+          {
+            "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/README.md",
+            "result": "Read selected scope/client/workflow sections and searched headings for official roadmap links."
+          },
+          {
+            "url": "https://api.github.com/repos/tiann/hapi/releases?per_page=3",
+            "result": "Read returned metadata and notes for at most three releases; channels and dates remain separate from source-head capabilities."
+          },
+          {
+            "url": "https://api.github.com/repos/tiann/hapi/issues?state=open&per_page=5",
+            "result": "Read at most five returned open issue/PR entries. Requests and proposed fixes are not vendor roadmap promises or shipped features."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/docs/guide/native-apps.md",
+            "result": "Relevant selected documentation/build source checked; source index preserves exact locator/pin/hash."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/docs/guide/installation.md",
+            "result": "Relevant selected documentation/build source checked; source index preserves exact locator/pin/hash."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/docs/privacy.md",
+            "result": "Relevant selected documentation/build source checked; source index preserves exact locator/pin/hash."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/package.json",
+            "result": "Relevant selected documentation/build source checked; source index preserves exact locator/pin/hash."
+          },
+          {
+            "url": "https://raw.githubusercontent.com/tiann/hapi/b95e8d1e875d9590e6eec8665294db0614f6d383/docs/guide/agents.md",
+            "result": "Relevant selected documentation/build source checked; source index preserves exact locator/pin/hash."
+          }
+        ],
+        "announced": [],
+        "gaps": [
+          "No standalone official roadmap file/link was established in the bounded README/tree/docs locations. No confirmed dated vendor future commitment was promoted from public requests.",
+          "Issues search is bounded and may contain pull requests. Source head, release channels and deployed/closed components were not exhaustively compared."
+        ]
+      },
+      "boundaries": [
+        "Documentation and pinned public source inspection; no hands-on execution was performed.",
+        "Native store versions, source builds, released Hub/CLI binaries and the deployed web frontend are distinct; an exact compatible store-phone/VPS/sleeping-laptop combination is unverified.",
+        "Live control needs reachable services and an awake execution host. Hosting the hub or relay elsewhere does not move an existing laptop process."
+      ],
+      "historicalCompatibility": "Issue 2719 reported hosted-web default sends rejected by Hub 0.36.7 and closed 2026-12-02. Current pinned source gates this field. Historical evidence and untouched rejected mapping receipts are preserved; deployed-web/store/old-Hub combinations remain unknown."
     }
   }
 }

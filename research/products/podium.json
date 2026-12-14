@@ -40,7 +40,7 @@
     {
       "id": "podium:ACC-01",
       "criterionId": "ACC-01",
-      "answer": "Podium ships desktop, CLI and browser clients, including phone-browser control. The native iPhone app is private beta; the complete download offering contains no native Android app.",
+      "answer": "Podium has desktop, CLI and browser clients. The current phone-browser offer conflicts with an unsupported warning for the same routed client, so supported phone availability remains unresolved. Native iPhone is private beta; Android is excluded from the current offered native release, while supported physical-device source-build access is unestablished. Implemented phone actions do not establish native plan or permission parity.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
@@ -51,7 +51,7 @@
           "cli",
           "mobile-source"
         ],
-        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run.",
+        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run. Remote/mobile clarifications checked 2026-12-14 at v0.4.0 f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04; other atomic answers retain their earlier source scope.",
         "plan": null,
         "os": [
           "macOS",
@@ -82,28 +82,47 @@
         },
         "mobile_apps": {
           "support": "partial",
-          "answer": "The native iPhone client is in private beta and is not public; the complete phone-client list contains no native Android app.",
+          "answer": "The native iPhone offering remains private beta (iOS 16.4+). The current native download list omits Android, and the public native specification explicitly excludes Android from its first supported release. Android Expo configuration and an expo start --android target exist; the selected public instructions do not establish supported Android physical-device source-build access. This does not claim that such a build is impossible or require a store/binary channel.",
           "evidenceIds": [
-            "gaps-host-offering"
+            "p541-download",
+            "p541-release",
+            "p541-mobile-product-v040",
+            "p541-mobile-product-main",
+            "p541-mobile-config",
+            "p541-mobile-package",
+            "p541-eas",
+            "p541-contributing",
+            "p541-readme",
+            "p541-ios-build"
           ]
         },
         "browser": {
           "support": "supported",
-          "answer": "Browser web client served by the Podium server (local or VPS).",
+          "answer": "The core server serves a browser client for local or own-server use. For v0.4.0, signing in from another computer requires HTTPS except localhost; a hosted control plane is not required for this self-hosted path.",
           "evidenceIds": [
-            "doc-install",
-            "doc-how",
-            "readme"
+            "rw26-install",
+            "rw26-how",
+            "rw26-release-api"
           ]
         },
         "mobile_browser": {
-          "support": "supported",
-          "answer": "The download page presents a phone browser path on iPhone or Android with Add to Home Screen, reached over Tailscale or an HTTPS address and paired with a QR code. Docs separately call the /mobile web build an unsupported compatibility path.",
+          "support": "partial",
+          "answer": "The current v0.4.0 offering describes iPhone/Android browser control of a computer or own VPS. The release recipe builds and packages the Expo export, and the server sends phones to that same /mobile route. Current live docs and the later public source specification still call /mobile unsupported. Implemented packaging and a vendor offer are established; supported shipped phone-browser availability remains unresolved.",
           "evidenceIds": [
-            "site-download",
-            "site-home",
-            "readme",
-            "doc-availability"
+            "p541-download",
+            "p541-availability",
+            "p541-release",
+            "p541-release-workflow",
+            "p541-root-package",
+            "p541-release-script",
+            "p541-build-clients",
+            "p541-mobile-package",
+            "p541-build-bun",
+            "p541-server",
+            "p541-static",
+            "p541-entry",
+            "p541-mobile-product-v040",
+            "p541-mobile-product-main"
           ]
         },
         "cli": {
@@ -121,37 +140,52 @@
         },
         "task_actions": {
           "support": "partial",
-          "answer": "Web and CLI document creating and starting issues, sending input and answering questions, reviewing diffs/artifacts and offers, merging and closing, and resuming hibernated sessions. Per-client parity (desktop vs phone) is not established.",
+          "answer": "Web and CLI document creating and starting issues, sending input and answering questions, reviewing diffs/artifacts and offers, merging and closing, and resuming hibernated sessions. The routed phone source implements create/start, send/wake, parsed question choices/free text/skip and separate Codex async replies, offer decisions and feedback, text diffs, artifacts and resume actions. The phone support conflict remains unresolved. A question reply or offer response does not establish native plan approval, command-permission approval, exact-revision acceptance or private-beta iPhone action parity.",
           "evidenceIds": [
             "doc-quickstart",
             "doc-supervise",
-            "doc-review"
+            "doc-review",
+            "rw26-review",
+            "rw26-supervise",
+            "rw26-mobile-new",
+            "rw26-mobile-launch",
+            "rw26-mobile-conversation",
+            "rw26-mobile-diff",
+            "rw26-mobile-artifacts",
+            "rw26-mobile-offer",
+            "rw26-mobile-question",
+            "review-phone-session-route",
+            "rw26-mobile-session"
           ]
         },
         "notifications": {
-          "support": "partial",
-          "answer": "Web, ntfy and Telegram notifications exist but are an edge-visibility Notifications feature that defaults off; the docs list notifications among non-baseline features.",
+          "support": "unknown",
+          "answer": "Current docs label notifications non-baseline. The old notifications feature flag is absent from the inspected v0.4.0 registry, but no complete delivery/subscription path was audited. Working phone notifications, OS requirements and plan gates remain unknown; do not carry the v0.3.0 flag statement forward as current.",
           "evidenceIds": [
-            "v4-flags",
-            "src-notify",
-            "doc-availability"
+            "rw26-availability",
+            "rw26-flags"
           ]
         },
         "cross_device_continuity": {
           "support": "partial",
-          "answer": "Docs say disconnecting a client does not end the session and clients reattach to the same server state and terminal. The site says every Podium app connects to every Podium server. Moving one task between desktop and phone was not tested.",
+          "answer": "Desktop/browser clients reattach to shared server state and the surviving process. Download and pinned README explicitly describe desktop or phone-browser access to the own VPS with the laptop off. That is continued remote execution, not moving the execution process; phone supported availability remains contradicted.",
           "evidenceIds": [
-            "doc-how",
-            "site-download",
-            "readme"
+            "rw26-how",
+            "rw26-agents",
+            "rw26-download",
+            "rw26-readme",
+            "rw26-phone-route",
+            "rw26-availability"
           ]
         }
       },
       "limitations": [
         "Documentation and pinned source inspection only; no hands-on scenario was run.",
-        "Other atomic questions remain unestablished: editor_extensions."
+        "Other atomic questions remain unestablished: editor_extensions.",
+        "Only the named remote and phone answers were checked on 2026-12-14; retained older facts keep their original check date and review deadline.",
+        "The current phone-browser offer and unsupported warning concern the same /mobile client. Its supported availability remains unresolved; implemented handlers do not certify a shipped phone-to-VPS action combination."
       ],
-      "unknownReason": "Other atomic questions remain unestablished: editor_extensions.",
+      "unknownReason": "Editor extensions remain unestablished in the earlier search. Supported phone-browser availability, phone notifications and native plan/permission parity remain unresolved in the 2026-12-14 checks.",
       "evidenceIds": [
         "site-home",
         "site-download",
@@ -174,11 +208,50 @@
         "src-notify",
         "nov06b-doc-availability",
         "nov06b-doc-install",
-        "gaps-host-offering"
+        "gaps-host-offering",
+        "p541-download",
+        "p541-release",
+        "p541-mobile-product-v040",
+        "p541-mobile-product-main",
+        "p541-mobile-config",
+        "p541-mobile-package",
+        "p541-eas",
+        "p541-contributing",
+        "p541-readme",
+        "p541-ios-build",
+        "rw26-install",
+        "rw26-how",
+        "rw26-release-api",
+        "p541-availability",
+        "p541-release-workflow",
+        "p541-root-package",
+        "p541-release-script",
+        "p541-build-clients",
+        "p541-build-bun",
+        "p541-server",
+        "p541-static",
+        "p541-entry",
+        "rw26-review",
+        "rw26-supervise",
+        "rw26-mobile-new",
+        "rw26-mobile-launch",
+        "rw26-mobile-conversation",
+        "rw26-mobile-diff",
+        "rw26-mobile-artifacts",
+        "rw26-mobile-offer",
+        "rw26-mobile-question",
+        "review-phone-session-route",
+        "rw26-mobile-session",
+        "rw26-availability",
+        "rw26-flags",
+        "rw26-agents",
+        "rw26-download",
+        "rw26-readme",
+        "rw26-phone-route"
       ],
       "checkedAt": "2026-11-06",
       "nextReviewAt": "2026-11-20",
-      "researcher": "researcher-facet-gaps-batch6",
+      "researcher": "remote-author-572",
       "publication": "public-candidate",
       "review": null,
       "contradictions": []
@@ -382,7 +455,7 @@
     {
       "id": "podium:ACC-04",
       "criterionId": "ACC-04",
-      "answer": "Docs describe a first-run flow (install, podium, register a Git repository, confirm a detected logged-in harness) and a headless VPS installer with machine joining. Setup time and failure rate were not measured, and no self-serve managed cloud setup is documented. The current README and installation guide use podium.do/download and podium.do/install.sh as the canonical stable entrypoints.",
+      "answer": "Local first-run setup and signed own-Linux-VPS installation are documented. Another Linux machine joins with an expiring single-use code and must have an online permitted daemon, repository and authenticated harness. Remote sign-in requires HTTPS beyond localhost. Self-serve vendor-managed execution setup remains unestablished.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
@@ -391,7 +464,7 @@
           "web",
           "cli"
         ],
-        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run.",
+        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run. Remote/mobile clarifications checked 2026-12-14 at v0.4.0 f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04; other atomic answers retain their earlier source scope.",
         "plan": null,
         "os": [
           "macOS",
@@ -446,23 +519,26 @@
         },
         "managed_cloud_setup": {
           "support": "unknown",
-          "answer": "Not established. The public availability guide says hosted Podium production availability is unconfirmed and hosted workspace requests create pending records that still need manual provisioning. No self-serve managed cloud setup was found.",
+          "answer": "The public availability guide still describes hosted workspace requests as pending records needing manual provisioning and production availability as unconfirmed. This does not establish self-serve vendor-managed execution setup; own-VPS setup is a separate documented path.",
           "evidenceIds": [
-            "gap07-availability"
+            "rw26-availability",
+            "rw26-install"
           ]
         },
         "byo_vps_onboarding": {
           "support": "supported",
-          "answer": "Headless installer, browser or terminal setup (podium setup), remote-access options (Tailscale, Cloudflare quick tunnel or reverse proxy) and a single-use machine pairing command that expires after one hour are documented.",
+          "answer": "A signed headless Linux x86_64/ARM64 installer and browser/terminal setup are documented as a primary deployment. Setup configures server reachability; another Linux worker joins with a single-use one-hour code. Starting on it requires online permitted daemon, repository and harness credentials. v0.4.0 remote sign-in requires HTTPS beyond localhost.",
           "evidenceIds": [
-            "doc-install",
-            "doc-machine",
-            "readme"
+            "rw26-install",
+            "rw26-machine",
+            "rw26-download",
+            "rw26-release-api"
           ]
         }
       },
       "limitations": [
-        "Documentation read only; no install was timed or run."
+        "Documentation read only; no install was timed or run.",
+        "Only the named remote and phone answers were checked on 2026-12-14; retained older facts keep their original check date and review deadline."
       ],
       "unknownReason": "No-Git directories: docs say to register a Git repository and describe worktrees as Git state, but no page states whether a plain directory is refused; searched install, quickstart and workspaces docs. Managed cloud setup: docs say hosted Podium production availability is unconfirmed and workspace requests need manual provisioning; no self-serve hosted onboarding was found on podium.do. Rechecked 2026-11-06 against public tag v0.3.0, the live docs and a repository-wide term search; unresolved questions remain gaps, not negative findings.",
       "evidenceIds": [
@@ -476,13 +552,22 @@
         "src-repo-op",
         "nov06b-doc-install",
         "nov06c-repo-op-clone",
-        "gap07-availability"
+        "gap07-availability",
+        "rw26-install",
+        "rw26-machine",
+        "rw26-download",
+        "rw26-release-api",
+        "rw26-availability"
       ],
       "checkedAt": "2026-11-06",
       "nextReviewAt": "2026-12-06",
-      "researcher": "researcher-69",
-      "publication": "public-candidate",
-      "review": null,
+      "researcher": "remote-author-572",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-573",
+        "date": "2026-12-14",
+        "contentHash": "298232aaa71fd3f7e96b6eb66cdd224a0663e28d3b3f0149bdb0a01550267b05"
+      },
       "contradictions": []
     },
     {
@@ -2646,7 +2731,7 @@
     {
       "id": "podium:RUN-01",
       "criterionId": "RUN-01",
-      "answer": "The published Podium execution choices are local user machines and a user-owned VPS or paired machine. No vendor-operated agent host is in the complete download offering.",
+      "answer": "Podium runs agents on a user computer, own Linux VPS or selected paired Linux machine. The full core can be self-hosted. Work on an independent VPS can continue with the controlling laptop closed; the central server and selected worker must stay running and reachable. Vendor-operated agent-compute availability and universal session lifetime remain unknown.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
@@ -2654,9 +2739,10 @@
         "surfaceIds": [
           "desktop",
           "web",
-          "cli"
+          "cli",
+          "mobile-source"
         ],
-        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run.",
+        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run. Remote/mobile clarifications checked 2026-12-14 at v0.4.0 f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04; other atomic answers retain their earlier source scope.",
         "plan": null,
         "os": [
           "macOS",
@@ -2673,49 +2759,55 @@
       "subanswers": {
         "local": {
           "support": "supported",
-          "answer": "The macOS desktop app runs server, daemon and web UI locally. Experimental Linux and Windows desktop builds offer the same local choice.",
+          "answer": "The desktop package can run its local server/daemon and agents on the user computer. macOS Apple silicon/Intel is supported; Linux x64 AppImage and Windows x64 desktop builds are experimental. Local execution needs that host running; closing a UI is distinct from sleeping it.",
           "evidenceIds": [
-            "doc-install",
-            "site-download"
+            "rw26-download",
+            "rw26-install",
+            "rw26-how"
           ]
         },
         "byo_remote": {
           "support": "supported",
-          "answer": "User-owned Linux host via the headless installer or machine pairing.",
+          "answer": "The user can run the full Podium server/daemon and agents on an own Linux x86_64/ARM64 VPS, or place work on a paired Linux machine. The selected host needs an online daemon, repository, permission and logged-in harness.",
           "evidenceIds": [
-            "doc-install",
-            "doc-machine"
+            "rw26-download",
+            "rw26-install",
+            "rw26-machine",
+            "rw26-how"
           ]
         },
         "self_hosted": {
           "support": "supported",
-          "answer": "Headless install on Linux x86_64 and ARM64.",
+          "answer": "The documented Linux headless deployment runs the core server, daemon, browser UI and native harness sessions on user-controlled infrastructure; this is broader than a self-managed execution worker.",
           "evidenceIds": [
-            "doc-install",
-            "readme"
+            "rw26-install",
+            "rw26-availability",
+            "rw26-readme"
           ]
         },
         "managed_cloud": {
-          "support": "unsupported",
-          "answer": "The complete published host choices are the user computer and user VPS, both operated by the user.",
+          "support": "unknown",
+          "answer": "No generally available vendor-operated agent-compute configuration is established in this pass. The download offering names user computer and own VPS; the docs describe cloud runtimes as non-baseline and hosted provisioning/production status as unconfirmed. Hosted account/control-plane code is insufficient to identify an available vendor compute product.",
           "evidenceIds": [
-            "gaps-host-offering"
+            "rw26-download",
+            "rw26-availability"
           ]
         },
         "hybrid": {
           "support": "supported",
-          "answer": "One server with several paired daemons; work is placed on a chosen machine.",
+          "answer": "A self-hosted server can coordinate multiple paired daemons and place an issue on its selected machine. The central server and chosen worker must both remain running and reachable; a worker alone does not remove a server hosted on the sleeping laptop from the path.",
           "evidenceIds": [
-            "doc-machine",
-            "doc-workspaces"
+            "rw26-how",
+            "rw26-machine"
           ]
         },
         "provisioning": {
           "support": "supported",
-          "answer": "Installer, setup UI and single-use pairing command.",
+          "answer": "Primary Linux server onboarding uses the signed installer and setup. Another execution machine joins through a complete generated install command and an expiring single-use code; this is first-class BYO onboarding, not merely a generic SSH possibility.",
           "evidenceIds": [
-            "doc-install",
-            "doc-machine"
+            "rw26-install",
+            "rw26-machine",
+            "rw26-download"
           ]
         },
         "payer": {
@@ -2735,28 +2827,39 @@
         },
         "expiry": {
           "support": "unknown",
-          "answer": "Expiry: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
-          "evidenceIds": []
+          "answer": "No universal idle or maximum lifetime is established for own-server sessions. Pinned teardown has hibernation and an age-backstop path with different guards; the scheduler thresholds and all harness lifetimes were outside this bounded pass.",
+          "evidenceIds": [
+            "rw26-session-teardown",
+            "rw26-config"
+          ]
         },
         "client_disconnect": {
           "support": "supported",
-          "answer": "Docs say disconnecting a client does not end the session; the daemon keeps the process for reconnection. Not tested.",
+          "answer": "The daemon keeps the surviving harness process available when a client disconnects. The own-VPS offering explicitly says agents continue with the controlling laptop closed, provided server and execution host remain running. This does not promise work on the sleeping execution laptop.",
           "evidenceIds": [
-            "doc-how"
+            "rw26-how",
+            "rw26-download",
+            "rw26-readme"
           ]
         },
         "other_device_continuation": {
           "support": "partial",
-          "answer": "README and website say you can reconnect from desktop, browser or phone browser; a desktop-to-phone move was not tested.",
+          "answer": "Public docs describe clients attaching to the same server state/process, and download/README bridge own-VPS work to another desktop or browser including phone. This is supervision/reconnection on the same host, not baseline process handoff; phone support status remains unresolved.",
           "evidenceIds": [
-            "readme",
-            "site-home"
+            "rw26-how",
+            "rw26-download",
+            "rw26-readme",
+            "rw26-machine",
+            "rw26-availability",
+            "rw26-phone-route"
           ]
         }
       },
       "limitations": [
         "Documentation and pinned source inspection only; no hands-on scenario was run.",
-        "Other atomic questions remain unestablished: payer, resources, region, expiry."
+        "Other atomic questions remain unestablished: payer, resources, region, expiry.",
+        "Only the named remote and phone answers were checked on 2026-12-14; retained older facts keep their original check date and review deadline.",
+        "The current phone-browser offer and unsupported warning concern the same /mobile client. Its supported availability remains unresolved; implemented handlers do not certify a shipped phone-to-VPS action combination."
       ],
       "unknownReason": "Other atomic questions remain unestablished: payer, resources, region, expiry.",
       "evidenceIds": [
@@ -2769,13 +2872,26 @@
         "site-home",
         "site-download",
         "doc-workspaces",
-        "gaps-host-offering"
+        "gaps-host-offering",
+        "rw26-download",
+        "rw26-install",
+        "rw26-how",
+        "rw26-machine",
+        "rw26-availability",
+        "rw26-readme",
+        "rw26-phone-route",
+        "rw26-session-teardown",
+        "rw26-config"
       ],
       "checkedAt": "2026-11-06",
       "nextReviewAt": "2026-12-06",
-      "researcher": "researcher-facet-gaps-batch6",
-      "publication": "public-candidate",
-      "review": null,
+      "researcher": "remote-author-572",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-573",
+        "date": "2026-12-14",
+        "contentHash": "0fc799e8a6c32ec38f22205a5cc6e4aaf1106c16b4341926da3cf37974681a5c"
+      },
       "contradictions": []
     },
     {
@@ -2913,16 +3029,17 @@
     {
       "id": "podium:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Closing a browser tab does not stop the agent process on a running Podium host. Idle sessions may hibernate under configurable policies; a stopped session keeps its transcript, branch and resume reference. Release 0.2.0 says a failed update rolls back and running sessions keep running through the upgrade; database rollback remains a manual restore. Terminal reattachment goes through the driver adopt contract with process-identity and observation-lease checks. Worker-crash and multi-day behavior were not tested.",
+      "answer": "A surviving daemon-hosted process permits client reattachment; saved transcript access is separate. Eligible stopped sessions retain resume state and issue branches can recreate worktrees, but neither establishes lost-compute context recovery. Explicit hibernation and age-backstop parking have different guards, and no universal lifetime is established. Older upgrade/adoption findings retain their original source scope.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
           "web",
-          "cli"
+          "cli",
+          "mobile-source"
         ],
-        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run.",
+        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run. Remote/mobile clarifications checked 2026-12-14 at v0.4.0 f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04; other atomic answers retain their earlier source scope.",
         "plan": null,
         "os": [],
         "executionModes": [
@@ -2936,10 +3053,11 @@
       "subanswers": {
         "client_disconnect": {
           "support": "supported",
-          "answer": "Persistent PTY continues when the browser tab closes; clients reattach.",
+          "answer": "Closing or losing a client connection leaves the daemon-hosted process running for reattachment while the execution host and server remain alive. An own VPS can therefore outlive the controlling laptop connection.",
           "evidenceIds": [
-            "doc-how",
-            "v4-readme"
+            "rw26-how",
+            "rw26-agents",
+            "rw26-download"
           ]
         },
         "worker_crash": {
@@ -2957,44 +3075,46 @@
         },
         "expiry": {
           "support": "partial",
-          "answer": "Idle/resource policies and a separate age-backstop can park sessions. Ordinary hibernateSession protects working/compacting agents, but that guard does not apply to every park path. This is not a no-timeout guarantee.",
+          "answer": "Pinned v0.4.0 hibernate kills the process while retaining resumable state and protects working/compacting sessions; an age-backstop park has no equivalent phase gate. No fixed lifetime, scheduler threshold or unlimited-running guarantee was established in this pass.",
           "evidenceIds": [
-            "v4-hibernation",
-            "v4-session-teardown"
+            "rw26-session-teardown",
+            "rw26-config"
           ]
         },
         "transcript_reload": {
           "support": "supported",
-          "answer": "Transcripts are mirrored and indexed server-side and readable with session read.",
+          "answer": "The configuration guide documents mirrored/indexed transcripts on the server, and the supervision guide exposes bounded session read. Retained transcript access is distinct from a live process or successful resume.",
           "evidenceIds": [
-            "doc-config",
-            "doc-supervise"
+            "rw26-config",
+            "rw26-supervise",
+            "rw26-agents"
           ]
         },
         "process_reconnect": {
           "support": "supported",
-          "answer": "The daemon keeps the process available so a client can reattach to the same PTY. Terminal reattachment adopts the surviving process through the driver contract with process identity and lease checks; this was not run and does not establish recovery of a dead process.",
+          "answer": "A browser can reconnect to the same surviving PTY/process on its selected machine. This is a client reattachment claim, not evidence that a dead process or worker is recovered. Prior process-adoption/lease findings remain separately scoped to their original pinned sources.",
           "evidenceIds": [
-            "doc-how",
-            "doc-agents",
-            "oct9-session",
-            "oct9-terminal"
+            "rw26-how",
+            "rw26-agents"
           ]
         },
         "task_resume": {
           "support": "partial",
-          "answer": "Hibernation retains session identity and resume reference where a cold resume is possible; issue-backed sessions keep their branch.",
+          "answer": "A stopped/resumable session retains its record, transcript and resume reference, with an issue branch retained. Explicit hibernate requires a resume reference and refuses working/compacting agents; other park paths differ. The phone implementation calls resume/wake, but phone availability and harness-specific context preservation remain unestablished.",
           "evidenceIds": [
-            "v4-session-teardown",
-            "doc-agents"
+            "rw26-agents",
+            "rw26-supervise",
+            "rw26-session-teardown",
+            "rw26-mobile-conversation"
           ]
         },
         "state_reconstruction": {
           "support": "partial",
-          "answer": "Podium can recreate an issue-backed worktree from the retained branch.",
+          "answer": "For issue-backed sessions the retained branch lets Podium recreate the worktree after a safe stop. This is file/worktree reconstruction, not proof of context reconstruction after lost compute.",
           "evidenceIds": [
-            "doc-agents",
-            "doc-supervise"
+            "rw26-agents",
+            "rw26-supervise",
+            "rw26-session-teardown"
           ]
         },
         "context_loss": {
@@ -3022,7 +3142,9 @@
         }
       },
       "limitations": [
-        "No fresh worker-crash/server-restart or multi-day soak executed. Host uptime and provider limits remain requirements. Avoid claiming unlimited runtime."
+        "No fresh worker-crash/server-restart or multi-day soak executed. Host uptime and provider limits remain requirements. Avoid claiming unlimited runtime.",
+        "Only the named remote and phone answers were checked on 2026-12-14; retained older facts keep their original check date and review deadline.",
+        "The current phone-browser offer and unsupported warning concern the same /mobile client. Its supported availability remains unresolved; implemented handlers do not certify a shipped phone-to-VPS action combination."
       ],
       "unknownReason": "Worker crash, context loss, duplicate actions and multi-day continuity: no crash or soak test run; searched docs and release notes. Rechecked 2026-11-06 against public tag v0.3.0, the live docs and a repository-wide term search; unresolved questions remain gaps, not negative findings.",
       "evidenceIds": [
@@ -3037,16 +3159,23 @@
         "oct9-session",
         "oct9-terminal",
         "rel-v020",
-        "doc-config"
+        "doc-config",
+        "rw26-how",
+        "rw26-agents",
+        "rw26-download",
+        "rw26-config",
+        "rw26-supervise",
+        "rw26-session-teardown",
+        "rw26-mobile-conversation"
       ],
       "checkedAt": "2026-11-06",
       "nextReviewAt": "2026-12-06",
-      "researcher": "researcher-35",
+      "researcher": "remote-author-572",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-39",
-        "date": "2026-11-06",
-        "contentHash": "bcbc5a2b0221d4291d174492e43c6707b8a6da77ca72f5eec768725c9ed7aaa4"
+        "reviewer": "remote-review-573",
+        "date": "2026-12-14",
+        "contentHash": "eabf28f36acf2f0833b3e688309eb0ef4bef3a3424fd74224e3da086490ee867"
       },
       "contradictions": []
     },
@@ -4124,16 +4253,17 @@
     {
       "id": "podium:TEAM-05",
       "criterionId": "TEAM-05",
-      "answer": "Review is a documented loop: issue stage review, diff and checks, artifacts, offers with merge or send-back buttons, and a Tray of review-ready work. Release 0.3.0 adds quoting text from a reply or review finding into the next message and a full-height reading view with an outline. The board has a key map with a help sheet. Guided-review quality and narrow-screen use were not measured.",
+      "answer": "Review is a documented loop: issue stage review, diff and checks, artifacts, offers with merge or send-back buttons, and a Tray of review-ready work. Release 0.3.0 adds quoting text from a reply or review finding into the next message and a full-height reading view with an outline. The board has a key map with a help sheet. The desktop Git diff panel is experimental and can be enabled separately. Routed phone diffs, artifact viewing and offer responses are implemented, but supported phone availability remains unresolved. Generic feedback does not approve a native command or an exact code revision.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
           "web",
-          "cli"
+          "cli",
+          "mobile-source"
         ],
-        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run.",
+        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run. Remote/mobile clarifications checked 2026-12-14 at v0.4.0 f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04; other atomic answers retain their earlier source scope.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -4151,18 +4281,27 @@
         },
         "change_understanding": {
           "support": "partial",
-          "answer": "Reviewers inspect changed files and Git diff; a Git panel is an edge flag.",
+          "answer": "The desktop Git panel is edge/default-off and can be enabled by configuration. Its dock renders GitPanelView, whose changed-file selections open DiffSheet. General review guidance asks for changed files and Git diffs. The separate routed phone Changes screen reads machine-scoped text diffs with pagination or truncation; supported phone availability and guided-review quality remain unresolved.",
           "evidenceIds": [
-            "doc-review",
-            "v4-flags"
+            "rw26-review",
+            "rw26-flags",
+            "rw26-mobile-issue",
+            "rw26-mobile-diff",
+            "rw26-availability",
+            "rw26-phone-route",
+            "rw26-app-shell",
+            "review-right-dock",
+            "review-git-view"
           ]
         },
         "evidence_navigation": {
           "support": "partial",
-          "answer": "Issue artifacts render in the issue sidebar and offer cards show up to three artifacts.",
+          "answer": "Issue artifacts are copied into issue-owned storage. The phone issue implementation opens them in an in-app viewer; legacy path-only files without a reachable URL remain inert. Phone product-support status is unresolved, so this is not universal phone access to every worker file.",
           "evidenceIds": [
-            "src-agent-guide",
-            "doc-review"
+            "rw26-review",
+            "rw26-mobile-issue",
+            "rw26-mobile-artifacts",
+            "rw26-availability"
           ]
         },
         "comments": {
@@ -4172,11 +4311,15 @@
         },
         "request_changes": {
           "support": "partial",
-          "answer": "Offers carry a send-back action with typed feedback that revises the issue. Text from a reply or review finding can be quoted into the next message.",
+          "answer": "Offers carry a send-back action with typed feedback that revises the issue. Text from a reply or review finding can be quoted into the next message. The phone offer card implements input actions by collecting feedback and sending its configured prompt when such an action exists. This is a review decision flow, distinct from harness permission approval, with phone availability still unresolved.",
           "evidenceIds": [
             "doc-review",
             "src-agent-guide",
-            "rel-v030"
+            "rel-v030",
+            "rw26-review",
+            "rw26-mobile-offer",
+            "rw26-mobile-conversation",
+            "rw26-availability"
           ]
         },
         "shipping_guidance": {
@@ -4205,9 +4348,17 @@
           ]
         },
         "narrow_screen": {
-          "support": "unknown",
-          "answer": "Narrow screen: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The release-pinned /mobile issue screen includes dedicated changed-file/text-diff and artifact review surfaces, plus offer actions and typed feedback. This establishes implemented narrow-screen review scope only: public docs still call the routed /mobile path unsupported, and no phone usability or availability acceptance test was run.",
+          "evidenceIds": [
+            "rw26-mobile-issue",
+            "rw26-mobile-diff",
+            "rw26-mobile-artifacts",
+            "rw26-mobile-offer",
+            "rw26-phone-route",
+            "rw26-availability",
+            "rw26-download"
+          ]
         },
         "context_switching": {
           "support": "unknown",
@@ -4226,9 +4377,11 @@
         }
       },
       "limitations": [
-        "Docs read; no review fixture timed."
+        "Docs read; no review fixture timed.",
+        "Only the named remote and phone answers were checked on 2026-12-14; retained older facts keep their original check date and review deadline.",
+        "The current phone-browser offer and unsupported warning concern the same /mobile client. Its supported availability remains unresolved; implemented handlers do not certify a shipped phone-to-VPS action combination."
       ],
-      "unknownReason": "Inline comments, effort, missed evidence, narrow-screen, context switching and role clarity: not tested; searched docs and web feature modules. Rechecked 2026-11-06 against public tag v0.3.0, the live docs and a repository-wide term search; unresolved questions remain gaps, not negative findings.",
+      "unknownReason": "Inline comments, effort, missed evidence, context switching and role clarity retain their earlier gaps. Narrow-screen source paths are established, but supported phone availability and usability remain unresolved.",
       "evidenceIds": [
         "doc-review",
         "src-agent-guide",
@@ -4236,16 +4389,29 @@
         "rel-v030",
         "v030-board-keys",
         "site-home",
-        "v4-flags"
+        "v4-flags",
+        "rw26-mobile-issue",
+        "rw26-mobile-diff",
+        "rw26-mobile-artifacts",
+        "rw26-mobile-offer",
+        "rw26-phone-route",
+        "rw26-availability",
+        "rw26-download",
+        "rw26-review",
+        "rw26-flags",
+        "rw26-app-shell",
+        "review-right-dock",
+        "review-git-view",
+        "rw26-mobile-conversation"
       ],
       "checkedAt": "2026-11-06",
       "nextReviewAt": "2026-12-06",
-      "researcher": "researcher-35",
+      "researcher": "remote-author-572",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-39",
-        "date": "2026-11-06",
-        "contentHash": "fb3af0e89fc01e8783330cf7b28251b9370e57ab6885028c1d84fc47b95611c2"
+        "reviewer": "remote-review-573",
+        "date": "2026-12-14",
+        "contentHash": "555c75df0fbebfa057658e6eb6ea0d723ef93d9342fdccf2f3c05ba7546df108"
       },
       "contradictions": []
     },
@@ -5117,7 +5283,7 @@
     {
       "id": "podium:OWN-02",
       "criterionId": "OWN-02",
-      "answer": "Local desktop and self-hosted installs run on user-controlled machines with a documented state directory. The docs describe stopped full-state backup and automatic pre-migration database-only snapshots retaining three copies. Those snapshots omit artifacts, transcripts, uploads, configuration and secrets; no portable structured export/import contract was established.",
+      "answer": "The core server, daemon, browser UI and state can run on user-owned infrastructure. Native provider accounts remain necessary. Usage reports default on and can be disabled; crash reports are opt-in. The optional address book is separate from session traffic. Older backup, export and portability findings retain their original scope.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
@@ -5126,7 +5292,7 @@
           "web",
           "cli"
         ],
-        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run.",
+        "version": "Public stable tag v0.3.0 (tag object ca1c848f97be633466d0abf161db46e9dd5659c5, commit ec6ff505f69aeb358eb744596e70e984996c2e42, released 2026-11-05); public docs and site retrieved 2026-11-06. Docs that predate the release are noted where they differ. No product runtime scenario run. Remote/mobile clarifications checked 2026-12-14 at v0.4.0 f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04; other atomic answers retain their earlier source scope.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -5136,22 +5302,23 @@
       "subanswers": {
         "self_hosting": {
           "support": "supported",
-          "answer": "Self-hosted headless server and local desktop are documented.",
+          "answer": "The core server, daemon, local state and browser UI are documented as self-hostable on user-controlled Linux infrastructure, with local desktop also available. A paired worker alone is a narrower configuration and should not be used as core self-hosting evidence.",
           "evidenceIds": [
-            "doc-install",
-            "readme"
+            "rw26-install",
+            "rw26-availability",
+            "rw26-how",
+            "rw26-config"
           ]
         },
         "vendor_dependencies": {
           "support": "partial",
-          "answer": "Agents require each harness provider account; releases and updates come from GitHub with stable entrypoints on podium.do; usage telemetry is on by default and goes to a Podium relay unless turned off; Podium Connect can publish a public-URL server location to connect.podium.do. It is on by default once a public URL exists and one switch turns it off.",
+          "answer": "The self-hosted core uses native harness/provider credentials and its own host state. Downloads and updates use podium.do and GitHub. Usage telemetry is on by default and can be disabled; crash reports are opt-in. The default-on Podium Connect address book can also be disabled and does not relay session traffic; address changes then need manual updates. This does not establish offline operation for every optional vendor feature.",
           "evidenceIds": [
-            "doc-install",
-            "telemetry-doc",
-            "v030-consent",
-            "changelog",
-            "oct9-config",
-            "nov06c-config-connect"
+            "rw26-install",
+            "rw26-readme",
+            "rw26-privacy",
+            "rw26-config",
+            "tel-2611-telemetry-doc"
           ]
         },
         "export": {
@@ -5181,10 +5348,12 @@
         },
         "account_independence": {
           "support": "partial",
-          "answer": "The documented install path needs no hosted Podium account; the optional password sign-in is local to the instance. Hosted accounts exist in code, and their production availability is unconfirmed.",
+          "answer": "The documented self-hosted install uses instance setup/sign-in and native harness accounts; a generally available hosted Podium account is not a prerequisite for that path. v0.4.0 supports instance team accounts, while hosted production availability remains unconfirmed. No account-cancellation or portable-history conclusion is added.",
           "evidenceIds": [
-            "doc-install",
-            "doc-availability"
+            "rw26-install",
+            "rw26-availability",
+            "rw26-release-api",
+            "rw26-privacy"
           ]
         },
         "history_portability": {
@@ -5194,7 +5363,8 @@
         }
       },
       "limitations": [
-        "Docs read; no export, import or cancellation test."
+        "Docs read; no export, import or cancellation test.",
+        "Only the named remote and phone answers were checked on 2026-12-14; retained older facts keep their original check date and review deadline."
       ],
       "unknownReason": "Standard formats, cancellation and history portability: searched docs, configuration reference and CLI; no export format or account cancellation flow described. Rechecked 2026-11-06 against public tag v0.3.0, the live docs and a repository-wide term search; unresolved questions remain gaps, not negative findings.",
       "evidenceIds": [
@@ -5209,16 +5379,24 @@
         "readme",
         "telemetry-doc",
         "doc-availability",
-        "nov06c-config-connect"
+        "nov06c-config-connect",
+        "rw26-install",
+        "rw26-availability",
+        "rw26-how",
+        "rw26-config",
+        "rw26-readme",
+        "rw26-privacy",
+        "tel-2611-telemetry-doc",
+        "rw26-release-api"
       ],
       "checkedAt": "2026-11-06",
       "nextReviewAt": "2026-12-06",
-      "researcher": "researcher-35",
+      "researcher": "remote-author-572",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-60",
-        "date": "2026-11-11",
-        "contentHash": "8ab0aedf843b8c2444baad18224527d074d10b458a138c2b40cdac3eacdf2324"
+        "reviewer": "remote-review-573",
+        "date": "2026-12-14",
+        "contentHash": "0522e1542a0ae62a125e55414da3f59ae2430acaf354e0e1fbb8928006387879"
       },
       "contradictions": []
     },
@@ -8016,6 +8194,643 @@
       "visibility": "public",
       "commit": "33af45509cbcf32b5eb4553966386f67290c7063",
       "path": "docs/TELEMETRY.md"
+    },
+    {
+      "id": "p541-availability",
+      "kind": "documented",
+      "url": "https://podium.do/docs/reference/feature-availability",
+      "title": "Check feature availability",
+      "locator": "Preview or unsupported clients; Last modified",
+      "sourceDate": "2026-11-06",
+      "retrievedAt": "2026-12-14",
+      "finding": "The currently published guide calls the /mobile web build an unsupported compatibility path. Its displayed last-modified date is November 6, 2026; this conflicts with the current phone offer.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p541-build-bun",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/scripts/build-bun.ts",
+      "title": "Verified client packaging and headless launcher",
+      "locator": "beginFreshClientPackagingSession lines 225-242; mobile dist validation lines 506-529; launcherShim lines 396-399; bundle assembly lines 700-739",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The packager requires mobile/index.html and matching build provenance, copies apps/mobile/dist into headless/mobile, and exports PODIUM_MOBILE_WEB_DIR to that directory. This establishes intended release packaging, not verified bytes inside a downloaded artifact.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "scripts/build-bun.ts"
+    },
+    {
+      "id": "p541-build-clients",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/scripts/build-clients.ts",
+      "title": "Two-client production build lane",
+      "locator": "CLIENT_BUILD_TASKS line 35; CLIENT_FILTERS line 52; CLIENT_DIST_DIRS line 186; buildClients",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The production client lane explicitly includes @podium/web and @podium/mobile and stamps their respective dist directories.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "scripts/build-clients.ts"
+    },
+    {
+      "id": "p541-changelog",
+      "kind": "documented",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/CHANGELOG.md",
+      "title": "Pinned dated changelog",
+      "locator": "Unreleased lines 8-9; 0.4.0 lines 10-24",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The pinned Unreleased section is empty, and dated 0.4.0 notes provide no explicit phone support-status transition. Remote non-localhost HTTPS is required; the future machine transport cutoff has no exact day.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "CHANGELOG.md"
+    },
+    {
+      "id": "p541-contributing",
+      "kind": "documented",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/CONTRIBUTING.md",
+      "title": "Contributor setup and source host instructions",
+      "locator": "Prerequisites; installation/setup; Quick start, lines 11-73; in-repo packages, lines 123-130",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Contributor instructions provide Bun/Rust setup and a web/backend source host. They do not establish the selected Android client physical-device build, installation and pairing route. Their source-host setup must not be relabelled as phone-client onboarding.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "CONTRIBUTING.md"
+    },
+    {
+      "id": "p541-download",
+      "kind": "documented",
+      "url": "https://podium.do/download/",
+      "title": "Download Podium v0.4.0",
+      "locator": "Phone; Server; Every app connects to every Podium",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Offers an iPhone/Android phone browser connected to a computer or own VPS with Tailscale/user HTTPS and QR pairing. An independent VPS permits the controlling laptop to close. Native iPhone is private beta; the offered native list has no Android app.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p541-eas",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/eas.json",
+      "title": "Selected native build profiles",
+      "locator": "build.simulator; build.device; build.production; submit.production",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The selected build profiles explicitly configure iOS simulator/device/store behavior. Generic profile names and an Android config are not, by themselves, supported Android physical-device setup instructions.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/eas.json"
+    },
+    {
+      "id": "p541-entry",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/packages/model/src/predicates/mobile-entry.ts",
+      "title": "Exact shared phone redirect predicates",
+      "locator": "isPhoneUserAgent lines 30-35 and 72-76; mobileEntryRedirect lines 97-103; mobileSessionRedirect lines 162-170",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "An iPhone/iPod or Android Mobile user agent at the root redirects to /mobile when the export exists and no desktop override is supplied. Workspace session links route to /mobile/session/<id>. Thus the packaged client uses the route named by the unsupported warning.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "packages/model/src/predicates/mobile-entry.ts"
+    },
+    {
+      "id": "p541-ios-build",
+      "kind": "documented",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/docs/mobile-ios-release.md",
+      "title": "Published iOS TestFlight build guide",
+      "locator": "Cutting a build, lines 34-66; release-candidate warning, lines 104-121",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "This is an iOS prebuild/Xcode/TestFlight archive and upload procedure with team signing and invited testers. It explicitly distinguishes a candidate build number from a released build. It is not Android source-build guidance or proof of arbitrary public native access.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "docs/mobile-ios-release.md"
+    },
+    {
+      "id": "p541-mobile-config",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/app.json",
+      "title": "Expo platform configuration",
+      "locator": "expo.experiments.baseUrl; expo.android; expo.ios; expo.web",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The shared Expo configuration sets /mobile as its web base and contains Android package/permissions and iOS settings. Android configuration establishes a source target, not supported physical-device distribution or build accessibility.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/app.json"
+    },
+    {
+      "id": "p541-mobile-package",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/package.json",
+      "title": "Mobile web export and Android launch target",
+      "locator": "scripts.build; scripts.android; scripts.start",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The mobile production build exports web with Expo, patches HTML, generates its service worker, precompresses files and writes a build stamp. The separate android script is expo start --android; a launch target alone does not establish an installable supported physical-device client.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/package.json"
+    },
+    {
+      "id": "p541-mobile-product-main",
+      "kind": "documented",
+      "url": "https://github.com/madeinorbit/podium/blob/c558f28233550b84da166041bd354d2764988642/apps/mobile/PRODUCT.md",
+      "title": "Current public native release specification",
+      "locator": "Platform, lines 7-11",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "At the checked December 8 public main head, this document has exactly the same bytes as at v0.4.0 and retains both the unsupported /mobile statement and first-release Android exclusion. A later source snapshot does not reconcile the live offer or create a release.",
+      "visibility": "public",
+      "commit": "c558f28233550b84da166041bd354d2764988642",
+      "path": "apps/mobile/PRODUCT.md"
+    },
+    {
+      "id": "p541-mobile-product-v040",
+      "kind": "documented",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/PRODUCT.md",
+      "title": "Native release scope and compatibility path",
+      "locator": "Platform, lines 7-11",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The product specification describes the first supported native release as iPhone-only on iOS 16.4+, through TestFlight before App Store review. It explicitly keeps /mobile unsupported and Android outside that first supported release. A product specification is not proof of completed public distribution.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/PRODUCT.md"
+    },
+    {
+      "id": "p541-readme",
+      "kind": "documented",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/README.md",
+      "title": "Public phone offering and generic source build entry",
+      "locator": "Installation/remote access lines 122-126; Build from source lines 128-130",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The README offers a phone browser and a private-beta native iPhone app, then directs generic source builders to CONTRIBUTING.md. It does not supply a separate supported Android physical-device client procedure.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "README.md"
+    },
+    {
+      "id": "p541-release",
+      "kind": "documented",
+      "url": "https://api.github.com/repos/madeinorbit/podium/releases/latest",
+      "title": "Latest stable release metadata: v0.4.0",
+      "locator": "tag_name; published_at; body; complete assets[] inventory",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "v0.4.0 was published December 4, 2026. Its notes cover team access, credentials, harness management and remote HTTPS, without an explicit change to phone support status. Published assets include desktop/headless packages and no native phone installer.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p541-release-script",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/scripts/release.ts",
+      "title": "Multi-platform release preparation",
+      "locator": "prepareHeadlessCross, lines 434-468; --prepare-cross dispatch, lines 852-870",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Preparation calls beginFreshClientPackagingSession once, then packageHeadlessForFreshClients for each platform. This connects the release workflow to the two-client packager.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "scripts/release.ts"
+    },
+    {
+      "id": "p541-release-workflow",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/.github/workflows/release.yml",
+      "title": "Headless release workflow",
+      "locator": "headless job, lines 139-174; publish job, lines 328-364",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The release workflow runs release:prepare for the signed four-platform headless set, checks the prepared packages, and publishes from that prepared set. This is source inspection of the recipe, not an inspection of downloaded release archives.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": ".github/workflows/release.yml"
+    },
+    {
+      "id": "p541-root-package",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/package.json",
+      "title": "Release and build entry commands",
+      "locator": "scripts.build:clients; scripts.release:prepare",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The release preparation command enters scripts/release.ts --prepare-cross; build:clients enters scripts/build-clients.ts.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "package.json"
+    },
+    {
+      "id": "p541-server",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/server/src/server.ts",
+      "title": "Phone web directory and server registration",
+      "locator": "phoneWebDir lines 383-385; route registration lines 2385-2427",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The server resolves PODIUM_MOBILE_WEB_DIR or the mobile dist fallback, probes index.html, enables phone-root routing by default, and registers the static phone export at /mobile.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/server/src/server.ts"
+    },
+    {
+      "id": "p541-static",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/server/src/static-web.ts",
+      "title": "Phone routing and missing-export fallback",
+      "locator": "registerMobileRouting lines 478-582; registerWebStatic lines 609-683",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Phone entry delegates to shared mobile redirect predicates. If the Expo export is absent, /mobile falls back to the desktop shell with its desktop marker. It does not expose a distinct second supported phone client.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/server/src/static-web.ts"
+    },
+    {
+      "id": "review-git-view",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/web/src/features/git/GitPanelView.tsx",
+      "title": "Podium desktop Git panel",
+      "locator": "Lines 31-48, 94-138, 195-202, 339-365: changed-file selections and DiffSheet wiring.",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Changed-file selections in GitPanelView open DiffSheet to display file diffs.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/web/src/features/git/GitPanelView.tsx"
+    },
+    {
+      "id": "review-phone-session-route",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/app/session/[sessionId].tsx",
+      "title": "Podium mobile session route",
+      "locator": "Whole 3-line route binds SessionScreen.",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The session route renders SessionScreen, connecting the routed phone screen to the conversation and question components.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/app/session/[sessionId].tsx"
+    },
+    {
+      "id": "review-right-dock",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/web/src/app/RightDock.tsx",
+      "title": "Podium desktop right dock",
+      "locator": "Lines 35-38 and 213-220: lazy GitPanelView import and active git-tab render.",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The active Git dock tab renders GitPanelView.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/web/src/app/RightDock.tsx"
+    },
+    {
+      "id": "rw26-agents",
+      "kind": "documented",
+      "url": "https://podium.do/docs/concepts/agents.md",
+      "title": "Understand issues, sessions, agents and harnesses",
+      "locator": "Session is a durable conversation; Harness; completion states",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The guide distinguishes same-PTY browser reconnection from process stop/hibernation. Resumable sessions retain transcript and issue-backed branch; harnesses have different authentication and conversation behavior.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "rw26-app-shell",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/web/src/app/AppShell.tsx",
+      "title": "Desktop web shell",
+      "locator": "Bounded search for mobile, offer, artifact and permission; no complete app audit",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "AppShell was searched to test whether a distinct responsive phone shell resolved the surface conflict. Its presence does not establish a separate supported phone client; the explicit phone entry redirect is the relevant routing evidence.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/web/src/app/AppShell.tsx"
+    },
+    {
+      "id": "rw26-availability",
+      "kind": "documented",
+      "url": "https://podium.do/docs/reference/feature-availability",
+      "title": "Check feature availability",
+      "locator": "Supported core; Preview or unsupported clients; Experimental or default-off behavior; Hosted behavior",
+      "sourceDate": "2026-11-06",
+      "retrievedAt": "2026-12-14",
+      "finding": "Core includes the self-hosted server, daemon, web client and multi-machine placement. The page labels /mobile unsupported, native iPhone distribution unconfirmed, cloud runtimes/notifications non-baseline, and hosted production availability unconfirmed with manual pending-workspace provisioning. This is live but older documentation, and conflicts with the phone offer.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "rw26-changelog",
+      "kind": "documented",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/CHANGELOG.md",
+      "title": "Pinned Podium changelog",
+      "locator": "Lines 8-24: empty Unreleased and stable 0.4.0",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "The pinned changelog has no entries under Unreleased and dates v0.4.0 to December 4. It makes remote HTTPS mandatory for non-localhost sign-in and gives the February 2027 plain-WebSocket machine deprecation wording.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "CHANGELOG.md"
+    },
+    {
+      "id": "rw26-config",
+      "kind": "documented",
+      "url": "https://podium.do/docs/reference/configuration.md",
+      "title": "Configure a Podium installation",
+      "locator": "State paths; mode and persistence keys; environment overrides",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The public operator contract has local server/daemon/client modes, systemd or detached persistence, local database/transcript/artifact state, and optional Connect controls. It specifies no agent sandbox fixed lifetime.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "rw26-download",
+      "kind": "documented",
+      "url": "https://podium.do/download/",
+      "title": "Download Podium v0.4.0",
+      "locator": "Three ways to use Podium > Server and Phone; Every app connects to every Podium; phone setup steps",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The current download page offers a stable Linux x64/arm64 server, explicitly connects phone-browser control to a computer or own VPS, and says VPS agents continue with the controlling laptop closed. Phone browser is listed for iPhone/Android with Tailscale or user HTTPS and QR pairing. Native iPhone is private beta (iOS 16.4+); no native Android build is in the complete download offering.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "rw26-flags",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/packages/protocol/src/features.ts",
+      "title": "Released feature registry",
+      "locator": "Lines 22-117 and resolveFeatureState lines 149-181",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "Git panel and session handoff remain edge-visible flags with default-off resolution. The old notifications flag is not in this current registry; this alone cannot establish notification availability or absence.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "packages/protocol/src/features.ts"
+    },
+    {
+      "id": "rw26-how",
+      "kind": "documented",
+      "url": "https://podium.do/docs/concepts/how-podium-works",
+      "title": "Understand how Podium runs agents",
+      "locator": "Server; Daemon; Clients; Execution stays on selected machine",
+      "sourceDate": "2026-09-16",
+      "retrievedAt": "2026-12-14",
+      "finding": "The server holds shared records; each selected execution machine needs repository, harness and credentials, and its daemon makes outbound WebSocket connections. Client disconnection leaves the harness process available for reattachment. The same page calls /mobile unsupported.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "rw26-install",
+      "kind": "documented",
+      "url": "https://podium.do/docs/getting-started/install",
+      "title": "Install and set up Podium",
+      "locator": "Choose a supported deployment; Linux installer; first-run setup; remote access",
+      "sourceDate": "2026-11-06",
+      "retrievedAt": "2026-12-14",
+      "finding": "The documented headless Linux install is first-class, for an always-on host, and includes the server, daemon, web UI and terminals. Setup configures reachability and a Git repository and checks harness login. Tailscale, Cloudflare and user proxies are documented; rotating quick-tunnel URLs can disconnect paired machines.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "rw26-machine",
+      "kind": "documented",
+      "url": "https://podium.do/docs/guides/add-machine",
+      "title": "Add a remote machine",
+      "locator": "Prepare route; Generate join command; Verify; Place work",
+      "sourceDate": "2026-09-16",
+      "retrievedAt": "2026-12-14",
+      "finding": "Settings issues a single-use one-hour join code for another Linux machine. The chosen execution machine needs an online permitted daemon, repository and logged-in harness. Placement creates the issue worktree and agent there; portable handoff is not baseline stable.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "rw26-mobile-artifacts",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/src/components/task-detail/IssueAgentPanel.tsx",
+      "title": "Phone issue artifact viewer",
+      "locator": "Lines 25-30, 55-94, 121-124",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "The issue panel opens stored artifacts in an in-app viewer. A legacy path-only artifact without a reachable URL remains inert, so artifact review cannot be generalized to every legacy file on an unreachable host.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/src/components/task-detail/IssueAgentPanel.tsx"
+    },
+    {
+      "id": "rw26-mobile-conversation",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/src/components/SessionConversation.tsx",
+      "title": "Mobile conversation actions",
+      "locator": "sendChat 343-363; resume 471; answerAsk 724-742; offer 769-830; lifecycle 843-865, 934-942; composer 1013-1020",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "The phone implementation sends input/wake, answers structured agent questions, sends offer prompts and resumes hibernated sessions through shared commands. It distinguishes user decisions from process lifecycle operations; a generic question response is not proof of permission approval for every harness.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/src/components/SessionConversation.tsx"
+    },
+    {
+      "id": "rw26-mobile-diff",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/src/components/task-detail/GitReviewSection.tsx",
+      "title": "Phone changed files and diffs",
+      "locator": "GitReviewSection lines 24-56, 184-219",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "The phone task Changes section reads machine-scoped Git status, file and diff commands and renders per-file text diff rows. It is read-only code review, not permission approval, inline code comments, or proof of a generally available phone client.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/src/components/task-detail/GitReviewSection.tsx"
+    },
+    {
+      "id": "rw26-mobile-issue",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/src/screens/IssueScreen.tsx",
+      "title": "Mobile issue screen",
+      "locator": "Lines 435, 466-503: start, offer, artifacts, worktree Changes",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "The phone issue screen routes to launch, shows offer/task evidence, and renders a dedicated GitReviewSection for a worktree with its machine ID. This is separate from the desktop Git-panel flag; no shipped phone-support inference follows.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/src/screens/IssueScreen.tsx"
+    },
+    {
+      "id": "rw26-mobile-launch",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/src/components/ConfiguredIssueLaunchSheet.tsx",
+      "title": "Configured phone issue launch",
+      "locator": "Lines 43-72, 83-103: startIssueSession after launchPlanCanSubmit",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "An existing issue can start an agent from the phone form after launch readiness checks and submission of configured edits. Host choice follows the issue configuration.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/src/components/ConfiguredIssueLaunchSheet.tsx"
+    },
+    {
+      "id": "rw26-mobile-new",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/src/screens/NewIssueScreen.tsx",
+      "title": "Mobile new-task flow",
+      "locator": "Lines 145-175, 293-349, 365-395, 518-530",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "The phone flow chooses an execution machine, checks readiness, creates/starts an agent vessel with that machine ID, and can save an unstarted issue. This is host-side execution, not execution on the phone.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/src/screens/NewIssueScreen.tsx"
+    },
+    {
+      "id": "rw26-mobile-offer",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/src/components/SessionActionCard.tsx",
+      "title": "Phone decision/feedback card",
+      "locator": "composeOfferPrompt 21-23; send 62-67; feedback 167-185; action input branch 217-222",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "An offer action sends its configured prompt; an input action first gathers typed feedback and appends it before sending. This supports an implemented approve/send-back decision flow when the offer supplies it. It is distinct from a native harness permission approval.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/src/components/SessionActionCard.tsx"
+    },
+    {
+      "id": "rw26-mobile-question",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/src/components/AskQuestionCard.tsx",
+      "title": "Phone structured agent question card",
+      "locator": "AskQuestionAnswer; buildChoices; submit/skip; whole-file search for permission",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "The card implements option choices, free text and skip for agent questions, with harness-specific handling. This file does not establish a phone route for all command/permission requests; permission approval remains unknown in this bounded pass.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/src/components/AskQuestionCard.tsx"
+    },
+    {
+      "id": "rw26-mobile-session",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/mobile/src/screens/SessionScreen.tsx",
+      "title": "Mobile session screen",
+      "locator": "SessionConversation binding; lines 464-475 Continue After Error",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "The routed mobile session screen hosts the shared phone conversation and conditionally exposes Continue After Error. Availability remains constrained by the public /mobile conflict.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/mobile/src/screens/SessionScreen.tsx"
+    },
+    {
+      "id": "rw26-phone-route",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/web/src/app/mobile-entry-redirect.ts",
+      "title": "Phone entry redirect",
+      "locator": "Lines 7-10, 24-49: redirectPhoneToMobileApp",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "Released browser boot code redirects phone root/workspace session entry to the Expo /mobile app, bypassing native desktop. This connects the marketed phone-browser path to the exact path the docs label unsupported; it does not resolve that availability conflict.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/web/src/app/mobile-entry-redirect.ts"
+    },
+    {
+      "id": "rw26-privacy",
+      "kind": "documented",
+      "url": "https://podium.do/docs/security/privacy.md",
+      "title": "Protect Podium data and credentials",
+      "locator": "Trust boundaries; self-hosted telemetry; Podium Connect",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Data and native harnesses remain on the configured hosts. Podium Connect is an optional vendor address book, not a session relay; turning it off leaves clients on their last-known address. Telemetry can also be disabled. These options do not remove harness-provider dependencies.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "rw26-readme",
+      "kind": "documented",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/README.md",
+      "title": "Pinned Podium README",
+      "locator": "Give your agents a machine of their own; Run on your own VPS",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "The release-pinned README explicitly describes Linux x86_64/ARM64 own-VPS install, continued agent work with the laptop off, and desktop/browser/phone-browser reconnection. It warns that README development descriptions need release-note scoping.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "README.md"
+    },
+    {
+      "id": "rw26-release-api",
+      "kind": "documented",
+      "url": "https://api.github.com/repos/madeinorbit/podium/releases/latest",
+      "title": "GitHub latest stable release metadata",
+      "locator": "tag_name v0.4.0; published_at; body > Upgrading; assets",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "Latest stable is v0.4.0, published 2026-12-04T15:49:28Z. Release notes require HTTPS for non-localhost sign-in and describe team accounts, managed harness installation and credential changes. Assets include desktop and headless builds, with no public native phone app.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "rw26-review",
+      "kind": "documented",
+      "url": "https://podium.do/docs/guides/review-work",
+      "title": "Review and accept agent work",
+      "locator": "Check deliverable; Present one decision; Accept or return work",
+      "sourceDate": "2026-11-06",
+      "retrievedAt": "2026-12-14",
+      "finding": "The documented general review flow covers diffs, checks, durable issue artifacts, offers and typed send-back feedback. It does not establish phone action parity. Artifacts are copied to issue storage; source-worktree snapshot access is a separate mechanism.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "rw26-session-teardown",
+      "kind": "source-inspected",
+      "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/apps/server/src/modules/sessions/session-teardown.ts",
+      "title": "Released session teardown",
+      "locator": "Survival table lines 8-12; parkStaleSession 250-266; stopSession 340-425; hibernateSession 730-760",
+      "sourceDate": "2026-12-04",
+      "retrievedAt": "2026-12-14",
+      "finding": "Hibernate requires a resume reference and refuses working/compacting agents; it kills the process while retaining worktree, branch, transcript and row. Stop can free a safe issue worktree but retains the branch for reconstruction. The age-backstop path has different guards; no unlimited-lifetime guarantee follows.",
+      "visibility": "public",
+      "commit": "f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04",
+      "path": "apps/server/src/modules/sessions/session-teardown.ts"
+    },
+    {
+      "id": "rw26-supervise",
+      "kind": "documented",
+      "url": "https://podium.do/docs/guides/supervise-sessions.md",
+      "title": "Supervise a running agent session",
+      "locator": "Send input; Stop a session; attention states",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The general supervision guide distinguishes a send/wake to a parked session, continue for an errored session, retained transcript after a resumable stop, and branch retention/worktree reconstruction. It gives no universal phone permission-approval promise.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
     }
   ],
   "changes": [
@@ -25697,23 +26512,1192 @@
       "evidenceIds": [
         "tel-2611-telemetry-doc"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "author": "remote-author-572",
+      "type": "research-correction",
+      "summary": "Clarify phone access, required awake hosts, remote setup and persistence using separately reviewed public-source findings.",
+      "claimIds": [
+        "podium:ACC-01",
+        "podium:ACC-04",
+        "podium:OWN-02",
+        "podium:RUN-01",
+        "podium:RUN-03",
+        "podium:TEAM-05"
+      ],
+      "before": {
+        "ACC-01": {
+          "answer": "Podium ships desktop, CLI and browser clients, including phone-browser control. The native iPhone app is private beta; the complete download offering contains no native Android app.",
+          "subanswers": {
+            "desktop_os": {
+              "support": "partial",
+              "answer": "macOS 11 or later (Apple silicon and Intel) is the stable packaged desktop. Linux x86_64 AppImage and Windows x64 installer are published with v0.3.0 and labelled Experimental. The README Windows wording is superseded; docs add that a release can publish without the Windows build.",
+              "evidenceIds": [
+                "site-download",
+                "rel-v030",
+                "rel-v020",
+                "obs-download",
+                "v030-desktop-release",
+                "oct9-windows",
+                "nov06b-doc-install"
+              ]
+            },
+            "mobile_apps": {
+              "support": "partial",
+              "answer": "The native iPhone client is in private beta and is not public; the complete phone-client list contains no native Android app.",
+              "evidenceIds": [
+                "gaps-host-offering"
+              ]
+            },
+            "browser": {
+              "support": "supported",
+              "answer": "Browser web client served by the Podium server (local or VPS).",
+              "evidenceIds": [
+                "doc-install",
+                "doc-how",
+                "readme"
+              ]
+            },
+            "mobile_browser": {
+              "support": "supported",
+              "answer": "The download page presents a phone browser path on iPhone or Android with Add to Home Screen, reached over Tailscale or an HTTPS address and paired with a QR code. Docs separately call the /mobile web build an unsupported compatibility path.",
+              "evidenceIds": [
+                "site-download",
+                "site-home",
+                "readme",
+                "doc-availability"
+              ]
+            },
+            "cli": {
+              "support": "supported",
+              "answer": "podium CLI is part of every install with documented command groups.",
+              "evidenceIds": [
+                "doc-cli",
+                "doc-install"
+              ]
+            },
+            "editor_extensions": {
+              "support": "unknown",
+              "answer": "Editor extensions: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "task_actions": {
+              "support": "partial",
+              "answer": "Web and CLI document creating and starting issues, sending input and answering questions, reviewing diffs/artifacts and offers, merging and closing, and resuming hibernated sessions. Per-client parity (desktop vs phone) is not established.",
+              "evidenceIds": [
+                "doc-quickstart",
+                "doc-supervise",
+                "doc-review"
+              ]
+            },
+            "notifications": {
+              "support": "partial",
+              "answer": "Web, ntfy and Telegram notifications exist but are an edge-visibility Notifications feature that defaults off; the docs list notifications among non-baseline features.",
+              "evidenceIds": [
+                "v4-flags",
+                "src-notify",
+                "doc-availability"
+              ]
+            },
+            "cross_device_continuity": {
+              "support": "partial",
+              "answer": "Docs say disconnecting a client does not end the session and clients reattach to the same server state and terminal. The site says every Podium app connects to every Podium server. Moving one task between desktop and phone was not tested.",
+              "evidenceIds": [
+                "doc-how",
+                "site-download",
+                "readme"
+              ]
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-11-20"
+        },
+        "ACC-04": {
+          "answer": "Docs describe a first-run flow (install, podium, register a Git repository, confirm a detected logged-in harness) and a headless VPS installer with machine joining. Setup time and failure rate were not measured, and no self-serve managed cloud setup is documented. The current README and installation guide use podium.do/download and podium.do/install.sh as the canonical stable entrypoints.",
+          "subanswers": {
+            "first_task_setup": {
+              "support": "partial",
+              "answer": "Documented steps: install, run podium, register a repository, confirm a logged-in harness, create and start an issue. No timed run. Stable download and installer entrypoints are podium.do/download and podium.do/install.sh.",
+              "evidenceIds": [
+                "doc-install",
+                "doc-quickstart"
+              ]
+            },
+            "no_git": {
+              "support": "unknown",
+              "answer": "No git: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "local_git_without_remote": {
+              "support": "supported",
+              "answer": "Docs register a local Git repository; cloning applies only when a cloneable origin exists, and docs say to provision local-only repositories on each remote machine yourself.",
+              "evidenceIds": [
+                "doc-workspaces",
+                "doc-machine"
+              ]
+            },
+            "hosted_git": {
+              "support": "partial",
+              "answer": "Repositories with a cloneable origin can be cloned onto a machine with git clone; the issue action pr uses the GitHub CLI. No hosted-Git account integration beyond that was established.",
+              "evidenceIds": [
+                "doc-workspaces",
+                "nov06c-repo-op-clone",
+                "src-repo-op"
+              ]
+            },
+            "prerequisite_guidance": {
+              "support": "partial",
+              "answer": "Setup confirms a detected, logged-in harness and the troubleshooting page lists why an issue cannot start (dependency, machine, repository, harness login, worktree).",
+              "evidenceIds": [
+                "doc-install",
+                "doc-trouble"
+              ]
+            },
+            "managed_cloud_setup": {
+              "support": "unknown",
+              "answer": "Not established. The public availability guide says hosted Podium production availability is unconfirmed and hosted workspace requests create pending records that still need manual provisioning. No self-serve managed cloud setup was found.",
+              "evidenceIds": [
+                "gap07-availability"
+              ]
+            },
+            "byo_vps_onboarding": {
+              "support": "supported",
+              "answer": "Headless installer, browser or terminal setup (podium setup), remote-access options (Tailscale, Cloudflare quick tunnel or reverse proxy) and a single-use machine pairing command that expires after one hour are documented.",
+              "evidenceIds": [
+                "doc-install",
+                "doc-machine",
+                "readme"
+              ]
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-12-06"
+        },
+        "RUN-01": {
+          "answer": "The published Podium execution choices are local user machines and a user-owned VPS or paired machine. No vendor-operated agent host is in the complete download offering.",
+          "subanswers": {
+            "local": {
+              "support": "supported",
+              "answer": "The macOS desktop app runs server, daemon and web UI locally. Experimental Linux and Windows desktop builds offer the same local choice.",
+              "evidenceIds": [
+                "doc-install",
+                "site-download"
+              ]
+            },
+            "byo_remote": {
+              "support": "supported",
+              "answer": "User-owned Linux host via the headless installer or machine pairing.",
+              "evidenceIds": [
+                "doc-install",
+                "doc-machine"
+              ]
+            },
+            "self_hosted": {
+              "support": "supported",
+              "answer": "Headless install on Linux x86_64 and ARM64.",
+              "evidenceIds": [
+                "doc-install",
+                "readme"
+              ]
+            },
+            "managed_cloud": {
+              "support": "unsupported",
+              "answer": "The complete published host choices are the user computer and user VPS, both operated by the user.",
+              "evidenceIds": [
+                "gaps-host-offering"
+              ]
+            },
+            "hybrid": {
+              "support": "supported",
+              "answer": "One server with several paired daemons; work is placed on a chosen machine.",
+              "evidenceIds": [
+                "doc-machine",
+                "doc-workspaces"
+              ]
+            },
+            "provisioning": {
+              "support": "supported",
+              "answer": "Installer, setup UI and single-use pairing command.",
+              "evidenceIds": [
+                "doc-install",
+                "doc-machine"
+              ]
+            },
+            "payer": {
+              "support": "unknown",
+              "answer": "Payer: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "resources": {
+              "support": "unknown",
+              "answer": "Resources: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "region": {
+              "support": "unknown",
+              "answer": "Region: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "Expiry: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "Docs say disconnecting a client does not end the session; the daemon keeps the process for reconnection. Not tested.",
+              "evidenceIds": [
+                "doc-how"
+              ]
+            },
+            "other_device_continuation": {
+              "support": "partial",
+              "answer": "README and website say you can reconnect from desktop, browser or phone browser; a desktop-to-phone move was not tested.",
+              "evidenceIds": [
+                "readme",
+                "site-home"
+              ]
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-12-06"
+        },
+        "RUN-03": {
+          "answer": "Closing a browser tab does not stop the agent process on a running Podium host. Idle sessions may hibernate under configurable policies; a stopped session keeps its transcript, branch and resume reference. Release 0.2.0 says a failed update rolls back and running sessions keep running through the upgrade; database rollback remains a manual restore. Terminal reattachment goes through the driver adopt contract with process-identity and observation-lease checks. Worker-crash and multi-day behavior were not tested.",
+          "subanswers": {
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "Persistent PTY continues when the browser tab closes; clients reattach.",
+              "evidenceIds": [
+                "doc-how",
+                "v4-readme"
+              ]
+            },
+            "worker_crash": {
+              "support": "unknown",
+              "answer": "Worker crash: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "service_restart": {
+              "support": "partial",
+              "answer": "Release 0.2.0 says sessions running during an upgrade keep running on the old terminal host until they end, with some limits, and that a failed update rolls back. The updater manages restart and health confirmation. No restart was run.",
+              "evidenceIds": [
+                "rel-v020",
+                "doc-update"
+              ]
+            },
+            "expiry": {
+              "support": "partial",
+              "answer": "Idle/resource policies and a separate age-backstop can park sessions. Ordinary hibernateSession protects working/compacting agents, but that guard does not apply to every park path. This is not a no-timeout guarantee.",
+              "evidenceIds": [
+                "v4-hibernation",
+                "v4-session-teardown"
+              ]
+            },
+            "transcript_reload": {
+              "support": "supported",
+              "answer": "Transcripts are mirrored and indexed server-side and readable with session read.",
+              "evidenceIds": [
+                "doc-config",
+                "doc-supervise"
+              ]
+            },
+            "process_reconnect": {
+              "support": "supported",
+              "answer": "The daemon keeps the process available so a client can reattach to the same PTY. Terminal reattachment adopts the surviving process through the driver contract with process identity and lease checks; this was not run and does not establish recovery of a dead process.",
+              "evidenceIds": [
+                "doc-how",
+                "doc-agents",
+                "oct9-session",
+                "oct9-terminal"
+              ]
+            },
+            "task_resume": {
+              "support": "partial",
+              "answer": "Hibernation retains session identity and resume reference where a cold resume is possible; issue-backed sessions keep their branch.",
+              "evidenceIds": [
+                "v4-session-teardown",
+                "doc-agents"
+              ]
+            },
+            "state_reconstruction": {
+              "support": "partial",
+              "answer": "Podium can recreate an issue-backed worktree from the retained branch.",
+              "evidenceIds": [
+                "doc-agents",
+                "doc-supervise"
+              ]
+            },
+            "context_loss": {
+              "support": "unknown",
+              "answer": "Context loss: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "duplicate_actions": {
+              "support": "unknown",
+              "answer": "Duplicate actions: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "manual_repair": {
+              "support": "partial",
+              "answer": "Database rollback means restoring podium.db.backup-vupdate-*. Docs add that an epoch-safe restore exists but is not wired to a shipped command, and a bare file copy can leave clients with stale state.",
+              "evidenceIds": [
+                "doc-update",
+                "rel-v030"
+              ]
+            },
+            "multi_day_continuity": {
+              "support": "unknown",
+              "answer": "Multi day continuity: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-12-06"
+        },
+        "TEAM-05": {
+          "answer": "Review is a documented loop: issue stage review, diff and checks, artifacts, offers with merge or send-back buttons, and a Tray of review-ready work. Release 0.3.0 adds quoting text from a reply or review finding into the next message and a full-height reading view with an outline. The board has a key map with a help sheet. Guided-review quality and narrow-screen use were not measured.",
+          "subanswers": {
+            "pending_reviews": {
+              "support": "partial",
+              "answer": "Issues in review stage and offers appear in the Tray; the board shows stages.",
+              "evidenceIds": [
+                "doc-review",
+                "src-agent-guide"
+              ]
+            },
+            "change_understanding": {
+              "support": "partial",
+              "answer": "Reviewers inspect changed files and Git diff; a Git panel is an edge flag.",
+              "evidenceIds": [
+                "doc-review",
+                "v4-flags"
+              ]
+            },
+            "evidence_navigation": {
+              "support": "partial",
+              "answer": "Issue artifacts render in the issue sidebar and offer cards show up to three artifacts.",
+              "evidenceIds": [
+                "src-agent-guide",
+                "doc-review"
+              ]
+            },
+            "comments": {
+              "support": "unknown",
+              "answer": "Comments: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "request_changes": {
+              "support": "partial",
+              "answer": "Offers carry a send-back action with typed feedback that revises the issue. Text from a reply or review finding can be quoted into the next message.",
+              "evidenceIds": [
+                "doc-review",
+                "src-agent-guide",
+                "rel-v030"
+              ]
+            },
+            "shipping_guidance": {
+              "support": "partial",
+              "answer": "Offers recommend merge actions; the merge uses merge-lock.",
+              "evidenceIds": [
+                "doc-review"
+              ]
+            },
+            "effort": {
+              "support": "unknown",
+              "answer": "Effort: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "missed_evidence": {
+              "support": "unknown",
+              "answer": "Missed evidence: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "keyboard": {
+              "support": "partial",
+              "answer": "Board keys cover movement, selection, open, create and property menus with a ? help sheet; ⌘B toggles the deck. Keyboard-only review was not tested.",
+              "evidenceIds": [
+                "v030-board-keys",
+                "rel-v030"
+              ]
+            },
+            "narrow_screen": {
+              "support": "unknown",
+              "answer": "Narrow screen: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "context_switching": {
+              "support": "unknown",
+              "answer": "Context switching: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "roles": {
+              "support": "unknown",
+              "answer": "Roles: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "retained_context": {
+              "support": "unknown",
+              "answer": "Retained context: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-12-06"
+        },
+        "OWN-02": {
+          "answer": "Local desktop and self-hosted installs run on user-controlled machines with a documented state directory. The docs describe stopped full-state backup and automatic pre-migration database-only snapshots retaining three copies. Those snapshots omit artifacts, transcripts, uploads, configuration and secrets; no portable structured export/import contract was established.",
+          "subanswers": {
+            "self_hosting": {
+              "support": "supported",
+              "answer": "Self-hosted headless server and local desktop are documented.",
+              "evidenceIds": [
+                "doc-install",
+                "readme"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "partial",
+              "answer": "Agents require each harness provider account; releases and updates come from GitHub with stable entrypoints on podium.do; usage telemetry is on by default and goes to a Podium relay unless turned off; Podium Connect can publish a public-URL server location to connect.podium.do. It is on by default once a public URL exists and one switch turns it off.",
+              "evidenceIds": [
+                "doc-install",
+                "telemetry-doc",
+                "v030-consent",
+                "changelog",
+                "oct9-config",
+                "nov06c-config-connect"
+              ]
+            },
+            "export": {
+              "support": "partial",
+              "answer": "A stopped copy of the full state root is the documented complete backup. Automatic pre-migration database-only snapshots retain three copies and omit other state. Neither is a documented portable task/history export format.",
+              "evidenceIds": [
+                "doc-update",
+                "doc-config"
+              ]
+            },
+            "import": {
+              "support": "partial",
+              "answer": "Restore is copying the state root back; an epoch-safe restore is not wired to a shipped command.",
+              "evidenceIds": [
+                "doc-update"
+              ]
+            },
+            "formats": {
+              "support": "unknown",
+              "answer": "Formats: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "cancellation": {
+              "support": "unknown",
+              "answer": "Cancellation: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "account_independence": {
+              "support": "partial",
+              "answer": "The documented install path needs no hosted Podium account; the optional password sign-in is local to the instance. Hosted accounts exist in code, and their production availability is unconfirmed.",
+              "evidenceIds": [
+                "doc-install",
+                "doc-availability"
+              ]
+            },
+            "history_portability": {
+              "support": "unknown",
+              "answer": "History portability: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-12-06"
+        }
+      },
+      "after": {
+        "ACC-01": {
+          "answer": "Podium has desktop, CLI and browser clients. The current phone-browser offer conflicts with an unsupported warning for the same routed client, so supported phone availability remains unresolved. Native iPhone is private beta; Android is excluded from the current offered native release, while supported physical-device source-build access is unestablished. Implemented phone actions do not establish native plan or permission parity.",
+          "subanswers": {
+            "desktop_os": {
+              "support": "partial",
+              "answer": "macOS 11 or later (Apple silicon and Intel) is the stable packaged desktop. Linux x86_64 AppImage and Windows x64 installer are published with v0.3.0 and labelled Experimental. The README Windows wording is superseded; docs add that a release can publish without the Windows build.",
+              "evidenceIds": [
+                "site-download",
+                "rel-v030",
+                "rel-v020",
+                "obs-download",
+                "v030-desktop-release",
+                "oct9-windows",
+                "nov06b-doc-install"
+              ]
+            },
+            "mobile_apps": {
+              "support": "partial",
+              "answer": "The native iPhone offering remains private beta (iOS 16.4+). The current native download list omits Android, and the public native specification explicitly excludes Android from its first supported release. Android Expo configuration and an expo start --android target exist; the selected public instructions do not establish supported Android physical-device source-build access. This does not claim that such a build is impossible or require a store/binary channel.",
+              "evidenceIds": [
+                "p541-download",
+                "p541-release",
+                "p541-mobile-product-v040",
+                "p541-mobile-product-main",
+                "p541-mobile-config",
+                "p541-mobile-package",
+                "p541-eas",
+                "p541-contributing",
+                "p541-readme",
+                "p541-ios-build"
+              ]
+            },
+            "browser": {
+              "support": "supported",
+              "answer": "The core server serves a browser client for local or own-server use. For v0.4.0, signing in from another computer requires HTTPS except localhost; a hosted control plane is not required for this self-hosted path.",
+              "evidenceIds": [
+                "rw26-install",
+                "rw26-how",
+                "rw26-release-api"
+              ]
+            },
+            "mobile_browser": {
+              "support": "partial",
+              "answer": "The current v0.4.0 offering describes iPhone/Android browser control of a computer or own VPS. The release recipe builds and packages the Expo export, and the server sends phones to that same /mobile route. Current live docs and the later public source specification still call /mobile unsupported. Implemented packaging and a vendor offer are established; supported shipped phone-browser availability remains unresolved.",
+              "evidenceIds": [
+                "p541-download",
+                "p541-availability",
+                "p541-release",
+                "p541-release-workflow",
+                "p541-root-package",
+                "p541-release-script",
+                "p541-build-clients",
+                "p541-mobile-package",
+                "p541-build-bun",
+                "p541-server",
+                "p541-static",
+                "p541-entry",
+                "p541-mobile-product-v040",
+                "p541-mobile-product-main"
+              ]
+            },
+            "cli": {
+              "support": "supported",
+              "answer": "podium CLI is part of every install with documented command groups.",
+              "evidenceIds": [
+                "doc-cli",
+                "doc-install"
+              ]
+            },
+            "editor_extensions": {
+              "support": "unknown",
+              "answer": "Editor extensions: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "task_actions": {
+              "support": "partial",
+              "answer": "Web and CLI document creating and starting issues, sending input and answering questions, reviewing diffs/artifacts and offers, merging and closing, and resuming hibernated sessions. The routed phone source implements create/start, send/wake, parsed question choices/free text/skip and separate Codex async replies, offer decisions and feedback, text diffs, artifacts and resume actions. The phone support conflict remains unresolved. A question reply or offer response does not establish native plan approval, command-permission approval, exact-revision acceptance or private-beta iPhone action parity.",
+              "evidenceIds": [
+                "doc-quickstart",
+                "doc-supervise",
+                "doc-review",
+                "rw26-review",
+                "rw26-supervise",
+                "rw26-mobile-new",
+                "rw26-mobile-launch",
+                "rw26-mobile-conversation",
+                "rw26-mobile-diff",
+                "rw26-mobile-artifacts",
+                "rw26-mobile-offer",
+                "rw26-mobile-question",
+                "review-phone-session-route",
+                "rw26-mobile-session"
+              ]
+            },
+            "notifications": {
+              "support": "unknown",
+              "answer": "Current docs label notifications non-baseline. The old notifications feature flag is absent from the inspected v0.4.0 registry, but no complete delivery/subscription path was audited. Working phone notifications, OS requirements and plan gates remain unknown; do not carry the v0.3.0 flag statement forward as current.",
+              "evidenceIds": [
+                "rw26-availability",
+                "rw26-flags"
+              ]
+            },
+            "cross_device_continuity": {
+              "support": "partial",
+              "answer": "Desktop/browser clients reattach to shared server state and the surviving process. Download and pinned README explicitly describe desktop or phone-browser access to the own VPS with the laptop off. That is continued remote execution, not moving the execution process; phone supported availability remains contradicted.",
+              "evidenceIds": [
+                "rw26-how",
+                "rw26-agents",
+                "rw26-download",
+                "rw26-readme",
+                "rw26-phone-route",
+                "rw26-availability"
+              ]
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-11-20"
+        },
+        "ACC-04": {
+          "answer": "Local first-run setup and signed own-Linux-VPS installation are documented. Another Linux machine joins with an expiring single-use code and must have an online permitted daemon, repository and authenticated harness. Remote sign-in requires HTTPS beyond localhost. Self-serve vendor-managed execution setup remains unestablished.",
+          "subanswers": {
+            "first_task_setup": {
+              "support": "partial",
+              "answer": "Documented steps: install, run podium, register a repository, confirm a logged-in harness, create and start an issue. No timed run. Stable download and installer entrypoints are podium.do/download and podium.do/install.sh.",
+              "evidenceIds": [
+                "doc-install",
+                "doc-quickstart"
+              ]
+            },
+            "no_git": {
+              "support": "unknown",
+              "answer": "No git: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "local_git_without_remote": {
+              "support": "supported",
+              "answer": "Docs register a local Git repository; cloning applies only when a cloneable origin exists, and docs say to provision local-only repositories on each remote machine yourself.",
+              "evidenceIds": [
+                "doc-workspaces",
+                "doc-machine"
+              ]
+            },
+            "hosted_git": {
+              "support": "partial",
+              "answer": "Repositories with a cloneable origin can be cloned onto a machine with git clone; the issue action pr uses the GitHub CLI. No hosted-Git account integration beyond that was established.",
+              "evidenceIds": [
+                "doc-workspaces",
+                "nov06c-repo-op-clone",
+                "src-repo-op"
+              ]
+            },
+            "prerequisite_guidance": {
+              "support": "partial",
+              "answer": "Setup confirms a detected, logged-in harness and the troubleshooting page lists why an issue cannot start (dependency, machine, repository, harness login, worktree).",
+              "evidenceIds": [
+                "doc-install",
+                "doc-trouble"
+              ]
+            },
+            "managed_cloud_setup": {
+              "support": "unknown",
+              "answer": "The public availability guide still describes hosted workspace requests as pending records needing manual provisioning and production availability as unconfirmed. This does not establish self-serve vendor-managed execution setup; own-VPS setup is a separate documented path.",
+              "evidenceIds": [
+                "rw26-availability",
+                "rw26-install"
+              ]
+            },
+            "byo_vps_onboarding": {
+              "support": "supported",
+              "answer": "A signed headless Linux x86_64/ARM64 installer and browser/terminal setup are documented as a primary deployment. Setup configures server reachability; another Linux worker joins with a single-use one-hour code. Starting on it requires online permitted daemon, repository and harness credentials. v0.4.0 remote sign-in requires HTTPS beyond localhost.",
+              "evidenceIds": [
+                "rw26-install",
+                "rw26-machine",
+                "rw26-download",
+                "rw26-release-api"
+              ]
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-12-06"
+        },
+        "RUN-01": {
+          "answer": "Podium runs agents on a user computer, own Linux VPS or selected paired Linux machine. The full core can be self-hosted. Work on an independent VPS can continue with the controlling laptop closed; the central server and selected worker must stay running and reachable. Vendor-operated agent-compute availability and universal session lifetime remain unknown.",
+          "subanswers": {
+            "local": {
+              "support": "supported",
+              "answer": "The desktop package can run its local server/daemon and agents on the user computer. macOS Apple silicon/Intel is supported; Linux x64 AppImage and Windows x64 desktop builds are experimental. Local execution needs that host running; closing a UI is distinct from sleeping it.",
+              "evidenceIds": [
+                "rw26-download",
+                "rw26-install",
+                "rw26-how"
+              ]
+            },
+            "byo_remote": {
+              "support": "supported",
+              "answer": "The user can run the full Podium server/daemon and agents on an own Linux x86_64/ARM64 VPS, or place work on a paired Linux machine. The selected host needs an online daemon, repository, permission and logged-in harness.",
+              "evidenceIds": [
+                "rw26-download",
+                "rw26-install",
+                "rw26-machine",
+                "rw26-how"
+              ]
+            },
+            "self_hosted": {
+              "support": "supported",
+              "answer": "The documented Linux headless deployment runs the core server, daemon, browser UI and native harness sessions on user-controlled infrastructure; this is broader than a self-managed execution worker.",
+              "evidenceIds": [
+                "rw26-install",
+                "rw26-availability",
+                "rw26-readme"
+              ]
+            },
+            "managed_cloud": {
+              "support": "unknown",
+              "answer": "No generally available vendor-operated agent-compute configuration is established in this pass. The download offering names user computer and own VPS; the docs describe cloud runtimes as non-baseline and hosted provisioning/production status as unconfirmed. Hosted account/control-plane code is insufficient to identify an available vendor compute product.",
+              "evidenceIds": [
+                "rw26-download",
+                "rw26-availability"
+              ]
+            },
+            "hybrid": {
+              "support": "supported",
+              "answer": "A self-hosted server can coordinate multiple paired daemons and place an issue on its selected machine. The central server and chosen worker must both remain running and reachable; a worker alone does not remove a server hosted on the sleeping laptop from the path.",
+              "evidenceIds": [
+                "rw26-how",
+                "rw26-machine"
+              ]
+            },
+            "provisioning": {
+              "support": "supported",
+              "answer": "Primary Linux server onboarding uses the signed installer and setup. Another execution machine joins through a complete generated install command and an expiring single-use code; this is first-class BYO onboarding, not merely a generic SSH possibility.",
+              "evidenceIds": [
+                "rw26-install",
+                "rw26-machine",
+                "rw26-download"
+              ]
+            },
+            "payer": {
+              "support": "unknown",
+              "answer": "Payer: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "resources": {
+              "support": "unknown",
+              "answer": "Resources: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "region": {
+              "support": "unknown",
+              "answer": "Region: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "No universal idle or maximum lifetime is established for own-server sessions. Pinned teardown has hibernation and an age-backstop path with different guards; the scheduler thresholds and all harness lifetimes were outside this bounded pass.",
+              "evidenceIds": [
+                "rw26-session-teardown",
+                "rw26-config"
+              ]
+            },
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "The daemon keeps the surviving harness process available when a client disconnects. The own-VPS offering explicitly says agents continue with the controlling laptop closed, provided server and execution host remain running. This does not promise work on the sleeping execution laptop.",
+              "evidenceIds": [
+                "rw26-how",
+                "rw26-download",
+                "rw26-readme"
+              ]
+            },
+            "other_device_continuation": {
+              "support": "partial",
+              "answer": "Public docs describe clients attaching to the same server state/process, and download/README bridge own-VPS work to another desktop or browser including phone. This is supervision/reconnection on the same host, not baseline process handoff; phone support status remains unresolved.",
+              "evidenceIds": [
+                "rw26-how",
+                "rw26-download",
+                "rw26-readme",
+                "rw26-machine",
+                "rw26-availability",
+                "rw26-phone-route"
+              ]
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-12-06"
+        },
+        "RUN-03": {
+          "answer": "A surviving daemon-hosted process permits client reattachment; saved transcript access is separate. Eligible stopped sessions retain resume state and issue branches can recreate worktrees, but neither establishes lost-compute context recovery. Explicit hibernation and age-backstop parking have different guards, and no universal lifetime is established. Older upgrade/adoption findings retain their original source scope.",
+          "subanswers": {
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "Closing or losing a client connection leaves the daemon-hosted process running for reattachment while the execution host and server remain alive. An own VPS can therefore outlive the controlling laptop connection.",
+              "evidenceIds": [
+                "rw26-how",
+                "rw26-agents",
+                "rw26-download"
+              ]
+            },
+            "worker_crash": {
+              "support": "unknown",
+              "answer": "Worker crash: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "service_restart": {
+              "support": "partial",
+              "answer": "Release 0.2.0 says sessions running during an upgrade keep running on the old terminal host until they end, with some limits, and that a failed update rolls back. The updater manages restart and health confirmation. No restart was run.",
+              "evidenceIds": [
+                "rel-v020",
+                "doc-update"
+              ]
+            },
+            "expiry": {
+              "support": "partial",
+              "answer": "Pinned v0.4.0 hibernate kills the process while retaining resumable state and protects working/compacting sessions; an age-backstop park has no equivalent phase gate. No fixed lifetime, scheduler threshold or unlimited-running guarantee was established in this pass.",
+              "evidenceIds": [
+                "rw26-session-teardown",
+                "rw26-config"
+              ]
+            },
+            "transcript_reload": {
+              "support": "supported",
+              "answer": "The configuration guide documents mirrored/indexed transcripts on the server, and the supervision guide exposes bounded session read. Retained transcript access is distinct from a live process or successful resume.",
+              "evidenceIds": [
+                "rw26-config",
+                "rw26-supervise",
+                "rw26-agents"
+              ]
+            },
+            "process_reconnect": {
+              "support": "supported",
+              "answer": "A browser can reconnect to the same surviving PTY/process on its selected machine. This is a client reattachment claim, not evidence that a dead process or worker is recovered. Prior process-adoption/lease findings remain separately scoped to their original pinned sources.",
+              "evidenceIds": [
+                "rw26-how",
+                "rw26-agents"
+              ]
+            },
+            "task_resume": {
+              "support": "partial",
+              "answer": "A stopped/resumable session retains its record, transcript and resume reference, with an issue branch retained. Explicit hibernate requires a resume reference and refuses working/compacting agents; other park paths differ. The phone implementation calls resume/wake, but phone availability and harness-specific context preservation remain unestablished.",
+              "evidenceIds": [
+                "rw26-agents",
+                "rw26-supervise",
+                "rw26-session-teardown",
+                "rw26-mobile-conversation"
+              ]
+            },
+            "state_reconstruction": {
+              "support": "partial",
+              "answer": "For issue-backed sessions the retained branch lets Podium recreate the worktree after a safe stop. This is file/worktree reconstruction, not proof of context reconstruction after lost compute.",
+              "evidenceIds": [
+                "rw26-agents",
+                "rw26-supervise",
+                "rw26-session-teardown"
+              ]
+            },
+            "context_loss": {
+              "support": "unknown",
+              "answer": "Context loss: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "duplicate_actions": {
+              "support": "unknown",
+              "answer": "Duplicate actions: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "manual_repair": {
+              "support": "partial",
+              "answer": "Database rollback means restoring podium.db.backup-vupdate-*. Docs add that an epoch-safe restore exists but is not wired to a shipped command, and a bare file copy can leave clients with stale state.",
+              "evidenceIds": [
+                "doc-update",
+                "rel-v030"
+              ]
+            },
+            "multi_day_continuity": {
+              "support": "unknown",
+              "answer": "Multi day continuity: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-12-06"
+        },
+        "TEAM-05": {
+          "answer": "Review is a documented loop: issue stage review, diff and checks, artifacts, offers with merge or send-back buttons, and a Tray of review-ready work. Release 0.3.0 adds quoting text from a reply or review finding into the next message and a full-height reading view with an outline. The board has a key map with a help sheet. The desktop Git diff panel is experimental and can be enabled separately. Routed phone diffs, artifact viewing and offer responses are implemented, but supported phone availability remains unresolved. Generic feedback does not approve a native command or an exact code revision.",
+          "subanswers": {
+            "pending_reviews": {
+              "support": "partial",
+              "answer": "Issues in review stage and offers appear in the Tray; the board shows stages.",
+              "evidenceIds": [
+                "doc-review",
+                "src-agent-guide"
+              ]
+            },
+            "change_understanding": {
+              "support": "partial",
+              "answer": "The desktop Git panel is edge/default-off and can be enabled by configuration. Its dock renders GitPanelView, whose changed-file selections open DiffSheet. General review guidance asks for changed files and Git diffs. The separate routed phone Changes screen reads machine-scoped text diffs with pagination or truncation; supported phone availability and guided-review quality remain unresolved.",
+              "evidenceIds": [
+                "rw26-review",
+                "rw26-flags",
+                "rw26-mobile-issue",
+                "rw26-mobile-diff",
+                "rw26-availability",
+                "rw26-phone-route",
+                "rw26-app-shell",
+                "review-right-dock",
+                "review-git-view"
+              ]
+            },
+            "evidence_navigation": {
+              "support": "partial",
+              "answer": "Issue artifacts are copied into issue-owned storage. The phone issue implementation opens them in an in-app viewer; legacy path-only files without a reachable URL remain inert. Phone product-support status is unresolved, so this is not universal phone access to every worker file.",
+              "evidenceIds": [
+                "rw26-review",
+                "rw26-mobile-issue",
+                "rw26-mobile-artifacts",
+                "rw26-availability"
+              ]
+            },
+            "comments": {
+              "support": "unknown",
+              "answer": "Comments: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "request_changes": {
+              "support": "partial",
+              "answer": "Offers carry a send-back action with typed feedback that revises the issue. Text from a reply or review finding can be quoted into the next message. The phone offer card implements input actions by collecting feedback and sending its configured prompt when such an action exists. This is a review decision flow, distinct from harness permission approval, with phone availability still unresolved.",
+              "evidenceIds": [
+                "doc-review",
+                "src-agent-guide",
+                "rel-v030",
+                "rw26-review",
+                "rw26-mobile-offer",
+                "rw26-mobile-conversation",
+                "rw26-availability"
+              ]
+            },
+            "shipping_guidance": {
+              "support": "partial",
+              "answer": "Offers recommend merge actions; the merge uses merge-lock.",
+              "evidenceIds": [
+                "doc-review"
+              ]
+            },
+            "effort": {
+              "support": "unknown",
+              "answer": "Effort: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "missed_evidence": {
+              "support": "unknown",
+              "answer": "Missed evidence: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "keyboard": {
+              "support": "partial",
+              "answer": "Board keys cover movement, selection, open, create and property menus with a ? help sheet; ⌘B toggles the deck. Keyboard-only review was not tested.",
+              "evidenceIds": [
+                "v030-board-keys",
+                "rel-v030"
+              ]
+            },
+            "narrow_screen": {
+              "support": "partial",
+              "answer": "The release-pinned /mobile issue screen includes dedicated changed-file/text-diff and artifact review surfaces, plus offer actions and typed feedback. This establishes implemented narrow-screen review scope only: public docs still call the routed /mobile path unsupported, and no phone usability or availability acceptance test was run.",
+              "evidenceIds": [
+                "rw26-mobile-issue",
+                "rw26-mobile-diff",
+                "rw26-mobile-artifacts",
+                "rw26-mobile-offer",
+                "rw26-phone-route",
+                "rw26-availability",
+                "rw26-download"
+              ]
+            },
+            "context_switching": {
+              "support": "unknown",
+              "answer": "Context switching: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "roles": {
+              "support": "unknown",
+              "answer": "Roles: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "retained_context": {
+              "support": "unknown",
+              "answer": "Retained context: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-12-06"
+        },
+        "OWN-02": {
+          "answer": "The core server, daemon, browser UI and state can run on user-owned infrastructure. Native provider accounts remain necessary. Usage reports default on and can be disabled; crash reports are opt-in. The optional address book is separate from session traffic. Older backup, export and portability findings retain their original scope.",
+          "subanswers": {
+            "self_hosting": {
+              "support": "supported",
+              "answer": "The core server, daemon, local state and browser UI are documented as self-hostable on user-controlled Linux infrastructure, with local desktop also available. A paired worker alone is a narrower configuration and should not be used as core self-hosting evidence.",
+              "evidenceIds": [
+                "rw26-install",
+                "rw26-availability",
+                "rw26-how",
+                "rw26-config"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "partial",
+              "answer": "The self-hosted core uses native harness/provider credentials and its own host state. Downloads and updates use podium.do and GitHub. Usage telemetry is on by default and can be disabled; crash reports are opt-in. The default-on Podium Connect address book can also be disabled and does not relay session traffic; address changes then need manual updates. This does not establish offline operation for every optional vendor feature.",
+              "evidenceIds": [
+                "rw26-install",
+                "rw26-readme",
+                "rw26-privacy",
+                "rw26-config",
+                "tel-2611-telemetry-doc"
+              ]
+            },
+            "export": {
+              "support": "partial",
+              "answer": "A stopped copy of the full state root is the documented complete backup. Automatic pre-migration database-only snapshots retain three copies and omit other state. Neither is a documented portable task/history export format.",
+              "evidenceIds": [
+                "doc-update",
+                "doc-config"
+              ]
+            },
+            "import": {
+              "support": "partial",
+              "answer": "Restore is copying the state root back; an epoch-safe restore is not wired to a shipped command.",
+              "evidenceIds": [
+                "doc-update"
+              ]
+            },
+            "formats": {
+              "support": "unknown",
+              "answer": "Formats: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "cancellation": {
+              "support": "unknown",
+              "answer": "Cancellation: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            },
+            "account_independence": {
+              "support": "partial",
+              "answer": "The documented self-hosted install uses instance setup/sign-in and native harness accounts; a generally available hosted Podium account is not a prerequisite for that path. v0.4.0 supports instance team accounts, while hosted production availability remains unconfirmed. No account-cancellation or portable-history conclusion is added.",
+              "evidenceIds": [
+                "rw26-install",
+                "rw26-availability",
+                "rw26-release-api",
+                "rw26-privacy"
+              ]
+            },
+            "history_portability": {
+              "support": "unknown",
+              "answer": "History portability: not established at v0.3.0; searched on 2026-11-06, see the claim unknown reason. Missing results are not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "checkedAt": "2026-11-06",
+          "nextReviewAt": "2026-12-06"
+        }
+      },
+      "evidenceIds": [
+        "p541-availability",
+        "p541-build-bun",
+        "p541-build-clients",
+        "p541-changelog",
+        "p541-contributing",
+        "p541-download",
+        "p541-eas",
+        "p541-entry",
+        "p541-ios-build",
+        "p541-mobile-config",
+        "p541-mobile-package",
+        "p541-mobile-product-main",
+        "p541-mobile-product-v040",
+        "p541-readme",
+        "p541-release",
+        "p541-release-script",
+        "p541-release-workflow",
+        "p541-root-package",
+        "p541-server",
+        "p541-static",
+        "review-git-view",
+        "review-phone-session-route",
+        "review-right-dock",
+        "rw26-agents",
+        "rw26-app-shell",
+        "rw26-availability",
+        "rw26-changelog",
+        "rw26-config",
+        "rw26-download",
+        "rw26-flags",
+        "rw26-how",
+        "rw26-install",
+        "rw26-machine",
+        "rw26-mobile-artifacts",
+        "rw26-mobile-conversation",
+        "rw26-mobile-diff",
+        "rw26-mobile-issue",
+        "rw26-mobile-launch",
+        "rw26-mobile-new",
+        "rw26-mobile-offer",
+        "rw26-mobile-question",
+        "rw26-mobile-session",
+        "rw26-phone-route",
+        "rw26-privacy",
+        "rw26-readme",
+        "rw26-release-api",
+        "rw26-review",
+        "rw26-session-teardown",
+        "rw26-supervise"
+      ]
     }
   ],
   "context": {
     "roadmapReview": {
-      "checkedAt": "2026-11-13",
+      "checkedAt": "2026-12-14",
       "locations": [
         {
           "url": "https://podium.do/releases/",
-          "result": "Stable 0.3.1 is an update fix; the 0.3.0 feature source scope remains explicit."
+          "result": "Earlier check (2026-11-13): Stable 0.3.1 is an update fix; the 0.3.0 feature source scope remains explicit."
         },
         {
           "url": "https://github.com/madeinorbit/podium/issues",
-          "result": "Public issue page checked; no dated roadmap commitment was established."
+          "result": "Earlier check (2026-11-13): Public issue page checked; no dated roadmap commitment was established."
         },
         {
           "url": "https://podium.do/download/",
-          "result": "Current download offering checked, including experimental desktop clients, phone browser and private-beta iPhone app."
+          "result": "Earlier check (2026-11-13): Current download offering checked, including experimental desktop clients, phone browser and private-beta iPhone app."
+        },
+        {
+          "url": "https://podium.do/docs/llms.txt",
+          "result": "Indexed relevant first-party docs; no dedicated roadmap entry. Live availability docs retain November 6 warning."
+        },
+        {
+          "url": "https://podium.do/releases/",
+          "result": "Stable index latest 0.4.0, December 4."
+        },
+        {
+          "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/CHANGELOG.md",
+          "result": "Pinned Unreleased section empty; stable release and migration notices read."
+        },
+        {
+          "url": "https://api.github.com/repos/madeinorbit/podium/issues?state=all&per_page=30",
+          "result": "24 records; two open user issues concern v0.3.1 superagent defects, not a phone roadmap commitment."
+        },
+        {
+          "url": "https://github.com/madeinorbit/podium/projects",
+          "result": "Fetched rendered page but no dated roadmap commitment exposed; dynamic/project visibility gap."
+        },
+        {
+          "url": "https://api.github.com/repos/madeinorbit/podium/git/trees/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04?recursive=1",
+          "result": "Complete pinned path index; no roadmap-named file."
+        },
+        {
+          "url": "https://podium.do/download/",
+          "result": "Phone browser current offer and undated private-beta native iPhone notice."
+        },
+        {
+          "url": "https://podium.do/docs/llms.txt",
+          "result": "Relevant indexed official docs and availability checked; no separate dated phone reconciliation or Android physical-device source guide exposed."
+        },
+        {
+          "url": "https://podium.do/docs/reference/feature-availability",
+          "result": "Current page retains explicit unsupported /mobile wording and Nov 6 last-modified date."
+        },
+        {
+          "url": "https://podium.do/releases/",
+          "result": "Stable index latest 0.4.0, dated Dec 4; release body gives no explicit phone support transition."
+        },
+        {
+          "url": "https://github.com/madeinorbit/podium/blob/f37c0ae3897a62a3a6d9a7fdb136a4058e0b6e04/CHANGELOG.md",
+          "result": "Pinned Unreleased section empty; dated 0.4.0 notes checked."
+        },
+        {
+          "url": "https://api.github.com/repos/madeinorbit/podium/issues?state=all&per_page=30",
+          "result": "24 records, two issues, neither supplies a phone support reconciliation. Recorded bounded mobile/Android query also returned zero."
+        },
+        {
+          "url": "https://github.com/madeinorbit/podium/projects",
+          "result": "Prior same-day rendered bytes reused; no dated phone commitment exposed. Fresh web viewer failed; dynamic Projects detail remains a gap."
+        },
+        {
+          "url": "https://github.com/madeinorbit/podium/blob/c558f28233550b84da166041bd354d2764988642/apps/mobile/PRODUCT.md",
+          "result": "Current public head timestamp Dec 8; specification bytes match v0.4.0 and still label /mobile unsupported and Android outside first supported native release."
         }
       ],
       "announced": [
@@ -25735,10 +27719,38 @@
           "evidenceIds": [
             "v4-accounts-hub"
           ]
+        },
+        {
+          "criterionId": "ACC-04",
+          "summary": "Stable v0.4.0 release says machine links using plain WebSocket receive no credentials and will be refused after February 2027. This is an announced transport restriction, not a new cloud capability.",
+          "sourceDate": "2026-12-04",
+          "targetDate": null,
+          "evidenceIds": [
+            "rw26-release-api",
+            "rw26-changelog"
+          ]
+        },
+        {
+          "criterionId": "ACC-04",
+          "summary": "Unchanged release notice: plain-WebSocket machine links receive no credentials and will be refused after February 2027; not a new phone or vendor-compute capability.",
+          "sourceDate": "2026-12-04",
+          "targetDate": null,
+          "evidenceIds": [
+            "p541-release",
+            "p541-changelog"
+          ]
         }
       ],
       "gaps": [
-        "No separate dated official roadmap commitment was established in the checked locations."
+        "Earlier check (2026-11-13): No separate dated official roadmap commitment was established in the checked locations.",
+        "No exact day is given for the after-February-2027 machine transport refusal.",
+        "Native iPhone private-beta notice is undated and gives no public-release target, so it is not represented as a dated new shipped feature.",
+        "No complete dedicated public roadmap or dynamic Projects detail was available.",
+        "The live /mobile support warning conflicts with current public phone offering; no dated public reconciliation was found.",
+        "No exact day is given for the future machine-transport cutoff.",
+        "No complete dedicated public roadmap/dynamic Projects view was established.",
+        "Native iPhone private-beta notice has no dated public-release target.",
+        "No authoritative checked public statement reconciles the current phone offer with the same-route unsupported warning."
       ]
     },
     "gapFillReview": {

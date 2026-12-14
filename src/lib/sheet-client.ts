@@ -29,10 +29,11 @@ export function enhanceSheet(root: ParentNode, search: string, labels: Record<st
   const conflict = must.some(k => answers[k] === 'n')
   const closing = sheet.dataset.closing === 'true'
   box.classList.toggle('is-kind', !fits || closing)
-  const verdict = closing ? 'Shutdown notice' : conflict ? 'Conflicts' : fits ? 'Confirmed separately' : 'Needs checking'
+  const confirmed = must.length > 1 ? 'Confirmed separately' : 'Confirmed'
+  const verdict = closing ? 'Shutdown notice' : conflict ? 'Conflicts' : fits ? confirmed : 'Needs checking'
   box.querySelector('[data-verdict]')!.textContent = [
-    must.length ? `${verdict} · ${mustHas} of ${must.length} must-haves` : '',
-    nice.length ? `${nice.filter(has).length} of ${nice.length} preferences` : '',
+    must.length > 1 ? `${verdict} · ${mustHas} of ${must.length} must-haves` : must.length ? verdict : '',
+    nice.length ? `${nice.filter(has).length} of ${nice.length} ${nice.length === 1 ? 'preference' : 'preferences'}` : '',
   ].filter(Boolean).join(' · ')
   const ul = box.querySelector<HTMLElement>('[data-fit]')!
   ul.setAttribute('aria-label', `Your list against ${sheet.dataset.name}`)

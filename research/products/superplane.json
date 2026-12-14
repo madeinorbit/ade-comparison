@@ -5,7 +5,7 @@
  "name": "SuperPlane",
  "category": "A",
  "researchTier": "full-profile",
- "researchState": "reviewed",
+ "researchState": "documented",
  "identity": {
   "website": "https://superplane.com",
   "repository": "https://github.com/superplanehq/superplane",
@@ -43,7 +43,7 @@
   {
    "id": "superplane:ACC-01",
    "criterionId": "ACC-01",
-   "answer": "SuperPlane primarily uses the hosted web/phone-browser app, with a companion CLI and a first-party hardware badge client. The bounded public source and release inventory contains no desktop GUI or native phone app.",
+   "answer": "SuperPlane has a web app, companion CLI, MCP/API access and a separately documented Factory Remote badge. Released v1.1.1 selects phone layouts below 768 CSS pixels and connects task creation, Start, draft planning, task-result decisions and retry controls to server records. Native iOS/Android availability remains unestablished.",
    "support": "partial",
    "availability": "generally-available",
    "delivery": "native",
@@ -54,10 +54,13 @@
      "mcp",
      "badge"
     ],
-    "version": "Targeted first-party source check 2026-11-13. New implementation findings are pinned to eaa40c84cbf7b5e9852043d8a8f0d0b2b6461ce4. Unchanged atomic answers retain the individual source dates and revisions in their cited evidence.",
-    "plan": null,
+    "version": "Targeted first-party source check 2026-11-13. New implementation findings are pinned to eaa40c84cbf7b5e9852043d8a8f0d0b2b6461ce4. Unchanged atomic answers retain the individual source dates and revisions in their cited evidence. Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+    "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
     "os": [],
-    "executionModes": [],
+    "executionModes": [
+     "self-hosted",
+     "managed-cloud"
+    ],
     "region": null,
     "harness": null
    },
@@ -70,11 +73,12 @@
      ]
     },
     "mobile_apps": {
-     "support": "unsupported",
-     "answer": "No native iOS or Android app is distributed; phone access is the mobile web board layout, with no store listing or native build documented.",
+     "support": "unknown",
+     "answer": "The complete v1.1.1 core-repository path inventory and inspected web package contain no native iOS/Android target. They do not rule out a separately distributed client, so public native-app availability remains unestablished.",
      "evidenceIds": [
-      "mobileboard",
-      "cli"
+      "remote-20261214-r-tree",
+      "remote-20261214-r-webpackage",
+      "remote-20261214-releases"
      ]
     },
     "browser": {
@@ -88,9 +92,12 @@
     },
     "mobile_browser": {
      "support": "supported",
-     "answer": "The React web app ships a dedicated mobile board layout (column carousel, bottom bar, mobile task creation), usable from a phone browser.",
+     "answer": "The released v1.1.1 web frontend selects its mobile workspace and task-detail shell below 768 CSS pixels without a phone-feature opt-in. This is browser access; supported mobile OS/browser minimums are not stated.",
      "evidenceIds": [
-      "mobileboard"
+      "remote-20261214-r-app",
+      "remote-20261214-r-mobileshell",
+      "remote-20261214-r-mobilegate",
+      "remote-20261214-r-width"
      ]
     },
     "cli": {
@@ -110,38 +117,55 @@
     },
     "task_actions": {
      "support": "partial",
-     "answer": "Start, steer, approve, review and resume run in the web app; the Factory Remote badge starts tasks and merges PRs with per-file diffs; CLI task ops cover create/close/dispatch.",
+     "answer": "In the v1.1.1 phone web task page, authorized users can create/import and Start tasks, send draft-planning refinement messages and survey answers, inspect activity/check summaries and artifact/PR links, and use state-dependent reject/complete/rerun/continue-fixes controls. Complete is a task-result decision; tool-permission approval, integrated phone diff review, arbitrary PR Request changes and generic steering of active implementation remain unestablished. Separately documented badge controls start tasks and merge PRs with per-file diffs; CLI task operations create, close and dispatch tasks.",
      "evidenceIds": [
       "boardimg",
       "factoryremote",
       "cli",
-      "agenttools"
+      "agenttools",
+      "remote-20261214-r-mobilecreate",
+      "remote-20261214-r-mobiledetail",
+      "remote-20261214-r-mobilerefine",
+      "remote-20261214-r-analysis",
+      "remote-20261214-r-mobilesections",
+      "remote-20261214-r-review",
+      "remote-20261214-r-footer"
      ]
     },
     "notifications": {
      "support": "partial",
-     "answer": "In-app websocket notifications, browser notification settings, Slack/Discord/SMTP messaging and badge toast plus case lights exist; per-client delivery matrix unestablished.",
+     "answer": "The released web app can display browser Notification API messages from an enabled authenticated websocket subscription when the browser grants permission. Native-app push, phone OS/browser coverage and delivery with the browser suspended or closed remain unknown. Separately documented Slack/Discord/SMTP messaging and badge toast/case lights retain their earlier client scope.",
      "evidenceIds": [
       "core",
       "components",
       "rbac",
-      "factoryremote"
+      "factoryremote",
+      "remote-20261214-r-app",
+      "remote-20261214-r-notifications",
+      "remote-20261214-r-notifyhook"
      ]
     },
     "cross_device_continuity": {
      "support": "partial",
-     "answer": "Durable server-side runs plus the web board and badge clients reachable from anywhere imply continuation; explicit handoff unestablished.",
+     "answer": "The released phone frontend accesses the same installation task and planning-session records through authenticated routes. Browser reconnect refetches missed task/run/artifact data. This establishes task-record continuity, not transfer or reconstruction of a terminated agent process. A complete documented cross-device handoff procedure was not found. The separately documented web and badge clients remain other access surfaces.",
      "evidenceIds": [
       "implement",
       "overview",
-      "factoryremote"
+      "factoryremote",
+      "remote-20261214-r-app",
+      "remote-20261214-r-mobiledetail",
+      "remote-20261214-r-websocket",
+      "remote-20261214-tasks"
      ]
     }
    },
    "limitations": [
-    "This source pass establishes only the named atomic answers. Other parts retain their documented source gaps; no hands-on test was performed."
+    "Phone Approve completes a task result; it is not tool-permission approval or PR merging. Draft refinement does not establish steering an active implementation run.",
+    "Integrated phone code-diff review, arbitrary Request changes, native-app distribution and mobile OS/browser minimums remain unestablished.",
+    "Browser notifications need an enabled authenticated subscription and Notification permission; suspended/closed-phone delivery is unknown.",
+    "The inspected phone frontend belongs to released v1.1.1. Its parity with the hosted frontend and customer-worker phone actions is unestablished."
    ],
-   "unknownReason": null,
+   "unknownReason": "Native iOS/Android distribution, mobile OS/browser minimums, phone tool-permission/diff/change-request parity and hosted phone/worker version compatibility remain unestablished.",
    "evidenceIds": [
     "overview",
     "quickstart",
@@ -150,13 +174,41 @@
     "boardimg",
     "agenttools",
     "factoryremote",
-    "gaps41-native-inventory"
+    "gaps41-native-inventory",
+    "remote-20261214-r-tree",
+    "remote-20261214-r-webpackage",
+    "remote-20261214-releases",
+    "remote-20261214-r-app",
+    "remote-20261214-r-mobileshell",
+    "remote-20261214-r-mobilegate",
+    "remote-20261214-r-width",
+    "remote-20261214-r-mobilecreate",
+    "remote-20261214-r-mobiledetail",
+    "remote-20261214-r-mobilerefine",
+    "remote-20261214-r-analysis",
+    "remote-20261214-r-mobilesections",
+    "remote-20261214-r-review",
+    "remote-20261214-r-footer",
+    "core",
+    "components",
+    "rbac",
+    "remote-20261214-r-notifications",
+    "remote-20261214-r-notifyhook",
+    "implement",
+    "remote-20261214-r-websocket",
+    "remote-20261214-tasks",
+    "remote-20261214-vm",
+    "remote-20261214-r-compose"
    ],
    "checkedAt": "2026-11-12",
    "nextReviewAt": "2027-05-11",
-   "researcher": "researcher-ade41",
-   "publication": "public-candidate",
-   "review": null,
+   "researcher": "remote-author-574",
+   "publication": "public-reviewed",
+   "review": {
+    "reviewer": "remote-review-575",
+    "date": "2026-12-14",
+    "contentHash": "e7db05019d48b4a3aaa46584db3bbd4b0100e1f3879f0984f6185bb2c7ab63ae"
+   },
    "contradictions": []
   },
   {
@@ -356,7 +408,7 @@
   {
    "id": "superplane:ACC-04",
    "criterionId": "ACC-04",
-   "answer": "First task completes in under 5 minutes via signup, GitHub connection with automatic issue import and board Start on a small task; hosted-Git, prerequisite, managed-cloud and BYO server onboarding are first-class. Local directories and local-only repos have no intake path.",
+   "answer": "Hosted onboarding guides account and GitHub setup before a first task. The documented v1.1.1 self-hosted path installs the complete core on a public-HTTPS Linux VM, creates an installation owner and configures its GitHub App. Enterprise Kubernetes has separate Terraform/browser/Helm onboarding. Local directories and local-only Git repositories retain their earlier unsupported scope.",
    "support": "partial",
    "availability": "generally-available",
    "delivery": "native",
@@ -364,10 +416,14 @@
     "surfaceIds": [
      "web"
     ],
-    "version": "Engine eaa40c84 (2026-11-12); cloud docs pass 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28)",
-    "plan": null,
+    "version": "Engine eaa40c84 (2026-11-12); Cloud documentation checked 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28) Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+    "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
     "os": [],
-    "executionModes": [],
+    "executionModes": [
+     "self-hosted",
+     "managed-cloud",
+     "byo-remote"
+    ],
     "region": null,
     "harness": null
    },
@@ -422,17 +478,20 @@
     },
     "byo_vps_onboarding": {
      "support": "supported",
-     "answer": "Self-hosting offers a Docker Compose single-Linux-VM path and an Enterprise Terraform/Kubernetes path for AWS/Azure/GCP with owner setup and Fleet Manager runner provisioning.",
+     "answer": "There is a first-party public-HTTPS single-Linux-VM onboarding path for v1.1.1: configure DNS/80/443, install Docker Compose, download the release and run its installer, create the installation owner and select Community or a licensed Enterprise edition, then configure the installation GitHub App/repository. The release requires Fleet Manager 0.2.0 and Runner 0.3.0; reserve 2 vCPU/8 GB/30 GB per concurrent runner plus core-service capacity. Enterprise Kubernetes has separate Terraform/browser/Helm onboarding.",
      "evidenceIds": [
-      "selfhost",
-      "selfinstall"
+      "remote-20261214-vm",
+      "remote-20261214-install",
+      "remote-20261214-selfhost"
      ]
     }
    },
    "limitations": [
-    "Only the cited atomic findings are established. Folder-without-Git and local-Git-without-remote have no implementation."
+    "The VM guide requires DNS, ports 80/443, Docker Compose, compatible Fleet Manager/Runner versions and capacity for core services plus workers.",
+    "The documented VM versions are SuperPlane 1.1.1, Fleet Manager 0.2.0 and Runner 0.3.0; newer defaults are not interchangeable.",
+    "This installer deploys the complete core. It does not establish enrollment of a customer worker into SuperPlane Cloud or every hosted phone action."
    ],
-   "unknownReason": null,
+   "unknownReason": "Hosted customer-worker enrollment, supported host/component versions and phone-action parity remain unestablished by these installation instructions.",
    "evidenceIds": [
     "quickstart",
     "how",
@@ -440,16 +499,20 @@
     "sourcecontrol",
     "selfhost",
     "selfinstall",
-    "checkout"
+    "checkout",
+    "remote-20261214-vm",
+    "remote-20261214-install",
+    "remote-20261214-selfhost",
+    "remote-20261214-releases"
    ],
    "checkedAt": "2026-11-12",
    "nextReviewAt": "2027-03-12",
-   "researcher": "researcher-08",
+   "researcher": "remote-author-574",
    "publication": "public-reviewed",
    "review": {
-    "reviewer": "reviewer-14",
-    "date": "2026-11-12",
-    "contentHash": "ace86754c1cc67124b0935d6a71cd179992b3be8fca722678b49848b4b737770"
+    "reviewer": "remote-review-575",
+    "date": "2026-12-14",
+    "contentHash": "955dd8900ad9f33bca4ce872d227abdc8b664cdd3acb26f6513243e93227d26c"
    },
    "contradictions": []
   },
@@ -2611,7 +2674,7 @@
   {
    "id": "superplane:RUN-01",
    "criterionId": "RUN-01",
-   "answer": "Agents execute on SuperPlane-managed Linux machines or self-hosted servers, never on the user laptop; per-node timeouts bound runs; durable execution plus web and badge clients imply laptop independence, with explicit disconnect/continuation tests unestablished. Idle and maximum lifetimes are unverified.",
+   "answer": "Execution is documented on managed Cloud machines, a user-controlled Community Linux VM or Enterprise Kubernetes. Team and Enterprise also advertise customer execution machines with SuperPlane Cloud managing the rest. Accepted tasks on a separate running VM are dispatched by server services independently of the originating laptop; phone access uses that installation’s records. A first-class laptop-local workflow and hosted phone/customer-worker compatibility remain unestablished.",
    "support": "partial",
    "availability": "generally-available",
    "delivery": "native",
@@ -2619,29 +2682,37 @@
     "surfaceIds": [
      "web"
     ],
-    "version": "Engine eaa40c84 (2026-11-12); cloud docs pass 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28)",
-    "plan": null,
+    "version": "Engine eaa40c84 (2026-11-12); Cloud documentation checked 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28) Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+    "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
     "os": [],
-    "executionModes": [],
+    "executionModes": [
+     "self-hosted",
+     "managed-cloud",
+     "byo-remote",
+     "hybrid"
+    ],
     "region": null,
     "harness": null
    },
    "subanswers": {
     "local": {
-     "support": "unsupported",
-     "answer": "No laptop-local execution target exists: documented targets are managed Linux machines or self-hosted servers, with no local-runner mode after checking setup, install and CLI sources.",
+     "support": "unknown",
+     "answer": "Current sources describe Cloud runners, customer machines and a full Linux-VM installation. They establish neither a first-class originating-computer local workflow nor a universal exclusion of user computers running supported Linux infrastructure.",
      "evidenceIds": [
-      "costs",
-      "selfhost",
-      "quickstart"
+      "remote-20261214-vm",
+      "remote-20261214-agents",
+      "remote-20261214-pricing",
+      "remote-20261214-r-compose"
      ]
     },
     "byo_remote": {
      "support": "supported",
-     "answer": "Single-VM Docker Compose and Enterprise Kubernetes installs run agent work on user-owned servers with Fleet Manager runner VMs.",
+     "answer": "Agent execution on customer-controlled machines is documented in two configurations: full core self-hosting on a Linux VM or Enterprise Kubernetes, and customer machines running automations while SuperPlane Cloud manages the rest on Team/Enterprise. These are distinct from model BYOK/BYOS.",
      "evidenceIds": [
-      "selfhost",
-      "selfinstall"
+      "remote-20261214-vm",
+      "remote-20261214-selfhost",
+      "remote-20261214-pricing",
+      "remote-20261214-agents"
      ]
     },
     "self_hosted": {
@@ -2662,12 +2733,14 @@
      ]
     },
     "hybrid": {
-     "support": "partial",
-     "answer": "BYOK/BYOS splits model billing from SuperPlane machine billing; cloud control with self-hosted runners is unverified.",
+     "support": "supported",
+     "answer": "Team and Enterprise explicitly offer customer machines that run automations while SuperPlane Cloud manages the rest. This is a hosted control plane with self-managed execution, separate from full core self-hosting and from provider-key billing choices. The selected pages do not establish the complete worker-registration/onboarding procedure or supported remote-host OS matrix for that hybrid offering. BYOK/BYOS separately change model billing, not worker placement.",
      "evidenceIds": [
       "byok",
       "byos",
-      "modelsrc"
+      "modelsrc",
+      "remote-20261214-pricing",
+      "remote-20261214-agents"
      ]
     },
     "provisioning": {
@@ -2715,24 +2788,33 @@
     },
     "client_disconnect": {
      "support": "partial",
-     "answer": "Durable execution resumes from known boundaries after interruptions; an explicit originating-client disconnect test is unverified.",
+     "answer": "In released v1.1.1, accepted task dispatch is persisted in a backend database transaction and queued to server-side execution; the single-host package runs core/queue/workers on the Linux VM. Browser websocket reconnect refetches missed task state. This establishes separation of accepted dispatch from the browser connection; complete run completion, worker-crash survival, timeout and expiry continuity are not guaranteed by this inspection.",
      "evidenceIds": [
-      "implement"
+      "remote-20261214-r-dispatch",
+      "remote-20261214-r-compose",
+      "remote-20261214-r-websocket",
+      "remote-20261214-vm"
      ]
     },
     "other_device_continuation": {
      "support": "partial",
-     "answer": "The web board and task records are reachable from any device; an explicit continue-from-another-device test is unverified.",
+     "answer": "A second authenticated phone browser reaches the same released task/planning/artifact routes on the installation; no paired originating desktop is required by that client/server configuration. Access to task records and subsequent actions is established by source. Reattachment to a lost agent process, session expiry and an explicit end-to-end device-handoff procedure remain unknown.",
      "evidenceIds": [
-      "boardimg",
-      "done"
+      "remote-20261214-r-app",
+      "remote-20261214-r-mobiledetail",
+      "remote-20261214-r-mobilerefine",
+      "remote-20261214-r-compose",
+      "remote-20261214-r-websocket"
      ]
     }
    },
    "limitations": [
-    "Only the cited atomic findings are established. Run lifetimes and explicit disconnect/continuation tests are unverified."
+    "The Community phone/VM route is source-inspected at v1.1.1 and requires reachable core, database, queue, worker services, credentials and permissions.",
+    "The originating laptop can disconnect when it is separate from the execution VM; the execution VM and workers must keep running. This does not establish crash, restart, expiry or completion guarantees.",
+    "Team/Enterprise own-worker entitlement is documented separately; enrollment, hosted frontend revision, host OS/version and exact phone actions remain unestablished.",
+    "Earlier managed-compute billing, regions and per-node timeouts retain their November 2026 evidence scope; idle and maximum run lifetimes remain unverified."
    ],
-   "unknownReason": null,
+   "unknownReason": "A supported originating-computer local workflow, hosted phone/customer-worker compatibility and host-failure/expiry recovery remain unestablished.",
    "evidenceIds": [
     "costs",
     "selfhost",
@@ -2750,16 +2832,27 @@
     "done",
     "factoryremote",
     "claudespec",
-    "runneridle"
+    "runneridle",
+    "remote-20261214-vm",
+    "remote-20261214-selfhost",
+    "remote-20261214-pricing",
+    "remote-20261214-agents",
+    "remote-20261214-r-dispatch",
+    "remote-20261214-r-compose",
+    "remote-20261214-r-websocket",
+    "remote-20261214-r-app",
+    "remote-20261214-r-mobiledetail",
+    "remote-20261214-r-mobilerefine",
+    "remote-20261214-releases"
    ],
    "checkedAt": "2026-11-12",
    "nextReviewAt": "2027-03-12",
-   "researcher": "researcher-08",
+   "researcher": "remote-author-574",
    "publication": "public-reviewed",
    "review": {
-    "reviewer": "reviewer-14",
-    "date": "2026-11-12",
-    "contentHash": "a62ece968cf4e839ee48e4ba97a25ea88bbccd7e3bd91a853caabe598569cbaf"
+    "reviewer": "remote-review-575",
+    "date": "2026-12-14",
+    "contentHash": "465fa4a1093aa82232e650cb98c22960f5d0fcd3be0505f4b2f3cb56ce0a4e75"
    },
    "contradictions": []
   },
@@ -2896,7 +2989,7 @@
   {
    "id": "superplane:RUN-03",
    "criterionId": "RUN-03",
-   "answer": "Durable execution records state between steps so transient failures resume from known boundaries with websocket refetch on reconnect; idempotency keys guard usage records; task/run/check/artifact history persists. Explicit crash, restart, expiry and multi-day tests are unrecorded.",
+   "answer": "Task/run/check/artifact history and usage idempotency are documented. In released v1.1.1, browser reconnect refetches task data; phone Rerun retries the current step, eligible Reopen reopens a task, and Continue fixes restarts an existing fixes target. These controls do not establish recovery of a terminated agent process or a phone rerun-from-start choice.",
    "support": "partial",
    "availability": "generally-available",
    "delivery": "native",
@@ -2904,10 +2997,13 @@
     "surfaceIds": [
      "web"
     ],
-    "version": "Engine eaa40c84 (2026-11-12); cloud docs pass 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28)",
-    "plan": null,
+    "version": "Engine eaa40c84 (2026-11-12); Cloud documentation checked 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28) Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+    "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
     "os": [],
-    "executionModes": [],
+    "executionModes": [
+     "self-hosted",
+     "managed-cloud"
+    ],
     "region": null,
     "harness": null
    },
@@ -2951,19 +3047,24 @@
      ]
     },
     "process_reconnect": {
-     "support": "partial",
-     "answer": "Boundary resume plus websocket invalidation and refetch on reconnect re-establish state; process-level reconnection semantics are unverified.",
+     "support": "unknown",
+     "answer": "The v1.1.1 browser reconnect path refetches task, planning, event, artifact and run data. It does not establish reattachment to a terminated or replaced agent process; task rerun dispatches another attempt. The current Implement page does not repeat the older boundary-resume wording.",
      "evidenceIds": [
-      "implement",
-      "wsreconnect"
+      "remote-20261214-r-websocket",
+      "remote-20261214-r-footer",
+      "remote-20261214-implement"
      ]
     },
     "task_resume": {
      "support": "partial",
-     "answer": "Tasks resume via boundary continuation and correction loops; full state-reconstruction fidelity is unverified.",
+     "answer": "On the released phone task page, Rerun retries the current step, Reopen reopens an eligible closed task, and Continue fixes restarts an existing fixes target. Draft refinement can accept another message through its restartable session path. These actions do not establish same-process recovery; a distinct phone rerun-from-start entry point was not established by the inspected route.",
      "evidenceIds": [
-      "implement",
-      "verify"
+      "remote-20261214-r-mobiledetail",
+      "remote-20261214-r-mobilesections",
+      "remote-20261214-r-review",
+      "remote-20261214-r-footer",
+      "remote-20261214-r-footerkinds",
+      "remote-20261214-r-analysis"
      ]
     },
     "state_reconstruction": {
@@ -3008,9 +3109,11 @@
     }
    },
    "limitations": [
-    "Only the cited atomic findings are established. Live recovery behaviors have no implementation-level tests recorded."
+    "Earlier boundary-recovery documentation applies to its cited release; the v1.1.1 phone retry controls do not establish worker, service or host recovery.",
+    "Task-record reload differs from agent-process reattachment. Exact retained in-memory context, expiry recovery, complete state reconstruction and multi-day behavior remain unverified.",
+    "Usage idempotency is distinct from exactly-once agent actions."
    ],
-   "unknownReason": null,
+   "unknownReason": "Terminated-process reattachment, a distinct phone from-start control and complete crash/expiry state reconstruction remain unestablished.",
    "evidenceIds": [
     "implement",
     "implement-auto",
@@ -3020,16 +3123,25 @@
     "security",
     "wsreconnect",
     "idempot",
-    "costs"
+    "costs",
+    "remote-20261214-r-websocket",
+    "remote-20261214-r-footer",
+    "remote-20261214-implement",
+    "remote-20261214-r-mobiledetail",
+    "remote-20261214-r-mobilesections",
+    "remote-20261214-r-review",
+    "remote-20261214-r-footerkinds",
+    "remote-20261214-r-analysis",
+    "remote-20261214-releases"
    ],
    "checkedAt": "2026-11-12",
    "nextReviewAt": "2027-03-12",
-   "researcher": "researcher-08",
+   "researcher": "remote-author-574",
    "publication": "public-reviewed",
    "review": {
-    "reviewer": "reviewer-14",
-    "date": "2026-11-12",
-    "contentHash": "95d07d45a0299958c4c4809b6bda015d70ee86d6d1896c715550216aa8d37fd1"
+    "reviewer": "remote-review-575",
+    "date": "2026-12-14",
+    "contentHash": "ee2b66e1b8f62a68735bb82308d38e23184034fb5c2cdf7731317528339f1f1c"
    },
    "contradictions": []
   },
@@ -4239,7 +4351,7 @@
   {
    "id": "superplane:TEAM-05",
    "criterionId": "TEAM-05",
-   "answer": "Verify columns, Review-number links, merge-confidence scoring, agent reviews, PR-feedback loops and completion-rule guidance structure review with evidence navigation; keyboard and narrow-screen support are minimal; effort, missed-evidence and context-switching measures have no implementation. The badge client adds toast-driven review with per-file diffs and merge control.",
+   "answer": "The web review workflow includes Verify queues, review links, merge-confidence evidence and PR-feedback loops; the badge separately offers per-file diffs and merge control. The v1.1.1 phone layout adds stacked task decisions, check/activity summaries, file outputs and external PR links. Integrated phone diff review and arbitrary Request changes remain unestablished.",
    "support": "partial",
    "availability": "generally-available",
    "delivery": "native",
@@ -4247,10 +4359,13 @@
     "surfaceIds": [
      "web"
     ],
-    "version": "Engine eaa40c84 (2026-11-12); cloud docs pass 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28)",
-    "plan": null,
+    "version": "Engine eaa40c84 (2026-11-12); Cloud documentation checked 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28) Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+    "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
     "os": [],
-    "executionModes": [],
+    "executionModes": [
+     "self-hosted",
+     "managed-cloud"
+    ],
     "region": null,
     "harness": null
    },
@@ -4326,9 +4441,13 @@
     },
     "narrow_screen": {
      "support": "partial",
-     "answer": "The mobile board layout serves narrow screens; an explicit narrow-screen support statement is unverified.",
+     "answer": "The released phone-width task page presents task-review decisions, check/activity summaries, file outputs and external PR links in a stacked phone layout below 768 CSS pixels. This is source-inspected narrow-screen evidence navigation, not proof of an integrated phone diff-review or Request changes workflow.",
      "evidenceIds": [
-      "mobileboard"
+      "remote-20261214-r-app",
+      "remote-20261214-r-width",
+      "remote-20261214-r-mobiledetail",
+      "remote-20261214-r-mobilesections",
+      "remote-20261214-r-review"
      ]
     },
     "context_switching": {
@@ -4356,9 +4475,10 @@
     }
    },
    "limitations": [
-    "Only the cited atomic findings are established. Effort, missed-evidence and context-switching measures have no implementation."
+    "Phone task completion is separate from tool-permission approval, PR merge and an arbitrary change-request workflow.",
+    "Effort, missed-evidence and context-switching measurements retain their earlier unsupported scope."
    ],
-   "unknownReason": null,
+   "unknownReason": "Integrated phone code-diff/artifact-review parity and arbitrary phone Request changes are unestablished; phone output/link access does not prove those interactions.",
    "evidenceIds": [
     "boardimg",
     "verify",
@@ -4368,16 +4488,22 @@
     "done",
     "factoryremote",
     "kbd",
-    "mobileboard"
+    "mobileboard",
+    "remote-20261214-r-app",
+    "remote-20261214-r-width",
+    "remote-20261214-r-mobiledetail",
+    "remote-20261214-r-mobilesections",
+    "remote-20261214-r-review",
+    "remote-20261214-releases"
    ],
    "checkedAt": "2026-11-12",
    "nextReviewAt": "2027-03-12",
-   "researcher": "researcher-08",
+   "researcher": "remote-author-574",
    "publication": "public-reviewed",
    "review": {
-    "reviewer": "reviewer-14",
-    "date": "2026-11-12",
-    "contentHash": "e46611dfb331c378d285e8a3558a1caa43dc2bf961661bae63fda2dbc2dd2c9b"
+    "reviewer": "remote-review-575",
+    "date": "2026-12-14",
+    "contentHash": "eac3ae563a85a5ba103cb04abea705b9591badcf9aa0edfac468e4c1728cab41"
    },
    "contradictions": []
   },
@@ -5334,7 +5460,7 @@
   {
    "id": "superplane:OWN-02",
    "criterionId": "OWN-02",
-   "answer": "Community single-VM and Enterprise Kubernetes installs run the factory on user infrastructure with own model costs; code and credentials stay in-network on self-host. Required vendor services and data portability beyond usage export are only partly covered.",
+   "answer": "Community v1.1.1 can deploy the full core app, database, queue and worker manager on a Linux VM; Enterprise Kubernetes is separately licensed. Team/Enterprise customer workers with SuperPlane Cloud are a different offering. Downloads, configured model/repository services and Enterprise licensing remain dependencies; complete runtime-egress and account-independence auditing is unestablished. Existing usage export and portability limits retain their original scope.",
    "support": "partial",
    "availability": "generally-available",
    "delivery": "native",
@@ -5342,30 +5468,35 @@
     "surfaceIds": [
      "web"
     ],
-    "version": "Engine eaa40c84 (2026-11-12); cloud docs pass 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28)",
-    "plan": null,
+    "version": "Engine eaa40c84 (2026-11-12); Cloud documentation checked 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28) Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+    "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
     "os": [],
-    "executionModes": [],
+    "executionModes": [
+     "self-hosted",
+     "managed-cloud",
+     "hybrid"
+    ],
     "region": null,
     "harness": null
    },
    "subanswers": {
     "self_hosting": {
      "support": "supported",
-     "answer": "Community single-VM and Enterprise Kubernetes installs run user-controlled factories.",
+     "answer": "The core ADE is deployable on user-controlled infrastructure: Community on a single Linux VM via the v1.1.1 Docker Compose package, or Enterprise-licensed Kubernetes on AWS/Azure/GCP. This includes the core app/database/queue, rather than only a customer-managed agent worker.",
      "evidenceIds": [
-      "selfhost",
-      "selfinstall",
-      "pricing"
+      "remote-20261214-vm",
+      "remote-20261214-selfhost",
+      "remote-20261214-r-compose"
      ]
     },
     "vendor_dependencies": {
      "support": "partial",
-     "answer": "Installer service, model providers and repo apps are required; the full list is unverified.",
+     "answer": "The Community single-VM flow creates an owner on the installation and runs core services there; it still downloads vendor images/releases and uses configured model/repository services. Enterprise Kubernetes requires a license. The separate Team/Enterprise own-worker offering retains SuperPlane Cloud as control plane. Complete runtime egress and account independence remain unestablished.",
      "evidenceIds": [
-      "cli",
-      "modelsrc",
-      "sourcecontrol"
+      "remote-20261214-vm",
+      "remote-20261214-install",
+      "remote-20261214-pricing",
+      "remote-20261214-r-compose"
      ]
     },
     "export": {
@@ -5417,9 +5548,10 @@
     }
    },
    "limitations": [
-    "Only the cited atomic findings are established. Import and full portability have no implementation."
+    "Self-managed execution workers with vendor Cloud control are separate from full-core self-hosting.",
+    "Full runtime egress and account independence were not audited. Import and full task/history portability retain their earlier unsupported scope."
    ],
-   "unknownReason": null,
+   "unknownReason": "Complete runtime dependency/account-independence behavior and full task/context/history portability remain only partly established.",
    "evidenceIds": [
     "selfhost",
     "selfinstall",
@@ -5429,16 +5561,22 @@
     "sourcecontrol",
     "security",
     "usageexport",
-    "done"
+    "done",
+    "remote-20261214-vm",
+    "remote-20261214-selfhost",
+    "remote-20261214-r-compose",
+    "remote-20261214-install",
+    "remote-20261214-pricing",
+    "remote-20261214-releases"
    ],
    "checkedAt": "2026-11-12",
    "nextReviewAt": "2027-05-11",
-   "researcher": "researcher-08",
+   "researcher": "remote-author-574",
    "publication": "public-reviewed",
    "review": {
-    "reviewer": "reviewer-14",
-    "date": "2026-11-12",
-    "contentHash": "898875f23a49cf6402fc91d3b52ffe25326f830cb91fdb02aac15e9c5f20ab60"
+    "reviewer": "remote-review-575",
+    "date": "2026-12-14",
+    "contentHash": "eece9dcd08e2343f359643b1ace2ba13d8312b41d41d60e27567f91bb4bae1e6"
    },
    "contradictions": []
   },
@@ -7338,6 +7476,357 @@
    "visibility": "public",
    "commit": "86823df0db8e73c1f7ed82e947b02254accfc9f8",
    "path": "docs/product-analytics.md"
+  },
+  {
+   "id": "remote-20261214-r-tree",
+   "kind": "source-inspected",
+   "url": "https://api.github.com/repos/superplanehq/superplane/git/trees/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a?recursive=1",
+   "title": "SuperPlane released source inventory",
+   "locator": "recursive tree of 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a; truncated=false",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "The complete source-path inventory was checked for mobile/native packaging and roadmap paths. It contains the phone web UI. No native iOS/Android target or ROADMAP file was located in this repository; this cannot rule out a separate distribution outside this repository.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "."
+  },
+  {
+   "id": "remote-20261214-r-webpackage",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/package.json",
+   "title": "SuperPlane web package distribution",
+   "locator": "web_src/package.json scripts and dependencies",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "The inspected client package is a Vite/React web app. It is not proof that no separate native application exists elsewhere.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/package.json"
+  },
+  {
+   "id": "remote-20261214-releases",
+   "kind": "documented",
+   "url": "https://api.github.com/repos/superplanehq/superplane/releases?per_page=10",
+   "title": "SuperPlane public releases",
+   "locator": "release tag v1.1.1; target_commitish and body Source commit; assets; release 2026-12-08",
+   "sourceDate": "2026-12-08",
+   "retrievedAt": "2026-12-14",
+   "finding": "v1.1.1 identifies source commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a. Fleet/runner releases are separate. A later main commit is not substituted for the released feature scope.",
+   "visibility": "public",
+   "commit": null,
+   "path": null
+  },
+  {
+   "id": "remote-20261214-r-app",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/App.tsx",
+   "title": "SuperPlane released web routes",
+   "locator": "web_src/src/App.tsx:87-91,179-198,455-459",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Authenticated factory workspace/task routes invoke the mobile shell/detail switches. The common organization scope mounts browser notifications. This connects inspected mobile components to accessible released routes.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/App.tsx"
+  },
+  {
+   "id": "remote-20261214-r-mobileshell",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/pages/factories/mobile/MobileShellSwitch.tsx",
+   "title": "SuperPlane phone route switches",
+   "locator": "web_src/src/pages/factories/mobile/MobileShellSwitch.tsx:16-33",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Workspace and task routes select the phone shell at phone width, with desktop fallback. This is a web UI, not a native mobile distribution.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/pages/factories/mobile/MobileShellSwitch.tsx"
+  },
+  {
+   "id": "remote-20261214-r-mobilegate",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/pages/factories/mobile/useMobileFactoryShell.ts",
+   "title": "SuperPlane phone shell gate",
+   "locator": "web_src/src/pages/factories/mobile/useMobileFactoryShell.ts:7-8",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "The mobile shell depends on useIsMobile, with no experimental opt-in gate in this hook.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/pages/factories/mobile/useMobileFactoryShell.ts"
+  },
+  {
+   "id": "remote-20261214-r-width",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/hooks/use-mobile.ts",
+   "title": "SuperPlane phone breakpoint",
+   "locator": "web_src/src/hooks/use-mobile.ts:3-6,14-27",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "The phone layout uses viewport width below 768 CSS pixels and listens for viewport changes. No mobile OS/browser minimum is established by this code.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/hooks/use-mobile.ts"
+  },
+  {
+   "id": "remote-20261214-r-mobilecreate",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/pages/factories/mobile/MobileCreateTaskButton.tsx",
+   "title": "SuperPlane phone task creation",
+   "locator": "web_src/src/pages/factories/mobile/MobileCreateTaskButton.tsx:17-43",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Phone creation delegates to the common create-task flow or configured intake import, with mobile UI.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/pages/factories/mobile/MobileCreateTaskButton.tsx"
+  },
+  {
+   "id": "remote-20261214-r-mobiledetail",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/pages/factories/mobile/MobileTaskDetailPage.tsx",
+   "title": "SuperPlane phone task detail",
+   "locator": "web_src/src/pages/factories/mobile/MobileTaskDetailPage.tsx:149-219,242-325,342-367,377-419",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Phone detail uses real task/artifact/run data, exposes Start, refinement chat, review controls and activity/files. Mutation availability follows task state and work_orders update permission.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/pages/factories/mobile/MobileTaskDetailPage.tsx"
+  },
+  {
+   "id": "remote-20261214-r-mobilerefine",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/pages/factories/mobile/useMobileRefineChat.ts",
+   "title": "SuperPlane phone draft refinement",
+   "locator": "web_src/src/pages/factories/mobile/useMobileRefineChat.ts:22-25,50-62,77-89",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Phone refinement loads the common planning session only for a draft with Planning enabled. It is not generic steering of every implementation run.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/pages/factories/mobile/useMobileRefineChat.ts"
+  },
+  {
+   "id": "remote-20261214-r-analysis",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/pages/factories/pages/work-order-split-run/useAnalysisPlanningSession.ts",
+   "title": "SuperPlane planning-session message actions",
+   "locator": "web_src/src/pages/factories/pages/work-order-split-run/useAnalysisPlanningSession.ts:167-177,226-301",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "The common refinement hook sends messages and survey answers with state/permission checks. Ended/stopped sessions can accept a new message through a restartable path; this is not proof of reconnecting the same live process.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/pages/factories/pages/work-order-split-run/useAnalysisPlanningSession.ts"
+  },
+  {
+   "id": "remote-20261214-r-mobilesections",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/pages/factories/mobile/MobileTaskSections.tsx",
+   "title": "SuperPlane phone review and outputs",
+   "locator": "web_src/src/pages/factories/mobile/MobileTaskSections.tsx:14-72,85-145,150-196",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Phone task review wires Start, Reject, Continue fixes and Stop callbacks. It displays activity and file outputs, and PR entries open external links. These files do not establish an integrated phone code-diff reviewer or a GitHub Request changes action.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/pages/factories/mobile/MobileTaskSections.tsx"
+  },
+  {
+   "id": "remote-20261214-r-review",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/pages/factories/pages/work-order-split-run/SplitRunReview.tsx",
+   "title": "SuperPlane task review action semantics",
+   "locator": "web_src/src/pages/factories/pages/work-order-split-run/SplitRunReview.tsx:63-101,176-206",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "The approve action maps to the completed stop choice; review actions are state/permission controlled. It must not be relabeled as tool-permission approval or PR merge.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/pages/factories/pages/work-order-split-run/SplitRunReview.tsx"
+  },
+  {
+   "id": "remote-20261214-r-footer",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/pages/factories/pages/work-order-split-run/useSplitRunFooterActions.ts",
+   "title": "SuperPlane task close/rerun implementation",
+   "locator": "web_src/src/pages/factories/pages/work-order-split-run/useSplitRunFooterActions.ts:36-50,104-179",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Completed/rejected actions close task results; rerun dispatches a new attempt from a chosen step, and Continue fixes restarts automatic fixes. None establishes live-process reconnection or arbitrary review-change requests.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/pages/factories/pages/work-order-split-run/useSplitRunFooterActions.ts"
+  },
+  {
+   "id": "remote-20261214-r-notifications",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/lib/browserNotifications.ts",
+   "title": "SuperPlane browser notification primitive",
+   "locator": "web_src/src/lib/browserNotifications.ts:30-34,52-94",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Uses the browser Notification API and checks permission. These bytes establish only browser notifications, not a shipped native app or guaranteed phone background push.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/lib/browserNotifications.ts"
+  },
+  {
+   "id": "remote-20261214-r-notifyhook",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/hooks/useUserNotificationsWebsocket.ts",
+   "title": "SuperPlane notification delivery connection",
+   "locator": "web_src/src/hooks/useUserNotificationsWebsocket.ts:12-63",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "An enabled preference and user/org session gate live websocket notifications. Phone OS-specific background delivery is not established by this websocket path.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/hooks/useUserNotificationsWebsocket.ts"
+  },
+  {
+   "id": "remote-20261214-r-websocket",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/hooks/useFactoryWebsocket.ts",
+   "title": "SuperPlane browser reconnect behavior",
+   "locator": "web_src/src/hooks/useFactoryWebsocket.ts:388-407,480-509",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Browser websocket reconnect invalidates/refetches task, planning, event, artifact and run queries and retries the socket. This restores client data access; it does not reconnect or resume a terminated agent process.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/hooks/useFactoryWebsocket.ts"
+  },
+  {
+   "id": "remote-20261214-tasks",
+   "kind": "documented",
+   "url": "https://docs.superplane.com/concepts/tasks/",
+   "title": "SuperPlane tasks",
+   "locator": "Artifacts; Pull requests; Checks; Automation runs on each stage",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Task records retain plans, artifacts, PR links, checks and run outputs for later runs/review. This is shared task context; it does not itself prove live-process reattachment after worker loss.",
+   "visibility": "public",
+   "commit": null,
+   "path": null
+  },
+  {
+   "id": "remote-20261214-vm",
+   "kind": "documented",
+   "url": "https://docs.superplane.com/self-hosting/single-vm/",
+   "title": "Install on a single VM",
+   "locator": "Requirements; Download release; installer; owner account; Next steps",
+   "sourceDate": "2026-12-11",
+   "retrievedAt": "2026-12-14",
+   "finding": "Documented public-HTTPS installer for v1.1.1 on Linux amd64/arm64 uses Docker Compose, Fleet Manager 0.2.0 and Runner 0.3.0. Community edition creates an installation-local owner. It specifies DNS, ports, resource reservations and GitHub App setup.",
+   "visibility": "public",
+   "commit": null,
+   "path": null
+  },
+  {
+   "id": "remote-20261214-install",
+   "kind": "documented",
+   "url": "https://docs.superplane.com/self-hosting/install/",
+   "title": "Install SuperPlane Enterprise on your cloud",
+   "locator": "Prerequisites; runner images; create owner; Fleet Manager version instructions",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Enterprise Kubernetes onboarding is an explicit Terraform/browser/Helm workflow. The page warns to match Fleet Manager 0.2.0 and Runner 0.3.0. AWS/Azure provide runner images; GCP requires Packer-built images. Host provisioning is separate from phone client OS.",
+   "visibility": "public",
+   "commit": null,
+   "path": null
+  },
+  {
+   "id": "remote-20261214-selfhost",
+   "kind": "documented",
+   "url": "https://docs.superplane.com/self-hosting/overview/",
+   "title": "Self-host SuperPlane",
+   "locator": "Overview; Enterprise only; deployment diagram",
+   "sourceDate": "2026-12-11",
+   "retrievedAt": "2026-12-14",
+   "finding": "Core SuperPlane has a single-Linux-VM Docker Compose path and an Enterprise-licensed Kubernetes path in user cloud accounts. Fleet Manager provisions execution workers; this differs from cloud-control-plane own-worker use.",
+   "visibility": "public",
+   "commit": null,
+   "path": null
+  },
+  {
+   "id": "remote-20261214-pricing",
+   "kind": "documented",
+   "url": "https://superplane.com/pricing/",
+   "title": "SuperPlane pricing and own-machine distinction",
+   "locator": "Compare plans: Your own machines; FAQ How do own machines differ from self-hosting?",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Team and Enterprise offer execution on customer machines with SuperPlane Cloud managing the rest. Full self-hosting runs all of SuperPlane on customer infrastructure; the open-source edition is free with community support. This establishes a hybrid compute/control-plane mode, not a BYOK inference.",
+   "visibility": "public",
+   "commit": null,
+   "path": null
+  },
+  {
+   "id": "remote-20261214-agents",
+   "kind": "documented",
+   "url": "https://docs.superplane.com/concepts/agents/",
+   "title": "SuperPlane agents",
+   "locator": "Where each automation run happens",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Each automation run gets a fresh sandbox on a runner; repositories and commands execute there. The documented options include SuperPlane cloud runners or customer-provided runners.",
+   "visibility": "public",
+   "commit": null,
+   "path": null
+  },
+  {
+   "id": "remote-20261214-r-dispatch",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/pkg/grpc/actions/factories/dispatch_work_order.go",
+   "title": "SuperPlane backend task dispatch",
+   "locator": "pkg/grpc/actions/factories/dispatch_work_order.go:113-153,297-341,479-553",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "The server persists dispatch in a database transaction and publishes pending run messages. Once accepted/published, work is server-side rather than owned by the browser connection. This inspection does not establish worker crash recovery or exactly-once execution.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "pkg/grpc/actions/factories/dispatch_work_order.go"
+  },
+  {
+   "id": "remote-20261214-r-compose",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/release/superplane-single-host-tarball/templates/docker-compose.yml",
+   "title": "SuperPlane single-host release service graph",
+   "locator": "release/superplane-single-host-tarball/templates/docker-compose.yml:20-45,64-106",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "The release packages the core app, PostgreSQL, RabbitMQ and Docker Fleet Manager on the VM. These server services provide the compute/control-plane bridge for the same released phone web frontend.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "release/superplane-single-host-tarball/templates/docker-compose.yml"
+  },
+  {
+   "id": "remote-20261214-implement",
+   "kind": "documented",
+   "url": "https://docs.superplane.com/fundamentals/implement/",
+   "title": "SuperPlane automations (legacy Implement URL now presents automations)",
+   "locator": "What an automation runs; Automation runs",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "The current page describes sequential steps in one sandbox, later prompt steps in the same agent session, and run outputs saved on tasks. The older durability/boundary-resume wording at this URL is not present in the fetched page.",
+   "visibility": "public",
+   "commit": null,
+   "path": null
+  },
+  {
+   "id": "remote-20261214-r-footerkinds",
+   "kind": "source-inspected",
+   "url": "https://raw.githubusercontent.com/superplanehq/superplane/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a/web_src/src/pages/factories/pages/work-order-split-run/splitRunFooter.ts",
+   "title": "SuperPlane review decision states",
+   "locator": "web_src/src/pages/factories/pages/work-order-split-run/splitRunFooter.ts:29-76,360-364",
+   "sourceDate": null,
+   "retrievedAt": "2026-12-14",
+   "finding": "Rerun, reopen, reject and complete are task lifecycle decisions. UI decisions depend on state; availability of one does not prove a separate permission or merge control.",
+   "visibility": "public",
+   "commit": "30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+   "path": "web_src/src/pages/factories/pages/work-order-split-run/splitRunFooter.ts"
   }
  ],
  "changes": [
@@ -7709,50 +8198,769 @@
    "evidenceIds": [
     "tel-2611-analytics"
    ]
+  },
+  {
+   "date": "2026-12-14",
+   "author": "remote-author-574",
+   "type": "research-correction",
+   "summary": "Separate phone control, execution-host requirements and recovery events using the reviewed remote evidence; preserve unrelated facts and source-check dates.",
+   "claimIds": [
+    "superplane:ACC-01"
+   ],
+   "before": {
+    "answer": "SuperPlane primarily uses the hosted web/phone-browser app, with a companion CLI and a first-party hardware badge client. The bounded public source and release inventory contains no desktop GUI or native phone app.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web",
+      "cli",
+      "mcp",
+      "badge"
+     ],
+     "version": "Targeted first-party source check 2026-11-13. New implementation findings are pinned to eaa40c84cbf7b5e9852043d8a8f0d0b2b6461ce4. Unchanged atomic answers retain the individual source dates and revisions in their cited evidence.",
+     "plan": null,
+     "os": [],
+     "executionModes": [],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "mobile_apps": {
+      "support": "unsupported",
+      "answer": "No native iOS or Android app is distributed; phone access is the mobile web board layout, with no store listing or native build documented.",
+      "evidenceIds": [
+       "mobileboard",
+       "cli"
+      ]
+     },
+     "mobile_browser": {
+      "support": "supported",
+      "answer": "The React web app ships a dedicated mobile board layout (column carousel, bottom bar, mobile task creation), usable from a phone browser.",
+      "evidenceIds": [
+       "mobileboard"
+      ]
+     },
+     "task_actions": {
+      "support": "partial",
+      "answer": "Start, steer, approve, review and resume run in the web app; the Factory Remote badge starts tasks and merges PRs with per-file diffs; CLI task ops cover create/close/dispatch.",
+      "evidenceIds": [
+       "boardimg",
+       "factoryremote",
+       "cli",
+       "agenttools"
+      ]
+     },
+     "notifications": {
+      "support": "partial",
+      "answer": "In-app websocket notifications, browser notification settings, Slack/Discord/SMTP messaging and badge toast plus case lights exist; per-client delivery matrix unestablished.",
+      "evidenceIds": [
+       "core",
+       "components",
+       "rbac",
+       "factoryremote"
+      ]
+     },
+     "cross_device_continuity": {
+      "support": "partial",
+      "answer": "Durable server-side runs plus the web board and badge clients reachable from anywhere imply continuation; explicit handoff unestablished.",
+      "evidenceIds": [
+       "implement",
+       "overview",
+       "factoryremote"
+      ]
+     }
+    }
+   },
+   "after": {
+    "answer": "SuperPlane has a web app, companion CLI, MCP/API access and a separately documented Factory Remote badge. Released v1.1.1 selects phone layouts below 768 CSS pixels and connects task creation, Start, draft planning, task-result decisions and retry controls to server records. Native iOS/Android availability remains unestablished.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web",
+      "cli",
+      "mcp",
+      "badge"
+     ],
+     "version": "Targeted first-party source check 2026-11-13. New implementation findings are pinned to eaa40c84cbf7b5e9852043d8a8f0d0b2b6461ce4. Unchanged atomic answers retain the individual source dates and revisions in their cited evidence. Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+     "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
+     "os": [],
+     "executionModes": [
+      "self-hosted",
+      "managed-cloud"
+     ],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "mobile_apps": {
+      "support": "unknown",
+      "answer": "The complete v1.1.1 core-repository path inventory and inspected web package contain no native iOS/Android target. They do not rule out a separately distributed client, so public native-app availability remains unestablished.",
+      "evidenceIds": [
+       "remote-20261214-r-tree",
+       "remote-20261214-r-webpackage",
+       "remote-20261214-releases"
+      ]
+     },
+     "mobile_browser": {
+      "support": "supported",
+      "answer": "The released v1.1.1 web frontend selects its mobile workspace and task-detail shell below 768 CSS pixels without a phone-feature opt-in. This is browser access; supported mobile OS/browser minimums are not stated.",
+      "evidenceIds": [
+       "remote-20261214-r-app",
+       "remote-20261214-r-mobileshell",
+       "remote-20261214-r-mobilegate",
+       "remote-20261214-r-width"
+      ]
+     },
+     "task_actions": {
+      "support": "partial",
+      "answer": "In the v1.1.1 phone web task page, authorized users can create/import and Start tasks, send draft-planning refinement messages and survey answers, inspect activity/check summaries and artifact/PR links, and use state-dependent reject/complete/rerun/continue-fixes controls. Complete is a task-result decision; tool-permission approval, integrated phone diff review, arbitrary PR Request changes and generic steering of active implementation remain unestablished. Separately documented badge controls start tasks and merge PRs with per-file diffs; CLI task operations create, close and dispatch tasks.",
+      "evidenceIds": [
+       "boardimg",
+       "factoryremote",
+       "cli",
+       "agenttools",
+       "remote-20261214-r-mobilecreate",
+       "remote-20261214-r-mobiledetail",
+       "remote-20261214-r-mobilerefine",
+       "remote-20261214-r-analysis",
+       "remote-20261214-r-mobilesections",
+       "remote-20261214-r-review",
+       "remote-20261214-r-footer"
+      ]
+     },
+     "notifications": {
+      "support": "partial",
+      "answer": "The released web app can display browser Notification API messages from an enabled authenticated websocket subscription when the browser grants permission. Native-app push, phone OS/browser coverage and delivery with the browser suspended or closed remain unknown. Separately documented Slack/Discord/SMTP messaging and badge toast/case lights retain their earlier client scope.",
+      "evidenceIds": [
+       "core",
+       "components",
+       "rbac",
+       "factoryremote",
+       "remote-20261214-r-app",
+       "remote-20261214-r-notifications",
+       "remote-20261214-r-notifyhook"
+      ]
+     },
+     "cross_device_continuity": {
+      "support": "partial",
+      "answer": "The released phone frontend accesses the same installation task and planning-session records through authenticated routes. Browser reconnect refetches missed task/run/artifact data. This establishes task-record continuity, not transfer or reconstruction of a terminated agent process. A complete documented cross-device handoff procedure was not found. The separately documented web and badge clients remain other access surfaces.",
+      "evidenceIds": [
+       "implement",
+       "overview",
+       "factoryremote",
+       "remote-20261214-r-app",
+       "remote-20261214-r-mobiledetail",
+       "remote-20261214-r-websocket",
+       "remote-20261214-tasks"
+      ]
+     }
+    }
+   },
+   "evidenceIds": [
+    "remote-20261214-r-tree",
+    "remote-20261214-r-webpackage",
+    "remote-20261214-releases",
+    "remote-20261214-r-app",
+    "remote-20261214-r-mobileshell",
+    "remote-20261214-r-mobilegate",
+    "remote-20261214-r-width",
+    "boardimg",
+    "factoryremote",
+    "cli",
+    "agenttools",
+    "remote-20261214-r-mobilecreate",
+    "remote-20261214-r-mobiledetail",
+    "remote-20261214-r-mobilerefine",
+    "remote-20261214-r-analysis",
+    "remote-20261214-r-mobilesections",
+    "remote-20261214-r-review",
+    "remote-20261214-r-footer",
+    "core",
+    "components",
+    "rbac",
+    "remote-20261214-r-notifications",
+    "remote-20261214-r-notifyhook",
+    "implement",
+    "overview",
+    "remote-20261214-r-websocket",
+    "remote-20261214-tasks"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "author": "remote-author-574",
+   "type": "research-correction",
+   "summary": "Separate phone control, execution-host requirements and recovery events using the reviewed remote evidence; preserve unrelated facts and source-check dates.",
+   "claimIds": [
+    "superplane:ACC-04"
+   ],
+   "before": {
+    "answer": "First task completes in under 5 minutes via signup, GitHub connection with automatic issue import and board Start on a small task; hosted-Git, prerequisite, managed-cloud and BYO server onboarding are first-class. Local directories and local-only repos have no intake path.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web"
+     ],
+     "version": "Engine eaa40c84 (2026-11-12); cloud docs pass 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28)",
+     "plan": null,
+     "os": [],
+     "executionModes": [],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "byo_vps_onboarding": {
+      "support": "supported",
+      "answer": "Self-hosting offers a Docker Compose single-Linux-VM path and an Enterprise Terraform/Kubernetes path for AWS/Azure/GCP with owner setup and Fleet Manager runner provisioning.",
+      "evidenceIds": [
+       "selfhost",
+       "selfinstall"
+      ]
+     }
+    }
+   },
+   "after": {
+    "answer": "Hosted onboarding guides account and GitHub setup before a first task. The documented v1.1.1 self-hosted path installs the complete core on a public-HTTPS Linux VM, creates an installation owner and configures its GitHub App. Enterprise Kubernetes has separate Terraform/browser/Helm onboarding. Local directories and local-only Git repositories retain their earlier unsupported scope.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web"
+     ],
+     "version": "Engine eaa40c84 (2026-11-12); Cloud documentation checked 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28) Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+     "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
+     "os": [],
+     "executionModes": [
+      "self-hosted",
+      "managed-cloud",
+      "byo-remote"
+     ],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "byo_vps_onboarding": {
+      "support": "supported",
+      "answer": "There is a first-party public-HTTPS single-Linux-VM onboarding path for v1.1.1: configure DNS/80/443, install Docker Compose, download the release and run its installer, create the installation owner and select Community or a licensed Enterprise edition, then configure the installation GitHub App/repository. The release requires Fleet Manager 0.2.0 and Runner 0.3.0; reserve 2 vCPU/8 GB/30 GB per concurrent runner plus core-service capacity. Enterprise Kubernetes has separate Terraform/browser/Helm onboarding.",
+      "evidenceIds": [
+       "remote-20261214-vm",
+       "remote-20261214-install",
+       "remote-20261214-selfhost"
+      ]
+     }
+    }
+   },
+   "evidenceIds": [
+    "remote-20261214-vm",
+    "remote-20261214-install",
+    "remote-20261214-selfhost"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "author": "remote-author-574",
+   "type": "research-correction",
+   "summary": "Separate phone control, execution-host requirements and recovery events using the reviewed remote evidence; preserve unrelated facts and source-check dates.",
+   "claimIds": [
+    "superplane:RUN-01"
+   ],
+   "before": {
+    "answer": "Agents execute on SuperPlane-managed Linux machines or self-hosted servers, never on the user laptop; per-node timeouts bound runs; durable execution plus web and badge clients imply laptop independence, with explicit disconnect/continuation tests unestablished. Idle and maximum lifetimes are unverified.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web"
+     ],
+     "version": "Engine eaa40c84 (2026-11-12); cloud docs pass 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28)",
+     "plan": null,
+     "os": [],
+     "executionModes": [],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "byo_remote": {
+      "support": "supported",
+      "answer": "Single-VM Docker Compose and Enterprise Kubernetes installs run agent work on user-owned servers with Fleet Manager runner VMs.",
+      "evidenceIds": [
+       "selfhost",
+       "selfinstall"
+      ]
+     },
+     "hybrid": {
+      "support": "partial",
+      "answer": "BYOK/BYOS splits model billing from SuperPlane machine billing; cloud control with self-hosted runners is unverified.",
+      "evidenceIds": [
+       "byok",
+       "byos",
+       "modelsrc"
+      ]
+     },
+     "client_disconnect": {
+      "support": "partial",
+      "answer": "Durable execution resumes from known boundaries after interruptions; an explicit originating-client disconnect test is unverified.",
+      "evidenceIds": [
+       "implement"
+      ]
+     },
+     "other_device_continuation": {
+      "support": "partial",
+      "answer": "The web board and task records are reachable from any device; an explicit continue-from-another-device test is unverified.",
+      "evidenceIds": [
+       "boardimg",
+       "done"
+      ]
+     },
+     "local": {
+      "support": "unsupported",
+      "answer": "No laptop-local execution target exists: documented targets are managed Linux machines or self-hosted servers, with no local-runner mode after checking setup, install and CLI sources.",
+      "evidenceIds": [
+       "costs",
+       "selfhost",
+       "quickstart"
+      ]
+     }
+    }
+   },
+   "after": {
+    "answer": "Execution is documented on managed Cloud machines, a user-controlled Community Linux VM or Enterprise Kubernetes. Team and Enterprise also advertise customer execution machines with SuperPlane Cloud managing the rest. Accepted tasks on a separate running VM are dispatched by server services independently of the originating laptop; phone access uses that installation’s records. A first-class laptop-local workflow and hosted phone/customer-worker compatibility remain unestablished.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web"
+     ],
+     "version": "Engine eaa40c84 (2026-11-12); Cloud documentation checked 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28) Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+     "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
+     "os": [],
+     "executionModes": [
+      "self-hosted",
+      "managed-cloud",
+      "byo-remote",
+      "hybrid"
+     ],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "byo_remote": {
+      "support": "supported",
+      "answer": "Agent execution on customer-controlled machines is documented in two configurations: full core self-hosting on a Linux VM or Enterprise Kubernetes, and customer machines running automations while SuperPlane Cloud manages the rest on Team/Enterprise. These are distinct from model BYOK/BYOS.",
+      "evidenceIds": [
+       "remote-20261214-vm",
+       "remote-20261214-selfhost",
+       "remote-20261214-pricing",
+       "remote-20261214-agents"
+      ]
+     },
+     "hybrid": {
+      "support": "supported",
+      "answer": "Team and Enterprise explicitly offer customer machines that run automations while SuperPlane Cloud manages the rest. This is a hosted control plane with self-managed execution, separate from full core self-hosting and from provider-key billing choices. The selected pages do not establish the complete worker-registration/onboarding procedure or supported remote-host OS matrix for that hybrid offering. BYOK/BYOS separately change model billing, not worker placement.",
+      "evidenceIds": [
+       "byok",
+       "byos",
+       "modelsrc",
+       "remote-20261214-pricing",
+       "remote-20261214-agents"
+      ]
+     },
+     "client_disconnect": {
+      "support": "partial",
+      "answer": "In released v1.1.1, accepted task dispatch is persisted in a backend database transaction and queued to server-side execution; the single-host package runs core/queue/workers on the Linux VM. Browser websocket reconnect refetches missed task state. This establishes separation of accepted dispatch from the browser connection; complete run completion, worker-crash survival, timeout and expiry continuity are not guaranteed by this inspection.",
+      "evidenceIds": [
+       "remote-20261214-r-dispatch",
+       "remote-20261214-r-compose",
+       "remote-20261214-r-websocket",
+       "remote-20261214-vm"
+      ]
+     },
+     "other_device_continuation": {
+      "support": "partial",
+      "answer": "A second authenticated phone browser reaches the same released task/planning/artifact routes on the installation; no paired originating desktop is required by that client/server configuration. Access to task records and subsequent actions is established by source. Reattachment to a lost agent process, session expiry and an explicit end-to-end device-handoff procedure remain unknown.",
+      "evidenceIds": [
+       "remote-20261214-r-app",
+       "remote-20261214-r-mobiledetail",
+       "remote-20261214-r-mobilerefine",
+       "remote-20261214-r-compose",
+       "remote-20261214-r-websocket"
+      ]
+     },
+     "local": {
+      "support": "unknown",
+      "answer": "Current sources describe Cloud runners, customer machines and a full Linux-VM installation. They establish neither a first-class originating-computer local workflow nor a universal exclusion of user computers running supported Linux infrastructure.",
+      "evidenceIds": [
+       "remote-20261214-vm",
+       "remote-20261214-agents",
+       "remote-20261214-pricing",
+       "remote-20261214-r-compose"
+      ]
+     }
+    }
+   },
+   "evidenceIds": [
+    "remote-20261214-vm",
+    "remote-20261214-selfhost",
+    "remote-20261214-pricing",
+    "remote-20261214-agents",
+    "byok",
+    "byos",
+    "modelsrc",
+    "remote-20261214-r-dispatch",
+    "remote-20261214-r-compose",
+    "remote-20261214-r-websocket",
+    "remote-20261214-r-app",
+    "remote-20261214-r-mobiledetail",
+    "remote-20261214-r-mobilerefine"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "author": "remote-author-574",
+   "type": "research-correction",
+   "summary": "Separate phone control, execution-host requirements and recovery events using the reviewed remote evidence; preserve unrelated facts and source-check dates.",
+   "claimIds": [
+    "superplane:RUN-03"
+   ],
+   "before": {
+    "answer": "Durable execution records state between steps so transient failures resume from known boundaries with websocket refetch on reconnect; idempotency keys guard usage records; task/run/check/artifact history persists. Explicit crash, restart, expiry and multi-day tests are unrecorded.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web"
+     ],
+     "version": "Engine eaa40c84 (2026-11-12); cloud docs pass 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28)",
+     "plan": null,
+     "os": [],
+     "executionModes": [],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "process_reconnect": {
+      "support": "partial",
+      "answer": "Boundary resume plus websocket invalidation and refetch on reconnect re-establish state; process-level reconnection semantics are unverified.",
+      "evidenceIds": [
+       "implement",
+       "wsreconnect"
+      ]
+     },
+     "task_resume": {
+      "support": "partial",
+      "answer": "Tasks resume via boundary continuation and correction loops; full state-reconstruction fidelity is unverified.",
+      "evidenceIds": [
+       "implement",
+       "verify"
+      ]
+     }
+    }
+   },
+   "after": {
+    "answer": "Task/run/check/artifact history and usage idempotency are documented. In released v1.1.1, browser reconnect refetches task data; phone Rerun retries the current step, eligible Reopen reopens a task, and Continue fixes restarts an existing fixes target. These controls do not establish recovery of a terminated agent process or a phone rerun-from-start choice.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web"
+     ],
+     "version": "Engine eaa40c84 (2026-11-12); Cloud documentation checked 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28) Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+     "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
+     "os": [],
+     "executionModes": [
+      "self-hosted",
+      "managed-cloud"
+     ],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "process_reconnect": {
+      "support": "unknown",
+      "answer": "The v1.1.1 browser reconnect path refetches task, planning, event, artifact and run data. It does not establish reattachment to a terminated or replaced agent process; task rerun dispatches another attempt. The current Implement page does not repeat the older boundary-resume wording.",
+      "evidenceIds": [
+       "remote-20261214-r-websocket",
+       "remote-20261214-r-footer",
+       "remote-20261214-implement"
+      ]
+     },
+     "task_resume": {
+      "support": "partial",
+      "answer": "On the released phone task page, Rerun retries the current step, Reopen reopens an eligible closed task, and Continue fixes restarts an existing fixes target. Draft refinement can accept another message through its restartable session path. These actions do not establish same-process recovery; a distinct phone rerun-from-start entry point was not established by the inspected route.",
+      "evidenceIds": [
+       "remote-20261214-r-mobiledetail",
+       "remote-20261214-r-mobilesections",
+       "remote-20261214-r-review",
+       "remote-20261214-r-footer",
+       "remote-20261214-r-footerkinds",
+       "remote-20261214-r-analysis"
+      ]
+     }
+    }
+   },
+   "evidenceIds": [
+    "remote-20261214-r-websocket",
+    "remote-20261214-r-footer",
+    "remote-20261214-implement",
+    "remote-20261214-r-mobiledetail",
+    "remote-20261214-r-mobilesections",
+    "remote-20261214-r-review",
+    "remote-20261214-r-footerkinds",
+    "remote-20261214-r-analysis"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "author": "remote-author-574",
+   "type": "research-correction",
+   "summary": "Separate phone control, execution-host requirements and recovery events using the reviewed remote evidence; preserve unrelated facts and source-check dates.",
+   "claimIds": [
+    "superplane:TEAM-05"
+   ],
+   "before": {
+    "answer": "Verify columns, Review-number links, merge-confidence scoring, agent reviews, PR-feedback loops and completion-rule guidance structure review with evidence navigation; keyboard and narrow-screen support are minimal; effort, missed-evidence and context-switching measures have no implementation. The badge client adds toast-driven review with per-file diffs and merge control.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web"
+     ],
+     "version": "Engine eaa40c84 (2026-11-12); cloud docs pass 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28)",
+     "plan": null,
+     "os": [],
+     "executionModes": [],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "narrow_screen": {
+      "support": "partial",
+      "answer": "The mobile board layout serves narrow screens; an explicit narrow-screen support statement is unverified.",
+      "evidenceIds": [
+       "mobileboard"
+      ]
+     }
+    }
+   },
+   "after": {
+    "answer": "The web review workflow includes Verify queues, review links, merge-confidence evidence and PR-feedback loops; the badge separately offers per-file diffs and merge control. The v1.1.1 phone layout adds stacked task decisions, check/activity summaries, file outputs and external PR links. Integrated phone diff review and arbitrary Request changes remain unestablished.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web"
+     ],
+     "version": "Engine eaa40c84 (2026-11-12); Cloud documentation checked 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28) Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+     "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
+     "os": [],
+     "executionModes": [
+      "self-hosted",
+      "managed-cloud"
+     ],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "narrow_screen": {
+      "support": "partial",
+      "answer": "The released phone-width task page presents task-review decisions, check/activity summaries, file outputs and external PR links in a stacked phone layout below 768 CSS pixels. This is source-inspected narrow-screen evidence navigation, not proof of an integrated phone diff-review or Request changes workflow.",
+      "evidenceIds": [
+       "remote-20261214-r-app",
+       "remote-20261214-r-width",
+       "remote-20261214-r-mobiledetail",
+       "remote-20261214-r-mobilesections",
+       "remote-20261214-r-review"
+      ]
+     }
+    }
+   },
+   "evidenceIds": [
+    "remote-20261214-r-app",
+    "remote-20261214-r-width",
+    "remote-20261214-r-mobiledetail",
+    "remote-20261214-r-mobilesections",
+    "remote-20261214-r-review"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "author": "remote-author-574",
+   "type": "research-correction",
+   "summary": "Separate phone control, execution-host requirements and recovery events using the reviewed remote evidence; preserve unrelated facts and source-check dates.",
+   "claimIds": [
+    "superplane:OWN-02"
+   ],
+   "before": {
+    "answer": "Community single-VM and Enterprise Kubernetes installs run the factory on user infrastructure with own model costs; code and credentials stay in-network on self-host. Required vendor services and data portability beyond usage export are only partly covered.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web"
+     ],
+     "version": "Engine eaa40c84 (2026-11-12); cloud docs pass 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28)",
+     "plan": null,
+     "os": [],
+     "executionModes": [],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "self_hosting": {
+      "support": "supported",
+      "answer": "Community single-VM and Enterprise Kubernetes installs run user-controlled factories.",
+      "evidenceIds": [
+       "selfhost",
+       "selfinstall",
+       "pricing"
+      ]
+     },
+     "vendor_dependencies": {
+      "support": "partial",
+      "answer": "Installer service, model providers and repo apps are required; the full list is unverified.",
+      "evidenceIds": [
+       "cli",
+       "modelsrc",
+       "sourcecontrol"
+      ]
+     }
+    }
+   },
+   "after": {
+    "answer": "Community v1.1.1 can deploy the full core app, database, queue and worker manager on a Linux VM; Enterprise Kubernetes is separately licensed. Team/Enterprise customer workers with SuperPlane Cloud are a different offering. Downloads, configured model/repository services and Enterprise licensing remain dependencies; complete runtime-egress and account-independence auditing is unestablished. Existing usage export and portability limits retain their original scope.",
+    "support": "partial",
+    "scope": {
+     "surfaceIds": [
+      "web"
+     ],
+     "version": "Engine eaa40c84 (2026-11-12); Cloud documentation checked 2026-11-12; releases v1.0.0 (2026-10-27), fleet-manager v0.1.7 (2026-10-28) Phone/Community VM details checked 2026-12-14 at SuperPlane v1.1.1, commit 30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a (released 2026-12-08). Hosted deployment revision remains unknown.",
+     "plan": "Community single-VM; Enterprise Kubernetes where stated. Team/Enterprise own-worker entitlement uses separate current Cloud documentation; hosted component/phone compatibility is unknown. Other facts retain their cited plan scope.",
+     "os": [],
+     "executionModes": [
+      "self-hosted",
+      "managed-cloud",
+      "hybrid"
+     ],
+     "region": null,
+     "harness": null
+    },
+    "subanswers": {
+     "self_hosting": {
+      "support": "supported",
+      "answer": "The core ADE is deployable on user-controlled infrastructure: Community on a single Linux VM via the v1.1.1 Docker Compose package, or Enterprise-licensed Kubernetes on AWS/Azure/GCP. This includes the core app/database/queue, rather than only a customer-managed agent worker.",
+      "evidenceIds": [
+       "remote-20261214-vm",
+       "remote-20261214-selfhost",
+       "remote-20261214-r-compose"
+      ]
+     },
+     "vendor_dependencies": {
+      "support": "partial",
+      "answer": "The Community single-VM flow creates an owner on the installation and runs core services there; it still downloads vendor images/releases and uses configured model/repository services. Enterprise Kubernetes requires a license. The separate Team/Enterprise own-worker offering retains SuperPlane Cloud as control plane. Complete runtime egress and account independence remain unestablished.",
+      "evidenceIds": [
+       "remote-20261214-vm",
+       "remote-20261214-install",
+       "remote-20261214-pricing",
+       "remote-20261214-r-compose"
+      ]
+     }
+    }
+   },
+   "evidenceIds": [
+    "remote-20261214-vm",
+    "remote-20261214-selfhost",
+    "remote-20261214-r-compose",
+    "remote-20261214-install",
+    "remote-20261214-pricing"
+   ]
   }
  ],
  "context": {
   "roadmapReview": {
-   "checkedAt": "2026-11-13",
+   "checkedAt": "2026-12-14",
    "locations": [
     {
      "url": "https://docs.superplane.com/release-notes/latest/",
-     "result": "Read Latest release notes: tops out at v0.30.0 (July 27, 2026) with factory-first onboarding, Linear, GitLab capabilities, Claude/Cursor structured output, sync runs with timeout, async cancellation and scoped API keys; stale versus October v1.0.0 releases."
+     "result": "2026-11-13 prior pass: Read Latest release notes: tops out at v0.30.0 (July 27, 2026) with factory-first onboarding, Linear, GitLab capabilities, Claude/Cursor structured output, sync runs with timeout, async cancellation and scoped API keys; stale versus October v1.0.0 releases."
     },
     {
      "url": "https://github.com/superplanehq/superplane/releases",
-     "result": "Read releases: v1.0.0 (2026-10-27), fleet-manager/v0.1.7 (2026-10-28), runner/v0.2.1 (2026-10-23), v1.0.0-rc4..rc9 (2026-10-22..27). No roadmap section or forward-looking dated commitments."
+     "result": "2026-11-13 prior pass: Read releases: v1.0.0 (2026-10-27), fleet-manager/v0.1.7 (2026-10-28), runner/v0.2.1 (2026-10-23), v1.0.0-rc4..rc9 (2026-10-22..27). No roadmap section or forward-looking dated commitments."
     },
     {
      "url": "https://docs.superplane.com/get-started/overview/",
-     "result": "Read pipeline overview plus linked stage/automation pages (2026-11-06 pass): current Backlog/Implement/Verify/Done behavior only; no roadmap, coming-soon or waitlist section found in docs navigation."
+     "result": "2026-11-13 prior pass: Read pipeline overview plus linked stage/automation pages (2026-11-06 pass): current Backlog/Implement/Verify/Done behavior only; no roadmap, coming-soon or waitlist section found in docs navigation."
     },
     {
      "url": "https://github.com/superplanehq/superplane",
-     "result": "Repository root checked: README, docs/, CHANGELOG-adjacent release notes and issues searched; no ROADMAP file and no public roadmap page linked; default branch active (pushed 2026-11-12)."
+     "result": "2026-11-13 prior pass: Repository root checked: README, docs/, CHANGELOG-adjacent release notes and issues searched; no ROADMAP file and no public roadmap page linked; default branch active (pushed 2026-11-12)."
     },
     {
      "url": "https://github.com/superplanehq/superplane/releases",
-     "result": "Checked latest public release listing on 2026-11-13, including fleet-manager/v0.1.7. Implementation answers are scoped to eaa40c84."
+     "result": "2026-11-13 prior pass: Checked latest public release listing on 2026-11-13, including fleet-manager/v0.1.7. Implementation answers are scoped to eaa40c84."
     },
     {
      "url": "https://github.com/superplanehq/skills/tree/8a10f9cf092bdc39d4cd528cd276d2584d7784fd",
-     "result": "Inspected all three published SuperPlane CLI/app-builder/monitor skills; no product agent-session coordinator role is supplied."
+     "result": "2026-11-13 prior pass: Inspected all three published SuperPlane CLI/app-builder/monitor skills; no product agent-session coordinator role is supplied."
     },
     {
      "url": "https://github.com/superplanehq/superplane/issues",
-     "result": "Checked recent public issues about GitHub publication credentials and merge confidence reruns. No request is treated as a shipped feature."
+     "result": "2026-11-13 prior pass: Checked recent public issues about GitHub publication credentials and merge confidence reruns. No request is treated as a shipped feature."
     },
     {
      "url": "https://docs.superplane.com/integrations/agent-tools/",
-     "result": "Checked current complete runner-agent tools and task-column/owner restrictions alongside pinned source. No separate dated public roadmap promise used."
+     "result": "2026-11-13 prior pass: Checked current complete runner-agent tools and task-column/owner restrictions alongside pinned source. No separate dated public roadmap promise used."
+    },
+    {
+     "url": "https://superplane.com/changelog/",
+     "result": "2026-12-14 selected phone/host pass: Read latest 1.1 entry dated 2026-12-02 and selected older entries; no dated phone/continuity future commitment found."
+    },
+    {
+     "url": "https://github.com/superplanehq/superplane/releases",
+     "result": "2026-12-14 selected phone/host pass: Fetched latest 10 public releases; core v1.1.1 dated 2026-12-08 plus later separate Runner v0.4.0. Source findings use the core tag commit, not later main."
+    },
+    {
+     "url": "https://docs.superplane.com/release-notes/latest/",
+     "result": "2026-12-14 selected phone/host pass: Checked legacy release notes alongside current public changelog; not relied on as latest source."
+    },
+    {
+     "url": "https://github.com/superplanehq/superplane/tree/30b8bb7ab5b5f3ee77e5966f596acbdb7e214a0a",
+     "result": "2026-12-14 selected phone/host pass: Complete released path inventory not truncated; no dedicated ROADMAP path located."
+    },
+    {
+     "url": "https://docs.superplane.com/self-hosting/overview/",
+     "result": "2026-12-14 selected phone/host pass: Fresh docs and linked VM/Enterprise install, agents, tasks, automations and quickstart inspected."
+    },
+    {
+     "url": "https://github.com/superplanehq/superplane/issues",
+     "result": "2026-12-14 selected phone/host pass: Latest 20 updated issue/PR entries checked; focused mobile search first 10/12 and self-host search first 10/113. No request treated as shipped."
+    },
+    {
+     "url": "https://docs.superplane.com/sitemap-0.xml",
+     "result": "2026-12-14 selected gap check: 107 documentation URLs inventoried; selected agent/self-host/release locations inspected."
+    },
+    {
+     "url": "https://superplane.com/changelog/",
+     "result": "2026-12-14 selected gap check: Latest listed 1.1.0 and selected hosting mentions checked; no new hosted phone bridge."
+    },
+    {
+     "url": "https://api.github.com/repos/superplanehq/superplane/releases?per_page=10",
+     "result": "2026-12-14 selected gap check: Reused verified same-day latest-ten primary release bytes, including core 1.1.1 and later separate Runner release."
+    },
+    {
+     "url": "https://docs.superplane.com/release-notes/latest/",
+     "result": "2026-12-14 selected gap check: Legacy latest label is stale; not a hosted deployment receipt."
+    },
+    {
+     "url": "https://docs.superplane.com/release-notes/product-updates/",
+     "result": "2026-12-14 selected gap check: Selected public update index contains no hosted enrollment/phone recovery bridge."
+    },
+    {
+     "url": "https://api.github.com/search/issues?q=repo%3Asuperplanehq%2Fsuperplane%20is%3Aissue%20cloud%20worker&per_page=10&sort=updated",
+     "result": "2026-12-14 selected gap check: 17 matches; first 10 updated issues read. No matched requested workflow; remaining seven not inspected."
     }
    ],
    "announced": [],
    "gaps": [
-    "No public roadmap, changelog-after-July page, or forward-looking announcement with target dates was found in the recorded locations; the docs release-notes page is stale and GitHub releases carry no future commitments.",
-    "Product blog and issue tracker were not swept for roadmap statements in this pass; future passes should check them before claiming completeness.",
-    "Product analytics disable is an operator-controlled self-hosted setting; a hosted personal opt-out remains unestablished."
+    "No complete site-wide roadmap search or social/video sweep; no absence claim based on this bounded pass.",
+    "Separate native-app distribution inventory unresolved; product-wide native negatives proposed unknown.",
+    "Cloud own-worker enrollment and exact hosted frontend revision not established.",
+    "Open issue 9787 is a scoped user report on older components/Apple-Silicon Docker Desktop; current Linux ARM64 default-template behavior not verified.",
+    "No standalone new official roadmap located in selected navigation. Existing pilot roadmap findings are retained.",
+    "Only selected documentation and issue results were read; no total product-absence conclusion.",
+    "Hosted deployment parity and business-gated enrollment remain unknown."
    ]
   },
   "marketContext": {
@@ -8637,6 +9845,71 @@
     "coordinator=no"
    ],
    "unknown": {}
+  },
+  "remoteWorkflowPreviousRoadmap": {
+   "checkedAt": "2026-11-13",
+   "locations": [
+    {
+     "url": "https://docs.superplane.com/release-notes/latest/",
+     "result": "Read Latest release notes: tops out at v0.30.0 (July 27, 2026) with factory-first onboarding, Linear, GitLab capabilities, Claude/Cursor structured output, sync runs with timeout, async cancellation and scoped API keys; stale versus October v1.0.0 releases."
+    },
+    {
+     "url": "https://github.com/superplanehq/superplane/releases",
+     "result": "Read releases: v1.0.0 (2026-10-27), fleet-manager/v0.1.7 (2026-10-28), runner/v0.2.1 (2026-10-23), v1.0.0-rc4..rc9 (2026-10-22..27). No roadmap section or forward-looking dated commitments."
+    },
+    {
+     "url": "https://docs.superplane.com/get-started/overview/",
+     "result": "Read pipeline overview plus linked stage/automation pages (2026-11-06 pass): current Backlog/Implement/Verify/Done behavior only; no roadmap, coming-soon or waitlist section found in docs navigation."
+    },
+    {
+     "url": "https://github.com/superplanehq/superplane",
+     "result": "Repository root checked: README, docs/, CHANGELOG-adjacent release notes and issues searched; no ROADMAP file and no public roadmap page linked; default branch active (pushed 2026-11-12)."
+    },
+    {
+     "url": "https://github.com/superplanehq/superplane/releases",
+     "result": "Checked latest public release listing on 2026-11-13, including fleet-manager/v0.1.7. Implementation answers are scoped to eaa40c84."
+    },
+    {
+     "url": "https://github.com/superplanehq/skills/tree/8a10f9cf092bdc39d4cd528cd276d2584d7784fd",
+     "result": "Inspected all three published SuperPlane CLI/app-builder/monitor skills; no product agent-session coordinator role is supplied."
+    },
+    {
+     "url": "https://github.com/superplanehq/superplane/issues",
+     "result": "Checked recent public issues about GitHub publication credentials and merge confidence reruns. No request is treated as a shipped feature."
+    },
+    {
+     "url": "https://docs.superplane.com/integrations/agent-tools/",
+     "result": "Checked current complete runner-agent tools and task-column/owner restrictions alongside pinned source. No separate dated public roadmap promise used."
+    }
+   ],
+   "announced": [],
+   "gaps": [
+    "No public roadmap, changelog-after-July page, or forward-looking announcement with target dates was found in the recorded locations; the docs release-notes page is stale and GitHub releases carry no future commitments.",
+    "Product blog and issue tracker were not swept for roadmap statements in this pass; future passes should check them before claiming completeness.",
+    "Product analytics disable is an operator-controlled self-hosted setting; a hosted personal opt-out remains unestablished."
+   ]
+  },
+  "remoteWorkflowPass": {
+   "date": "2026-12-14",
+   "author": "remote-author-574",
+   "sourcePackets": [
+    "ADE-521/superplane",
+    "ADE-540/superplane"
+   ],
+   "correctionPrecedence": "R1 current-step retry correction; ADE-529 retains hosted phone/customer-worker unknowns.",
+   "openGaps": [
+    "Phone tool permissions and arbitrary review-change requests unestablished.",
+    "In-app phone code diffs and rich artifact-review parity not established.",
+    "Current hosted version and own-worker phone bridge unknown; self-hosted released phone configuration separately source-inspected.",
+    "Process reconnect after worker loss, expiry and full multi-day reconstruction unestablished.",
+    "Native iOS/Android global absence threshold not met.",
+    "Current sources do not support either a first-class laptop-local yes or a universal never-on-laptop no; local execution correction is proposed unknown.",
+    "Public enrollment procedure for customer worker against SuperPlane Cloud.",
+    "Hosted frontend/backend revision and compatible Fleet Manager/Runner versions.",
+    "Phone start/send/approval/review/resume actions on that same deployment.",
+    "Supported remote-worker OS/architecture, liveness/connectivity, timeout and expiry rules."
+   ],
+   "checkedAtPolicy": "Partial claim updates preserve original checkedAt and nextReviewAt; only selected phone/host/recovery evidence was checked on 2026-12-14."
   }
  }
 }

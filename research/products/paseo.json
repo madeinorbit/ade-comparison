@@ -48,7 +48,7 @@
     {
       "id": "paseo:ACC-01",
       "criterionId": "ACC-01",
-      "answer": "Paseo offers desktop, native phone, browser and CLI clients for its daemon; the shared browser app includes compact phone layouts.",
+      "answer": "Paseo has desktop, native phone, browser and CLI access to a daemon. iOS store 0.21.2 requires iOS/iPadOS 16.4+; Android APK/server 0.21.3 is a separate release. Shared phone controls send prompts and answer pending tool, plan and question requests. Current Play version, browser minimums and universal provider/client/server compatibility remain unknown.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
@@ -60,7 +60,7 @@
           "daemon",
           "cli"
         ],
-        "version": "Paseo v0.15.4 at 1c00b365c9e0b74c1580eba33d905d693125ae21; inspected 2026-11-13",
+        "version": "Older retained findings: Paseo v0.15.4 at 1c00b365c9e0b74c1580eba33d905d693125ae21; inspected 2026-11-13. Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
         "plan": null,
         "os": [
           "macOS",
@@ -76,19 +76,20 @@
       "subanswers": {
         "desktop_os": {
           "support": "supported",
-          "answer": "Docs state the desktop app is available on macOS, Windows and Linux (Linux .deb, .rpm, AppImage); homepage download button targets Mac.",
+          "answer": "The desktop app/daemon is distributed for macOS, Windows and Linux. Current downloads require macOS13+ for the desktop app and list Windows x64/ARM64 plus Linux AppImage/DEB/RPM; minimum Windows/Linux versions are unverified. This host prerequisite differs from iOS16.4+ and from the iOS app compatibility listing on Apple silicon Macs.",
           "evidenceIds": [
-            "doc-why-nov07",
-            "doc-index-nov07",
-            "website-nov07"
+            "p-download",
+            "p-why"
           ]
         },
         "mobile_apps": {
           "support": "supported",
-          "answer": "Native iOS (App Store) and Android (Google Play) apps are linked from the homepage; Android APK also on GitHub releases. Minimum OS versions not checked.",
+          "answer": "Native iOS is distributed through the App Store (US listing 0.21.2; iOS/iPadOS 16.4+). Android is linked on Google Play and the v0.21.3 release supplies a standalone APK. The exact current Play build/minimum Android OS is unverified; store, APK and source versions are separate.",
           "evidenceIds": [
-            "website-nov07",
-            "doc-updates-nov07"
+            "p-download",
+            "p-appstore",
+            "p-play",
+            "p-releases"
           ]
         },
         "browser": {
@@ -101,9 +102,11 @@
         },
         "mobile_browser": {
           "support": "supported",
-          "answer": "The browser app implements a mobile visual viewport and compact mobile panel layout.",
+          "answer": "The bundled browser UI is served by its matching daemon, with a compact web viewport and shared agent controls. It can reach an operator server over a configured LAN/VPN or HTTPS proxy. Exact supported phone-browser minimum versions are not established.",
           "evidenceIds": [
-            "gaps-mobile-web"
+            "p-webui",
+            "p-webviewport",
+            "p-streamview"
           ]
         },
         "cli": {
@@ -124,11 +127,14 @@
         },
         "task_actions": {
           "support": "partial",
-          "answer": "Tagged claude-code.md documents terminal use from desktop, web or mobile with workspace and Git-change access. Tagged why.md says mobile, web and CLI clients connect to the same environment. Per-action parity across clients is unverified.",
+          "answer": "Phones access agents, files, terminal and diffs. The shared v0.21.2/v0.21.3 client implements prompt/follow-up delivery, tool allow/deny, provider plan actions and structured question answers for pending requests. These decisions are separate from completed-code review or PR merge. Provider-specific mid-turn steering parity and store/daemon interoperability across all versions are unverified.",
           "evidenceIds": [
-            "claude-code-tag-mobile-nov07",
-            "why-tag-nov07",
-            "why-main-nov07"
+            "p-why",
+            "p212-why",
+            "p-streamview",
+            "p212-streamview",
+            "p-question-ui",
+            "p-composer-submit"
           ]
         },
         "notifications": {
@@ -140,15 +146,24 @@
         },
         "cross_device_continuity": {
           "support": "partial",
-          "answer": "Docs: the daemon owns running agents so mobile, web and CLI clients continue in the same environment. No transition test.",
+          "answer": "Native phone, browser and CLI clients can return to the same daemon-owned agents and workspace on a separate awake server. The documented native iOS 0.21.2 and Android APK/server 0.21.3 paths are separately scoped; universal cross-version/provider compatibility and every reconnect failure path remain unverified.",
           "evidenceIds": [
             "doc-why-nov07",
-            "website-nov07"
+            "website-nov07",
+            "p-appstore",
+            "p212-why",
+            "p-why",
+            "p-connectivity",
+            "p-webui",
+            "p-releases"
           ]
         }
       },
       "limitations": [
-        "Documentation and pinned source inspection only; no hands-on scenario was run."
+        "Documentation and pinned source inspection only; no hands-on scenario was run.",
+        "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+        "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+        "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
       ],
       "unknownReason": null,
       "evidenceIds": [
@@ -164,13 +179,30 @@
         "why-tag-nov07",
         "why-main-nov07",
         "claude-code-tag-mobile-nov07",
-        "gaps-mobile-web"
+        "gaps-mobile-web",
+        "p-download",
+        "p-why",
+        "p-appstore",
+        "p-play",
+        "p-releases",
+        "p-webui",
+        "p-webviewport",
+        "p-streamview",
+        "p212-why",
+        "p212-streamview",
+        "p-question-ui",
+        "p-composer-submit",
+        "p-connectivity"
       ],
       "checkedAt": "2026-11-07",
       "nextReviewAt": "2026-11-21",
-      "researcher": "researcher-facet-gaps-batch6",
-      "publication": "public-candidate",
-      "review": null,
+      "researcher": "remote-author-578",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "1ef4ed2f7a3750e60aad6c2e1ac291529a3fe37c8734621c51c2ebf70bb465c5"
+      },
       "contradictions": []
     },
     {
@@ -370,16 +402,18 @@
     {
       "id": "paseo:ACC-04",
       "criterionId": "ACC-04",
-      "answer": "Paseo works in any directory on a daemon host, with or without git; worktree features and PR workspaces need a git checkout, and gh is recommended.",
+      "answer": "Paseo works in a daemon-host directory; worktree and PR features require Git and recommend gh. Headless/npm and Docker guides provide manual server/VPS setup, followed by phone pairing over relay or Tailscale. Operators supply the host, provider authentication and connectivity. SSH attaches to an existing daemon; automatic remote provisioning is planned.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
           "desktop",
-          "daemon"
+          "daemon",
+          "mobile",
+          "web"
         ],
-        "version": "v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits)",
+        "version": "Older retained findings: v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits). Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -432,18 +466,23 @@
         },
         "byo_vps_onboarding": {
           "support": "supported",
-          "answer": "Headless install (npm i -g @getpaseo/cli), Docker image, SSH and relay connection guides.",
+          "answer": "The first-party headless/Docker guides explicitly support operator servers, and the security guide names VPS placement. The operator installs/starts Paseo, supplies authenticated provider CLIs and network access, then pairs a phone via relay or Tailscale. Desktop/CLI SSH attaches to an already-running daemon and does not provision it. This is documented manual BYO onboarding; automatic remote-daemon provisioning remains planned.",
           "evidenceIds": [
-            "doc-index",
-            "doc-docker",
-            "doc-connectivity"
+            "p-index",
+            "p-docker",
+            "p-security",
+            "p-connectivity",
+            "p-hub"
           ]
         }
       },
       "limitations": [
-        "Onboarding steps are documented, not tested. Managed cloud setup is not established: the docs describe user-supplied machines and Hub dispatch to them."
+        "Onboarding steps are documented, not tested. Managed cloud setup is not established: the docs describe user-supplied machines and Hub dispatch to them.",
+        "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+        "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+        "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
       ],
-      "unknownReason": "Some atomic questions remain unestablished: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+      "unknownReason": "Not established for the scoped clients and releases: managed_cloud_setup.",
       "evidenceIds": [
         "doc-index",
         "doc-why",
@@ -452,16 +491,21 @@
         "changelog",
         "doc-troubleshooting",
         "doc-docker",
-        "doc-connectivity"
+        "doc-connectivity",
+        "p-index",
+        "p-docker",
+        "p-security",
+        "p-connectivity",
+        "p-hub"
       ],
       "checkedAt": "2026-10-09",
       "nextReviewAt": "2026-11-08",
-      "researcher": "researcher-34",
+      "researcher": "remote-author-578",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-21",
-        "date": "2026-10-09",
-        "contentHash": "49fcc517c556e13270712789bbe209e0f17ca85d53b51e3f347be3b4eaa271ce"
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "f8ae7f4725de48c4e41b7f33e551e00909975d71b86fbbb6596df4a844e6f5d5"
       },
       "contradictions": []
     },
@@ -2224,7 +2268,7 @@
     {
       "id": "paseo:RUN-01",
       "criterionId": "RUN-01",
-      "answer": "Paseo runs agents on operator-owned local or server daemon machines. Clients attach independently, while hosted Hub only dispatches to connected user daemons and does not provide agent compute.",
+      "answer": "Paseo executes agents on operator-owned local or server daemons. A phone or browser can control a separate awake server while the initiating laptop sleeps. When that laptop is the daemon host, it must stay awake. Current hosted Hub dispatches to user daemons and supplies no coding-agent compute; relay and Hub hosting are separate from execution.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
@@ -2234,9 +2278,10 @@
           "desktop",
           "mobile",
           "web",
-          "cli"
+          "cli",
+          "hub"
         ],
-        "version": "Paseo v0.15.4 at 1c00b365c9e0b74c1580eba33d905d693125ae21 and current Hub page; checked 2026-11-13",
+        "version": "Older retained findings: Paseo v0.15.4 at 1c00b365c9e0b74c1580eba33d905d693125ae21 and current Hub page; checked 2026-11-13. Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
         "plan": null,
         "os": [],
         "executionModes": [
@@ -2257,10 +2302,13 @@
         },
         "byo_remote": {
           "support": "supported",
-          "answer": "The guide deliberately supports running the environment on a server and remote SSH/Tailscale client attachment.",
+          "answer": "The daemon and authenticated coding agents can run on an operator server/VPS or Docker host; native phone clients reach that daemon by relay or Tailscale, and the same-origin bundled browser UI can be exposed separately. Desktop/CLI SSH is transport to an existing daemon, not provisioning.",
           "evidenceIds": [
-            "gaps-host-architecture-current",
-            "gaps-remote-transport-current"
+            "p-why",
+            "p-security",
+            "p-connectivity",
+            "p-docker",
+            "p-webui"
           ]
         },
         "self_hosted": {
@@ -2274,9 +2322,9 @@
         },
         "managed_cloud": {
           "support": "unsupported",
-          "answer": "The current Hub offering executes agents on connected user daemons and nowhere else.",
+          "answer": "For the current Paseo Hub offering, every run executes on operator-owned connected daemons. Hosted Hub supplies automation/control services and does not supply the coding-agent compute. Remote daemon provisioning is listed as planned without a date; future compute availability remains unknown.",
           "evidenceIds": [
-            "gaps-execution-hosts"
+            "p-hub"
           ]
         },
         "hybrid": {
@@ -2319,25 +2367,35 @@
         },
         "client_disconnect": {
           "support": "supported",
-          "answer": "The daemon owns running agents/workspaces independently of its thin clients; the separately hosted daemon must stay running.",
+          "answer": "Clients detach from host-owned agents. With a distinct server as the execution host, the originating laptop can disconnect or sleep while that server daemon/provider keeps working; when the laptop itself hosts the daemon it must remain awake. Provider crash, host suspend and service restart are separate recovery cases.",
           "evidenceIds": [
-            "gaps-host-architecture-current",
-            "gaps-remote-transport-current"
+            "p-why",
+            "p-security",
+            "p-connectivity",
+            "p-lifecycle"
           ]
         },
         "other_device_continuation": {
           "support": "supported",
-          "answer": "Another device can connect to the same daemon.",
+          "answer": "Another paired native phone or browser client can work in the same still-running daemon environment on an operator server. The iOS listing is 0.21.2 and current Android APK/server source is 0.21.3; universal cross-version compatibility, all provider actions and every reconnect failure path are not established.",
           "evidenceIds": [
-            "doc-why"
+            "p-appstore",
+            "p212-why",
+            "p-why",
+            "p-connectivity",
+            "p-webui",
+            "p-releases"
           ]
         }
       },
       "limitations": [
         "Documentation and pinned source inspection only; no hands-on scenario was run.",
-        "Other atomic questions remain unestablished: resources, region, expiry."
+        "Other atomic questions remain unestablished: resources, region, expiry.",
+        "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+        "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+        "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
       ],
-      "unknownReason": "Other atomic questions remain unestablished: resources, region, expiry.",
+      "unknownReason": "Not established for the scoped clients and releases: resources, region, expiry.",
       "evidenceIds": [
         "doc-index",
         "doc-security",
@@ -2351,13 +2409,27 @@
         "doc-why",
         "gaps-execution-hosts",
         "gaps-host-architecture-current",
-        "gaps-remote-transport-current"
+        "gaps-remote-transport-current",
+        "p-why",
+        "p-security",
+        "p-connectivity",
+        "p-docker",
+        "p-webui",
+        "p-hub",
+        "p-lifecycle",
+        "p-appstore",
+        "p212-why",
+        "p-releases"
       ],
       "checkedAt": "2026-11-13",
       "nextReviewAt": "2027-01-12",
-      "researcher": "researcher-facet-gaps-batch6",
-      "publication": "public-candidate",
-      "review": null,
+      "researcher": "remote-author-578",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "912b424cb7a07829dabd1cf7efbe462b1438e60f257993ebba830fae411e85ed"
+      },
       "contradictions": []
     },
     {
@@ -2503,7 +2575,7 @@
     {
       "id": "paseo:RUN-03",
       "criterionId": "RUN-03",
-      "answer": "Paseo persists agent records and timelines and resumes closed agents under the same ID. Since 0.15.0 daemon restarts keep terminal programs running, but interrupted running agents resume in their existing conversations only when the opt-in agent recovery setting (agents.resumeOnStartup, off by default) is on; the troubleshooting page's broader 'running agents keep going' wording is not reconciled with this. Documented gaps include runtime death between turns and the Antigravity transcript reset.",
+      "answer": "Paseo retains agent records, timelines and provider conversations. The current daemon persists queued messages in SQLite and restores them before optional startup recovery. Recovery is off by default and resumes saved conversations with a continuation prompt; prompts can be lost or repeated. A saved conversation does not guarantee that the agent keeps running through a restart or reboot.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
@@ -2512,7 +2584,7 @@
           "daemon",
           "hub"
         ],
-        "version": "Paseo v0.15.3 (d91ae138cb931447635e94296023414a58bedcc5) lifecycle doc and changelog; earlier v0.11.1 (ab10a6694) docs read at d0bc188a5",
+        "version": "Older retained findings: Paseo v0.15.3 (d91ae138cb931447635e94296023414a58bedcc5) lifecycle doc and changelog; earlier v0.11.1 (ab10a6694) docs read at d0bc188a5. Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -2536,9 +2608,11 @@
         },
         "service_restart": {
           "support": "partial",
-          "answer": "Optional agents.resumeOnStartup reopens running agents after graceful shutdown or crash using their saved provider conversation/settings and sends a configurable continuation. Default is off; idle/initializing and Hub executions follow separate lifecycle.",
+          "answer": "Recovery defaults off. With agents.resumeOnStartup enabled, agents recorded running are reopened from their saved provider conversation/settings and receive a continuation prompt. Idle/initializing/archived agents and Hub executions have different lifecycles. Durable queues restore before recovery. This is best-effort re-creation, with possible missed/repeated prompts, not restoration of the original live process.",
           "evidenceIds": [
-            "gap07-lifecycle-recovery"
+            "p-lifecycle",
+            "review-p-bootstrap",
+            "review-p-delivery"
           ]
         },
         "expiry": {
@@ -2580,9 +2654,11 @@
         },
         "context_loss": {
           "support": "partial",
-          "answer": "Provider resume owns conversation restoration. A provider crash can lose background shells/watches; queued in-memory prompts can be lost, and best-effort startup continuation may be lost or repeated.",
+          "answer": "Provider resume restores saved conversation state, not arbitrary killed processes. Queued messages are durable in paseo.db, restored before startup recovery and can be dispatched with clients closed. Recovery may lose/repeat a continuation; a dispatch left ambiguous by a crash may be resent. Provider-local background shells/watches can still die with host suspend/crash.",
           "evidenceIds": [
-            "gap07-lifecycle-recovery"
+            "p-lifecycle",
+            "review-p-bootstrap",
+            "review-p-delivery"
           ]
         },
         "duplicate_actions": {
@@ -2608,9 +2684,12 @@
       "limitations": [
         "Documented behavior only; no crash or restart test was run.",
         "client_disconnect rests on the main-branch wording of doc-why at d0bc188 (unchanged at v0.15.3).",
-        "Restart behaviour differs by source: troubleshooting says running agents keep going after Restart daemon, while the v0.15.3 lifecycle doc and 0.15.0 changelog make agent resumption after a restart opt-in (off by default)."
+        "Older troubleshooting said running agents keep going after a daemon restart; the current lifecycle guide specifies opt-in saved-conversation recovery, not preservation of every live provider process. OS reboot/suspend recovery is not universally established.",
+        "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+        "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+        "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
       ],
-      "unknownReason": "Some atomic questions remain unestablished: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+      "unknownReason": "Not established for the scoped clients and releases: multi_day_continuity.",
       "evidenceIds": [
         "doc-why",
         "doc-lifecycle",
@@ -2618,16 +2697,19 @@
         "doc-hub-daemons",
         "doc-providers",
         "changelog",
-        "gap07-lifecycle-recovery"
+        "gap07-lifecycle-recovery",
+        "p-lifecycle",
+        "review-p-bootstrap",
+        "review-p-delivery"
       ],
       "checkedAt": "2026-10-09",
       "nextReviewAt": "2026-11-08",
-      "researcher": "researcher-69",
+      "researcher": "remote-author-578",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-03",
-        "date": "2026-11-10",
-        "contentHash": "a245bded5f64ce65419e98c080d4cd6e56728857d255472aac119917afd56500"
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "0108ef5db217f44ac5412a5d12a6b02f5659ba7d250ad948da165a7819ede38a"
       },
       "contradictions": []
     },
@@ -3639,16 +3721,18 @@
     {
       "id": "paseo:TEAM-05",
       "criterionId": "TEAM-05",
-      "answer": "Paseo provides a Changes (diff) tab, Files, PR panels with check summaries and split panes; a pending-review queue and structured request-changes flow were not documented.",
+      "answer": "Paseo offers Changes diffs, Files and PR panels. Native phones expose files, terminals and diffs; compact shared UI also handles pending permission, plan and question responses. Viewing changes and answering a provider request do not establish formal completed-change acceptance or PR merge, and phone parity across all providers/builds is unknown.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
           "desktop",
-          "mobile"
+          "mobile",
+          "web",
+          "daemon"
         ],
-        "version": "v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits)",
+        "version": "Older retained findings: v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits). Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -3682,9 +3766,14 @@
           ]
         },
         "request_changes": {
-          "support": "unknown",
-          "answer": "Request changes: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "A connected native phone or compact browser client can send corrective instructions as another prompt to the same host-owned agent. This is ordinary revision feedback, not a formal requested-changes verdict, completed-code acceptance or PR merge.",
+          "evidenceIds": [
+            "p-why",
+            "p-composer-submit",
+            "p-appstore",
+            "p-webui"
+          ]
         },
         "shipping_guidance": {
           "support": "unknown",
@@ -3708,9 +3797,12 @@
         },
         "narrow_screen": {
           "support": "partial",
-          "answer": "Mobile app offers files, terminals and diffs.",
+          "answer": "Native phone documentation exposes files, terminals and diffs; the browser client also has compact layout and the shared permission/question UI. Diff review, pending tool/plan/question decisions and a formal completed-change acceptance or merge are different actions. Exact phone review parity across every provider/build remains unverified.",
           "evidenceIds": [
-            "doc-why"
+            "p-why",
+            "p-appstore",
+            "p-webviewport",
+            "p-streamview"
           ]
         },
         "context_switching": {
@@ -3732,22 +3824,31 @@
         }
       },
       "limitations": [
-        "Documentation and source-level pass of Paseo v0.11.1; no hands-on scenario was run and unknown sub-questions remain unknown."
+        "Documentation and source-level pass of Paseo v0.11.1; no hands-on scenario was run and unknown sub-questions remain unknown.",
+        "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+        "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+        "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
       ],
-      "unknownReason": "Some atomic questions remain unestablished: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+      "unknownReason": "Not established for the scoped clients and releases: pending_reviews, evidence_navigation, shipping_guidance, effort, missed_evidence, keyboard, roles, retained_context.",
       "evidenceIds": [
         "doc-parallel",
         "changelog",
-        "doc-why"
+        "doc-why",
+        "p-why",
+        "p-composer-submit",
+        "p-appstore",
+        "p-webui",
+        "p-webviewport",
+        "p-streamview"
       ],
       "checkedAt": "2026-10-09",
       "nextReviewAt": "2026-11-08",
-      "researcher": "researcher-34",
+      "researcher": "remote-author-578",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-21",
-        "date": "2026-10-09",
-        "contentHash": "e6a6a0b908f55a644df1c5d82b013f227da6bd1fb1dc649e702eb1f0da598b91"
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "73e18661b4b482cbce6023f57a61fabcf90e9bb1a106b12a0f97d72757440a41"
       },
       "contradictions": []
     },
@@ -4522,16 +4623,17 @@
     {
       "id": "paseo:OWN-02",
       "criterionId": "OWN-02",
-      "answer": "Paseo runs entirely on user machines, with optional relay and Hub; self-hosting Hub is documented. Export and import formats were not documented.",
+      "answer": "Operators can host the core daemon and its matching full browser UI through npm or Docker, and can separately host optional Hub. Direct/VPN access avoids mandatory hosted UI, relay or Hub. Provider authentication and an awake execution host remain necessary.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
           "daemon",
-          "hub"
+          "hub",
+          "web"
         ],
-        "version": "v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits)",
+        "version": "Older retained findings: v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits). Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
         "plan": null,
         "os": [],
         "executionModes": [],
@@ -4541,20 +4643,22 @@
       "subanswers": {
         "self_hosting": {
           "support": "supported",
-          "answer": "Daemon via desktop, npm or Docker; Hub via npx @getpaseo/hub with embedded or PostgreSQL storage.",
+          "answer": "The core daemon and its version-matched full browser UI can run on an operator server via npm or the official Docker image. Optional Hub can also run separately with npx, embedded storage or PostgreSQL. A user daemon is therefore not the sole self-hosted component.",
           "evidenceIds": [
-            "doc-index",
-            "doc-docker",
-            "doc-hub-selfhost"
+            "p-index",
+            "p-webui",
+            "p-docker",
+            "p-hubself2"
           ]
         },
         "vendor_dependencies": {
           "support": "supported",
-          "answer": "Relay and Hub are optional; direct, SSH and Tailscale paths avoid them; hosted web app optional because the daemon can serve the UI.",
+          "answer": "The core server can serve its own UI and connect directly/VPN; official hosted web UI, relay and Hub are optional. The user must still supply an installed/authenticated coding provider and an awake/reachable daemon host. Hosted Hub dispatches to user daemons rather than supplying agent compute.",
           "evidenceIds": [
-            "doc-connectivity",
-            "doc-web-ui",
-            "doc-hub-faq"
+            "p-index",
+            "p-webui",
+            "p-connectivity",
+            "p-hub"
           ]
         },
         "export": {
@@ -4591,9 +4695,12 @@
         }
       },
       "limitations": [
-        "Documentation and source-level pass of Paseo v0.11.1; no hands-on scenario was run and unknown sub-questions remain unknown."
+        "Documentation and source-level pass of Paseo v0.11.1; no hands-on scenario was run and unknown sub-questions remain unknown.",
+        "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+        "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+        "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
       ],
-      "unknownReason": "Some atomic questions remain unestablished: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+      "unknownReason": "Not established for the scoped clients and releases: export, import, formats, cancellation, history_portability.",
       "evidenceIds": [
         "doc-index",
         "doc-docker",
@@ -4601,16 +4708,22 @@
         "doc-connectivity",
         "doc-web-ui",
         "doc-hub-faq",
-        "doc-why"
+        "doc-why",
+        "p-index",
+        "p-webui",
+        "p-docker",
+        "p-hubself2",
+        "p-connectivity",
+        "p-hub"
       ],
       "checkedAt": "2026-10-09",
       "nextReviewAt": "2026-11-08",
-      "researcher": "researcher-34",
+      "researcher": "remote-author-578",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "reviewer-21",
-        "date": "2026-10-09",
-        "contentHash": "c9fe3fd93c47ae2bdf2d7c5151215319c4cadab40be7302ed5a9bce2822f3f6e"
+        "reviewer": "remote-review-579",
+        "date": "2026-12-14",
+        "contentHash": "8147e0271201bae920d66f4465237ef800d5cad1f230a634864a1492e0316e38"
       },
       "contradictions": []
     },
@@ -7057,6 +7170,331 @@
       "visibility": "public",
       "commit": "2b3559b107243306986176b80beb0e779f9fe53e",
       "path": "package.json"
+    },
+    {
+      "id": "p-download",
+      "kind": "documented",
+      "url": "https://paseo.sh/download",
+      "title": "Paseo downloads",
+      "locator": "Mobile, Server and Desktop sections",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The download page separates App Store iOS, Play Store/standalone APK Android, browser and server installation. It labels the current desktop/server release 0.21.3; macOS desktop minimum is 13. Mobile store build versions require separate checks.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-appstore",
+      "kind": "documented",
+      "url": "https://apps.apple.com/us/app/paseo-pocket-engineer/id6758887924",
+      "title": "Paseo US App Store listing",
+      "locator": "Developer description; Version History; Compatibility",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The native iPhone/iPad app is listed free. The current visible version is 0.21.2; iOS/iPadOS minimum is 16.4. The developer describes phone control of agents on a laptop, home server or VPS, diff review and a required running Paseo server. Store reviews are not capability evidence.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-play",
+      "kind": "documented",
+      "url": "https://play.google.com/store/apps/details?id=sh.paseo",
+      "title": "Paseo Google Play listing",
+      "locator": "About this app; Updated on",
+      "sourceDate": "2026-12-13",
+      "retrievedAt": "2026-12-14",
+      "finding": "The public Android listing identifies sh.paseo and phone management of Claude Code/Codex. Its displayed update date is 2026-12-13. The exact Play build version and minimum OS are not established by this retrieved page.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-releases",
+      "kind": "documented",
+      "url": "https://api.github.com/repos/getpaseo/paseo/releases?per_page=5",
+      "title": "Paseo recent GitHub releases",
+      "locator": "v0.21.3 published_at, prerelease, assets; v0.21.2 entry",
+      "sourceDate": "2026-12-13",
+      "retrievedAt": "2026-12-14",
+      "finding": "v0.21.3 is non-prerelease, published 2026-12-13. Assets include paseo-v0.21.3-android.apk and separate macOS/Windows/Linux installers. The APK is an accessible distribution; no application archive was downloaded.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-index",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/public-docs/index.md",
+      "title": "Paseo getting started at v0.21.3",
+      "locator": "public-docs/index.md lines 11-49,65-69",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Desktop bundles a daemon; headless npm installation starts one separately and offers opt-in relay pairing. Docker serves the bundled UI but requires adding and authenticating provider CLIs. These are documented manual operator setup paths, not vendor-provisioned compute.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-why",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/public-docs/why.md",
+      "title": "Paseo environment ownership at v0.21.3",
+      "locator": "public-docs/why.md lines 15-35",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The daemon owns agents/workspaces. Desktop runs on macOS, Windows and Linux; mobile/web/CLI reach the same environment, including one placed on a server. Native iOS/Android expose agents, files, terminals and diffs; the built-in browser belongs to desktop.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p212-why",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/9cba276aeb07d8cdaa7e397fe7887554b641ed69/public-docs/why.md",
+      "title": "Paseo environment ownership at v0.21.2",
+      "locator": "public-docs/why.md lines 31-35",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The v0.21.2 documentation independently bridges native phones, server placement and the same daemon environment. Bytes match v0.21.3 why.md; this does not assert binary identity.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-connectivity",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/public-docs/connectivity.md",
+      "title": "Paseo remote client transports at v0.21.3",
+      "locator": "public-docs/connectivity.md lines 11-26,48-83",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Desktop/CLI SSH attaches to an existing daemon and does not install/start it. Phone clients use the optional relay or direct Tailscale connection. Pairing is documented from desktop or CLI; Tailscale requires both devices in the same tailnet.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-security",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/public-docs/security.md",
+      "title": "Paseo daemon placement and relay boundary",
+      "locator": "public-docs/security.md lines 11-28",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The daemon may execute agents on a laptop, Mac Mini, VPS or container. The relay is an optional transport between client and daemon; it is not the coding-agent execution host. Security mechanism claims are not independently audited in this pass.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-webui",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/public-docs/web-ui.md",
+      "title": "Paseo bundled self-hosted web UI",
+      "locator": "public-docs/web-ui.md lines 11-19,21-68,103-113",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The daemon includes its matching browser UI, off by default, served from the same API/WebSocket origin. The guide documents LAN/VPN and HTTPS reverse-proxy routes, avoiding a required hosted web app. Proxy WebSocket forwarding and authentication remain operator prerequisites.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-docker",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/public-docs/docker.md",
+      "title": "Paseo official Docker server setup",
+      "locator": "public-docs/docker.md lines 11-44,46-109,150-156",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The documented server deployment runs the daemon, UI and installed agent CLIs on the operator host. Provider CLIs are absent from the base image and must be added/authenticated; state/credentials and workspace use separate volumes. Linux UID guidance is explicit; other Docker host OS guarantees are unestablished.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-streamview",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/packages/app/src/agent-stream/view.tsx",
+      "title": "Paseo shared permission and plan response UI v0.21.3",
+      "locator": "packages/app/src/agent-stream/view.tsx lines 1638-1835",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The compact-aware shared stream renders provider-supplied actions or allow/deny defaults, plan implementation decisions, and question forms. Responses call the daemon client with agent/request IDs. This is a response to a pending provider request, not approval of completed code or a PR merge.",
+      "visibility": "public",
+      "commit": "78ce8ef31e010c3aaa8045b946b644d2a57e6db1",
+      "path": "packages/app/src/agent-stream/view.tsx"
+    },
+    {
+      "id": "p212-streamview",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/9cba276aeb07d8cdaa7e397fe7887554b641ed69/packages/app/src/agent-stream/view.tsx",
+      "title": "Paseo shared response UI v0.21.2",
+      "locator": "packages/app/src/agent-stream/view.tsx PermissionRequestCard and respondToPermissionAndWait",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The iOS-listed release tag also contains the compact shared permission/plan card and question-form response route. Only these selected handlers are checked; App Store binary contents and interoperability with every daemon version are not established.",
+      "visibility": "public",
+      "commit": "9cba276aeb07d8cdaa7e397fe7887554b641ed69",
+      "path": "packages/app/src/agent-stream/view.tsx"
+    },
+    {
+      "id": "p-question-ui",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/packages/app/src/components/question-form-card.tsx",
+      "title": "Paseo shared structured question form",
+      "locator": "packages/app/src/components/question-form-card.tsx lines 367-473,610-650",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The form gathers selections and permitted typed answers, sends updatedInput.answers for allow, and supports a deny/skip path. The exact provider question shape governs available choices. These source bytes also occur at v0.21.2.",
+      "visibility": "public",
+      "commit": "78ce8ef31e010c3aaa8045b946b644d2a57e6db1",
+      "path": "packages/app/src/components/question-form-card.tsx"
+    },
+    {
+      "id": "p-composer-submit",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/packages/app/src/composer/submit.ts",
+      "title": "Paseo shared prompt submission",
+      "locator": "packages/app/src/composer/submit.ts lines 62-121",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "A permitted nonempty prompt is submitted or queued while an agent runs; failed delivery restores the draft. This supports sending follow-up instructions, while a provider-specific in-turn steering guarantee is not established by this file alone.",
+      "visibility": "public",
+      "commit": "78ce8ef31e010c3aaa8045b946b644d2a57e6db1",
+      "path": "packages/app/src/composer/submit.ts"
+    },
+    {
+      "id": "p-webviewport",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/packages/app/src/shell-layout/viewport-provider.tsx",
+      "title": "Paseo compact browser layout",
+      "locator": "packages/app/src/shell-layout/viewport-provider.tsx lines 14-55",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The web viewport publishes dimensions/safe-area state and compact form-factor context to the shared client. Together with the documented full self-served UI this establishes a compact browser surface, not native-app equivalence.",
+      "visibility": "public",
+      "commit": "78ce8ef31e010c3aaa8045b946b644d2a57e6db1",
+      "path": "packages/app/src/shell-layout/viewport-provider.tsx"
+    },
+    {
+      "id": "p-lifecycle",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/docs/agent-lifecycle.md",
+      "title": "Paseo runtime and restart semantics",
+      "locator": "docs/agent-lifecycle.md lines 15-108,182-205,467-479",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Restart recovery defaults off; opt-in recovery reopens saved conversations and sends a continuation with possible loss/repetition. One-hour settled-runtime collection retains the conversation. The current queue is durable in paseo.db and restored before recovery; host suspend/crash can still kill provider-local background work.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-hub",
+      "kind": "documented",
+      "url": "https://paseo.sh/hub",
+      "title": "Paseo Hub current offering",
+      "locator": "Intro; FAQ What else is planned?; self-hosting and execution FAQ",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Hub is hosted or self-hosted automation/control software dispatching to operator daemons. Every run executes on the operator machines. Remote daemon provisioning is explicitly listed as not built; no target date is given.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-hubself2",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/public-docs/hub/self-hosting/index.md",
+      "title": "Paseo optional Hub self-hosting",
+      "locator": "public-docs/hub/self-hosting/index.md lines 9-31,53-66",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Optional Hub itself can run with npx, embedded durable PGlite or PostgreSQL. Core daemon/UI self-hosting is independent of adopting Hub.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-changelog",
+      "kind": "documented",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/CHANGELOG.md",
+      "title": "Paseo bounded recent changelog pass",
+      "locator": "CHANGELOG.md 0.21.3 through 0.20.0; selected mobile, questions and reconnect bullets",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Recent release notes discuss native mobile UI/question fixes and a fix for replies stuck streaming after relay disconnection in 0.20.0. These notes do not prove universal phone recovery across all providers.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-issues-mobile",
+      "kind": "documented",
+      "url": "https://api.github.com/search/issues?q=repo%3Agetpaseo%2Fpaseo+is%3Aissue+mobile&sort=updated&order=desc&per_page=5",
+      "title": "Paseo bounded public issue search: mobile",
+      "locator": "GitHub search is:issue mobile; updated desc; first 5",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The GitHub issue search for “mobile” returned 478 matches. Only the five most recently updated results were examined. These reports and requests cannot establish shipped features or reproduce a fault.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-issues-reconnect",
+      "kind": "documented",
+      "url": "https://api.github.com/search/issues?q=repo%3Agetpaseo%2Fpaseo+is%3Aissue+reconnect&sort=updated&order=desc&per_page=5",
+      "title": "Paseo bounded public issue search: reconnect",
+      "locator": "GitHub search is:issue reconnect; updated desc; first 5",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The GitHub issue search for “reconnect” returned 358 matches. Only the five most recently updated results were examined. These reports and requests cannot establish shipped features or reproduce a fault.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "p-issues-roadmap",
+      "kind": "documented",
+      "url": "https://api.github.com/search/issues?q=repo%3Agetpaseo%2Fpaseo+is%3Aissue+roadmap&sort=updated&order=desc&per_page=5",
+      "title": "Paseo bounded public issue search: roadmap",
+      "locator": "GitHub search is:issue roadmap; updated desc; first 5",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The GitHub issue search for “roadmap” returned 18 matches. Only the five most recently updated results were examined. These reports and requests cannot establish shipped features or reproduce a fault.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "review-p-bootstrap",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/packages/server/src/server/bootstrap.ts",
+      "title": "Paseo v0.21.3 startup queue restoration",
+      "locator": "packages/server/src/server/bootstrap.ts:632-638,1140-1154,2147-2159",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "The daemon opens paseo.db, creates its SQLite queue store, and restores message queues before resumePending and connections.",
+      "visibility": "public",
+      "commit": "78ce8ef31e010c3aaa8045b946b644d2a57e6db1",
+      "path": "packages/server/src/server/bootstrap.ts"
+    },
+    {
+      "id": "review-p-delivery",
+      "kind": "source-inspected",
+      "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/packages/server/src/server/agent/agent-messages/delivery.ts",
+      "title": "Paseo v0.21.3 durable message delivery",
+      "locator": "packages/server/src/server/agent/agent-messages/delivery.ts:1155-1178,1267-1296,1396-1421",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-14",
+      "finding": "Enqueue awaits the store, restored records preserve held state, and start reloads store.listAll before dispatch.",
+      "visibility": "public",
+      "commit": "78ce8ef31e010c3aaa8045b946b644d2a57e6db1",
+      "path": "packages/server/src/server/agent/agent-messages/delivery.ts"
     }
   ],
   "changes": [
@@ -12555,6 +12993,1446 @@
       "evidenceIds": [
         "tel-2611-source-search"
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "author": "remote-author-578",
+      "type": "research-correction",
+      "summary": "Clarify phone clients, remote execution hosts and recovery from reviewed documentation/source evidence; preserve older findings and check dates.",
+      "claimIds": [
+        "paseo:ACC-01",
+        "paseo:ACC-04",
+        "paseo:RUN-03",
+        "paseo:OWN-02",
+        "paseo:TEAM-05",
+        "paseo:RUN-01"
+      ],
+      "evidenceIds": [
+        "p-appstore",
+        "p-changelog",
+        "p-composer-submit",
+        "p-connectivity",
+        "p-docker",
+        "p-download",
+        "p-hub",
+        "p-hubself2",
+        "p-index",
+        "p-issues-mobile",
+        "p-issues-reconnect",
+        "p-issues-roadmap",
+        "p-lifecycle",
+        "p-play",
+        "p-question-ui",
+        "p-releases",
+        "p-security",
+        "p-streamview",
+        "p-webui",
+        "p-webviewport",
+        "p-why",
+        "p212-streamview",
+        "p212-why",
+        "review-p-bootstrap",
+        "review-p-delivery"
+      ],
+      "before": {
+        "ACC-01": {
+          "answer": "Paseo offers desktop, native phone, browser and CLI clients for its daemon; the shared browser app includes compact phone layouts.",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "mobile",
+              "web",
+              "daemon",
+              "cli"
+            ],
+            "version": "Paseo v0.15.4 at 1c00b365c9e0b74c1580eba33d905d693125ae21; inspected 2026-11-13",
+            "plan": null,
+            "os": [
+              "macOS",
+              "Windows",
+              "Linux",
+              "iOS",
+              "Android"
+            ],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "desktop_os": {
+              "support": "supported",
+              "answer": "Docs state the desktop app is available on macOS, Windows and Linux (Linux .deb, .rpm, AppImage); homepage download button targets Mac.",
+              "evidenceIds": [
+                "doc-why-nov07",
+                "doc-index-nov07",
+                "website-nov07"
+              ]
+            },
+            "mobile_apps": {
+              "support": "supported",
+              "answer": "Native iOS (App Store) and Android (Google Play) apps are linked from the homepage; Android APK also on GitHub releases. Minimum OS versions not checked.",
+              "evidenceIds": [
+                "website-nov07",
+                "doc-updates-nov07"
+              ]
+            },
+            "browser": {
+              "support": "supported",
+              "answer": "Hosted web app at app.paseo.sh and a daemon-served web UI (off by default).",
+              "evidenceIds": [
+                "website-nov07",
+                "doc-web-ui-nov07"
+              ]
+            },
+            "mobile_browser": {
+              "support": "supported",
+              "answer": "The browser app implements a mobile visual viewport and compact mobile panel layout.",
+              "evidenceIds": [
+                "gaps-mobile-web"
+              ]
+            },
+            "cli": {
+              "support": "supported",
+              "answer": "npm i -g @getpaseo/cli installs the CLI and daemon; TypeScript SDK @getpaseo/client.",
+              "evidenceIds": [
+                "doc-index-nov07",
+                "doc-cli-nov07",
+                "doc-sdk-nov07"
+              ]
+            },
+            "editor_extensions": {
+              "support": "partial",
+              "answer": "No first-party editor extension documented; docs list a community VS Code extension and a VS Code Web plugin as third-party projects.",
+              "evidenceIds": [
+                "doc-community-nov07"
+              ]
+            },
+            "task_actions": {
+              "support": "partial",
+              "answer": "Tagged claude-code.md documents terminal use from desktop, web or mobile with workspace and Git-change access. Tagged why.md says mobile, web and CLI clients connect to the same environment. Per-action parity across clients is unverified.",
+              "evidenceIds": [
+                "claude-code-tag-mobile-nov07",
+                "why-tag-nov07",
+                "why-main-nov07"
+              ]
+            },
+            "notifications": {
+              "support": "partial",
+              "answer": "Changelog records push notifications (a fix for removed hosts still receiving them) and desktop notification sounds; delivery channels and per-client coverage are not documented.",
+              "evidenceIds": [
+                "changelog-nov07"
+              ]
+            },
+            "cross_device_continuity": {
+              "support": "partial",
+              "answer": "Docs: the daemon owns running agents so mobile, web and CLI clients continue in the same environment. No transition test.",
+              "evidenceIds": [
+                "doc-why-nov07",
+                "website-nov07"
+              ]
+            }
+          },
+          "limitations": [
+            "Documentation and pinned source inspection only; no hands-on scenario was run."
+          ],
+          "evidenceIds": [
+            "doc-why-nov07",
+            "doc-index-nov07",
+            "website-nov07",
+            "doc-updates-nov07",
+            "doc-web-ui-nov07",
+            "doc-cli-nov07",
+            "doc-sdk-nov07",
+            "doc-community-nov07",
+            "changelog-nov07",
+            "why-tag-nov07",
+            "why-main-nov07",
+            "claude-code-tag-mobile-nov07",
+            "gaps-mobile-web"
+          ],
+          "researcher": "researcher-facet-gaps-batch6"
+        },
+        "ACC-04": {
+          "answer": "Paseo works in any directory on a daemon host, with or without git; worktree features and PR workspaces need a git checkout, and gh is recommended.",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "daemon"
+            ],
+            "version": "v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits)",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "first_task_setup": {
+              "support": "supported",
+              "answer": "Install the desktop app, ensure a provider CLI is authenticated, choose a project and agent; desktop auto-starts its daemon.",
+              "evidenceIds": [
+                "doc-index",
+                "doc-why"
+              ]
+            },
+            "no_git": {
+              "support": "supported",
+              "answer": "A project can be any directory; Local isolation uses the directory as is.",
+              "evidenceIds": [
+                "doc-workspaces"
+              ]
+            },
+            "local_git_without_remote": {
+              "support": "partial",
+              "answer": "Worktree branch-off uses a base ref such as origin/main in docs; behavior without any remote was not documented.",
+              "evidenceIds": [
+                "doc-worktrees"
+              ]
+            },
+            "hosted_git": {
+              "support": "partial",
+              "answer": "GitHub via gh for PR-aware worktrees; changelog records GitLab, Gitea, Forgejo and Codeberg PR support.",
+              "evidenceIds": [
+                "doc-index",
+                "changelog"
+              ]
+            },
+            "prerequisite_guidance": {
+              "support": "supported",
+              "answer": "Docs state at least one provider CLI must be installed and gh is recommended; Linux sandbox and AppImage FUSE guidance; troubleshooting for PATH.",
+              "evidenceIds": [
+                "doc-index",
+                "doc-troubleshooting"
+              ]
+            },
+            "managed_cloud_setup": {
+              "support": "unknown",
+              "answer": "Docs describe agents running on user machines and hosted Hub dispatching to them; no statement either way on a Paseo-operated runtime, so absence is not asserted.",
+              "evidenceIds": []
+            },
+            "byo_vps_onboarding": {
+              "support": "supported",
+              "answer": "Headless install (npm i -g @getpaseo/cli), Docker image, SSH and relay connection guides.",
+              "evidenceIds": [
+                "doc-index",
+                "doc-docker",
+                "doc-connectivity"
+              ]
+            }
+          },
+          "limitations": [
+            "Onboarding steps are documented, not tested. Managed cloud setup is not established: the docs describe user-supplied machines and Hub dispatch to them."
+          ],
+          "unknownReason": "Some atomic questions remain unestablished: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+          "evidenceIds": [
+            "doc-index",
+            "doc-why",
+            "doc-workspaces",
+            "doc-worktrees",
+            "changelog",
+            "doc-troubleshooting",
+            "doc-docker",
+            "doc-connectivity"
+          ],
+          "researcher": "researcher-34",
+          "publication": "public-reviewed",
+          "review": {
+            "reviewer": "reviewer-21",
+            "date": "2026-10-09",
+            "contentHash": "49fcc517c556e13270712789bbe209e0f17ca85d53b51e3f347be3b4eaa271ce"
+          }
+        },
+        "RUN-03": {
+          "answer": "Paseo persists agent records and timelines and resumes closed agents under the same ID. Since 0.15.0 daemon restarts keep terminal programs running, but interrupted running agents resume in their existing conversations only when the opt-in agent recovery setting (agents.resumeOnStartup, off by default) is on; the troubleshooting page's broader 'running agents keep going' wording is not reconciled with this. Documented gaps include runtime death between turns and the Antigravity transcript reset.",
+          "scope": {
+            "surfaceIds": [
+              "daemon",
+              "hub"
+            ],
+            "version": "Paseo v0.15.3 (d91ae138cb931447635e94296023414a58bedcc5) lifecycle doc and changelog; earlier v0.11.1 (ab10a6694) docs read at d0bc188a5",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "Agents continue under the daemon without clients.",
+              "evidenceIds": [
+                "doc-why"
+              ]
+            },
+            "worker_crash": {
+              "support": "partial",
+              "answer": "A provider runtime dying between turns can look idle until reported; Claude and OMP report such exits as turn failures; OMP relaunches from its session file.",
+              "evidenceIds": [
+                "doc-lifecycle"
+              ]
+            },
+            "service_restart": {
+              "support": "partial",
+              "answer": "Optional agents.resumeOnStartup reopens running agents after graceful shutdown or crash using their saved provider conversation/settings and sends a configurable continuation. Default is off; idle/initializing and Hub executions follow separate lifecycle.",
+              "evidenceIds": [
+                "gap07-lifecycle-recovery"
+              ]
+            },
+            "expiry": {
+              "support": "partial",
+              "answer": "Resumable idle processes are released after one hour, with provider safety vetoes and host-wide disable setting; next prompt resumes the retained session. This is process cleanup, not deletion of the conversation.",
+              "evidenceIds": [
+                "gap07-lifecycle-recovery"
+              ]
+            },
+            "transcript_reload": {
+              "support": "partial",
+              "answer": "Timelines persist; Antigravity transcript starts fresh after daemon restart; changelog fixed Claude history after restart in some cases.",
+              "evidenceIds": [
+                "doc-lifecycle",
+                "doc-providers",
+                "changelog"
+              ]
+            },
+            "process_reconnect": {
+              "support": "partial",
+              "answer": "Closed runtimes are replaced by resuming their durable provider conversation under the same Paseo ID; live process attachment across replacement is not promised.",
+              "evidenceIds": [
+                "gap07-lifecycle-recovery"
+              ]
+            },
+            "task_resume": {
+              "support": "supported",
+              "answer": "Closed agents resume the durable provider session under the same Paseo ID.",
+              "evidenceIds": [
+                "doc-lifecycle"
+              ]
+            },
+            "state_reconstruction": {
+              "support": "partial",
+              "answer": "Reopen retains identity, timeline, workspace, labels, usage, attention and parentage; explicit creation environment overrides are reapplied. This does not restore arbitrary detached process state.",
+              "evidenceIds": [
+                "gap07-lifecycle-recovery"
+              ]
+            },
+            "context_loss": {
+              "support": "partial",
+              "answer": "Provider resume owns conversation restoration. A provider crash can lose background shells/watches; queued in-memory prompts can be lost, and best-effort startup continuation may be lost or repeated.",
+              "evidenceIds": [
+                "gap07-lifecycle-recovery"
+              ]
+            },
+            "duplicate_actions": {
+              "support": "supported",
+              "answer": "Hub dispatch uses a stable execution ID so the daemon returns the existing agent instead of rerunning.",
+              "evidenceIds": [
+                "doc-hub-daemons"
+              ]
+            },
+            "manual_repair": {
+              "support": "partial",
+              "answer": "Failed reopen is logged with no recovery retry loop. Once old runtime closure succeeds a failed resume remains closed and retryable; ambiguous close failures block replacement.",
+              "evidenceIds": [
+                "gap07-lifecycle-recovery"
+              ]
+            },
+            "multi_day_continuity": {
+              "support": "unknown",
+              "answer": "Multi day continuity: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Documented behavior only; no crash or restart test was run.",
+            "client_disconnect rests on the main-branch wording of doc-why at d0bc188 (unchanged at v0.15.3).",
+            "Restart behaviour differs by source: troubleshooting says running agents keep going after Restart daemon, while the v0.15.3 lifecycle doc and 0.15.0 changelog make agent resumption after a restart opt-in (off by default)."
+          ],
+          "unknownReason": "Some atomic questions remain unestablished: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+          "evidenceIds": [
+            "doc-why",
+            "doc-lifecycle",
+            "doc-troubleshooting",
+            "doc-hub-daemons",
+            "doc-providers",
+            "changelog",
+            "gap07-lifecycle-recovery"
+          ],
+          "researcher": "researcher-69",
+          "publication": "public-reviewed",
+          "review": {
+            "reviewer": "reviewer-03",
+            "date": "2026-11-10",
+            "contentHash": "a245bded5f64ce65419e98c080d4cd6e56728857d255472aac119917afd56500"
+          }
+        },
+        "OWN-02": {
+          "answer": "Paseo runs entirely on user machines, with optional relay and Hub; self-hosting Hub is documented. Export and import formats were not documented.",
+          "scope": {
+            "surfaceIds": [
+              "daemon",
+              "hub"
+            ],
+            "version": "v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits)",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "self_hosting": {
+              "support": "supported",
+              "answer": "Daemon via desktop, npm or Docker; Hub via npx @getpaseo/hub with embedded or PostgreSQL storage.",
+              "evidenceIds": [
+                "doc-index",
+                "doc-docker",
+                "doc-hub-selfhost"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "supported",
+              "answer": "Relay and Hub are optional; direct, SSH and Tailscale paths avoid them; hosted web app optional because the daemon can serve the UI.",
+              "evidenceIds": [
+                "doc-connectivity",
+                "doc-web-ui",
+                "doc-hub-faq"
+              ]
+            },
+            "export": {
+              "support": "unknown",
+              "answer": "Export: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "import": {
+              "support": "unknown",
+              "answer": "Import: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "formats": {
+              "support": "unknown",
+              "answer": "Formats: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "cancellation": {
+              "support": "unknown",
+              "answer": "Cancellation: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "account_independence": {
+              "support": "supported",
+              "answer": "No Paseo account is required for the core app.",
+              "evidenceIds": [
+                "doc-why"
+              ]
+            },
+            "history_portability": {
+              "support": "unknown",
+              "answer": "History portability: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Documentation and source-level pass of Paseo v0.11.1; no hands-on scenario was run and unknown sub-questions remain unknown."
+          ],
+          "unknownReason": "Some atomic questions remain unestablished: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+          "evidenceIds": [
+            "doc-index",
+            "doc-docker",
+            "doc-hub-selfhost",
+            "doc-connectivity",
+            "doc-web-ui",
+            "doc-hub-faq",
+            "doc-why"
+          ],
+          "researcher": "researcher-34",
+          "publication": "public-reviewed",
+          "review": {
+            "reviewer": "reviewer-21",
+            "date": "2026-10-09",
+            "contentHash": "c9fe3fd93c47ae2bdf2d7c5151215319c4cadab40be7302ed5a9bce2822f3f6e"
+          }
+        },
+        "TEAM-05": {
+          "answer": "Paseo provides a Changes (diff) tab, Files, PR panels with check summaries and split panes; a pending-review queue and structured request-changes flow were not documented.",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "mobile"
+            ],
+            "version": "v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits)",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "pending_reviews": {
+              "support": "unknown",
+              "answer": "Pending reviews: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "change_understanding": {
+              "support": "supported",
+              "answer": "Changes view shows diffs per workspace; PR status and check summaries with failure-first grouping appear in changelog.",
+              "evidenceIds": [
+                "doc-parallel",
+                "changelog"
+              ]
+            },
+            "evidence_navigation": {
+              "support": "unknown",
+              "answer": "Evidence navigation: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "comments": {
+              "support": "partial",
+              "answer": "Corrections are sent to the workspace agent as prompts; inline review comments not documented.",
+              "evidenceIds": [
+                "doc-parallel"
+              ]
+            },
+            "request_changes": {
+              "support": "unknown",
+              "answer": "Request changes: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "shipping_guidance": {
+              "support": "unknown",
+              "answer": "Shipping guidance: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "effort": {
+              "support": "unknown",
+              "answer": "Effort: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "missed_evidence": {
+              "support": "unknown",
+              "answer": "Missed evidence: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "keyboard": {
+              "support": "unknown",
+              "answer": "Keyboard: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "narrow_screen": {
+              "support": "partial",
+              "answer": "Mobile app offers files, terminals and diffs.",
+              "evidenceIds": [
+                "doc-why"
+              ]
+            },
+            "context_switching": {
+              "support": "supported",
+              "answer": "Workspaces and split panes switch between tasks.",
+              "evidenceIds": [
+                "doc-parallel"
+              ]
+            },
+            "roles": {
+              "support": "unknown",
+              "answer": "Roles: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "retained_context": {
+              "support": "unknown",
+              "answer": "Retained context: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Documentation and source-level pass of Paseo v0.11.1; no hands-on scenario was run and unknown sub-questions remain unknown."
+          ],
+          "unknownReason": "Some atomic questions remain unestablished: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+          "evidenceIds": [
+            "doc-parallel",
+            "changelog",
+            "doc-why"
+          ],
+          "researcher": "researcher-34",
+          "publication": "public-reviewed",
+          "review": {
+            "reviewer": "reviewer-21",
+            "date": "2026-10-09",
+            "contentHash": "e6a6a0b908f55a644df1c5d82b013f227da6bd1fb1dc649e702eb1f0da598b91"
+          }
+        },
+        "RUN-01": {
+          "answer": "Paseo runs agents on operator-owned local or server daemon machines. Clients attach independently, while hosted Hub only dispatches to connected user daemons and does not provide agent compute.",
+          "scope": {
+            "surfaceIds": [
+              "daemon",
+              "desktop",
+              "mobile",
+              "web",
+              "cli"
+            ],
+            "version": "Paseo v0.15.4 at 1c00b365c9e0b74c1580eba33d905d693125ae21 and current Hub page; checked 2026-11-13",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "user-remote",
+              "self-hosted"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "local": {
+              "support": "supported",
+              "answer": "The desktop app starts/manages a local daemon and agents use files/tools on that machine.",
+              "evidenceIds": [
+                "gaps-host-architecture-current"
+              ]
+            },
+            "byo_remote": {
+              "support": "supported",
+              "answer": "The guide deliberately supports running the environment on a server and remote SSH/Tailscale client attachment.",
+              "evidenceIds": [
+                "gaps-host-architecture-current",
+                "gaps-remote-transport-current"
+              ]
+            },
+            "self_hosted": {
+              "support": "supported",
+              "answer": "npm CLI, Docker image and daemon-served web UI.",
+              "evidenceIds": [
+                "doc-index",
+                "doc-docker",
+                "doc-web-ui"
+              ]
+            },
+            "managed_cloud": {
+              "support": "unsupported",
+              "answer": "The current Hub offering executes agents on connected user daemons and nowhere else.",
+              "evidenceIds": [
+                "gaps-execution-hosts"
+              ]
+            },
+            "hybrid": {
+              "support": "supported",
+              "answer": "One client can connect to several hosts; CLI --host targets remote daemons.",
+              "evidenceIds": [
+                "doc-connectivity",
+                "workflows"
+              ]
+            },
+            "provisioning": {
+              "support": "partial",
+              "answer": "User provisions machines; a community project provisions per-developer GCP devboxes.",
+              "evidenceIds": [
+                "doc-community"
+              ]
+            },
+            "payer": {
+              "support": "supported",
+              "answer": "User pays their machines and provider plans; Paseo app is free.",
+              "evidenceIds": [
+                "website",
+                "doc-claude-code"
+              ]
+            },
+            "resources": {
+              "support": "unknown",
+              "answer": "Resources: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "region": {
+              "support": "unknown",
+              "answer": "Region: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "Expiry: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "The daemon owns running agents/workspaces independently of its thin clients; the separately hosted daemon must stay running.",
+              "evidenceIds": [
+                "gaps-host-architecture-current",
+                "gaps-remote-transport-current"
+              ]
+            },
+            "other_device_continuation": {
+              "support": "supported",
+              "answer": "Another device can connect to the same daemon.",
+              "evidenceIds": [
+                "doc-why"
+              ]
+            }
+          },
+          "limitations": [
+            "Documentation and pinned source inspection only; no hands-on scenario was run.",
+            "Other atomic questions remain unestablished: resources, region, expiry."
+          ],
+          "unknownReason": "Other atomic questions remain unestablished: resources, region, expiry.",
+          "evidenceIds": [
+            "doc-index",
+            "doc-security",
+            "doc-connectivity",
+            "doc-docker",
+            "doc-web-ui",
+            "workflows",
+            "doc-community",
+            "website",
+            "doc-claude-code",
+            "doc-why",
+            "gaps-execution-hosts",
+            "gaps-host-architecture-current",
+            "gaps-remote-transport-current"
+          ],
+          "researcher": "researcher-facet-gaps-batch6"
+        }
+      },
+      "after": {
+        "ACC-01": {
+          "answer": "Paseo has desktop, native phone, browser and CLI access to a daemon. iOS store 0.21.2 requires iOS/iPadOS 16.4+; Android APK/server 0.21.3 is a separate release. Shared phone controls send prompts and answer pending tool, plan and question requests. Current Play version, browser minimums and universal provider/client/server compatibility remain unknown.",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "mobile",
+              "web",
+              "daemon",
+              "cli"
+            ],
+            "version": "Older retained findings: Paseo v0.15.4 at 1c00b365c9e0b74c1580eba33d905d693125ae21; inspected 2026-11-13. Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
+            "plan": null,
+            "os": [
+              "macOS",
+              "Windows",
+              "Linux",
+              "iOS",
+              "Android"
+            ],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "desktop_os": {
+              "support": "supported",
+              "answer": "The desktop app/daemon is distributed for macOS, Windows and Linux. Current downloads require macOS13+ for the desktop app and list Windows x64/ARM64 plus Linux AppImage/DEB/RPM; minimum Windows/Linux versions are unverified. This host prerequisite differs from iOS16.4+ and from the iOS app compatibility listing on Apple silicon Macs.",
+              "evidenceIds": [
+                "p-download",
+                "p-why"
+              ]
+            },
+            "mobile_apps": {
+              "support": "supported",
+              "answer": "Native iOS is distributed through the App Store (US listing 0.21.2; iOS/iPadOS 16.4+). Android is linked on Google Play and the v0.21.3 release supplies a standalone APK. The exact current Play build/minimum Android OS is unverified; store, APK and source versions are separate.",
+              "evidenceIds": [
+                "p-download",
+                "p-appstore",
+                "p-play",
+                "p-releases"
+              ]
+            },
+            "browser": {
+              "support": "supported",
+              "answer": "Hosted web app at app.paseo.sh and a daemon-served web UI (off by default).",
+              "evidenceIds": [
+                "website-nov07",
+                "doc-web-ui-nov07"
+              ]
+            },
+            "mobile_browser": {
+              "support": "supported",
+              "answer": "The bundled browser UI is served by its matching daemon, with a compact web viewport and shared agent controls. It can reach an operator server over a configured LAN/VPN or HTTPS proxy. Exact supported phone-browser minimum versions are not established.",
+              "evidenceIds": [
+                "p-webui",
+                "p-webviewport",
+                "p-streamview"
+              ]
+            },
+            "cli": {
+              "support": "supported",
+              "answer": "npm i -g @getpaseo/cli installs the CLI and daemon; TypeScript SDK @getpaseo/client.",
+              "evidenceIds": [
+                "doc-index-nov07",
+                "doc-cli-nov07",
+                "doc-sdk-nov07"
+              ]
+            },
+            "editor_extensions": {
+              "support": "partial",
+              "answer": "No first-party editor extension documented; docs list a community VS Code extension and a VS Code Web plugin as third-party projects.",
+              "evidenceIds": [
+                "doc-community-nov07"
+              ]
+            },
+            "task_actions": {
+              "support": "partial",
+              "answer": "Phones access agents, files, terminal and diffs. The shared v0.21.2/v0.21.3 client implements prompt/follow-up delivery, tool allow/deny, provider plan actions and structured question answers for pending requests. These decisions are separate from completed-code review or PR merge. Provider-specific mid-turn steering parity and store/daemon interoperability across all versions are unverified.",
+              "evidenceIds": [
+                "p-why",
+                "p212-why",
+                "p-streamview",
+                "p212-streamview",
+                "p-question-ui",
+                "p-composer-submit"
+              ]
+            },
+            "notifications": {
+              "support": "partial",
+              "answer": "Changelog records push notifications (a fix for removed hosts still receiving them) and desktop notification sounds; delivery channels and per-client coverage are not documented.",
+              "evidenceIds": [
+                "changelog-nov07"
+              ]
+            },
+            "cross_device_continuity": {
+              "support": "partial",
+              "answer": "Native phone, browser and CLI clients can return to the same daemon-owned agents and workspace on a separate awake server. The documented native iOS 0.21.2 and Android APK/server 0.21.3 paths are separately scoped; universal cross-version/provider compatibility and every reconnect failure path remain unverified.",
+              "evidenceIds": [
+                "doc-why-nov07",
+                "website-nov07",
+                "p-appstore",
+                "p212-why",
+                "p-why",
+                "p-connectivity",
+                "p-webui",
+                "p-releases"
+              ]
+            }
+          },
+          "limitations": [
+            "Documentation and pinned source inspection only; no hands-on scenario was run.",
+            "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+            "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+            "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
+          ],
+          "evidenceIds": [
+            "doc-why-nov07",
+            "doc-index-nov07",
+            "website-nov07",
+            "doc-updates-nov07",
+            "doc-web-ui-nov07",
+            "doc-cli-nov07",
+            "doc-sdk-nov07",
+            "doc-community-nov07",
+            "changelog-nov07",
+            "why-tag-nov07",
+            "why-main-nov07",
+            "claude-code-tag-mobile-nov07",
+            "gaps-mobile-web",
+            "p-download",
+            "p-why",
+            "p-appstore",
+            "p-play",
+            "p-releases",
+            "p-webui",
+            "p-webviewport",
+            "p-streamview",
+            "p212-why",
+            "p212-streamview",
+            "p-question-ui",
+            "p-composer-submit",
+            "p-connectivity"
+          ],
+          "researcher": "remote-author-578"
+        },
+        "ACC-04": {
+          "answer": "Paseo works in a daemon-host directory; worktree and PR features require Git and recommend gh. Headless/npm and Docker guides provide manual server/VPS setup, followed by phone pairing over relay or Tailscale. Operators supply the host, provider authentication and connectivity. SSH attaches to an existing daemon; automatic remote provisioning is planned.",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "daemon",
+              "mobile",
+              "web"
+            ],
+            "version": "Older retained findings: v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits). Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "first_task_setup": {
+              "support": "supported",
+              "answer": "Install the desktop app, ensure a provider CLI is authenticated, choose a project and agent; desktop auto-starts its daemon.",
+              "evidenceIds": [
+                "doc-index",
+                "doc-why"
+              ]
+            },
+            "no_git": {
+              "support": "supported",
+              "answer": "A project can be any directory; Local isolation uses the directory as is.",
+              "evidenceIds": [
+                "doc-workspaces"
+              ]
+            },
+            "local_git_without_remote": {
+              "support": "partial",
+              "answer": "Worktree branch-off uses a base ref such as origin/main in docs; behavior without any remote was not documented.",
+              "evidenceIds": [
+                "doc-worktrees"
+              ]
+            },
+            "hosted_git": {
+              "support": "partial",
+              "answer": "GitHub via gh for PR-aware worktrees; changelog records GitLab, Gitea, Forgejo and Codeberg PR support.",
+              "evidenceIds": [
+                "doc-index",
+                "changelog"
+              ]
+            },
+            "prerequisite_guidance": {
+              "support": "supported",
+              "answer": "Docs state at least one provider CLI must be installed and gh is recommended; Linux sandbox and AppImage FUSE guidance; troubleshooting for PATH.",
+              "evidenceIds": [
+                "doc-index",
+                "doc-troubleshooting"
+              ]
+            },
+            "managed_cloud_setup": {
+              "support": "unknown",
+              "answer": "Docs describe agents running on user machines and hosted Hub dispatching to them; no statement either way on a Paseo-operated runtime, so absence is not asserted.",
+              "evidenceIds": []
+            },
+            "byo_vps_onboarding": {
+              "support": "supported",
+              "answer": "The first-party headless/Docker guides explicitly support operator servers, and the security guide names VPS placement. The operator installs/starts Paseo, supplies authenticated provider CLIs and network access, then pairs a phone via relay or Tailscale. Desktop/CLI SSH attaches to an already-running daemon and does not provision it. This is documented manual BYO onboarding; automatic remote-daemon provisioning remains planned.",
+              "evidenceIds": [
+                "p-index",
+                "p-docker",
+                "p-security",
+                "p-connectivity",
+                "p-hub"
+              ]
+            }
+          },
+          "limitations": [
+            "Onboarding steps are documented, not tested. Managed cloud setup is not established: the docs describe user-supplied machines and Hub dispatch to them.",
+            "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+            "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+            "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
+          ],
+          "unknownReason": "Not established for the scoped clients and releases: managed_cloud_setup.",
+          "evidenceIds": [
+            "doc-index",
+            "doc-why",
+            "doc-workspaces",
+            "doc-worktrees",
+            "changelog",
+            "doc-troubleshooting",
+            "doc-docker",
+            "doc-connectivity",
+            "p-index",
+            "p-docker",
+            "p-security",
+            "p-connectivity",
+            "p-hub"
+          ],
+          "researcher": "remote-author-578",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "RUN-03": {
+          "answer": "Paseo retains agent records, timelines and provider conversations. The current daemon persists queued messages in SQLite and restores them before optional startup recovery. Recovery is off by default and resumes saved conversations with a continuation prompt; prompts can be lost or repeated. A saved conversation does not guarantee that the agent keeps running through a restart or reboot.",
+          "scope": {
+            "surfaceIds": [
+              "daemon",
+              "hub"
+            ],
+            "version": "Older retained findings: Paseo v0.15.3 (d91ae138cb931447635e94296023414a58bedcc5) lifecycle doc and changelog; earlier v0.11.1 (ab10a6694) docs read at d0bc188a5. Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "Agents continue under the daemon without clients.",
+              "evidenceIds": [
+                "doc-why"
+              ]
+            },
+            "worker_crash": {
+              "support": "partial",
+              "answer": "A provider runtime dying between turns can look idle until reported; Claude and OMP report such exits as turn failures; OMP relaunches from its session file.",
+              "evidenceIds": [
+                "doc-lifecycle"
+              ]
+            },
+            "service_restart": {
+              "support": "partial",
+              "answer": "Recovery defaults off. With agents.resumeOnStartup enabled, agents recorded running are reopened from their saved provider conversation/settings and receive a continuation prompt. Idle/initializing/archived agents and Hub executions have different lifecycles. Durable queues restore before recovery. This is best-effort re-creation, with possible missed/repeated prompts, not restoration of the original live process.",
+              "evidenceIds": [
+                "p-lifecycle",
+                "review-p-bootstrap",
+                "review-p-delivery"
+              ]
+            },
+            "expiry": {
+              "support": "partial",
+              "answer": "Resumable idle processes are released after one hour, with provider safety vetoes and host-wide disable setting; next prompt resumes the retained session. This is process cleanup, not deletion of the conversation.",
+              "evidenceIds": [
+                "gap07-lifecycle-recovery"
+              ]
+            },
+            "transcript_reload": {
+              "support": "partial",
+              "answer": "Timelines persist; Antigravity transcript starts fresh after daemon restart; changelog fixed Claude history after restart in some cases.",
+              "evidenceIds": [
+                "doc-lifecycle",
+                "doc-providers",
+                "changelog"
+              ]
+            },
+            "process_reconnect": {
+              "support": "partial",
+              "answer": "Closed runtimes are replaced by resuming their durable provider conversation under the same Paseo ID; live process attachment across replacement is not promised.",
+              "evidenceIds": [
+                "gap07-lifecycle-recovery"
+              ]
+            },
+            "task_resume": {
+              "support": "supported",
+              "answer": "Closed agents resume the durable provider session under the same Paseo ID.",
+              "evidenceIds": [
+                "doc-lifecycle"
+              ]
+            },
+            "state_reconstruction": {
+              "support": "partial",
+              "answer": "Reopen retains identity, timeline, workspace, labels, usage, attention and parentage; explicit creation environment overrides are reapplied. This does not restore arbitrary detached process state.",
+              "evidenceIds": [
+                "gap07-lifecycle-recovery"
+              ]
+            },
+            "context_loss": {
+              "support": "partial",
+              "answer": "Provider resume restores saved conversation state, not arbitrary killed processes. Queued messages are durable in paseo.db, restored before startup recovery and can be dispatched with clients closed. Recovery may lose/repeat a continuation; a dispatch left ambiguous by a crash may be resent. Provider-local background shells/watches can still die with host suspend/crash.",
+              "evidenceIds": [
+                "p-lifecycle",
+                "review-p-bootstrap",
+                "review-p-delivery"
+              ]
+            },
+            "duplicate_actions": {
+              "support": "supported",
+              "answer": "Hub dispatch uses a stable execution ID so the daemon returns the existing agent instead of rerunning.",
+              "evidenceIds": [
+                "doc-hub-daemons"
+              ]
+            },
+            "manual_repair": {
+              "support": "partial",
+              "answer": "Failed reopen is logged with no recovery retry loop. Once old runtime closure succeeds a failed resume remains closed and retryable; ambiguous close failures block replacement.",
+              "evidenceIds": [
+                "gap07-lifecycle-recovery"
+              ]
+            },
+            "multi_day_continuity": {
+              "support": "unknown",
+              "answer": "Multi day continuity: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Documented behavior only; no crash or restart test was run.",
+            "client_disconnect rests on the main-branch wording of doc-why at d0bc188 (unchanged at v0.15.3).",
+            "Older troubleshooting said running agents keep going after a daemon restart; the current lifecycle guide specifies opt-in saved-conversation recovery, not preservation of every live provider process. OS reboot/suspend recovery is not universally established.",
+            "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+            "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+            "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
+          ],
+          "unknownReason": "Not established for the scoped clients and releases: multi_day_continuity.",
+          "evidenceIds": [
+            "doc-why",
+            "doc-lifecycle",
+            "doc-troubleshooting",
+            "doc-hub-daemons",
+            "doc-providers",
+            "changelog",
+            "gap07-lifecycle-recovery",
+            "p-lifecycle",
+            "review-p-bootstrap",
+            "review-p-delivery"
+          ],
+          "researcher": "remote-author-578",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "OWN-02": {
+          "answer": "Operators can host the core daemon and its matching full browser UI through npm or Docker, and can separately host optional Hub. Direct/VPN access avoids mandatory hosted UI, relay or Hub. Provider authentication and an awake execution host remain necessary.",
+          "scope": {
+            "surfaceIds": [
+              "daemon",
+              "hub",
+              "web"
+            ],
+            "version": "Older retained findings: v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits). Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "self_hosting": {
+              "support": "supported",
+              "answer": "The core daemon and its version-matched full browser UI can run on an operator server via npm or the official Docker image. Optional Hub can also run separately with npx, embedded storage or PostgreSQL. A user daemon is therefore not the sole self-hosted component.",
+              "evidenceIds": [
+                "p-index",
+                "p-webui",
+                "p-docker",
+                "p-hubself2"
+              ]
+            },
+            "vendor_dependencies": {
+              "support": "supported",
+              "answer": "The core server can serve its own UI and connect directly/VPN; official hosted web UI, relay and Hub are optional. The user must still supply an installed/authenticated coding provider and an awake/reachable daemon host. Hosted Hub dispatches to user daemons rather than supplying agent compute.",
+              "evidenceIds": [
+                "p-index",
+                "p-webui",
+                "p-connectivity",
+                "p-hub"
+              ]
+            },
+            "export": {
+              "support": "unknown",
+              "answer": "Export: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "import": {
+              "support": "unknown",
+              "answer": "Import: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "formats": {
+              "support": "unknown",
+              "answer": "Formats: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "cancellation": {
+              "support": "unknown",
+              "answer": "Cancellation: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "account_independence": {
+              "support": "supported",
+              "answer": "No Paseo account is required for the core app.",
+              "evidenceIds": [
+                "doc-why"
+              ]
+            },
+            "history_portability": {
+              "support": "unknown",
+              "answer": "History portability: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Documentation and source-level pass of Paseo v0.11.1; no hands-on scenario was run and unknown sub-questions remain unknown.",
+            "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+            "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+            "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
+          ],
+          "unknownReason": "Not established for the scoped clients and releases: export, import, formats, cancellation, history_portability.",
+          "evidenceIds": [
+            "doc-index",
+            "doc-docker",
+            "doc-hub-selfhost",
+            "doc-connectivity",
+            "doc-web-ui",
+            "doc-hub-faq",
+            "doc-why",
+            "p-index",
+            "p-webui",
+            "p-docker",
+            "p-hubself2",
+            "p-connectivity",
+            "p-hub"
+          ],
+          "researcher": "remote-author-578",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "TEAM-05": {
+          "answer": "Paseo offers Changes diffs, Files and PR panels. Native phones expose files, terminals and diffs; compact shared UI also handles pending permission, plan and question responses. Viewing changes and answering a provider request do not establish formal completed-change acceptance or PR merge, and phone parity across all providers/builds is unknown.",
+          "scope": {
+            "surfaceIds": [
+              "desktop",
+              "mobile",
+              "web",
+              "daemon"
+            ],
+            "version": "Older retained findings: v0.11.1 release (tag ab10a6694); sources read at main d0bc188a5 (eight later commits). Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "pending_reviews": {
+              "support": "unknown",
+              "answer": "Pending reviews: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "change_understanding": {
+              "support": "supported",
+              "answer": "Changes view shows diffs per workspace; PR status and check summaries with failure-first grouping appear in changelog.",
+              "evidenceIds": [
+                "doc-parallel",
+                "changelog"
+              ]
+            },
+            "evidence_navigation": {
+              "support": "unknown",
+              "answer": "Evidence navigation: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "comments": {
+              "support": "partial",
+              "answer": "Corrections are sent to the workspace agent as prompts; inline review comments not documented.",
+              "evidenceIds": [
+                "doc-parallel"
+              ]
+            },
+            "request_changes": {
+              "support": "partial",
+              "answer": "A connected native phone or compact browser client can send corrective instructions as another prompt to the same host-owned agent. This is ordinary revision feedback, not a formal requested-changes verdict, completed-code acceptance or PR merge.",
+              "evidenceIds": [
+                "p-why",
+                "p-composer-submit",
+                "p-appstore",
+                "p-webui"
+              ]
+            },
+            "shipping_guidance": {
+              "support": "unknown",
+              "answer": "Shipping guidance: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "effort": {
+              "support": "unknown",
+              "answer": "Effort: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "missed_evidence": {
+              "support": "unknown",
+              "answer": "Missed evidence: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "keyboard": {
+              "support": "unknown",
+              "answer": "Keyboard: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "narrow_screen": {
+              "support": "partial",
+              "answer": "Native phone documentation exposes files, terminals and diffs; the browser client also has compact layout and the shared permission/question UI. Diff review, pending tool/plan/question decisions and a formal completed-change acceptance or merge are different actions. Exact phone review parity across every provider/build remains unverified.",
+              "evidenceIds": [
+                "p-why",
+                "p-appstore",
+                "p-webviewport",
+                "p-streamview"
+              ]
+            },
+            "context_switching": {
+              "support": "supported",
+              "answer": "Workspaces and split panes switch between tasks.",
+              "evidenceIds": [
+                "doc-parallel"
+              ]
+            },
+            "roles": {
+              "support": "unknown",
+              "answer": "Roles: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "retained_context": {
+              "support": "unknown",
+              "answer": "Retained context: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            }
+          },
+          "limitations": [
+            "Documentation and source-level pass of Paseo v0.11.1; no hands-on scenario was run and unknown sub-questions remain unknown.",
+            "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+            "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+            "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
+          ],
+          "unknownReason": "Not established for the scoped clients and releases: pending_reviews, evidence_navigation, shipping_guidance, effort, missed_evidence, keyboard, roles, retained_context.",
+          "evidenceIds": [
+            "doc-parallel",
+            "changelog",
+            "doc-why",
+            "p-why",
+            "p-composer-submit",
+            "p-appstore",
+            "p-webui",
+            "p-webviewport",
+            "p-streamview"
+          ],
+          "researcher": "remote-author-578",
+          "publication": "public-candidate",
+          "review": null
+        },
+        "RUN-01": {
+          "answer": "Paseo executes agents on operator-owned local or server daemons. A phone or browser can control a separate awake server while the initiating laptop sleeps. When that laptop is the daemon host, it must stay awake. Current hosted Hub dispatches to user daemons and supplies no coding-agent compute; relay and Hub hosting are separate from execution.",
+          "scope": {
+            "surfaceIds": [
+              "daemon",
+              "desktop",
+              "mobile",
+              "web",
+              "cli",
+              "hub"
+            ],
+            "version": "Older retained findings: Paseo v0.15.4 at 1c00b365c9e0b74c1580eba33d905d693125ae21 and current Hub page; checked 2026-11-13. Remote/client updates checked 2026-12-14: iOS store 0.21.2 / 9cba276aeb07d8cdaa7e397fe7887554b641ed69; Android APK and daemon/web source v0.21.3 / 78ce8ef31e010c3aaa8045b946b644d2a57e6db1; exact Play build unknown.",
+            "plan": null,
+            "os": [],
+            "executionModes": [
+              "local",
+              "user-remote",
+              "self-hosted"
+            ],
+            "region": null,
+            "harness": null
+          },
+          "subanswers": {
+            "local": {
+              "support": "supported",
+              "answer": "The desktop app starts/manages a local daemon and agents use files/tools on that machine.",
+              "evidenceIds": [
+                "gaps-host-architecture-current"
+              ]
+            },
+            "byo_remote": {
+              "support": "supported",
+              "answer": "The daemon and authenticated coding agents can run on an operator server/VPS or Docker host; native phone clients reach that daemon by relay or Tailscale, and the same-origin bundled browser UI can be exposed separately. Desktop/CLI SSH is transport to an existing daemon, not provisioning.",
+              "evidenceIds": [
+                "p-why",
+                "p-security",
+                "p-connectivity",
+                "p-docker",
+                "p-webui"
+              ]
+            },
+            "self_hosted": {
+              "support": "supported",
+              "answer": "npm CLI, Docker image and daemon-served web UI.",
+              "evidenceIds": [
+                "doc-index",
+                "doc-docker",
+                "doc-web-ui"
+              ]
+            },
+            "managed_cloud": {
+              "support": "unsupported",
+              "answer": "For the current Paseo Hub offering, every run executes on operator-owned connected daemons. Hosted Hub supplies automation/control services and does not supply the coding-agent compute. Remote daemon provisioning is listed as planned without a date; future compute availability remains unknown.",
+              "evidenceIds": [
+                "p-hub"
+              ]
+            },
+            "hybrid": {
+              "support": "supported",
+              "answer": "One client can connect to several hosts; CLI --host targets remote daemons.",
+              "evidenceIds": [
+                "doc-connectivity",
+                "workflows"
+              ]
+            },
+            "provisioning": {
+              "support": "partial",
+              "answer": "User provisions machines; a community project provisions per-developer GCP devboxes.",
+              "evidenceIds": [
+                "doc-community"
+              ]
+            },
+            "payer": {
+              "support": "supported",
+              "answer": "User pays their machines and provider plans; Paseo app is free.",
+              "evidenceIds": [
+                "website",
+                "doc-claude-code"
+              ]
+            },
+            "resources": {
+              "support": "unknown",
+              "answer": "Resources: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "region": {
+              "support": "unknown",
+              "answer": "Region: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "expiry": {
+              "support": "unknown",
+              "answer": "Expiry: Searched Paseo public docs, changelog and repository at the pinned commit (v0.11.1) and the homepage/Hub pricing page; no statement answers this question. Unknown, not negative evidence.",
+              "evidenceIds": []
+            },
+            "client_disconnect": {
+              "support": "supported",
+              "answer": "Clients detach from host-owned agents. With a distinct server as the execution host, the originating laptop can disconnect or sleep while that server daemon/provider keeps working; when the laptop itself hosts the daemon it must remain awake. Provider crash, host suspend and service restart are separate recovery cases.",
+              "evidenceIds": [
+                "p-why",
+                "p-security",
+                "p-connectivity",
+                "p-lifecycle"
+              ]
+            },
+            "other_device_continuation": {
+              "support": "supported",
+              "answer": "Another paired native phone or browser client can work in the same still-running daemon environment on an operator server. The iOS listing is 0.21.2 and current Android APK/server source is 0.21.3; universal cross-version compatibility, all provider actions and every reconnect failure path are not established.",
+              "evidenceIds": [
+                "p-appstore",
+                "p212-why",
+                "p-why",
+                "p-connectivity",
+                "p-webui",
+                "p-releases"
+              ]
+            }
+          },
+          "limitations": [
+            "Documentation and pinned source inspection only; no hands-on scenario was run.",
+            "Other atomic questions remain unestablished: resources, region, expiry.",
+            "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+            "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+            "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
+          ],
+          "unknownReason": "Not established for the scoped clients and releases: resources, region, expiry.",
+          "evidenceIds": [
+            "doc-index",
+            "doc-security",
+            "doc-connectivity",
+            "doc-docker",
+            "doc-web-ui",
+            "workflows",
+            "doc-community",
+            "website",
+            "doc-claude-code",
+            "doc-why",
+            "gaps-execution-hosts",
+            "gaps-host-architecture-current",
+            "gaps-remote-transport-current",
+            "p-why",
+            "p-security",
+            "p-connectivity",
+            "p-docker",
+            "p-webui",
+            "p-hub",
+            "p-lifecycle",
+            "p-appstore",
+            "p212-why",
+            "p-releases"
+          ],
+          "researcher": "remote-author-578"
+        }
+      }
     }
   ],
   "context": {
@@ -12593,47 +14471,55 @@
     ],
     "sourceRevision": "d0bc188a5b1be72f170f7db850716b7006f12f7e",
     "roadmapReview": {
-      "checkedAt": "2026-11-13",
+      "checkedAt": "2026-12-14",
       "locations": [
         {
-          "url": "https://github.com/getpaseo/paseo/releases/tag/v0.15.4",
-          "result": "Stable v0.15.4 release checked; model additions do not change the mapped native task boundary."
+          "url": "https://paseo.sh/download",
+          "result": "Separate native/browser/server channels; no app distribution guessed from code alone."
         },
         {
-          "url": "https://github.com/getpaseo/paseo/issues",
-          "result": "Current issue list sampled, including review attachments, OpenCode updates and timeline requests; requests are not counted as shipped capabilities."
+          "url": "https://paseo.sh/docs",
+          "result": "Current getting-started page compared with selected pinned release documentation."
+        },
+        {
+          "url": "https://api.github.com/repos/getpaseo/paseo/releases?per_page=5",
+          "result": "Five recent releases checked; v0.21.3 latest non-prerelease, Android APK and desktop assets separated from iOS storefront version."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/getpaseo/paseo/78ce8ef31e010c3aaa8045b946b644d2a57e6db1/CHANGELOG.md",
+          "result": "Bounded selected mobile, questions and reconnect changes from v0.21.3 through v0.20.0."
         },
         {
           "url": "https://paseo.sh/hub",
-          "result": "Hub Free/Pro list and not-built-yet list checked. Team daemon provisioning, shared settings/skills and more integrations remain future items."
+          "result": "Current offering explicitly says all runs on user machines; remote daemon provisioning is listed as not built."
         },
         {
-          "url": "https://github.com/getpaseo/hub/blob/61e51c56f8756e40c55a30982160ce000f2aa177/src/triggers/panel.tsx",
-          "result": "The shipped Agent continuity setting and Slack intake/session-delivery code establish shared prompting from separate Slack identities in the scoped self-hosted Hub source."
+          "url": "https://api.github.com/search/issues?q=repo%3Agetpaseo%2Fpaseo+is%3Aissue+mobile&sort=updated&order=desc&per_page=5",
+          "result": "Dated bounded GitHub is:issue search; first 5 updated results of 478 matches: 13294,12397,13140,5041,13162. Requests/reports are not product promises."
+        },
+        {
+          "url": "https://api.github.com/search/issues?q=repo%3Agetpaseo%2Fpaseo+is%3Aissue+reconnect&sort=updated&order=desc&per_page=5",
+          "result": "Dated bounded GitHub is:issue search; first 5 updated results of 358 matches: 12397,13272,13194,13227,13173. Requests/reports are not product promises."
+        },
+        {
+          "url": "https://api.github.com/search/issues?q=repo%3Agetpaseo%2Fpaseo+is%3Aissue+roadmap&sort=updated&order=desc&per_page=5",
+          "result": "Dated bounded GitHub is:issue search; first 5 updated results of 18 matches: 11671,1227,1471,1295,1008. Requests/reports are not product promises."
         }
       ],
       "announced": [
         {
-          "criterionId": "RUN-01",
-          "summary": "Hosted Hub page lists provisioning daemons for a team as Not built yet, without a target date.",
+          "criterionId": "ACC-04",
+          "summary": "Current Hub page lists provisioning remote daemons for a team as not built. This is future onboarding/control work, not a current managed-compute capability.",
           "sourceDate": null,
           "targetDate": null,
           "evidenceIds": [
-            "hub-pricing-nov07"
-          ]
-        },
-        {
-          "criterionId": "TEAM-02",
-          "summary": "Shared team settings and skills remain Not built yet on the Hub page.",
-          "sourceDate": null,
-          "targetDate": null,
-          "evidenceIds": [
-            "hub-pricing-nov07"
+            "p-hub"
           ]
         }
       ],
       "gaps": [
-        "No separate dated official roadmap commitment was established in the checked locations."
+        "No standalone roadmap file was found in the pinned repository path inventory; roadmap-named issue search and first-party future-work wording were checked. This is not an exhaustive issue/discussion search.",
+        "Hosted service implementation/deployed build is not fully inspectable; absence outside checked sources remains unknown."
       ]
     },
     "gapFillReview": {
@@ -13066,6 +14952,59 @@
         "paid-from": "The pricing page shows $15 monthly but does not name USD; public billing code accepts catalog currencies rather than establishing the hosted price currency."
       },
       "sourceInspection": "Pinned repository source and first-party documentation checked where cited. Agent/provider behavior is scoped separately from the ADE."
+    },
+    "remoteWorkflowReview": {
+      "checkedAt": "2026-12-14",
+      "method": "Expansion of independently reviewed pinned documentation/source evidence; no new research sweep or hands-on testing.",
+      "previousRoadmapReview": {
+        "checkedAt": "2026-11-13",
+        "locations": [
+          {
+            "url": "https://github.com/getpaseo/paseo/releases/tag/v0.15.4",
+            "result": "Stable v0.15.4 release checked; model additions do not change the mapped native task boundary."
+          },
+          {
+            "url": "https://github.com/getpaseo/paseo/issues",
+            "result": "Current issue list sampled, including review attachments, OpenCode updates and timeline requests; requests are not counted as shipped capabilities."
+          },
+          {
+            "url": "https://paseo.sh/hub",
+            "result": "Hub Free/Pro list and not-built-yet list checked. Team daemon provisioning, shared settings/skills and more integrations remain future items."
+          },
+          {
+            "url": "https://github.com/getpaseo/hub/blob/61e51c56f8756e40c55a30982160ce000f2aa177/src/triggers/panel.tsx",
+            "result": "The shipped Agent continuity setting and Slack intake/session-delivery code establish shared prompting from separate Slack identities in the scoped self-hosted Hub source."
+          }
+        ],
+        "announced": [
+          {
+            "criterionId": "RUN-01",
+            "summary": "Hosted Hub page lists provisioning daemons for a team as Not built yet, without a target date.",
+            "sourceDate": null,
+            "targetDate": null,
+            "evidenceIds": [
+              "hub-pricing-nov07"
+            ]
+          },
+          {
+            "criterionId": "TEAM-02",
+            "summary": "Shared team settings and skills remain Not built yet on the Hub page.",
+            "sourceDate": null,
+            "targetDate": null,
+            "evidenceIds": [
+              "hub-pricing-nov07"
+            ]
+          }
+        ],
+        "gaps": [
+          "No separate dated official roadmap commitment was established in the checked locations."
+        ]
+      },
+      "boundaries": [
+        "Documentation and selected pinned source inspection; no hands-on execution was performed.",
+        "iOS store 0.21.2, Android APK/server 0.21.3 and the current Play build are distinct; universal client/server/provider compatibility is not established.",
+        "The actual daemon/provider host must remain awake. Direct Tailscale, optional relay and optional Hub have different roles; hosting control services does not supply agent compute."
+      ]
     }
   }
 }

@@ -860,21 +860,22 @@ test('returned launch interpretations retain their corrected scope and citations
   for (const [facet, evidenceIds] of Object.entries({
     'unattended-triggers': ['conductor:release', 'conductor:cl-0870', 'conductor:api'],
     multiplayer: ['conductor:cloud-faq', 'conductor:cl-0780'],
-    'laptop-independent': ['conductor:cloud-20261113'],
+    'laptop-independent': ['conductor:remote-20261214-cloud', 'conductor:remote-20261214-cloud-faq',
+      'conductor:remote-20261214-ios-release', 'conductor:remote-20261214-lifetime'],
     roles: ['conductor:gap37-cloud-org-permissions'],
   })) {
     const cell = conductor.facets[facet]
     assert.equal(cell.value, 'yes', facet)
     assert.deepEqual(cell.evidenceIds, evidenceIds, facet)
-    if (facet === 'roles') {
+    if (facet === 'roles' || facet === 'laptop-independent') {
       // The later independent review accepts this corrected interpretation.
       // Its status still requires the actual current mapping and finding receipts.
-      const mapping = loadFacetMappings().conductor.roles
+      const mapping = loadFacetMappings().conductor[facet]
       const source = catalogPublication({ date: packageDate, format: 'products', directory: true })
         .products.find(product => product.id === 'conductor')
       assert.equal(mapping.review.state, 'accepted')
       assert.notEqual(mapping.review.reviewer.trim().toLowerCase(), mapping.researcher.trim().toLowerCase())
-      assert.equal(mapping.review.contentHash, facetReviewHash(source, 'roles', null, mapping, definition('roles')))
+      assert.equal(mapping.review.contentHash, facetReviewHash(source, facet, null, mapping, definition(facet)))
       assert.equal(source.claims.find(claim => claim.claimId === mapping.claimId).verificationStatus, 'agent-cross-checked')
       assert.equal(cell.verificationStatus, 'agent-cross-checked', facet)
       assert.equal(cell.crossCheckedAt, mapping.review.date, facet)
@@ -893,7 +894,10 @@ test('returned launch interpretations retain their corrected scope and citations
   assert.deepEqual(conductor.facets.isolation.vm.evidenceIds, ['conductor:cloud-computer', 'conductor:cloud-faq'])
   assert.equal(conductor.facets.execution['vendor-cloud'].value, 'yes')
   assert.deepEqual(conductor.facets.execution['vendor-cloud'].evidenceIds,
-    ['conductor:cloud-faq-20261113', 'conductor:cloud-20261113'])
+    ['conductor:remote-20261214-cloud-faq', 'conductor:remote-20261214-cloud', 'conductor:remote-20261214-ios-release'])
+  assert.equal(conductor.facets.execution['own-server'].value, 'unknown')
+  assert.equal(conductor.facets['phone-client'].ios.value, 'yes')
+  assert.match(conductor.sources.find(source => source.id === 'conductor:remote-20261214-lifetime').finding, /running processes do not survive sleep/)
   assert.equal(conductor.facets.execution.local.value, 'yes')
   assert.deepEqual(conductor.facets.isolation.worktree.evidenceIds, ['conductor:workspaces'])
   // A later source pass sourced a user-owned remote host; the earlier laptop-only receipt no longer decides this.
