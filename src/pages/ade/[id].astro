@@ -10,7 +10,7 @@ import Checked from '../../components/Checked.astro'
 import ProductLinks from '../../components/ProductLinks.astro'
 import { adjacentLabel } from '../../lib/classification'
 import { benchApp } from '../../lib/benchmarks'
-import { answerLabel, cellFor, claimAnchor, facetAnchor, hasPage, jsonScript, products, requirements, notices, screenshots } from '../../lib/data'
+import { answerLabel, cellFor, claimAnchor, facetAnchor, hasPage, jsonScript, products, receiptHref, requirements, notices, screenshots } from '../../lib/data'
 import { findingTitle } from '../../lib/finding-titles'
 import { shortLabel } from '../../lib/sheet'
 import { remoteAccess } from '../../lib/remote-access'
@@ -61,8 +61,10 @@ const labels = { ...Object.fromEntries(requirements.map(r => [r.key, shortLabel(
                   <p>{phone.summary}</p>
                   <ul class="setup-links">{phone.sources.map(source => <li><a href={source.url} rel="noopener noreferrer">{source.title}</a> · {source.locator}</li>)}</ul>
                 </>}
-                {cell.value === 'unknown' ? <p><a href="/method/#unknown">Why this answer is unknown</a></p> :
-                  <Receipt product={product} receiptPath={`/ade/${product.id}/#${facetAnchor(req.key)}`} receiptLabel={req.label} requirement={req.key} cell={cell} claim={claim} sources={sources} />}
+                {cell.value === 'unknown' ? <>
+                  <p><a href="/method/#unknown">Why this answer is unknown</a></p>
+                  <SubmissionActions product={product} pagePath={receiptHref(product.id, req.key)} receipt={req.label} />
+                </> : <Receipt product={product} receiptPath={receiptHref(product.id, req.key)} receiptLabel={req.label} requirement={req.key} cell={cell} claim={claim} sources={sources} />}
                 {req.facetId === 'lifecycle-status' && notice && <p>{String(notice.scope)}. {notice.note}</p>}
               </div>
             </details>
