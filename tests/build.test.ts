@@ -251,8 +251,11 @@ test('Finder and profiles agree on every composite shortcut, including telemetry
   const filter = createFilter(index, requirements)
   for (const [row, p] of index.products.entries()) {
     if (p.researchStatus !== 'covered') continue
-    const raw = text(`ade/${p.id}/sheet/index.html`).match(/data-answers="([^"]*)"/)![1]
+    const raw = text(`ade/${p.id}/index.html`).match(/data-answers="([^"]*)"/)![1]
     const answers = JSON.parse(raw.replace(/&#34;|&quot;/g, '"'))
+    const telemetry = JSON.parse(text(`compare/columns/${p.id}.json`)).cells['telemetry-easy-off']
+    assert.equal(telemetry[0], filter.answer(row, 'telemetry-easy-off'), p.id)
+    assert.equal(telemetry[3], `/ade/${p.id}/#receipt-telemetry-easy-off`)
     for (const req of requirements.filter(r => r.anyOf)) {
       const expected = filter.answer(row, req.key)
       assert.equal(answers[req.key] || 'u', expected[0], `${p.id} ${req.key}`)
@@ -327,11 +330,11 @@ test('status windows and page limits handle empty logs, boundaries and large new
 
 test('the disclosure stays honest', () => {
   const method = text('method/index.html')
-  assert.match(method, /researched products have between \d+ and \d+ typed filter values; the median is \d+\./)
+  assert.match(method, /answers for \d+ to \d+ filters per researched product, with a median of \d+\./)
   assert.doesNotMatch(method, /Podium has \d+ typed/)
   assert.match(method, /research depth can affect order/)
   assert.doesNotMatch(method, /never changes fit or order/)
-  for (const label of ['All ADEs', 'Needs checking', 'Conflicts', 'Notices']) assert.ok(home.includes(`>${label}</span>`))
+  for (const label of ['ADEs', 'Needs checking', 'Conflicts', 'Notices']) assert.ok(home.includes(`>${label}</span>`))
   assert.doesNotMatch(home, /Not enough evidence|Fits except|Must-haves unknown|Preferences unknown|Named gaps|Include shutdown products|not researched yet/i)
   for (const path of ['matrix/index.html', 'compare/index.html', 'ade/podium/index.html']) assert.doesNotMatch(text(path), /What we could not establish|No eligible current|not enough evidence|not researched yet/i)
   assert.doesNotMatch(home.replace(/laptop-independent/gi, ''), /\bindependent\b/i)
@@ -347,5 +350,37 @@ test('each published receipt shows its original checked date and relative age', 
       assert.ok(html.includes(`datetime="${claim.checkedAt}"`))
     }
     if (product.claims.length) assert.match(html, /checked (?:today|yesterday|\d+ (?:day|week|month|year)s? ago)/)
+  }
+})
+
+test('automatic runs include event-only tools and explain both triggers', () => {
+  for (const id of ['one-code', 'canopy-ide']) {
+    const product = JSON.parse(text(`products/${id}.json`))
+    const page = text(`ade/${id}/index.html`)
+    assert.equal(product.facets['unattended-triggers'].value, 'yes')
+    const automation = product.claims.find((c: any) => c.claimId === `${id}:COORD-04`)
+    assert.equal(automation.questions.find((q: any) => q.id === 'schedules').support, 'unsupported')
+    assert.match(page, /Schedules or events/)
+    assert.match(page, /Which events can start work/)
+    assert.doesNotMatch(page, />Scheduled runs</)
+  }
+})
+test('the public method and Finder disclose the same tie-breaks', () => {
+  const { ranking } = JSON.parse(text('data/methodology.json'))
+  const must = 'must-haves-met-descending'
+  const rest = ['preferences-met-descending','daily-shuffle','name-ascending','id-ascending']
+  assert.deepEqual(ranking.order, [must,...rest])
+  assert.deepEqual(ranking.optionalOrder, [must,'github-stars-descending',...rest])
+  for (const path of ['llms.txt', 'products/podium.md']) {
+    assert.match(text(path), /Ties shuffle daily using the UTC build date/)
+    assert.doesNotMatch(text(path), /then preferences, then name/)
+  }
+  assert.match(home, /Ties shuffle daily/)
+  assert.match(text('method/index.html'), /Ties shuffle using the UTC build date/)
+})
+
+test('undated notices have a readable fallback in the Finder, profile and Status', () => {
+  for (const path of ['ade/kingcoding/index.html','status/index.html',home.match(/data-finder-src="\/([^"]+)"/)![1]]) {
+    assert.doesNotMatch(text(path), /Invalid Date/)
   }
 })

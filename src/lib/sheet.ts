@@ -119,15 +119,20 @@ export function facts(p: Product): Fact[] {
   const team = [['multiplayer', 'shared sessions'], ['roles', 'roles'], ['sso', 'SSO']].filter(([f]) => value(p, f) === 'yes').map(([, l]) => l)
   const teamNo = ['multiplayer', 'roles', 'sso'].every(f => value(p, f) === 'no')
   const cap = (f: Fact): Fact => f.value && !/^iPhone/.test(f.value) ? { ...f, value: f.value[0].toUpperCase() + f.value.slice(1) } : f
+  const phone = multi('Phone', 'phone-client', PHONE, ['any-phone-client'])
+  if (phone.value && !phone.no && phoneFinding(p)) {
+    if (p.id === 'monocode') phone.value += ' (source build)'
+    if (p.id === 'podium') phone.value += ' (support unclear)'
+  }
   return [
     multi('Desktop app', 'desktop-os', OS, ['any-desktop']),
     flag('Browser', 'web-client'),
-    multi('Phone', 'phone-client', PHONE, ['any-phone-client']),
+    phone,
     flag('Command line', 'cli'),
     multi('Agents', 'agents', agents),
     flag('Your subscription', 'byo-subscription', 'Works with your own plan'),
     multi('Agents run', 'execution', RUNS),
-    flag('Laptop closed', 'laptop-independent', 'Keeps going'),
+    flag('Laptop closed', 'laptop-independent', 'Yes, on a remote host'),
     multi('Isolation', 'isolation', isolation),
     flag('Parallel agents', 'parallel-runs'),
     flag('Schedules or events', 'unattended-triggers'),
@@ -152,29 +157,38 @@ export function shutdownLine(n: LifecycleNotice): string {
   const end = n.serviceEndDate as string | null | undefined
   if (end && end <= index.generatedAt) return `Closed ${shortDate(end)}`
   if (end) return `Shuts down ${shortDate(end)}`
-  return `Announced ${shortDate(String(n.announcementDate))}, no end date yet`
+  if (typeof n.announcementDate === 'string' && n.announcementDate) return `Announced ${shortDate(n.announcementDate)}, no end date given`
+  return 'No date published'
 }
 export const firstSentence = (text: string) => text.split(/(?<=\.)\s/)[0]
 export const hostname = (url: string) => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return url } }
 
-// Keep the mobile client's limitations separate from the remote worker's lifetime.
-// Quote no fragments out of context. Only use sources mapped to a confirmed client.
+// Short caveats for the overview. Tie each paraphrase to a documented
+// phone client and a specific qualifier, so a new mapping can retire it.
+// The full notes remain available under the relevant question.
+const phoneLimits: Record<string, [RegExp, string]> = {
+  'buzz:nov21-sup-mobile': [/local agent still needs its computer awake/, 'For local tasks, leave Buzz running and your computer awake.'],
+  'clairvoyance:docs-access': [/desktop must remain running/, 'Keep the desktop app running to reach your local files from a phone.'],
+  'monocode:mobile': [/approvals.*desktop.*must stay awake/, 'Remote tasks can continue, but your desktop must stay awake for approvals.'],
+  'codex:gap07-mobile': [/Local execution needs its connected computer awake/, 'For local tasks, your computer must stay awake. You can also use cloud tasks on iPhone.'],
+  'super-engineering:nov07-mobile-app': [/awake Mac/, 'The iPhone beta needs an awake Mac.'],
+  'tlbx:readme': [/host stays awake/, 'You can close the browser. The host computer needs to stay awake.'],
+  'vs-code:remote': [/host must stay awake and online/, 'The remote computer running your agent must stay awake and online.'],
+}
 export function phoneFinding(p: Product) {
   const ids = new Set(Object.keys(PHONE).flatMap(option => {
     const c = cell(p, 'phone-client', option)
     return c?.value === 'yes' ? c.evidenceIds : []
   }))
-  const sources = p.sources?.filter(s => ids.has(s.id)) || []
-  const dependency = sources.find(s => /\b(awake|stay online|must be running|keep .* running|desktop must)\b/i.test(s.finding))
-  const access = p.claims?.find(c => c.claimId === `${p.id}:ACC-01`)
-  const mobile = access?.questions.find(q => {
-    const options = q.id === 'mobile_apps' ? ['ios','android'] : q.id === 'mobile_browser' ? ['mobile-web'] : []
-    return q.answer && options.some(option => {
-      const c = cell(p, 'phone-client', option)
-      return c?.value === 'yes' && q.evidenceIds.some(id => c.evidenceIds.includes(id))
-    })
-  })
-  return dependency?.finding || mobile?.answer
+  if (!ids.size) return
+  for (const source of p.sources || []) {
+    const note = phoneLimits[source.id]
+    if (ids.has(source.id) && note?.[0].test(source.finding)) return note[1]
+  }
+  const browser = p.claims?.find(c => c.claimId === `${p.id}:ACC-01`)?.questions.find(q => q.id === 'mobile_browser')
+  if (browser?.evidenceIds.some(id => ids.has(id)) && /unsupported compatibility path/.test(browser.answer)) {
+    return 'The download page lists phone access, but the documentation calls the mobile site unsupported.'
+  }
 }
 
 export function overview(p: Product) {

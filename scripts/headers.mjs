@@ -62,11 +62,6 @@ export function headersFile(hashes) {
     '/finder/*',
     '  Cache-Control: public, max-age=31536000, immutable',
     '',
-    // ADE sheet fragments load inside the product dialog. robots.txt disallows them, but a
-    // disallowed URL can still be indexed from links, so the header keeps it out of results.
-    '/ade/:id/sheet/',
-    '  X-Robots-Tag: noindex',
-    '',
   ]
   const long = lines.find(line => line.length > maxLine)
   if (long) throw new Error(`_headers line is ${long.length} characters, above Cloudflare's ${maxLine}. Reduce the distinct inline scripts.`)

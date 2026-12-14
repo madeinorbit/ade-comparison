@@ -1,26 +1,43 @@
 ---
 import type { Cell, Claim, Source, Identity } from '../lib/types'
+import { claimAnchor } from '../lib/data'
+import { findingTitle } from '../lib/finding-titles'
 import Sources from './Sources.astro'
 import SubmissionActions from './SubmissionActions.astro'
 import Checked from './Checked.astro'
-interface Props { product: Pick<Identity, 'id' | 'name'>; receiptPath: string; receiptLabel: string; cell?: Cell; claim?: Claim; sources: Source[] }
-const { product, receiptPath, receiptLabel, cell, claim, sources } = Astro.props
+interface Props { product: Pick<Identity, 'id' | 'name'>; receiptPath: string; receiptLabel: string; requirement?: string; cell?: Cell; claim?: Claim; sources: Source[] }
+const { product, receiptPath, receiptLabel, requirement, cell, claim, sources } = Astro.props
 const status = cell?.verificationStatus || claim?.verificationStatus || 'unknown'
 const checkedAt = cell?.checkedAt || claim?.checkedAt
-// The answer that a filter value rests on can be narrower than the finding's summary.
-const answers = cell ? (claim?.questions || []).filter(q => q.evidenceIds.some(id => cell.evidenceIds.includes(id))) : []
+// A shared citation can support many different features. Link the full topic
+// once, and only repeat answers here when the question is specific to this filter.
+const focus: Record<string, string[]> = {
+  'any-phone-client': ['mobile_apps', 'mobile_browser', 'task_actions'],
+  'phone-client:ios': ['mobile_apps'], 'phone-client:android': ['mobile_apps'],
+  'phone-client:mobile-web': ['mobile_browser'],
+  'execution:own-server': ['byo_remote'], 'execution:vendor-cloud': ['managed_cloud'],
+  'execution:local': ['local'], 'laptop-independent': ['client_disconnect'],
+  'unattended-triggers': ['schedules', 'events'],
+  'parallel-runs': ['concurrent_sessions', 'concurrent_tasks'],
+  'telemetry-easy-off': ['telemetry_defaults', 'telemetry_off_switch'],
+  'no-default-telemetry': ['telemetry_defaults'],
+}
+const answers = claim?.questions.filter(q => focus[requirement || '']?.includes(q.id) && q.evidenceIds.some(id => cell?.evidenceIds.includes(id))) || []
 const availability = claim && ['beta', 'source-only'].includes(claim.availability) ? claim.availability.replace('-', ' ') : null
 ---
-{claim && <p>{claim.answer}</p>}
+{claim && !cell && <p>{claim.answer}</p>}
+{claim && cell && <>
+  {answers.length > 0 && <dl class="question-list">{answers.map(q => <div><dt>{q.question}</dt><dd>{q.answer}</dd></div>)}</dl>}
+  <p><a href={`#${claimAnchor(claim.claimId)}`}>Full finding · {findingTitle(claim.claimId)}</a></p>
+</>}
 {claim && !cell && claim.questions.length > 0 && <dl class="question-list">
-  {claim.questions.map(q => <div><dt>{q.question} · {q.support.replace(/-/g, ' ')}</dt><dd>{q.answer}
+  {claim.questions.map(q => <div><dt>{q.question} <small>· {q.support.replace(/-/g, ' ')}</small></dt><dd>{q.answer}
     {q.evidenceIds.map(id => {
       const n = sources.findIndex(s => s.id === id)
-      return n >= 0 && <a href={sources[n].url} title={sources[n].title} rel="noopener noreferrer"> [{n + 1}]</a>
+      return n >= 0 && <a href={sources[n].url} aria-label={`Source ${n + 1} · ${sources[n].title}`} title={sources[n].title} rel="noopener noreferrer"> [{n + 1}]</a>
     })}
   </dd></div>)}
 </dl>}
-{answers.length > 0 && <ul>{answers.map(q => <li>{q.question}: {q.answer}</li>)}</ul>}
 <dl class="metadata">
   <dt>Checked</dt><dd><time datetime={checkedAt || undefined}>{checkedAt}</time> · <Checked date={checkedAt} /></dd>
   {status === 'agent-cross-checked' && <><dt>Cross-check</dt><dd><small class="badge">cross-checked</small>{' '}<time datetime={(cell ? cell.crossCheckedAt : claim?.crossCheckedAt) || undefined}>{cell ? cell.crossCheckedAt : claim?.crossCheckedAt}</time></dd></>}
@@ -29,6 +46,6 @@ const availability = claim && ['beta', 'source-only'].includes(claim.availabilit
   {availability && <><dt>Availability</dt><dd>{availability}</dd></>}
   <dt>Version</dt><dd>{claim?.scope.version || 'Not specified in this finding'}</dd>
 </dl>
-{claim?.limitations.length ? <ul>{claim.limitations.map(l => <li>{l}</li>)}</ul> : null}
+{claim?.limitations.length ? <div><h3>Limitations</h3><ul>{claim.limitations.map(l => <li>{l}</li>)}</ul></div> : null}
 <Sources sources={sources} />
 <SubmissionActions product={product} pagePath={receiptPath} receipt={receiptLabel} />

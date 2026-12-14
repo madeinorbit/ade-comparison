@@ -11,20 +11,18 @@ import { wordGroups, wordTips } from '../lib/sheet'
 import { submissionLinks } from '../lib/submissions'
 import '../styles/fit.css'
 import '../styles/finder.css'
-// The ADE dialog's styles load when someone first points at an ADE, not with the page (src/scripts/sheet-dialog.ts).
-import sheetCss from '../styles/sheet.css?url'
 const state = emptyState()
 const filter = createFilter(finderIndex, finderRequirements, sunsetIds, {}, seed)
 const results = filter.run(state)
 const groups = Object.keys(groupLabels) as (keyof typeof groupLabels)[]
 const suggest = submissionLinks({ pagePath: '/' })?.suggestMissingAde || '/method/#corrections'
-// A few names from the research queue, picked fresh with each nightly build so no ADE always gets the spotlight.
-const waiting = index.products.filter(p => p.researchStatus === 'not-researched')
-const rank = (id: string) => { let h = 2166136261; for (const c of `${seed}:${id}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0 }
-const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14).sort((a, b) => a.name.localeCompare(b.name))
+const directory = index.products.map((product, row) => ({ product, row }))
+const waiting = directory.filter(({ product }) => product.researchStatus === 'not-researched')
+  .sort((a,b) => a.product.name.localeCompare(b.product.name, 'en'))
+const preview = 14
 ---
 <Layout title="Find an ADE that fits how you work" fullTitle="ADE Comparison: Compare Agent Development Environments" description={`Compare ${stats.ades} agent development environments (ADEs) and ${stats.adjacent} adjacent ${stats.adjacent === 1 ? 'tool' : 'tools'} for Claude Code, Codex and more. Filter by what you need and check the public source behind every answer.`}>
-  <div data-finder-src={finderPath} data-sheet-css={sheetCss}>
+  <div data-finder-src={finderPath}>
     <div class="in finder">
       <section class="hero" aria-labelledby="hero-title">
         <div><h1 id="hero-title" aria-label="Which ADE fits how you work?"><span>Which</span> <em>ADE</em> <span>fits</span> <span>how</span> <span>you</span> <span>work?</span></h1>
@@ -35,8 +33,8 @@ const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14)
           <input id="find-name" aria-label="Find a product by name" type="search" autocomplete="off" maxlength="200" placeholder={`Search ${stats.names} products`} /><kbd>/</kbd>
         </label>
       </section>
-      <noscript><p>Browse <a href="#plain-listings">all products by name</a>. Turn on JavaScript to filter and compare.</p></noscript>
-      <div id="finder-error" hidden role="alert">Couldn’t load the filters. <a href="">Retry</a> or <a href="#plain-listings">browse all products</a>.</div>
+      <noscript><p>Browse <a href="#plain-listings">the researched products</a>. Turn on JavaScript to filter and compare.</p></noscript>
+      <div id="finder-error" hidden role="alert">Couldn’t load the filters. <a href="">Retry</a> or <a href="#queue-title">see the other listings</a>.</div>
       <section class="editor compact needs-js" id="finder-controls" aria-labelledby="need-title">
         <div>
           <div class="guide row flow"><h2 id="need-title">I need an ADE with</h2><p class="small" id="key-note"><span>Once · must have</span><span>Twice · prefer</span><span>Third click · clear</span></p></div>
@@ -61,7 +59,8 @@ const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14)
       </dialog>
       <p id="finder-status" role="status" class="vh"></p>
       <section id="name-matches" hidden aria-labelledby="name-matches-title">
-        <h2 id="name-matches-title">Names that match</h2>
+        <h2 id="name-matches-title">Matching products</h2>
+        <p class="small">Name search includes related tools and products awaiting research.</p>
         <ul class="listing-list" id="directory-search-results"></ul>
         <p id="name-empty" hidden>No product by that name yet. <a href={suggest} rel="noopener noreferrer">Suggest it</a>.</p>
       </section>
@@ -69,7 +68,7 @@ const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14)
         <div class="tabs needs-js" role="group" aria-label="Result groups">
           {groups.map(group => <button data-tab={group} hidden={group==='kind-of'||group==='conflicts'} class:list={{active:group==='fits'}} aria-pressed={group==='fits'?'true':'false'} aria-controls="result-list">
             <b class="num" data-count={group}>{results.filter(r=>r.group===group).length}</b>
-            <span data-group-label={group}>{group==='fits' ? 'All ADEs' : groupLabel(group)}</span></button>)}
+            <span data-group-label={group}>{group==='fits' ? 'ADEs' : groupLabel(group)}</span></button>)}
         </div>
         <div class="tools between needs-js">
           <div class="sub"><span id="order-note">Choose a must-have to check fit. Ties shuffle daily.</span>
@@ -85,26 +84,27 @@ const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14)
     </div>
     <div class="extras in">
       <Prompt covered={stats.researched} />
-      <section class="queue" aria-labelledby="queue-title">
-        <div class="queue-head">
-          <p class="queue-count"><b class="num">{waiting.length}</b> <span>more products on our list</span></p>
-          <div>
-            <h2 id="queue-title">We know about {index.products.length} products. We’re working through the rest.</h2>
-            <p class="queue-lead">The catalog includes ADEs and adjacent tools, which keep their category-D label. We have researched {stats.researched} products so far: {stats.ades} ADEs and {stats.adjacent} adjacent {stats.adjacent === 1 ? 'tool' : 'tools'}. Listings without research have a name and links, but no answers in the Finder.</p>
-          </div>
-        </div>
-        <div class="queue-tease">
-          <h3 class="vh">Waiting for research, a few of them</h3>
-          <ul class="queue-chips">{teased.map(p => <li><a href={`/ade/${p.id}/`}>{p.name}{p.kind === 'adjacent' && <span class="product-kind"> · {adjacentLabel}</span>}</a></li>)}<li class="queue-more" aria-hidden="true">and {waiting.length - teased.length} more</li></ul>
-          <p class="queue-act"><a href={suggest} rel="noopener noreferrer">Missing one? Suggest it</a></p>
-        </div>
-        <details id="plain-listings">
-          <summary><span class="queue-sum">Browse all {index.products.length} products by name</span><span class="queue-key" aria-hidden="true"><i></i> researched</span></summary>
-          <ul class="listing-list queue-all">{index.products.map((product, row) => product.researchStatus === 'not-researched'
-            ? <li data-index-row={row}><a data-product-name href={`/ade/${product.id}/`}>{product.name}{product.kind === 'adjacent' && <span class="product-kind"> · {adjacentLabel}</span>}</a></li>
-            : <li data-index-row={row} class="is-covered"><a href={`/ade/${product.id}/`}>{product.name}{product.kind === 'adjacent' && <span class="product-kind"> · {adjacentLabel}</span>}<span class="vh"> (researched)</span></a></li>)}</ul>
-        </details>
-      </section>
+      {waiting.length > 0 && <section class="queue" aria-labelledby="queue-title">
+        <header>
+          <h2 id="queue-title">{waiting.length} {waiting.length === 1 ? 'product' : 'products'} awaiting research</h2>
+          <p>These listings include ADEs and related tools. You can visit their websites now. They’ll appear in filtered results only if we confirm they’re ADEs and check their features.</p>
+        </header>
+        <ul class="queue-links">{waiting.slice(0,preview).map(({ product, row }) =>
+          <li data-index-row={row}><a href={`/ade/${product.id}/`}>{product.name}{product.kind === 'adjacent' && <span class="vh"> · {adjacentLabel}</span>}</a></li>)}</ul>
+        {waiting.length > preview && <details class="queue-rest">
+          <summary><span>Show {waiting.length - preview} more</span><span>Show fewer</span></summary>
+          <ul class="queue-links">{waiting.slice(preview).map(({ product, row }) =>
+            <li data-index-row={row}><a href={`/ade/${product.id}/`}>{product.name}{product.kind === 'adjacent' && <span class="vh"> · {adjacentLabel}</span>}</a></li>)}</ul>
+        </details>}
+        <a class="queue-act" href={suggest} rel="noopener noreferrer">Suggest a missing product</a>
+      </section>}
+      <noscript>
+        <section id="plain-listings" class="queue">
+          <h2>Researched products</h2>
+          <ul class="queue-links">{directory.filter(({ product }) => product.researchStatus === 'covered').map(({ product, row }) =>
+            <li data-index-row={row}><a href={`/ade/${product.id}/`}>{product.name}{product.kind === 'adjacent' && <span> · {adjacentLabel}</span>}</a></li>)}</ul>
+        </section>
+      </noscript>
     </div>
     <div class="tray needs-js" id="compare-tray" role="region" aria-label="Compare" data-on="false">
       <div class="in tray-in">
@@ -115,48 +115,21 @@ const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14)
     </div>
   </div>
   <script src="../scripts/finder.ts"></script>
-  <script src="../scripts/sheet-dialog.ts"></script>
 </Layout>
 <style is:global>
-  /* Compare: a box that ticks, always the same width, so nothing moves when it changes. */
-  .add { display: inline-flex; align-items: center; gap: var(--s-xs); justify-self: start; min-height: 36px; margin-top: var(--s-2xs); font-size: var(--t-sm); font-weight: 500; }
-  .add-box { width: 16px; height: 16px; border: 1.5px solid currentColor; display: grid; place-items: center; flex: none; transition: background-color var(--dur-micro) var(--ease-out); }
-  .add[aria-pressed="true"] .add-box { background: currentColor; }
-  .add[aria-pressed="true"] .add-box::after { content: ""; width: 10px; height: 10px; background: var(--paper); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3 4.8 9 10 3' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3C/svg%3E") center / contain no-repeat; }
-  .f-fits .add[aria-pressed="true"] .add-box::after { background: var(--field); }
-  .add:hover { text-decoration: underline; text-underline-offset: .2em; }
-
-  /* Below the board: hand the reading to an agent, then the research queue. Both full width. */
   .extras { display: grid; gap: var(--s-2xl); margin-top: var(--s-2xl); }
-  .queue { display: grid; gap: var(--s-lg); padding-top: var(--s-xl); border-top: 1px solid var(--rule); }
-  .queue-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-md) var(--gap); align-items: end; }
-  .queue-count { display: grid; gap: var(--s-2xs); }
-  .queue-count b { font: 700 clamp(4rem, 6vw, 6rem)/.86 var(--display); letter-spacing: -.045em; }
-  .queue-count span { font: 500 var(--t-lg)/1.2 var(--font); color: var(--ink-2); }
-  .queue h2 { font-size: var(--t-2xl); line-height: 1.1; max-width: 26ch; text-wrap: balance; }
-  .queue-lead { margin-top: var(--s-sm); color: var(--ink-2); max-width: 62ch; }
-  .queue-tease { display: grid; gap: var(--s-sm); }
-  .queue-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-xs); }
-  .queue-chips a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s-sm); border: 1px dashed color-mix(in oklab, var(--ink) 30%, transparent); color: var(--ink-2); font-size: var(--t-sm); font-weight: 500; text-decoration: none; transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
-  .queue-chips a:hover { border-style: solid; border-color: var(--ink); color: var(--ink); }
-  .queue-more { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s-2xs); font-size: var(--t-sm); color: var(--muted); }
-  .queue-act { font-size: var(--t-sm); }
-  .queue-act a { display:inline-flex; align-items:center; min-height:36px; }
-  #plain-listings { border-block: 1px solid var(--rule); }
-  #plain-listings > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-xs) var(--s-lg); min-height: 56px; cursor: pointer; list-style: none; }
-  #plain-listings > summary::-webkit-details-marker { display: none; }
-  .queue-sum { display: inline-flex; align-items: center; gap: var(--s-xs); font-weight: 600; }
-  .queue-sum::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--dur-short) var(--ease-out); }
-  #plain-listings[open] .queue-sum::before { transform: translateY(1px) rotate(-135deg); }
-  #plain-listings > summary:hover .queue-sum { text-decoration: underline; text-underline-offset: .24em; }
-  .queue-key { display: none; align-items: center; gap: var(--s-2xs); font-size: var(--t-xs); color: var(--muted); }
-  #plain-listings[open] .queue-key { display: inline-flex; }
-  .queue-key i, .queue-all .is-covered a::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--accent); flex: none; }
-  .queue-all { list-style: none; padding: 0 0 var(--s-lg); margin: 0; columns: 13rem auto; column-gap: var(--gap); }
-  .queue-all li { break-inside: avoid; margin: 0 !important; }
-  .queue-all a { display: inline-flex; align-items: center; gap: var(--s-xs); min-height: 32px; font-size: var(--t-sm); color: var(--ink-2); text-decoration: none; }
-  .queue-all a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
-  .queue-all .is-covered a { color: var(--ink); font-weight: 500; }
+  .queue { padding-top: var(--s-xl); border-top: 1px solid var(--rule); }
+  .queue h2 { font-size:var(--t-2xl) }
+  .queue header p { margin-block: 10px 24px; max-width: 72ch; color: var(--ink-2) }
+  .queue-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:0 24px; list-style:none; padding:0; margin:0 }
+  .queue-links li { margin:0; border-top:1px solid var(--rule) }
+  .queue-links a { display:block; padding:10px 0; color:var(--ink-2); text-decoration:none }
+  .queue-links a:hover { color:var(--accent); text-decoration:underline }
+  .queue-rest summary, .queue-act { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; color:var(--accent); text-decoration:underline; text-underline-offset:.2em }
+  .queue-rest summary::before { content:''; width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-2px) rotate(45deg) }
+  .queue-rest[open] summary::before { transform:translateY(2px) rotate(-135deg) }
+  .queue-rest:not([open]) span:last-child, .queue-rest[open] summary span:first-child {display:none}
+  .queue-act { font-size:var(--t-sm); color:var(--ink-2) }
 
   /* The compare tray sits on top of the page, so showing it never moves the content. */
   .tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky); background: var(--ink); color: var(--paper); --focus: var(--paper); transform: translateY(105%); visibility: hidden; transition: transform var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-short); }
@@ -173,5 +146,5 @@ const teased = [...waiting].sort((a, b) => rank(a.id) - rank(b.id)).slice(0, 14)
   /* Phone-only and wide-only pieces of the Finder. */
 
   .extras {content-visibility:auto;contain-intrinsic-size:auto 900px}
-  @media(max-width:60rem){.queue-head {grid-template-columns:1fr}}
+
 </style>

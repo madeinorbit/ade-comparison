@@ -11,6 +11,7 @@ import ProductLinks from '../../components/ProductLinks.astro'
 import { adjacentLabel } from '../../lib/classification'
 import { benchApp } from '../../lib/benchmarks'
 import { answerLabel, cellFor, claimAnchor, facetAnchor, hasPage, jsonScript, products, requirements, notices, screenshots } from '../../lib/data'
+import { findingTitle } from '../../lib/finding-titles'
 import { shortLabel } from '../../lib/sheet'
 import { productLinks } from '../../lib/links'
 export function getStaticPaths() { return products.map(product => ({ params: { id: product.id }, props: { product } })) }
@@ -24,13 +25,12 @@ const description = notice
 const title = notice ? `${product.name} shutdown notice${researched ? ' and findings' : ''}` : researched ? `${product.name} findings with sources` : product.name
 const { repository, homepage } = productLinks(product)
 const about = product.website || repository ? { '@type': 'SoftwareApplication', name: product.name, ...(homepage || product.website ? { url: homepage || product.website } : {}), ...(repository ? { codeRepository: repository } : {}) } : undefined
-const known = requirements.filter(r => cellFor(product, r).value !== 'unknown')
 const labels = { ...Object.fromEntries(requirements.map(r => [r.key, shortLabel(r.key)])), ademark: shortLabel('ademark') }
 ---
 <Layout title={title} description={description} productId={hasPage(product) ? product.id : undefined} noindex={!hasPage(product)} about={about}>
   <article class="in adepage">
     <a class="back" href="/" data-back>Back to the Finder</a>
-    {researched || notice || hasScreenshot || benchApp(product.id) ? <AdeSheet product={product} mode="page" /> : <div class="sheet sheet-page"><header class="sheet-head"><h1>{product.name}</h1>
+    {researched || notice || hasScreenshot || benchApp(product.id) ? <AdeSheet product={product} /> : <div class="sheet sheet-page"><header class="sheet-head"><h1>{product.name}</h1>
       {product.kind === 'adjacent' && <p class="product-kind">{adjacentLabel}</p>}
       <p class="sheet-lead">Listed in the directory. No findings are published for it yet.</p>
       <p class="sheet-act"><ProductLinks product={product} /></p></header></div>}
@@ -39,28 +39,43 @@ const labels = { ...Object.fromEntries(requirements.map(r => [r.key, shortLabel(
       <SubmissionActions product={product} />
     </section>
     {researched && <>
-      <label class="evidence-search needs-js">Search filters, findings and sources <input type="search" id="evidence-query" placeholder="e.g. approvals" /></label>
-      <p role="status" id="evidence-count"></p>
-      <section class="ledger" aria-labelledby="typed-title"><h2 id="typed-title">Typed filters</h2><p>Every value links to its receipt below. Read plan and surface restrictions before using a filter to decide.</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-label={`${product.name} filter values`}><table><caption>Typed filter values</caption><thead><tr><th scope="col">Filter</th><th scope="col">Value</th></tr></thead><tbody>
-          {requirements.map(req => <tr data-keys={req.key}><th scope="row">{req.label}</th><td id={cellFor(product, req).value === 'unknown' ? facetAnchor(req.key) : undefined}><a class="receipt-link" href={cellFor(product, req).value === 'unknown' ? '/method/#unknown' : `#${facetAnchor(req.key)}`}>{answerLabel(product, req)}</a> <Checked date={cellFor(product, req).checkedAt} />{cellFor(product, req).verificationStatus === 'agent-cross-checked' && <small class="badge">cross-checked</small>}</td></tr>)}
-        </tbody></table></div>
-      </section>
-      <section class="ledger" aria-labelledby="receipts-title"><h2 id="receipts-title">Filter receipts</h2>
-        {known.map(req => {
-          const cell = cellFor(product, req), claim = product.claims?.find(c => c.claimId === cell.claimId)
-          const sources = (req.facetId === 'lifecycle-status' ? notice?.sources || [] : product.sources || []).filter(s => cell.evidenceIds.includes(s.id))
-          return <details class="receipt" data-keys={req.key}><summary>{req.label}: {answerLabel(product, req)} <Checked date={cell.checkedAt} />{cell.verificationStatus === 'agent-cross-checked' && <small class="badge">cross-checked</small>}</summary><div id={facetAnchor(req.key)}>
-            <h3>{req.label}</h3><p>Typed value: {answerLabel(product, req)}.</p><Receipt product={product} receiptPath={`/ade/${product.id}/#${facetAnchor(req.key)}`} receiptLabel={req.label} cell={cell} claim={claim} sources={sources} />
-            {req.facetId === 'lifecycle-status' && notice && <p>Plan not specified. Surface and scope: {String(notice.scope)}. {notice.note}</p>}
-          </div></details>
-        })}
-      </section>
-      <section class="ledger" id="findings" aria-labelledby="findings-title"><h2 id="findings-title">All public findings</h2><p>Findings may summarize a source. They are not presented as verbatim statements.</p>
-        {product.claims?.map(claim => <details class="receipt"><summary>{claim.claimId}: {claim.answer} <Checked date={claim.checkedAt} />{claim.verificationStatus === 'agent-cross-checked' && <small class="badge">cross-checked</small>}</summary><div id={claimAnchor(claim.claimId)}><h3>{claim.claimId}</h3><Receipt product={product} receiptPath={`/ade/${product.id}/#${claimAnchor(claim.claimId)}`} receiptLabel={claim.claimId} claim={claim} sources={(product.sources || []).filter(s => [...claim.evidenceIds, ...claim.questions.flatMap(q => q.evidenceIds)].includes(s.id))} /></div></details>)}
+      <div class="evidence-search needs-js">
+        <label for="evidence-query">Search this product’s evidence</label>
+        <input type="search" id="evidence-query" placeholder="Search filters, findings and sources" />
+        <p role="status" id="evidence-count"></p>
+      </div>
+      <details class="filter-evidence" id="typed-title">
+        <summary>Evidence for each filter</summary>
+        <section class="ledger" aria-label="Filter answers" id="receipts-title">
+          {requirements.map(req => {
+            const cell = cellFor(product, req), claim = product.claims?.find(c => c.claimId === cell.claimId)
+            const sources = (req.facetId === 'lifecycle-status' ? notice?.sources || [] : product.sources || []).filter(s => cell.evidenceIds.includes(s.id))
+            if (cell.value === 'unknown') return <div data-entry class="missing" id={facetAnchor(req.key)}><span>{req.label}</span><a href="/method/#unknown">Unknown</a></div>
+            return <details class="receipt" data-entry data-keys={req.key}>
+              <summary><span>{req.label}</span><strong>{answerLabel(product, req)}</strong></summary>
+              <div id={facetAnchor(req.key)}>
+                <Receipt product={product} receiptPath={`/ade/${product.id}/#${facetAnchor(req.key)}`} receiptLabel={req.label} requirement={req.key} cell={cell} claim={claim} sources={sources} />
+                {req.facetId === 'lifecycle-status' && notice && <p>{String(notice.scope)}. {notice.note}</p>}
+              </div>
+            </details>
+          })}
+        </section>
+      </details>
+      <section class="ledger" id="findings" aria-labelledby="findings-title">
+        <h2 id="findings-title">Research findings</h2>
+        <p>Choose a topic to see what the sources say, which versions we checked and where the evidence is limited.</p>
+        {product.claims?.map(claim => <details class="receipt" data-entry>
+          <summary>
+            <span>{findingTitle(claim.claimId)}</span>
+            <Checked date={claim.checkedAt} />
+          </summary>
+          <div id={claimAnchor(claim.claimId)}>
+            <Receipt product={product} receiptPath={`/ade/${product.id}/#${claimAnchor(claim.claimId)}`} receiptLabel={findingTitle(claim.claimId)} claim={claim} sources={(product.sources || []).filter(s => [...claim.evidenceIds, ...claim.questions.flatMap(q => q.evidenceIds)].includes(s.id))} />
+          </div>
+        </details>)}
       </section>
       <section id="sources" class="ledger"><h2>Sources</h2>
-        {product.sources?.map(source => <details class="source-record"><summary>{source.title} · {source.retrievedAt}</summary><Sources sources={[source]} /></details>)}
+        {product.sources?.map(source => <details data-entry class="source-record"><summary><span>{source.title}</span><small>Retrieved {source.retrievedAt}</small></summary><Sources sources={[source]} /></details>)}
       </section>
     </>}
   </article>
@@ -72,16 +87,38 @@ const labels = { ...Object.fromEntries(requirements.map(r => [r.key, shortLabel(
     enhanceSheet(document, location.search, labels)
     const query = document.querySelector<HTMLInputElement>('#evidence-query')
     if (query) {
-      const entries = [...document.querySelectorAll<HTMLElement>('.ledger tbody tr, .ledger details')]
+      const entries = [...document.querySelectorAll<HTMLElement>('[data-entry]')]
+      const filters = document.querySelector<HTMLDetailsElement>('.filter-evidence')!
       let content: string[] | undefined
-      query.addEventListener('input', () => {
-        const term = query.value.trim().toLowerCase()
+      let previousOpen = false, searching = false
+      function search() {
+        const term = query!.value.trim().toLowerCase()
+        if (!term && !searching) return
+        if (!searching) previousOpen = filters.open
+        searching = !!term
         content ||= entries.map(el => el.textContent!.toLowerCase())
         let visible = 0
         entries.forEach((el,i) => { el.hidden = !content![i].includes(term); if (!el.hidden) visible++ })
-        document.getElementById('evidence-count')!.textContent = term ? `${visible} matching entries` : ''
+        for (const section of document.querySelectorAll<HTMLElement>('.filter-evidence, #findings, #sources')) {
+          section.hidden = searching && !section.querySelector('[data-entry]:not([hidden])')
+        }
+        filters.open = !searching && previousOpen
+        const hits = filters.querySelectorAll('[data-entry]:not([hidden])').length
+        filters.querySelector('summary')!.textContent = term ? `Matching filters (${hits})` : 'Evidence for each filter'
+        document.getElementById('evidence-count')!.textContent = term ? (visible ? `${visible} matching ${visible === 1 ? 'entry' : 'entries'}` : 'No matches. Try a shorter search or clear the field.') : ''
+      }
+      query.addEventListener('input', search)
+      const clearSearch = () => { query.value = ''; search() }
+      document.addEventListener('click', event => {
+        if ((event.target as Element).closest('a[href^="#"], [data-fit] a')) clearSearch()
       })
-      addEventListener('hashchange', () => { query.value = ''; query.dispatchEvent(new Event('input')) })
+      addEventListener('hashchange', () => {
+        if (!searching) return
+        clearSearch()
+        const target = document.getElementById(location.hash.slice(1))
+        if (target?.closest('.filter-evidence')) filters.open = true
+        target?.scrollIntoView()
+      })
     }
     // Which receipts people open tells us which answers they doubt or care about.
     const ade = location.pathname.split('/')[2]
@@ -91,27 +128,49 @@ const labels = { ...Object.fromEntries(requirements.map(r => [r.key, shortLabel(
     }, true)
     // Back to the Finder keeps the selection that led here.
     const p = new URLSearchParams(location.search), back = new URLSearchParams()
-    for (const k of ['must', 'nice', 'use']) if (p.get(k)) back.set(k, p.get(k)!)
+    for (const k of ['must', 'nice', 'use', 'sort', 'products', 'q']) if (p.has(k)) back.set(k, p.get(k)!)
     if (back.size) document.querySelector<HTMLAnchorElement>('[data-back]')!.href = `/?${back}`
   </script>
 </Layout>
 <style is:global>
-  .question-list dt {font-weight:600;margin-top:12px}
-  .question-list dd {margin:0;color:var(--ink-2)}
+  .question-list {display:grid;gap:18px;margin-block:8px}
+  .question-list dt {font-weight:600}
+  .question-list dd {margin:3px 0 0;color:var(--ink-2)}
   .question-list a {display:inline-block;min-width:28px;text-align:center;color:var(--accent)}
-  .source-record {border-top:1px solid var(--rule);padding-block:10px}
-  .source-record[open] summary {margin-bottom:14px}
-  .evidence-search {display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:24px}
-  .evidence-search input {border:1px solid var(--rule);padding:8px 12px;border-radius:6px;max-width:100%}
+  .source-record[open] .findings {margin-block:0 24px}
+  .evidence-search {display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:32px}
+  .evidence-search label {font-weight:600}
+  .evidence-search input {width:min(100%,36ch)}
+  .evidence-search p {font-size:var(--t-sm);color:var(--muted)}
   .adepage { padding-top: var(--s-lg); }
   .back { display: inline-flex; align-items: center; min-height: 40px; font-size: var(--t-sm); color: var(--ink-2); margin-bottom: var(--s-md); }
   .back::before { content: ""; width: 7px; height: 7px; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-right: var(--s-xs); }
   .back:hover { color: var(--mark-deep); }
   .agent-files { margin-top: var(--s-xl); display: flex; flex-wrap: wrap; gap: 0 var(--s-xl); align-items: center; font-size: var(--t-sm); }
-  .ledger { margin-top: var(--s-2xl); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-sm); }
-  .ledger > p { color: var(--ink-2); max-width: 68ch; }
-  .ledger table td, .ledger table th { min-width: 0; }
-  .ledger .table-scroll { max-height: none; }
-  .ledger tr.is-wanted th { color: var(--accent); }
-  .ledger .receipt.is-wanted > summary { font-weight: 500; }
+  .ledger,.filter-evidence {max-width:62rem;margin-top:var(--s-xl);scroll-margin-top:24px}
+  .filter-evidence > summary {color:var(--accent);border-block:1px solid var(--rule);padding:10px 0;justify-content:space-between}
+  .filter-evidence > summary::after {content:'+';font-size:20px}
+  .filter-evidence[open] > summary::after {content:'−'}
+  .filter-evidence .ledger {margin:0}
+  .ledger > p {color:var(--ink-2);max-width:66ch;margin-top:10px}
+  .ledger > details:first-of-type:not(:first-child) {margin-top:20px}
+  .ledger > details,.ledger .missing {border-top:1px solid var(--rule)}
+  .ledger > details > summary,.ledger .missing {display:grid;grid-template-columns:20px minmax(0,1fr) minmax(0,auto);gap:4px 12px;align-items:center;padding:14px 12px;font-weight:500;line-height:1.4}
+  .ledger .missing span {grid-column:2}
+  .ledger summary small,.ledger .missing a {color:var(--muted);font-size:var(--t-sm);font-weight:400;white-space:normal}
+  .ledger summary strong {font-weight:600}
+  .ledger > details > summary:hover,.filter-evidence > summary:hover {color:var(--accent)}
+  .ledger > details[open] {background:var(--paper-2);box-shadow:inset 3px 0 var(--accent)}
+  .ledger > details[open] > summary {color:var(--accent)}
+  .ledger .receipt > div {max-width:78ch;margin-inline:44px 20px;gap:20px;scroll-margin-top:96px;min-width:0;grid-template-columns:minmax(0,1fr)}
+  .ledger .receipt > div > p:first-child {font-weight:500}
+  .ledger .findings {margin:0;padding:0;gap:22px}
+  .ledger .source-record .findings {padding:0 24px 24px 44px;max-width:82ch}
+  .ledger .metadata {padding-top:12px;border-top:1px solid var(--rule)}
+  @media(max-width:44rem){
+    .ledger > details > summary,.ledger .missing {grid-template-columns:16px minmax(0,1fr);padding:12px 8px;gap:4px 8px}
+    .ledger summary small,.ledger summary strong,.ledger .missing a {grid-column:2;font-size:13px}
+    .ledger .receipt > div {margin-inline:16px 12px}
+    .ledger .source-record .findings {padding:0 16px 20px}
+  }
 </style>

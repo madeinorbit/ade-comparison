@@ -41,10 +41,8 @@ function initializeFinder(data: FinderData) {
     return `${location.pathname}${p.size ? '?' + p : ''}`
   }
   function save(push = false) {
-    // While an ADE dialog is open the address is the ADE's own. The Finder state is written back when it closes.
-    if (location.pathname !== '/') return
     const url = href() + location.hash
-    if (url !== location.pathname + location.search + location.hash) history[push ? 'pushState' : 'replaceState'](history.state, '', url)
+    if (url !== location.pathname + location.search + location.hash) history[push ? 'pushState' : 'replaceState'](null, '', url)
   }
   // The selection travels to an ADE sheet and to Compare, so they can light up what you asked for.
   const selection = () => {
@@ -101,7 +99,7 @@ function initializeFinder(data: FinderData) {
     const counts = { fits: 0, 'kind-of': 0, conflicts: 0, 'shutting-down': 0 }
     for (const r of rows) counts[r.group]++
     if (reset && !counts.fits) active = groups.find(group => counts[group]) || 'fits'
-    const main = state.must.length ? groupLabel('fits') : 'All ADEs'
+    const main = state.must.length ? groupLabel('fits') : 'ADEs'
     $('[data-group-label=fits]').textContent = main
     for (const t of tabs) {
       const group = t.dataset.tab as Group
@@ -111,7 +109,7 @@ function initializeFinder(data: FinderData) {
       t.querySelector('[data-count]')!.textContent = String(counts[group])
     }
     const details = {
-      fits: state.must.length ? 'Every must-have is confirmed separately.' : 'Choose a must-have to check fit.',
+      fits: state.must.length > 1 ? 'Each feature is confirmed separately. Check whether they work together in one setup.' : state.must.length ? 'This feature is confirmed.' : 'Choose a must-have to check fit.',
       'kind-of': 'At least one must-have is unknown, with no known conflict.',
       conflicts: 'At least one must-have has an explicit no.',
       'shutting-down': 'Published shutdown notices, regardless of fit.',
@@ -126,9 +124,10 @@ function initializeFinder(data: FinderData) {
       : keys.includes('laptop-independent') ? 'Work can continue remotely while your laptop sleeps. Check which machine needs to stay online.' : ''
     scope.hidden = !scope.textContent
     const current = rows.filter(r => r.group === active && (active !== 'kind-of' || !partial.checked || r.mustMet > 0))
-    const sel = selection().toString()
+    const sel = new URLSearchParams(serializeState(state))
+    if (compared.length) sel.set('products', compared.join(','))
     const html = current.slice(append ? limit - shown : 0, limit).map(r =>
-      entry(data.products[r.index], state, sel, key => filter.answer(r.index, key), shortLabels)).join('')
+      entry(data.products[r.index], state, sel.toString(), key => filter.answer(r.index, key), shortLabels)).join('')
     results.dataset.group = active
     if (append) results.insertAdjacentHTML('beforeend', html)
     else results.innerHTML = html
@@ -158,7 +157,7 @@ function initializeFinder(data: FinderData) {
     const matches = state.query ? index.products.filter(p => matchesProductQuery(p, state.query, sunsetIds.includes(p.id))) : []
     $('#directory-search-results').replaceChildren(...matches.map(p => {
       const item = document.createElement('li'), link = document.createElement('a')
-      link.href = `/ade/${p.id}/`; link.textContent = p.name; item.append(link)
+      link.href = `/ade/${p.id}/${sel.size ? '?' + sel : ''}`; link.textContent = p.name; item.append(link)
       if (p.researchStatus === 'not-researched') item.append(' · Listing only')
       if (p.kind === 'adjacent') item.append(node('span', { class: 'product-kind' }, ` · ${adjacentLabel}`))
       if (sunsetIds.includes(p.id)) item.append(document.createTextNode(' · shutting down'))
@@ -241,7 +240,14 @@ function initializeFinder(data: FinderData) {
       else if (compared.length >= MAX_COMPARE) { status.textContent = `You can compare ${MAX_COMPARE} at a time. Remove one first.`; return }
       else compared = [...compared, id]
       save(); updateCompare()
-      track(compared.includes(id) ? 'compare_add' : 'compare_remove', { ade_id: id, compare_count: compared.length, location: add.closest('dialog') ? 'dialog' : 'finder_card' })
+      // Keep native links usable in a new tab as well as a normal navigation.
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('#result-list a[href^="/ade/"], #directory-search-results a')) {
+        const url = new URL(link.href)
+        if (compared.length) url.searchParams.set('products', compared.join(','))
+        else url.searchParams.delete('products')
+        link.href = url.pathname + url.search + url.hash
+      }
+      track(compared.includes(id) ? 'compare_add' : 'compare_remove', { ade_id: id, compare_count: compared.length, location: 'finder_card' })
       return
     }
     const go = target.closest<HTMLAnchorElement>('#compare-link')
@@ -253,17 +259,37 @@ function initializeFinder(data: FinderData) {
     }
     if (target.closest('#compare-clear')) { compared = []; save(); updateCompare(); status.textContent = 'Compare cleared.'; return }
   })
-  // A sheet opened over the Finder shows the same compare state as the list.
-  document.addEventListener('sheet:open', updateCompare)
   query.addEventListener('input', () => { state.query = query.value; save(); render(); trackSearch() })
-  addEventListener('popstate', () => {
-    if (location.pathname !== '/') return
-    const next = parseState(location.search, requirements)
-    // Keep the current tab, expanded rows and keyboard focus when a sheet closes.
-    if (serializeState(next) !== serializeState(state)) { state = next; render() }
-    save()
+  // Browsers can evict the Finder from the back/forward cache. Rebuild the same
+  // result group and row count before returning focus to the link that was used.
+  document.addEventListener('click', event => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="/ade/"]')
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return
+    history.replaceState({ group: link.closest('#result-list') ? '#result-list' : link.closest('#directory-search-results') ? '#directory-search-results' : '.queue', active, limit, partial: partial.checked, url: link.href, y: scrollY,
+      expanded: !editor.classList.contains('compact'), queue: document.querySelector('.queue-rest[open]') !== null }, '')
   })
-  if (location.search) render()
+  function restore() {
+    const saved = history.state
+    if (!saved?.url || !groups.includes(saved.active)) { render(); return }
+    active = saved.active
+    limit = saved.limit
+    partial.checked = saved.partial
+    editor.classList.toggle('compact', !saved.expanded)
+    $('#expand').setAttribute('aria-expanded', String(saved.expanded))
+    if (saved.queue) document.querySelector('details.queue-rest')?.setAttribute('open', '')
+    render(false)
+    delete document.documentElement.dataset.statePending
+    const links = document.querySelectorAll<HTMLAnchorElement>(`${saved.group} a[href^="/ade/"]:not(.photo)`)
+    const link = [...links].find(a => a.href === saved.url)
+    link?.focus({ preventScroll: true })
+    scrollTo(0, saved.y)
+  }
+  addEventListener('popstate', () => {
+    state = parseState(location.search, requirements)
+    compared = parseProducts(location.search, comparable)
+    restore()
+  })
+  if (location.search || history.state?.url) restore()
   else reflectSetup()
   delete document.documentElement.dataset.statePending
 }

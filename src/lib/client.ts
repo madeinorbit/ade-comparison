@@ -1,9 +1,10 @@
 import { checkedAge, mayBeOutdated } from './age'
-// Browser helpers shared by every page and by the ADE sheet when it opens in a dialog.
+// Browser helpers shared by every page.
 export function refreshAges(root: ParentNode) {
   for (const time of root.querySelectorAll<HTMLElement>('[data-checked-at]')) {
     const date = time.dataset.checkedAt!
-    time.textContent = checkedAge(date)
+    const age = checkedAge(date)
+    if (time.textContent !== age) time.textContent = age
     let note = time.parentElement!.querySelector('[data-outdated]')
     if (mayBeOutdated(date) && !note) {
       note = document.createElement('span'); note.setAttribute('data-outdated', '')

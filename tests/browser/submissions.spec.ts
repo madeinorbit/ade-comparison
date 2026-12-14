@@ -23,6 +23,7 @@ test('submission actions and fallback work without JavaScript', async ({ browser
       await page.keyboard.press('Tab')
       await expect(suggest).toBeFocused()
       if (path === '/ade/podium/') {
+        await page.locator('.filter-evidence > summary').click()
         const receipt = page.locator('details.receipt').first()
         await receipt.locator('summary').click()
         const link = receipt.getByRole('link', { name: 'Report wrong data', exact: true })

@@ -1,4 +1,4 @@
-/* The ADE sheet: on its own page and inside the Finder's dialog. */
+/* Product page */
 .sheet { display: grid; gap: var(--s-2xl); }
 .sheet-head { display: grid; gap: var(--s-md); }
 .sheet-head h1 { font-size: clamp(2.4rem, 5vw, 3.583rem); line-height: .95; max-width: 18ch; outline: none; }
@@ -61,26 +61,6 @@
 
 
 
-/* The dialog: the sheet over the Finder, with its own address. */
-html:has(.ade-dialog[open]) { overflow: hidden; }
-.ade-dialog { width: min(1180px, calc(100vw - 48px)); max-width: none; height: calc(100dvh - 48px); max-height: none; margin: 24px auto 0; padding: 0; border: 0; background: var(--paper); color: var(--ink); flex-direction: column; box-shadow: 0 24px 80px -24px rgb(0 0 0 / .5); opacity: 1; transform: none; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), overlay var(--dur-short) allow-discrete, display var(--dur-short) allow-discrete; }
-.ade-dialog[open] { display: flex; }
-@starting-style { .ade-dialog[open] { opacity: 0; transform: translateY(24px); } }
-.ade-dialog::backdrop { background: color-mix(in oklab, var(--ink) 55%, transparent); }
-.sd-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-md); padding: var(--s-2xs) var(--s-sm) var(--s-2xs) var(--s-xl); border-bottom: 1px solid var(--rule); font-size: var(--t-sm); }
-.sd-full { display: inline-flex; align-items: center; min-height: var(--control); color: var(--ink-2); }
-.sd-close { display: inline-flex; align-items: center; gap: var(--s-xs); min-height: var(--control); padding: 0 var(--s-md); font-weight: 500; }
-.sd-close svg { width: 16px; height: 16px; }
-.sd-close:hover { background: var(--paper-2); }
-.sd-body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: var(--s-xl) var(--s-xl) var(--s-2xl); }
-@media (max-width: 40rem) {
-  .ade-dialog { width: 100vw; height: 100dvh; margin: 0; }
-  .sd-bar { padding-left: var(--s-md); }
-  .sd-body { padding: var(--s-lg) var(--s-md) var(--s-xl); }
-}
-.sheet-act .btn-line.add { font-size: var(--t-md); min-height: var(--control); margin-top: 0; padding: 0 var(--s-md); }
-.sheet-report { display: inline-flex; align-items: center; min-height: var(--control); font-size: var(--t-sm); color: var(--ink-2); text-underline-offset: .2em; }
-.sheet-report:hover { color: var(--mark-deep); }
 .sheet { gap: 26px; grid-template-columns: minmax(0,1fr); overflow-wrap:anywhere; }
 .profile, .profile-detail { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:center; gap:5%; }
 .profile h1 {display:flex;flex-wrap:wrap;column-gap:.22em;line-height:1.04}
@@ -92,10 +72,20 @@ html:has(.ade-dialog[open]) { overflow: hidden; }
 .overview dd {margin:0;font-weight:500}
 .overview a,.facts a {text-decoration:none}
 .overview a:hover,.facts a:hover {text-decoration:underline}
-.phone-scope {color:#213592;border-left:3px solid #263fc1;background:#e7ecfc;padding:12px 15px}
+.phone-scope {color:var(--ink-2);max-width:60ch}
+.phone-scope a {color:var(--accent)}
+.sheet-head {min-width:0;grid-template-columns:minmax(0,1fr)}
+.sheet-act a {max-width:100%;padding-block:6px}
+.sheet-host {min-width:0;overflow-wrap:anywhere;white-space:normal}
+.remote summary::before,.ledger summary::before {content:'';flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 6px 0 2px;color:var(--accent)}
+.remote details[open] > summary::before,.ledger details[open] > summary::before {transform:rotate(45deg)}
+.remote details[open] > summary {color:var(--accent)}
+.remote details[open] {padding-bottom:18px}
+.remote small {display:block;color:var(--muted);margin:12px 0}
+
 .profile-nav {display:flex;gap:10px 24px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
 .profile-nav a {text-decoration:none;padding:10px 0;font-weight:500;border-bottom:3px solid transparent}
-.profile-nav a:hover,.profile-nav a:first-child {color:var(--accent);border-color:currentColor}
+.profile-nav a:hover,.profile-nav a:focus-visible {color:var(--accent);border-color:currentColor}
 .profile-detail {grid-template-columns:minmax(0,2fr) minmax(260px,1fr);align-items:start}
 .remote p {margin:10px 0;color:var(--ink-2)}
 .remote h3 {margin:22px 0 8px}
@@ -116,3 +106,7 @@ html:has(.ade-dialog[open]) { overflow: hidden; }
   .profile .shot {justify-self:start}
   .profile-nav {gap:0 16px;font-size:15px}
 }
+
+.profile:not(:has(.shot)) { grid-template-columns:minmax(0, 52rem) }
+.sheet-lead a { text-decoration-color:var(--rule); text-underline-offset:.2em }
+.sheet-lead a:hover { color:var(--accent); text-decoration-color:currentColor }

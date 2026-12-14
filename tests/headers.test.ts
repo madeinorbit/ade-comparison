@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { inlineScriptHashes } from '../scripts/headers.mjs'
 const dist = new URL('../dist/', import.meta.url)
@@ -12,7 +12,9 @@ test('the Cloudflare _headers policy allows exactly the built inline scripts', (
   assert.ok(!scriptSrc.some(source => source.startsWith("'unsafe-")), 'script-src must not allow unsafe sources')
   assert.deepEqual(scriptSrc.filter(source => source.startsWith("'sha256-")).sort(), inlineScriptHashes(fileURLToPath(dist)))
   for (const header of ['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Strict-Transport-Security:']) assert.ok(headers.includes(header), header)
-  assert.match(headers, /^\/ade\/:id\/sheet\/\n {2}X-Robots-Tag: noindex$/m, 'sheet fragments must be noindex')
+  for (const id of readdirSync(new URL('ade/', dist))) {
+    assert.ok(!existsSync(new URL(`ade/${id}/sheet/index.html`, dist)), 'Product pages no longer publish modal fragments')
+  }
   for (const line of headers.split('\n')) assert.ok(line.length <= 2000, 'Cloudflare limits _headers lines to 2,000 characters')
 })
 // Until the adecomparison.com zone exists the Worker is served on workers.dev only;

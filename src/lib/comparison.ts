@@ -28,7 +28,16 @@ const rowsFor = (facetIds: string[]): Row[] => facetIds.flatMap((id): Row[] => {
   if (!facet) return []
   const reqs = requirements.filter(r => r.facetId === id && !r.anyOf)
   if (listed.has(id)) return [{ key: id, label: facet.label, keys: reqs.map(r => r.key), reqs, single: false, list: true }]
-  if (facet.type === 'enum' && !facet.multiple) return [{ key: id, label: facet.label, keys: [...reqs.map(r => r.key), ...requirements.filter(r => r.facetId === id && r.anyOf).map(r => r.key)], reqs, single: true }]
+  if (facet.type === 'enum' && !facet.multiple) {
+    const shortcuts = requirements.filter(r => r.facetId === id && r.anyOf)
+    const keys = [...reqs.map(r => r.key), ...shortcuts.filter(r => r.key !== 'telemetry-easy-off').map(r => r.key)]
+    const rows: Row[] = [{ key: id, label: facet.label, keys, reqs, single: true }]
+    // The shortcut spans two facets. The off-switch alone can be unknown even
+    // when the product has no telemetry and the filter is a confirmed match.
+    const easyOff = shortcuts.find(r => r.key === 'telemetry-easy-off')
+    if (easyOff) rows.push({ key: easyOff.key, label: 'No telemetry or in-app opt-out', keys: [easyOff.key], reqs: [easyOff], single: false })
+    return rows
+  }
   return reqs.map(r => ({ key: r.key, label: shortLabel(r.key), keys: [r.key, ...requirements.filter(a => a.anyOf?.includes(r.key)).map(a => a.key)], reqs: [r], single: false }))
 })
 export const grouped = sections.map(([title, ids]) => ({ title, rows: rowsFor(ids) })).filter(g => g.rows.length)
@@ -38,16 +47,21 @@ export function value(p: Product, row: Row) {
     const yes = row.reqs.filter(r => cellFor(p, r).value === 'yes')
     const req = yes[0] || row.reqs[0], cell = cellFor(p, req)
     const text = yes.map(r => shortLabel(r.key)).join(', ')
-    return { raw: yes.map(r => r.option).join(' ') || 'unknown', text: text ? text[0].toUpperCase() + text.slice(1).toLowerCase() : 'Not listed', kind: yes.length ? 'v' : 'u', cell, req }
+    return { raw: yes.map(r => r.option).join(' ') || 'unknown', text: text ? text[0].toUpperCase() + text.slice(1).toLowerCase() : 'Unknown', kind: yes.length ? 'v' : 'u', cell, req }
   }
   if (row.single) {
     const cell = cellFor(p, row.reqs[0])
     const option = facets.find(f => f.id === row.key)?.options?.find(o => o.id === cell.value)
     const req = row.reqs.find(r => r.option === cell.value) || row.reqs[0]
-    return { raw: cell.value, text: option?.label || (cell.value === 'unknown' ? 'Not listed' : cell.value), kind: cell.value === 'unknown' ? 'u' : 'v', cell, req }
+    return { raw: cell.value, text: option?.label || 'Unknown', kind: cell.value === 'unknown' ? 'u' : 'v', cell, req }
   }
   const req = row.reqs[0], cell = cellFor(p, req), label = answerLabel(p, req)
-  return { raw: cell.value, text: label === 'Unknown' ? 'Not listed' : label, kind: cell.value === 'yes' ? 'y' : cell.value === 'no' ? 'n' : 'u', cell, req }
+  if (req.key === 'telemetry-easy-off') {
+    const match = cell.value === 'yes' || cell.value === 'in-app'
+    const raw = cell.value === 'unknown' ? 'unknown' : match ? 'yes' : 'no'
+    return { raw, text: raw === 'unknown' ? 'Unknown' : match ? 'Yes' : 'No', kind: raw[0], cell, req }
+  }
+  return { raw: cell.value, text: label, kind: cell.value === 'yes' ? 'y' : cell.value === 'no' ? 'n' : 'u', cell, req }
 }
 // ADEMark rows: one per headline test, keyed so the Compare script treats them like any other row.
 export const benchRows = benchTests.map(test => ({ key: `ademark:${test.id}`, label: test.label, test }))

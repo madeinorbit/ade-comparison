@@ -1,24 +1,21 @@
 ---
-// The ADE sheet: the top of an ADE page, and the whole of the dialog that opens from the Finder.
 import type { Product } from '../lib/types'
 import { adjacentLabel } from '../lib/classification'
 import Screenshot from './Screenshot.astro'
 import Lifecycle from './Lifecycle.astro'
-import Checked from './Checked.astro'
 import Benchmark from './Benchmark.astro'
 import ProductLinks from './ProductLinks.astro'
 import { benchApp } from '../lib/benchmarks'
 import { cellFor, facetAnchor, claimAnchor, formatCount, requirements, stats } from '../lib/data'
 import { facts, overview, phoneFinding, shotFor, noticeFor, hostname, shutdownLine } from '../lib/sheet'
 import { submissionLinks } from '../lib/submissions'
-interface Props { product: Product; mode: 'page' | 'dialog' }
-const { product, mode } = Astro.props
+interface Props { product: Product }
+const { product } = Astro.props
 const researched = product.researchStatus === 'covered'
 const notice = noticeFor(product.id)
 const shot = shotFor(product.id)
 const page = `/ade/${product.id}/`
-// In the dialog every in-page link points at the full page, which holds the receipts.
-const at = (hash: string) => mode === 'dialog' ? `${page}#${hash}` : `#${hash}`
+const at = (hash: string) => `#${hash}`
 // Yes, no or unknown per requirement, so a selection can be read against this ADE in the browser.
 const answers: Record<string, 'y' | 'n'> = {}
 for (const req of requirements) {
@@ -32,6 +29,11 @@ for (const req of requirements) {
 if (benchApp(product.id)) answers.ademark = 'y'
 const f = overview(product)
 const mobile = phoneFinding(product)
+const access = product.claims?.find(c => c.claimId === `${product.id}:ACC-01`)
+const agentFact = facts(product).find(f => f.label === 'Agents')
+const agents = agentFact?.keys.filter(key => answers[key] === 'y') || []
+const relevantAccess = access && /browser coding workspace.*Linux host/.test(access.answer)
+const showAgents = agents.length > 0 && agentFact?.value
 const highlights = [['Phone access', f.phone, 'remote'], ['Execution', f.run, 'remote'], ['Laptop closed', f.laptop, 'remote'], ['ADE price', f.price, 'pricing']]
 const checks = [
   ['any-phone-client', 'Can I connect from a phone?'],
@@ -51,46 +53,47 @@ const questions = [
   ['COORD-04', 'events', 'Which events can start work?'],
   ['OWN-04', 'model_cost', 'Who pays for model use?'],
   ['OWN-04', 'compute_cost', 'What compute costs extra?'],
-]
+].filter(([claimId,id]) => product.claims?.find(c => c.claimId === `${product.id}:${claimId}`)?.questions.some(q => q.id === id && q.answer))
 const hosts = [...new Set((product.sources || []).map(s => hostname(s.url)))]
 const crossChecked = (product.claims || []).filter(c => c.verificationStatus === 'agent-cross-checked').length
 const links = submissionLinks({ product, pagePath: page })
 const stars = product.githubStars
 const starSource = stars && product.sources?.find(s => s.id === stars.evidenceIds[0])
 ---
-<div class={`sheet sheet-${mode}`} data-sheet={product.id} data-name={product.name} data-answers={JSON.stringify(answers)} data-closing={notice ? 'true' : undefined}>
+<div class="sheet sheet-page" data-sheet={product.id} data-name={product.name} data-answers={JSON.stringify(answers)} data-closing={notice ? 'true' : undefined}>
   {notice && <section id="lifecycle" class="sheet-close" aria-labelledby="lifecycle-title"><h2 id="lifecycle-title">Shutdown notice</h2><p class="sheet-when">{shutdownLine(notice)}</p><Lifecycle productId={product.id} compact /></section>}
   <div class="profile">
     <header class="sheet-head">
       <h1 id={`sheet-title-${product.id}`} tabindex="-1">{product.name.split(/\s+/).map(word => <span>{word}{' '}</span>)}</h1>
       {product.kind === 'adjacent' && <p class="product-kind">{adjacentLabel}</p>}
+      {researched && relevantAccess ? <p class="sheet-lead"><a href={at(claimAnchor(access.claimId))}>Browser workspace on your own Linux machine</a>{showAgents && <> · <a href="#agents">{agentFact.value}</a></>}</p>
+        : researched && showAgents && <p class="sheet-lead">{agents.length <= 3 ? <>Works with <a href="#agents">{agentFact.value}</a></> : <a href="#agents">{agents.length} supported agents</a>}</p>}
+      {!researched && <p class="sheet-lead">We haven’t checked this product’s features yet.</p>}
       <p class="sheet-act">
         <ProductLinks product={product} />
-        {researched && (mode === 'dialog'
-          ? <button type="button" class="btn-line add" data-compare={product.id} aria-pressed="false"><span class="add-box" aria-hidden="true"></span>Compare<span class="vh"> {product.name}</span></button>
-          : <a class="btn-line" href={`/compare/?products=${product.id}`} data-compare-link>Compare with others</a>)}
+        {researched && <a class="btn-line" href={`/compare/?products=${product.id}`} data-compare-link>Compare with others</a>}
       </p>
       {researched && <>
         <dl class="overview">{highlights.map(([label,value,hash]) => <div><dt>{label}</dt><dd><a href={at(hash)}>{value}</a></dd></div>)}</dl>
-        {mobile && <p class="phone-scope">{mobile} <a href={at('remote')}>Check the scope</a></p>}
+        {mobile && <p class="phone-scope">{mobile} <a href={at(facetAnchor('any-phone-client'))}>Phone details</a></p>}
         <div class="sheet-fit" data-sheet-fit hidden><p class="sheet-verdict" data-verdict></p><ul class="fit" data-fit></ul></div>
       </>}
     </header>
-    {(researched || shot) && <Screenshot productId={product.id} name={product.name} caption eager={true} />}
+    {shot && <Screenshot productId={product.id} name={product.name} caption eager={true} />}
   </div>
   {researched && <>
     <nav class="profile-nav" aria-label="Product evidence">
-      <a href={at('remote')}>Your setup</a>
+      <a href={at('remote')}>Remote access</a>
       <a href={at('filters')}>All filters</a>
       <a href={at('findings')}>Research findings</a>
       <a href={at('sources')}>Sources</a>
     </nav>
     <div class="profile-detail">
       <section id="remote" class="remote">
-        <h2>What needs to stay awake?</h2>
-        <p>Phone access, hosting and continued execution are separate checks. Look for the same client, host and plan in each answer.</p>
+        <h2>Remote access and hosting</h2>
+        <p>Check where the agent runs and what you can do from your phone. These features may require different setups.</p>
         <dl>{checks.map(([key,label]) => <div data-keys={key}><dt>{label}</dt><dd><a href={at(facetAnchor(key))}>{answers[key] === 'y' ? 'Yes' : answers[key] === 'n' ? 'No' : 'Unknown'} ›</a></dd></div>)}</dl>
-        <h3>What the sources establish</h3>
+        {questions.length > 0 && <h3>Setup, automation and costs</h3>}
         {questions.map(([claimId,id,title]) => {
           const claim = product.claims?.find(c => c.claimId === `${product.id}:${claimId}`)
           const question = claim?.questions.find(q => q.id === id)
@@ -109,20 +112,18 @@ const starSource = stars && product.sources?.find(s => s.id === stars.evidenceId
   <aside class="receipts" aria-labelledby={`receipts-${product.id}`}>
     <h2 id={`receipts-${product.id}`}>Evidence</h2>
     <dl>
-      <div><dt>Checked</dt><dd><time datetime={product.lastCheckedAt || undefined}>{product.lastCheckedAt}</time> <Checked date={product.lastCheckedAt} />{product.oldestCheckedAt && product.oldestCheckedAt !== product.lastCheckedAt && <span class="r-dim"> · oldest answer {product.oldestCheckedAt}</span>}</dd></div>
+      <div><dt>Checked</dt><dd><time datetime={product.lastCheckedAt || undefined}>{product.lastCheckedAt}</time>{product.oldestCheckedAt && product.oldestCheckedAt !== product.lastCheckedAt && <span class="r-dim"> · oldest answer {product.oldestCheckedAt}</span>}</dd></div>
       <div><dt>Findings</dt><dd>{product.claims?.length || 0} published · {crossChecked} cross-checked by a second agent · <a href={at('findings')}>read them all</a></dd></div>
       <div><dt>Sources</dt><dd>{product.sources?.length || 0} public pages on {hosts.length} {hosts.length === 1 ? 'site' : 'sites'}: {hosts.slice(0, 4).join(', ')}{hosts.length > 4 && <span class="r-dim"> and {hosts.length - 4} more</span>}</dd></div>
-      {stars && <div><dt>GitHub stars</dt><dd>{formatCount(stars.value)} on <time datetime={stars.observedAt}>{stars.observedAt}</time>{starSource && <> · <a href={starSource.url} rel="noopener noreferrer">{hostname(starSource.url)}</a></>} · repository attention, not users or capability</dd></div>}
-      <div><dt>Screenshot</dt><dd>{shot ? <><a href={shot.sourcePage} rel="noopener noreferrer">{hostname(shot.sourcePage)}</a>, retrieved <time datetime={shot.retrievedAt}>{shot.retrievedAt}</time> · {shot.provenance.replace(/-/g, ' ')} · shows appearance, not capability</> : 'None accepted yet'}</dd></div>
-      <div><dt>Data</dt><dd><a href={`/products/${product.id}.json`}>/products/{product.id}.json</a> · <a href={`/products/${product.id}.md`}>.md</a></dd></div>
+      {stars && <div><dt>GitHub stars</dt><dd>{formatCount(stars.value)} on <time datetime={stars.observedAt}>{stars.observedAt}</time>{starSource && <> · <a href={starSource.url} rel="noopener noreferrer">{hostname(starSource.url)}</a></>}</dd></div>}
       <div><dt>Method</dt><dd>Same rules for all {stats.researched} researched products. <a href="/method/">How we check</a>{links && <> · <a href={links.reportWrongData} rel="noopener noreferrer">Report wrong data</a></>}</dd></div>
     </dl>
   </aside>
     </div>
     <section id="filters">
       <h2>All filters</h2>
-      <dl class="facts">{facts(product).map(f => <div data-keys={f.keys.join(' ')} id={f.label === 'Price from' ? 'pricing' : undefined} class={f.value ? (f.no ? 'is-no' : '') : 'is-quiet'}><dt>{f.label}</dt><dd><a href={at(facetAnchor(f.keys.find(k => answers[k] === 'y') || f.keys[0]))}>{f.value ?? 'Unknown'}</a></dd></div>)}</dl>
-      <a href={at('typed-title')}>Every filter value and its evidence</a>
+      <dl class="facts">{facts(product).map(f => <div data-keys={f.keys.join(' ')} id={f.label === 'Price from' ? 'pricing' : f.label === 'Agents' ? 'agents' : undefined} class={f.value ? (f.no ? 'is-no' : '') : 'is-quiet'}><dt>{f.label}</dt><dd><a href={at(facetAnchor(f.keys.find(k => answers[k] === 'y') || f.keys[0]))}>{f.value ?? 'Unknown'}</a></dd></div>)}</dl>
+      <a href={at('typed-title')}>See evidence for each filter</a>
     </section>
   </>}
   <Benchmark productId={product.id} name={product.name} />

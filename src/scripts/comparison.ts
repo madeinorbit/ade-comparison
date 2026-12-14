@@ -120,7 +120,7 @@ function addColumn(c: Column) {
     shots.insertBefore(td, beforeSlots(shots))
   }
   root.querySelectorAll<HTMLElement>('[data-requirement-row]').forEach(row => {
-    const [raw, text, kind, href] = c.cells[row.dataset.requirementRow!] || ['unknown', 'Not listed', 'u', `/ade/${c.id}/`]
+    const [raw, text, kind, href] = c.cells[row.dataset.requirementRow!] || ['unknown', 'Unknown', 'u', `/ade/${c.id}/`]
     const label = row.querySelector('th[scope=row]')!.textContent!.trim()
     // ADEMark rows have no receipt, so they are plain text; every other value links to its finding.
     const link = href ? el('a', { className: 'receipt-link', href, textContent: text }) : text
@@ -154,6 +154,8 @@ function read() {
   differences = params.get('diff') === '1'
 }
 function render(announce = true) {
+  const example = document.getElementById('example-pair')
+  if (example) example.hidden = new URLSearchParams(location.search).has('products')
   const enough = selected.length >= 2
   inputs.forEach(input => {
     input.checked = selected.includes(input.dataset.tableProduct!)
@@ -222,6 +224,6 @@ if (marked.count) {
 }
 refreshAges(root)
 const ready = () => { delete document.documentElement.dataset.statePending }
-if (location.search) { read(); show(marked.count > 0 || false).then(ready) } else { render(false); ready() }
+if (location.search) { read(); show().then(ready) } else { render(false); ready() }
 // Which sets of ADEs people put side by side: the core signal of who competes with whom.
 if (pairPage || (new URLSearchParams(location.search).has('products'))) track('compare_view', { ade_ids: [...selected].sort().join(','), compare_count: selected.length, page_type: pairPage ? 'pair' : 'compare' })

@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
-const identities = JSON.parse(readFileSync(new URL('../../data/index.json', import.meta.url), 'utf8')).products.length
+const catalog = JSON.parse(readFileSync(new URL('../../data/index.json', import.meta.url), 'utf8')).products
+const identities = catalog.length
+const waiting = catalog.filter((p: any) => p.researchStatus === 'not-researched')
 const origin = `http://127.0.0.1:${process.env.ADE_COMPARISON_TEST_PORT || 4329}`
 test('cold home has no layout shift, framework runtime, off-site requests or accessibility violations', async ({ page }) => {
   const outside: string[] = []
@@ -11,7 +13,8 @@ test('cold home has no layout shift, framework runtime, off-site requests or acc
     new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!(entry as any).hadRecentInput) (window as any).layoutShifts.push((entry as any).value) }).observe({ type: 'layout-shift', buffered: true })
   })
   await page.goto('/'); await page.waitForLoadState('networkidle')
-  expect(await page.locator('[data-index-row]').count()).toBe(identities)
+  expect(await page.locator('[data-index-row]').count()).toBe(waiting.length)
+  await expect(page.locator('#plain-listings')).toHaveCount(0)
   expect(await page.evaluate(() => (window as any).layoutShifts.reduce((a: number, b: number) => a + b, 0))).toBe(0)
   expect(outside).toEqual([])
   expect(await page.locator('astro-island').count()).toBe(0)
@@ -43,13 +46,13 @@ test('Away counts every ADE once and keeps phone limits separate from remote exe
   const entry = page.locator('[data-product-id=monocode]')
   await expect(entry.locator('.insight')).toContainText('must stay awake')
   await entry.locator('h3 a').click()
-  const dialog = page.getByRole('dialog')
-  await expect(dialog.locator('.phone-scope')).toContainText('approvals')
-  await expect(dialog.locator('[data-verdict]')).toContainText('Confirmed separately')
-  await dialog.getByText('What happens when I disconnect?').click()
-  await expect(dialog.locator('.remote details[open]')).toContainText('remote')
+  await expect(page).toHaveURL(/\/ade\/monocode\//)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('.phone-scope')).toContainText('approvals')
+  await expect(page.locator('[data-verdict]')).toContainText('Confirmed separately')
+  await page.getByText('What happens when I disconnect?').click()
+  await expect(page.locator('.remote details[open]')).toContainText('remote')
   await page.goBack()
-  await expect(dialog).toBeHidden()
   await expect(entry.locator('h3 a')).toBeFocused()
 })
 test('receipt links for unknown any-of requirements land on a target', async ({ page }) => {
@@ -147,11 +150,9 @@ test('keyboard can set a requirement, open an ADE and its complete receipt', asy
   await expect(word).toHaveAttribute('aria-pressed', 'true')
   const name = page.locator('[data-group=fits] .e:visible h3 a').first()
   await name.focus(); await page.keyboard.press('Enter')
-  const dialog = page.getByRole('dialog')
-  await expect(dialog).toBeVisible()
-  await expect(dialog.locator('h1')).toBeFocused()
-  await page.keyboard.press('Escape')
-  await expect(dialog).toBeHidden()
+  await expect(page.locator('main h1')).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.goBack()
   await expect(name).toBeFocused()
   await expect(page).toHaveURL(/^[^?]*\/\?/)
   await page.goto('/ade/podium/?must=parallel-runs')
@@ -166,6 +167,8 @@ test('keyboard can set a requirement, open an ADE and its complete receipt', asy
 test('comparison keeps two-to-four selection and differences in the URL', async ({ page }) => {
   await page.goto('/compare/?products=capy,podium&diff=1')
   await expect(page.locator('#differences')).toBeChecked()
+  await expect(page.locator('#table-status')).toContainText('rows')
+  await expect(page.locator('#example-pair')).toBeHidden()
   await expect(page.locator('thead [data-column-id]:visible')).toHaveCount(2)
   // Adding a product fills an empty slot: the columns already there keep their place and width.
   const first = page.locator('thead [data-column-id]:visible').first()
@@ -193,6 +196,8 @@ test('old Matrix links preserve up to four products in Compare', async ({ page }
   await expect(page.locator('thead [data-column-id]:visible')).toHaveCount(4)
   await expect(page.locator('.cmp-mobile [data-column-id=monocode]')).toContainText('must stay awake')
   await expect(page.locator('#differences')).toBeChecked()
+  await expect(page.locator('#table-status')).toContainText('rows')
+  await expect(page.locator('#example-pair')).toBeHidden()
 })
 test('mobile setup, text spacing, filters and evidence', async ({ page }) => {
   await page.setViewportSize({width:375,height:812})
@@ -217,9 +222,10 @@ test('no JavaScript leaves the finder, product receipts and pair pages readable'
   const page = await context.newPage()
   await page.goto(origin + '/')
   await expect(page.locator('[data-index-row]')).toHaveCount(identities)
-  await page.locator('#plain-listings summary').click()
+  await page.locator('.queue-rest summary').click()
+  await expect(page.locator('.queue a[href^="/ade/"]:visible')).toHaveCount(identities)
   await expect(page.locator('li[data-index-row]').filter({ has: page.locator('a[href="/ade/openspec/"]') })).toBeVisible()
-  await expect(page.locator('#plain-listings')).toContainText(/Browse all \d+ products/)
+  await expect(page.locator('#plain-listings')).toContainText('Researched products')
   await expect(page.locator('#plain-listings a[href="/ade/openspec/"]')).toContainText('Adjacent tool (category D)')
   // Without JavaScript the first cards of each group are in the page and the rest are in the plain list of every ADE.
   await expect(page.locator('[data-group=fits] a[data-product-name]')).not.toHaveCount(0)
@@ -270,7 +276,7 @@ test('age updates from original check dates after six months without removing a 
   await page.reload()
   await expect(check).toContainText(/checked \d+ months ago/)
   await expect(page.locator('[data-outdated]').first()).toHaveText(' · may be outdated')
-  await expect(page.locator('.ledger a[href="#receipt-parallel-runs"]').first()).toContainText('Yes')
+  await expect(page.locator('.ledger details[data-keys="parallel-runs"] summary').first()).toContainText('Yes')
   await expect(page.locator('#main')).not.toContainText(/Not enough evidence|What we could not establish|no eligible current/i)
 })
 
@@ -297,12 +303,12 @@ test('a slow data fetch preserves two early clicks', async ({ page }) => {
   release()
   await expect(page).toHaveURL(/nice=parallel-runs/)
 })
-test('an ADE deep link is a full page and the dialog keeps working after reload', async ({ page }) => {
+test('a Finder link opens the full product page before and after reload', async ({ page }) => {
   await page.goto('/?use=away')
   await page.locator('[data-group=fits] .e h3 a').first().click()
-  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(page.locator('main h1')).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   const url = page.url()
-  expect((await new AxeBuilder({ page }).include('dialog').analyze()).violations).toEqual([])
   await page.reload()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.locator('main h1')).toBeVisible()
@@ -329,14 +335,50 @@ test('the GitHub stars order is opt-in, keeps groups and survives reload', async
   await page.locator('#finder-sort').selectOption('fit')
   await expect(page).not.toHaveURL(/sort=/)
 })
-test('a compare pick made in the ADE dialog survives closing it', async ({ page }) => {
+test('full profiles preserve Finder selections, search and comparison picks', async ({ page }) => {
+  await page.goto('/?use=away&products=codex&q=MonoCode&sort=name')
+  await page.locator('[data-product-id=monocode] h3 a').click()
+  await expect(page.locator('[data-compare-link]')).toHaveAttribute('href', /products=codex%2Cmonocode/)
+  await page.locator('[data-back]').click()
+  await expect(page.locator('#find-name')).toHaveValue('MonoCode')
+  await expect(page.locator('#finder-sort')).toHaveValue('name')
+  await expect(page.locator('#compare-names')).toContainText('Codex')
+})
+test('unresearched listings expand and collapse without duplicating products', async ({ page }) => {
   await page.goto('/')
-  await page.locator('[data-group=fits] .e h3 a').first().click()
-  await page.locator('dialog .add').click()
-  await page.locator('dialog [data-close]').click()
-  await expect(page.locator('dialog.ade-dialog')).not.toBeVisible()
-  await expect(page).toHaveURL(/\/\?products=/)
-  await expect(page.locator('[data-group=fits] .e .cmp').first()).toHaveAttribute('aria-pressed', 'true')
+  const links = page.locator('.queue a[href^="/ade/"]:visible')
+  await expect(links).toHaveCount(Math.min(waiting.length, 14))
+  if (waiting.length <= 14) return
+  const toggle = page.locator('.queue-rest summary')
+  await expect(toggle).toHaveAccessibleName(`Show ${waiting.length - 14} more`)
+  await toggle.press('Enter')
+  await expect(links).toHaveCount(waiting.length)
+  expect((await links.evaluateAll(els => els.map(a => a.getAttribute('href')))).sort()).toEqual(waiting.map((p:any) => `/ade/${p.id}/`).sort())
+  await toggle.click()
+  await expect(links).toHaveCount(14)
+})
+test('Method contents sit beside the article and product findings open by topic', async ({ page }) => {
+  await page.goto('/method/')
+  const toc = (await page.locator('.m-toc').boundingBox())!
+  const article = (await page.locator('.m-body').boundingBox())!
+  expect(toc.x + toc.width).toBeLessThan(article.x)
+  expect(Math.abs(toc.y - article.y)).toBeLessThan(3)
+  await page.locator('.filter-definitions summary').click()
+  await expect(page.locator('.filter-definitions')).toContainText('Schedules or events')
+  await page.goto('/ade/agent-master/#finding-agent-master-RUN-03')
+  const opened = page.locator('#findings details[open]')
+  await expect(opened.locator('summary')).toContainText('Disconnects and recovery')
+  await expect(opened.locator('summary')).not.toContainText('RUN-03')
+  await expect(opened.locator('.question-list')).toBeVisible()
+  await page.locator('#evidence-query').fill('zzzzznonexistent')
+  await expect(page.locator('#evidence-count')).toContainText('No matches')
+  await page.locator('.profile-nav a[href="#findings"]').click()
+  await expect(page.locator('#findings')).toBeVisible()
+  await page.goto('/ade/podium/')
+  await expect(page.locator('.phone-scope')).toContainText('unsupported')
+  await expect(page.locator('.phone-scope')).not.toContainText('compatibility path')
+  await page.locator('.phone-scope a').click()
+  await expect(page.locator('#receipt-any-phone-client')).toBeVisible()
 })
 test('the compare picker filters by name and works by keyboard', async ({ page }) => {
   await page.goto('/compare/?products=capy,podium')
@@ -359,7 +401,7 @@ test('adjacent tools stay in search, profiles and comparison, outside ADE counts
   await page.goto('/?q=OpenSpec')
   await expect(page.locator('[data-product-id=openspec]')).toHaveCount(0)
   await expect(page.locator('#directory-search-results')).toContainText('Adjacent tool (category D)')
-  await page.locator('#directory-search-results a[href="/ade/openspec/"]').click()
+  await page.locator('#directory-search-results a[href^="/ade/openspec/"]').click()
   await expect(page.locator('.product-kind').first()).toHaveText('Adjacent tool (category D)')
   await page.goto('/compare/?products=openspec,aider')
   await expect(page.locator('thead [data-column-id=openspec] .product-kind')).toHaveText('Adjacent tool (category D)')

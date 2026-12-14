@@ -40,7 +40,7 @@ test('ADE counts exclude adjacent products while research totals keep both', () 
   const tools = covered.length - ades
   const toolLabel = tools === 1 ? 'tool' : 'tools'
   assert.ok(home.includes(`${ades} agent development environments using public evidence`))
-  assert.ok(home.includes(`${covered.length} products so far: ${ades} ADEs and ${tools} adjacent ${toolLabel}`))
+  assert.ok(home.includes(`${identities.length - covered.length} products awaiting research`))
   assert.ok(read('dist/method/index.html').includes(`${ades} researched ADEs and ${tools} researched adjacent ${toolLabel}`))
   assert.ok(home.includes(`of ${identities.length} products researched`))
 })
