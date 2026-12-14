@@ -2,7 +2,7 @@ import { lstatSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, wr
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildPublication, publicationDate } from '../publication/build.mjs'
-import { assertPublicationSafe } from '../publication/security.mjs'
+import { assertPublicationSafe, createPublicationScanner } from '../publication/security.mjs'
 import { productFacets, projectPublicLifecycle, validateDefinitions } from './facets.mjs'
 import { assertDirectoryFresh, assertDirectoryShape, hasFormerNameFinding } from './security.mjs'
 
@@ -203,8 +203,8 @@ export function writeDirectoryPackage(data, output = defaultOutput, safetyOption
   for (const name of files.keys()) if (!/^(?:[a-z-]+\.json|products\/[a-z0-9][a-z0-9-]*\.json)$/.test(name)) {
     throw new Error('Unsafe public package filename')
   }
-  const scan = safety({ date: data.index.generatedAt, ...safetyOptions })
-  assertPublicationSafe(Object.fromEntries(files), scan)
+  const scan = createPublicationScanner(safety({ date: data.index.generatedAt, ...safetyOptions }))
+  scan(Object.fromEntries(files))
   const target = resolve(output)
   const staging = `${target}.staging-${process.pid}`
   const previous = `${target}.previous-${process.pid}`
@@ -217,7 +217,7 @@ export function writeDirectoryPackage(data, output = defaultOutput, safetyOption
       writeFileSync(path, serialize(value))
     }
     // Rescan what reached the disk. Escaped JSON must not bypass the check.
-    assertPublicationSafe(Object.fromEntries([...files.keys()].map(name => [name, readJson(resolve(staging, name))])), scan)
+    scan(Object.fromEntries([...files.keys()].map(name => [name, readJson(resolve(staging, name))])))
     rmSync(previous, { recursive: true, force: true })
     try { renameSync(target, previous) } catch (error) { if (error.code !== 'ENOENT') throw error }
     try { renameSync(staging, target) } catch (error) {

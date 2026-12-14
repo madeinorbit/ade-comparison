@@ -98,22 +98,22 @@ export function buildPlan({ root = REPO_ROOT, month, now = new Date(), commit } 
 }
 
 const RULES = `Rules (from the accepted monthly recheck proposal and research/AGENTS.md):
-- Work in ${CONFIG.repository}; read AGENTS.md and research/AGENTS.md first. Use your own worktree and branch.
+- Work in ${CONFIG.repository}; read AGENTS.md and research/AGENTS.md first. Read the integration checkout without editing it. Only the integration writer changes catalog files.
 - Each source pass checks current first-party docs, releases/changelog, roadmap and public issues, and inspects pinned public code where it can answer a question. Record retrieval date and scope; keep unknowns and contradictions explicit; leave new or changed facts at public-candidate.
 - Check screenshot provenance and that it still shows the primary work view.
 - Preserve evidence age. A page build, a working URL or a new month never refreshes a claim. Unchanged evidence keeps its checkedAt and nextReviewAt; never extend or restamp dates automatically, and never expire findings. Past-due findings stay visible with their age.
-- Commit one product's inputs and generated outputs together, run npm run verify before any push, and watch the deploy afterwards.
+- Return per-product packets and receipts to the coordinator. Only the integration writer runs npm run data:batch -- <ids> once for a reviewed release, commits all inputs with their outputs, runs npm run verify on the final tip and watches the deploy.
 - Any unresolved finding remains a recorded gap.`;
 
 export function taskBrief(plan, task) {
   const scope = task.kind === 'profiles'
     ? `Recheck these full profiles against current first-party sources: ${task.productIds.join(', ')}.`
     : `Check these qualification/watch register entries (research/registry.json) for changed identity, access or maintenance information; record changes as register edits with sources: ${task.productIds.join(', ')}.`;
-  return `${plan.key} / ${task.key}. Catalog snapshot ${plan.upstream.commit} enumerated ${plan.runDate}.\n${scope}\nThe "${MANIFEST_NAME}" artifact on the parent issue lists each product's recorded evidence age.\nThe independent review task waits on this task; hand it a list of commits and remaining gaps when done.\n${RULES}`;
+  return `${plan.key} / ${task.key}. Catalog snapshot ${plan.upstream.commit} enumerated ${plan.runDate}.\n${scope}\nThe "${MANIFEST_NAME}" artifact on the parent issue lists each product's recorded evidence age.\nThe independent review task waits on this task; hand it your packets, source pins and remaining gaps when done.\n${RULES}`;
 }
 
 export function reviewBrief(plan) {
-  return `${plan.key} / review. A different agent from every research batch independently checks meaning, atomic citations, screenshot acceptance and typed mappings for every change the ${plan.tasks.length} batches committed, using claimReviewHash from research/lib.mjs. Do not approve human comparison pages.\nAfter the reviewed changes are on origin/main and the deploy run succeeded, file the podium-cloud snapshot sync with:\n  node research/catalog-recheck.mjs sync --month ${plan.month} --commit <upstream sha> --deploy-run <run id>\nDo not edit the vendored snapshot yourself.\n${RULES}`;
+  return `${plan.key} / review. A different agent from every research batch independently checks meaning, atomic citations, screenshot acceptance and typed mappings for every change the ${plan.tasks.length} batches proposed, using claimReviewHash from research/lib.mjs. Do not approve human comparison pages.\nAfter the reviewed changes are on origin/main and the deploy run succeeded, file the podium-cloud snapshot sync with:\n  node research/catalog-recheck.mjs sync --month ${plan.month} --commit <upstream sha> --deploy-run <run id>\nDo not edit the vendored snapshot yourself.\n${RULES}`;
 }
 
 export function monthBrief(plan) {

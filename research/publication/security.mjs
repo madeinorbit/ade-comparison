@@ -95,7 +95,13 @@ const isDistinctive = phrase => phrase.split(' ').length >= 6 || /\d/.test(phras
 // passes its output in and receives no profiles, private strings or identities.
 // `vocabulary` names exact public IDs and labels. It stops them counting as private
 // words; it never exempts a sentence, so authored descriptions are still scanned.
-export function assertPublicationSafe(value, {
+export function assertPublicationSafe(value, options) {
+  createPublicationScanner(options)(value)
+}
+
+// Keep the reference catalog fixed for one write, including its on-disk
+// readback. A later write must build a new scanner from its own inputs.
+export function createPublicationScanner({
   date, profiles = loadProducts(),
   registry = JSON.parse(readFileSync(resolve(catalogDir, 'registry.json'), 'utf8')).products,
   privateRecords = [], vocabulary = [], directory = false,
@@ -143,15 +149,21 @@ export function assertPublicationSafe(value, {
   const approved = substringSearcher([...publicStrings].map(normalize).join('\0'))
   const privateText = new Set([...internalStrings].map(normalize).filter(text => !approved(text)))
   const privatePhrases = [...privateText].filter(isDistinctive)
-  walk(value, (text, path, key) => {
-    if (key && privateFields.has(text)) throw new Error(`Private field in public package at ${path}`)
-    if (key) return
-    if (internalMarkers.test(text)) {
-      throw new Error(`Internal URL or path in public package at ${path}`)
-    }
-    const normalized = normalize(text)
-    if (privateNames.some(name => normalized.includes(name))) throw new Error(`Private identity in public package at ${path}`)
-    if (publicStrings.has(text)) return
-    if (privateText.has(normalized) || privatePhrases.some(secret => containsPhrase(normalized, secret))) throw new Error(`Internal-only text in public package at ${path}`)
-  })
+  return value => {
+    // Checks on string values depend only on their exact bytes. Repeated
+    // dates, labels and citations are common. Keys always need their own check.
+    const seen = new Set()
+    walk(value, (text, path, key) => {
+      if (key && privateFields.has(text)) throw new Error(`Private field in public package at ${path}`)
+      if (key || seen.has(text)) return
+      seen.add(text)
+      if (internalMarkers.test(text)) {
+        throw new Error(`Internal URL or path in public package at ${path}`)
+      }
+      const normalized = normalize(text)
+      if (privateNames.some(name => normalized.includes(name))) throw new Error(`Private identity in public package at ${path}`)
+      if (publicStrings.has(text)) return
+      if (privateText.has(normalized) || privatePhrases.some(secret => containsPhrase(normalized, secret))) throw new Error(`Internal-only text in public package at ${path}`)
+    })
+  }
 }

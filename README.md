@@ -51,7 +51,8 @@ Pull requests are welcome, too. Each ADE is one file, `research/products/<id>.js
 
 ```sh
 npm run research:validate   # checks the evidence rules
-npm run data:build          # regenerates data/ from research/
+npm run data:batch -- happy paseo  # replace with the reviewed IDs, once per release
+npm run data:build                 # regenerate data/ for catalog-wide changes
 ```
 
 Don't edit `data/` by hand; it's generated. Code and design PRs are welcome as well. Details in [CONTRIBUTING.md](CONTRIBUTING.md).

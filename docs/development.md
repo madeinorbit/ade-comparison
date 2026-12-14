@@ -38,9 +38,11 @@ There is one separate input for images: `media/`, containing still screenshots a
 The explicit preparation commands below run after a catalog change. They are not part of the portable site build:
 
 ```sh
-ADE_COMPARISON_PUBLICATION_DATE=YYYY-MM-DD npm run data:build   # omit the date to use today
-npm run screenshots:import                                     # reads research/screenshots by default; --source <dir> overrides
+npm run screenshots:import                      # only for changes to reviewed screenshots
+npm run data:batch -- happy paseo hapi          # use the IDs changed in this release
 ```
+
+See the [batch workflow](research-workflow.md) for scope checks and release verification. For catalog-wide schema or generator changes, `npm run data:build` and `node research/notes/review-summary.mjs` remain available. Set `ADE_COMPARISON_PUBLICATION_DATE=YYYY-MM-DD` to reproduce a snapshot.
 
 The importer reads the screenshot manifest, accepts reviewed `accepted` records only (catalog fallbacks document a search gap and are skipped), verifies each source digest, review digest and byte length, and writes bounded 960×600 still WebP previews. It strips manifest notes and reviewer metadata. Failed validation preserves the previous bundle. Captions show provenance, retrieval date and source. Images show appearance, not capability.
 

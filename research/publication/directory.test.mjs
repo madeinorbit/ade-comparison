@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { claimReviewHash, createUnknownProfile, lifecycleReviewHash } from '../lib.mjs'
 import { buildPublication, buildPublicationFromProfiles, publicationConfig, publicationDate, publicationDateOverride, publicationDateVariables } from './build.mjs'
-import { assertPublicationSafe, substringSearcher } from './security.mjs'
+import { assertPublicationSafe, createPublicationScanner, substringSearcher } from './security.mjs'
 import { buildDirectoryFromPublication, checkDirectoryPackage, facetVocabulary, loadFacetDefinitions, loadFacetMappings, packageFiles, publicFormerNames, writeDirectoryPackage } from '../directory/build.mjs'
 import { facetReviewHash, productFacets, publicFacet, validateDefinitions } from '../directory/facets.mjs'
 import { assertDirectoryShape } from '../directory/security.mjs'
@@ -581,6 +581,19 @@ test('privacy scanner blocks private keys, file URLs, internal text and identiti
   assert.throws(() => assertDirectoryShape(nested), /Expected string/)
   f.profile.claims.find(c => c.criterionId === 'ACC-02').answer = 'S3CR3T'
   assert.throws(() => assertPublicationSafe({ answer: 'S3CR3T' }, safety), /Internal-only text/)
+})
+
+test('a repeated value never exempts a private key or a changed on-disk value', () => {
+  const f = fixture()
+  const scan = createPublicationScanner({ date, profiles: f.profiles, registry: f.registry, privateRecords: Object.values(f.mappings) })
+  const data = Object.fromEntries(packageFiles(f.data()))
+  scan(data)
+  scan(JSON.parse(JSON.stringify(data)))
+  assert.throws(() => scan({ words: ['researcher', 'researcher'], nested: { researcher: 'name' } }), /Private field/)
+  const changed = JSON.parse(JSON.stringify(data))
+  changed['products/tool.json'].name = 'PRIVATE-FACET-RESEARCHER'
+  assert.throws(() => scan(changed), /Private identity/)
+  assert.throws(() => scan(changed), /Private identity/)
 })
 
 test('the indexed approved-text search agrees with a plain substring search', () => {

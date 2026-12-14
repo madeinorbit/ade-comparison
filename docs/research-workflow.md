@@ -8,7 +8,23 @@ The outcome is a useful comparison with traceable facts, visible unknowns and or
 2. Researchers read the existing checkout without changing it. Each owns a small packet directory such as `/tmp/ade-research/<batch>/<product>/`. A packet holds product identity, new evidence and claim patches, proposed filter mappings, scope/gaps, one original image with provenance, and a file checksum manifest. It does not contain a project checkout, dependencies, generated site data or a copy of another packet.
 3. An independent reviewer checks those findings, citations, interpretations and original pixels. Preserve unchanged valid reviews. Authored corrections remain candidates until another reviewer accepts them; unresolved conflicts and unestablished facts remain visible. Do not run a third full research pass merely to increase badge counts.
 4. Only after the batch packets are ready does one integration writer expand them into the existing full schema, apply the accepted data and prepare site media. Keep the current 51 criteria and frozen atomic keys; uninvestigated questions stay unknown. This workflow does not change the rubric or fabricate answers.
-5. Commit one product and its regenerated outputs at a time, following the root instructions. Run the required clean-commit `npm run verify` once for the exact batch tip being pushed. Push a small batch, watch deployment and check the live result before publishing the next batch.
+5. Combine ready groups covering the same change into a single release. Keep the per-product review records. Build once for the whole release and commit its inputs and outputs together.
+
+## One build per release
+
+For example, if two groups reviewed phone access for four products, apply the accepted changes in one clean integration checkout. Leave unresolved products out until their review is ready.
+
+```sh
+git status --short
+npm run data:batch -- --check happy paseo hapi monocode
+npm run data:batch -- happy paseo hapi monocode
+git status --short
+git diff --stat
+```
+
+The optional first check verifies file scope without building. The build repeats that check, including the individual entries in shared registries. It generates the public package and review summary in a temporary directory, checks for input changes and installs only changed files. It prints paths for review and leaves staging, committing and deployment to the integration writer. Run the screenshot importer before the batch command when reviewed images change.
+
+Inspect the diff and stage the reviewed files explicitly, including new files. List all product IDs in the commit body. Rebase before the final clean-checkout `npm run verify`. Push only the exact verified tip, watch deployment and check the live result. A research group size is a limit on review workload. It does not set the number of builds, commits or deployments.
 
 Research and review sessions must not create their own full project worktrees, install website dependencies, run catalog builders or copy the entire source cache. Use one integration workspace and one sequential builder. Ordinary builds, commits, deployment checks and cleanup are deterministic coordinator commands, not reasons to spawn more research agents.
 

@@ -10,16 +10,16 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which checks, builds a
 
 `data/`, `research/notes/review.json` and parts of `research/registry.json` and `research/screenshots/manifest.json` are generated or shared. CI rebuilds them from the files in the commit and fails if they differ. A rebuild on your machine reads every file on disk, committed or not. So:
 
-- Commit the inputs with the outputs. A research commit contains the product's `research/products/<id>.json`, `research/directory/products/<id>.json` when it has typed mappings, `research/screenshots/<id>/home.*`, its registry and manifest entries, and the rebuilt `data/` and `research/notes/review.json`.
-- One product per commit. Put nothing from another product in it.
-- Before committing, run `git status`. An untracked or modified file under `research/` that belongs to another product means someone else's work is in your working tree. Do not rebuild shared files on top of it.
-- Never hand-edit `data/` or `research/notes/review.json`. Regenerate them with `npm run data:build` and `node research/notes/review-summary.mjs`.
+- Review each product separately. Combine related, independently reviewed changes into one release batch. Keep a per-product record of sources, decisions, changed claims and mappings. A single correction can ship alone.
+- Run `git status` before integration. Begin with clean catalog inputs and outputs. Apply only the reviewed profiles, mappings, registry entries and any reviewed screenshots, manifest and media changes for the batch.
+- Run `npm run data:batch -- <id> <id> ...` once for all changed IDs. This regenerates `data/` and `research/notes/review.json` together. Never hand-edit generated files. Stop on unrelated changes and resolve ownership before continuing.
+- Review the reported paths and diff. Commit the entire batch's inputs and generated outputs together. Keep unrelated work out. Verify the final commit once before pushing.
 
 ## Research packets and one integration checkout
 
 Follow [docs/research-workflow.md](docs/research-workflow.md). Research and review use the existing catalog read-only and write small, separately owned packets outside the checkout. They do not need their own project worktrees, full repository copies, dependency installs or generated site data. Share pinned source downloads through one bounded cache.
 
-Finish research and independent review for a small batch before integrating it. One writer uses one integration worktree for canonical inputs, media and generated files; never run overlapping builders. Reuse that workspace for the next batch after publication and cleanup. Rebase onto `main` right before pushing.
+Research in small groups. Several completed groups can share a release. One writer uses one integration worktree for canonical inputs, media and generated files. Never run overlapping builders. Reuse that workspace after publication and cleanup. Rebase onto `main` before final verification. If the commit changes, verify the new tip.
 
 ## Verify a clean checkout before every push
 
@@ -35,4 +35,4 @@ Check the run: `gh run list --workflow deploy.yml -L 1`, then `gh run watch <id>
 
 ## Commit messages
 
-Say what changed and why in the subject. Name the product for research commits ("Add lody profile (fully reviewed)"). Keep any trailers your tooling requires.
+Say what changed and why in the subject. Name the product for a single correction. For a batch, describe the shared change and list the product IDs in the commit body. Keep any trailers your tooling requires.

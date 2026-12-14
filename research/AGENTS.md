@@ -2,7 +2,7 @@
 
 This catalog follows the approved 51-criterion framework in [comparison-framework.md](comparison-framework.md). Apply the same evidence requirements to every product, including Podium, whose makers publish this catalog. Product categories describe workflows, not quality.
 
-Committing and pushing research follows the root [AGENTS.md](../AGENTS.md): commit a product's inputs together with the rebuilt files, one product per commit, and run `npm run verify` before pushing.
+Follow the root [AGENTS.md](../AGENTS.md). Review each product separately. One writer integrates the reviewed batch, regenerates shared files once and commits the inputs and outputs together. Run `npm run verify` on the exact commit before pushing.
 
 Use the bounded, packet-based process in [docs/research-workflow.md](../docs/research-workflow.md). Agree the comparison questions for a pass first. The full schema is an output format, not a requirement to investigate every question or retain complete source distributions in every pass. Research only new or changed facts; keep existing valid findings and reviews unchanged.
 
@@ -58,7 +58,7 @@ For each image, record the exact presenting page, direct asset URL, retrieval da
 Append a concise change record with date, author, reason, affected claim IDs and evidence. Later changes also record before/after values. Use `product-change`, `research-correction`, `rubric-change` or `freshness-recheck`; first evidence collection uses `initial-research`. Preserve earlier reasons in Git and change records.
 
 Changing a factual answer, its scope or its evidence invalidates the previous review. Before editing product surface records, run the read-only author preflight against an external candidate while the canonical before snapshot is unchanged. Resolved surface names/types can change even when legacy claim hashes stay equal. Inspect every affected claim and mapping, then clear only affected claim reviews and demote their `public-reviewed` state before obtaining a new independent review; preserve unrelated and inherited rejected/stale mapping entries. Reset affected claims to `public-candidate` or `internal-only` with `review: null`, then obtain another independent review. `updateClaim` resets review on factual patches unless the caller explicitly supplies a new review; direct JSON or evidence-ledger edits must do the same.
-After a research batch, regenerate `notes/review.json` with `node research/notes/review-summary.mjs` so its coverage counts, unresolved IDs and data hash describe the current catalog. Do not hand-edit it. Never use a page build date as a source-check date.
+The batch command regenerates `notes/review.json` once so its coverage counts, unresolved IDs and data hash describe the current catalog. Do not hand-edit it. Never use a page build date as a source-check date.
 
 Set `nextReviewAt`: at most 60 days for price, free tier and availability; 120 days for capabilities; 180 days for license, architecture and client implementation; 30 days for a shutdown notice with a stated end date. Leave the due date of an unchanged claim alone, because changing it clears its review. Recheck sooner after relevant releases or corrections. A working URL alone does not refresh a claim. Review due dates before using public facts. `validateProfile(profile, { publicationDate: 'YYYY-MM-DD' })` rejects expired public facts for a publishing check.
 
