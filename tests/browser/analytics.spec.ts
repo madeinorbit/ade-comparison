@@ -26,8 +26,12 @@ test('analytics queues early actions, loads once at low priority and respects op
   await expect(page.locator('script[src*="googletagmanager"]')).toHaveAttribute('fetchpriority', 'low')
   expect(await page.evaluate(() => (window as any).dataLayer.map((args:any) => args[0]))).toEqual(['js','config','event'])
   expect(await page.evaluate(() => document.referrer)).toBe('https://example.org/referrer')
+  // Give the Finder's post-load data and image requests time to finish before
+  // navigating away, and drain any remaining route.fetch calls before teardown.
+  await page.waitForLoadState('networkidle')
   await page.addInitScript(() => { (window as any)['ga-disable-G-QJBYC21E74'] = true })
-  await page.reload()
+  await page.reload({ waitUntil: 'networkidle' })
   expect(await page.evaluate(() => (window as any).dataLayer.some((args:any) => args[0] === 'config'))).toBe(false)
   expect(tagged).toHaveLength(1)
+  await page.unrouteAll({ behavior: 'wait' })
 })
