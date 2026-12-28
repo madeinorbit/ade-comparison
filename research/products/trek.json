@@ -20,7 +20,7 @@
     },
     {
       "id": "ios-source",
-      "name": "Trek iPhone companion, source-built",
+      "name": "Trek iPhone and iPad app",
       "type": "mobile"
     },
     {
@@ -33,20 +33,25 @@
     {
       "id": "trek:ACC-01",
       "criterionId": "ACC-01",
-      "answer": "The scoped desktop release supports macOS 13+ on Apple Silicon/Intel, Windows 11 x64 and Linux preview on named distributions. The iPhone companion requires a source build; phone browser access is a separate remote-control client and has changed since this release.",
+      "answer": "Trek has desktop builds for macOS 13 or later, Windows 11 x64 and a Linux preview, plus an App Store app for iPhone and iPad on iOS 26. Android phones and computer browsers can use a paired web remote. These remote clients follow and steer agents running on the user computer.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
-          "desktop"
+          "desktop",
+          "ios-source",
+          "phone-web"
         ],
-        "version": "v0.4.78 / 1621c0f8e8ea",
+        "version": "desktop v0.4.83 / ad7eb9c2f637; App Store app 0.4.82",
         "plan": null,
         "os": [
           "macOS",
           "Windows",
-          "Linux preview"
+          "Linux preview",
+          "iOS",
+          "iPadOS",
+          "Android browser"
         ],
         "executionModes": [
           "local",
@@ -58,30 +63,32 @@
       "subanswers": {
         "desktop_os": {
           "support": "supported",
-          "answer": "macOS 13+ supports Apple Silicon and Intel; Windows 11 x64 is documented, with Windows 10 22H2 best effort; Linux preview supports Ubuntu 22.04, Debian 12, Fedora 36 or later on x86_64/Arm.",
+          "answer": "macOS 13 or later on Apple silicon and Intel; Windows 11 x64, with Windows 10 22H2 best effort; Linux preview on Ubuntu 22.04, Debian 12, Fedora 36 or later, x86_64 or Arm.",
           "evidenceIds": [
-            "release-readme"
+            "readme-0483"
           ]
         },
         "mobile_apps": {
-          "support": "partial",
-          "answer": "The SwiftUI iPhone companion is documented for iOS 26 but the release instructions require building it in Xcode. A public App Store/TestFlight distribution is not established by this pass.",
+          "support": "supported",
+          "answer": "Trek: Coding Agent Inbox is a native iPhone and iPad app on the App Store for iOS or iPadOS 26. It is not offered in every country. There is no native Android app yet.",
           "evidenceIds": [
-            "release-readme"
+            "app-store",
+            "readme-0483"
           ]
         },
         "browser": {
-          "support": "unknown",
-          "answer": "Browser: Outside the selected source pass. The recorded sources do not establish this answer.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The paired web remote also runs in a computer browser, including Chrome and Edge. It controls a running Trek desktop and is not a standalone web app.",
+          "evidenceIds": [
+            "mobile-0483"
+          ]
         },
         "mobile_browser": {
           "support": "partial",
-          "answer": "v0.4.78 documents a paired browser remote for any phone, connected directly to the user computer. Post-release source changes restrict the web remote to Android. No current all-phone browser mapping is proposed.",
+          "answer": "A paired web remote runs in an Android phone browser and connects directly to the user computer. An iPhone or iPad opening it is sent to the App Store app.",
           "evidenceIds": [
-            "release-readme",
-            "mobile-release",
-            "current-source"
+            "readme-0483",
+            "mobile-0483"
           ]
         },
         "cli": {
@@ -102,9 +109,11 @@
           ]
         },
         "notifications": {
-          "support": "unknown",
-          "answer": "Notifications: Outside the selected source pass. The recorded sources do not establish this answer.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The iPhone app is documented with notifications and a Lock Screen Live Activity while a thread works.",
+          "evidenceIds": [
+            "readme-0483"
+          ]
         },
         "cross_device_continuity": {
           "support": "unknown",
@@ -113,24 +122,25 @@
         }
       },
       "limitations": [
-        "iPhone source availability is not a shipped native-phone client claim.",
-        "Phone browser policy is version-sensitive; this pass does not map current browser/phone support.",
-        "The bounded pass does not establish browser, cli, editor_extensions, notifications, cross_device_continuity."
+        "The App Store app is not offered in every country.",
+        "The web remote is for Android phones and computer browsers; an iPhone or iPad opening it is sent to the App Store app.",
+        "The bounded pass does not establish cli, editor_extensions, cross_device_continuity."
       ],
       "unknownReason": "See unknown atomic answers for the remaining source and access gaps.",
       "evidenceIds": [
-        "current-source",
-        "mobile-release",
-        "release-readme"
+        "release-readme",
+        "readme-0483",
+        "app-store",
+        "mobile-0483"
       ],
-      "checkedAt": "2026-12-10",
-      "nextReviewAt": "2027-04-09",
-      "researcher": "catalog-research-466",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-04-27",
+      "researcher": "agent:ADE-592",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "agent:ADE-473",
-        "date": "2026-12-11",
-        "contentHash": "4a817fbc0445b3cd8592097adb7e9ff9dba07b75b8ceb11920dc2e6e4b23587b"
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "80e346f8123461471a18781a02d327ae4fd2267dfc719cc60f9d8dcdb274db8c"
       },
       "contradictions": []
     },
@@ -3712,29 +3722,46 @@
     {
       "id": "trek:OWN-04",
       "criterionId": "OWN-04",
-      "answer": "Outside the selected source pass. The recorded sources do not establish this answer.",
-      "support": "unknown",
-      "availability": "unknown",
-      "delivery": "unknown",
+      "answer": "The desktop app is free with no paid plan. The iPhone and iPad app is free with one computer. Optional Trek Plus costs $4.99 a month, $29.99 a year or $79.99 once in the US. It adds more computers, starting threads from the phone and other phone features.",
+      "support": "partial",
+      "availability": "generally-available",
+      "delivery": "native",
       "scope": {
-        "surfaceIds": [],
-        "version": null,
-        "plan": null,
-        "os": [],
-        "executionModes": [],
+        "surfaceIds": [
+          "desktop",
+          "ios-source"
+        ],
+        "version": "v0.4.83 / ad7eb9c2f637",
+        "plan": "Free desktop app; free phone app with optional Trek Plus",
+        "os": [
+          "macOS",
+          "Windows",
+          "Linux preview",
+          "iOS",
+          "iPadOS"
+        ],
+        "executionModes": [
+          "local",
+          "user-controlled remote machine"
+        ],
         "region": null,
         "harness": null
       },
       "subanswers": {
         "currency": {
-          "support": "unknown",
-          "answer": "Currency: Outside the selected source pass. The recorded sources do not establish this answer.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "US dollars on the US App Store.",
+          "evidenceIds": [
+            "app-store"
+          ]
         },
         "interval": {
-          "support": "unknown",
-          "answer": "Interval: Outside the selected source pass. The recorded sources do not establish this answer.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Monthly, yearly or a single lifetime purchase.",
+          "evidenceIds": [
+            "app-store",
+            "readme-0483"
+          ]
         },
         "seats": {
           "support": "unknown",
@@ -3762,9 +3789,11 @@
           "evidenceIds": []
         },
         "trial": {
-          "support": "unknown",
-          "answer": "Trial: Outside the selected source pass. The recorded sources do not establish this answer.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "The monthly and yearly Trek Plus plans each include a one-week free trial.",
+          "evidenceIds": [
+            "readme-0483"
+          ]
         },
         "overages": {
           "support": "unknown",
@@ -3787,14 +3816,24 @@
           "evidenceIds": []
         }
       },
-      "limitations": [],
-      "unknownReason": "Outside the selected source pass. The recorded sources do not establish this answer.",
-      "evidenceIds": [],
-      "checkedAt": "2026-12-10",
-      "nextReviewAt": "2027-04-09",
-      "researcher": "catalog-research-466",
-      "publication": "internal-only",
-      "review": null,
+      "limitations": [
+        "Trek Plus prices are US App Store prices; other countries can differ.",
+        "Provider subscriptions, API usage and compute are separate and not priced here."
+      ],
+      "unknownReason": "See unknown atomic answers for the source and test gaps.",
+      "evidenceIds": [
+        "app-store",
+        "readme-0483"
+      ],
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-02-26",
+      "researcher": "agent:ADE-592",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "972cf5bcaf3ff7cda87aa1ae87edef1da1f1eb5bf85e7e9c977a88b99c955799"
+      },
       "contradictions": []
     },
     {
@@ -3883,20 +3922,23 @@
     {
       "id": "trek:OWN-06",
       "criterionId": "OWN-06",
-      "answer": "The latest returned non-prerelease is v0.4.78, published 2026-12-06. Desktop downloads are public, Linux is preview, and the iPhone app is source-built; current floating prerelease notes are kept separate.",
+      "answer": "The latest stable release is v0.4.83, published 2026-12-22. Desktop downloads are public, Linux is a preview, and the iPhone and iPad app is on the App Store. Trek describes itself as 0.x with rough edges.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
-          "desktop"
+          "desktop",
+          "ios-source"
         ],
-        "version": "v0.4.78 / 1621c0f8e8ea",
+        "version": "desktop v0.4.83 / ad7eb9c2f637; App Store app 0.4.82",
         "plan": null,
         "os": [
           "macOS",
           "Windows",
-          "Linux preview"
+          "Linux preview",
+          "iOS",
+          "iPadOS"
         ],
         "executionModes": [
           "local",
@@ -3908,16 +3950,17 @@
       "subanswers": {
         "release_stage": {
           "support": "supported",
-          "answer": "The stable README calls Trek 0.x with rough edges, documents public desktop downloads and Linux preview, and requires a source build for iPhone.",
+          "answer": "Trek calls itself 0.x with rough edges. Desktop downloads are public, Linux is a preview and the iPhone and iPad app is on the App Store.",
           "evidenceIds": [
-            "release-readme"
+            "readme-0483"
           ]
         },
         "access_restrictions": {
           "support": "partial",
-          "answer": "Desktop releases are linked publicly; iPhone requires Xcode/source. No public mobile store listing was established.",
+          "answer": "Desktop downloads are public. The App Store app is not offered in every country.",
           "evidenceIds": [
-            "release-readme"
+            "readme-0483",
+            "app-store"
           ]
         },
         "support": {
@@ -3932,9 +3975,9 @@
         },
         "release_activity": {
           "support": "supported",
-          "answer": "The releases snapshot includes stable v0.4.78 published 2026-12-06 plus floating beta/nightly prerelease entries.",
+          "answer": "Stable v0.4.83 was published 2026-12-22.",
           "evidenceIds": [
-            "release-0478"
+            "release-0483"
           ]
         },
         "status_history": {
@@ -3958,17 +4001,18 @@
       ],
       "unknownReason": "See unknown atomic answers for the remaining source and access gaps.",
       "evidenceIds": [
-        "release-0478",
-        "release-readme"
+        "readme-0483",
+        "app-store",
+        "release-0483"
       ],
-      "checkedAt": "2026-12-10",
-      "nextReviewAt": "2027-02-08",
-      "researcher": "catalog-research-466",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-02-26",
+      "researcher": "agent:ADE-592",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "agent:ADE-473",
-        "date": "2026-12-11",
-        "contentHash": "4fe3c60ffad01cd5847fcb07bed0d48ffdd9b320638497343c444491463fdfc4"
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "5c960c06ca8655c7b01a647dba179f567e0cfb83d7e3be720ea81a5f94871734"
       },
       "contradictions": []
     },
@@ -4048,15 +4092,16 @@
     {
       "id": "trek:OWN-08",
       "criterionId": "OWN-08",
-      "answer": "The stable desktop app is described as free and open source. Provider subscriptions/API usage and any future or prerelease mobile plans are separate and unquantified.",
+      "answer": "The desktop app is free and open source. The iPhone and iPad app is free with one computer, covering its threads, approvals, questions, plans, notifications and dictation. Agent subscriptions and API usage are separate.",
       "support": "partial",
       "availability": "generally-available",
       "delivery": "native",
       "scope": {
         "surfaceIds": [
-          "desktop"
+          "desktop",
+          "ios-source"
         ],
-        "version": "v0.4.78 / 1621c0f8e8ea",
+        "version": "v0.4.83 / ad7eb9c2f637",
         "plan": null,
         "os": [
           "macOS",
@@ -4073,15 +4118,18 @@
       "subanswers": {
         "ongoing_free": {
           "support": "supported",
-          "answer": "The stable release README calls Trek a free, open-source native desktop app.",
+          "answer": "The desktop app is free with no paid plan, and the phone app is free with one computer.",
           "evidenceIds": [
-            "release-readme"
+            "readme-0483",
+            "app-store"
           ]
         },
         "trial": {
-          "support": "unknown",
-          "answer": "Trial: Outside the selected source pass. The recorded sources do not establish this answer.",
-          "evidenceIds": []
+          "support": "supported",
+          "answer": "Trek Plus monthly and yearly plans include a one-week free trial.",
+          "evidenceIds": [
+            "readme-0483"
+          ]
         },
         "credits_trial": {
           "support": "unknown",
@@ -4116,9 +4164,12 @@
           "evidenceIds": []
         },
         "usage_caps": {
-          "support": "unknown",
-          "answer": "Usage caps: Outside the selected source pass. The recorded sources do not establish this answer.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "The free phone app connects one computer. Trek Plus adds more.",
+          "evidenceIds": [
+            "readme-0483",
+            "app-store"
+          ]
         },
         "paid_evaluation": {
           "support": "unknown",
@@ -4127,21 +4178,23 @@
         }
       },
       "limitations": [
-        "Do not infer that every post-release or mobile paid feature is included. Current prerelease notes mention Trek Plus beyond this stable baseline.",
-        "The bounded pass does not establish trial, credits_trial, self_host_cost, paid_only, early_access, card_required, usage_caps, paid_evaluation."
+        "Trek Plus is needed for more than one computer and for starting threads from the phone.",
+        "The bounded pass does not establish credits_trial, self_host_cost, paid_only, early_access, card_required, paid_evaluation."
       ],
       "unknownReason": "See unknown atomic answers for the remaining source and access gaps.",
       "evidenceIds": [
-        "release-readme"
+        "release-readme",
+        "readme-0483",
+        "app-store"
       ],
-      "checkedAt": "2026-12-10",
-      "nextReviewAt": "2027-02-08",
-      "researcher": "catalog-research-466",
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-02-26",
+      "researcher": "agent:ADE-592",
       "publication": "public-reviewed",
       "review": {
-        "reviewer": "agent:ADE-473",
-        "date": "2026-12-11",
-        "contentHash": "8df97f5854e956ff40081b58b507e39f5b592237e7c20c467193e1c1bf962d8f"
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "cdf3f3bdf79c1b7398f6d13f172d0b1e0e885a80ac71a066250cc499a2a0d316"
       },
       "contradictions": []
     },
@@ -4336,6 +4389,58 @@
       "visibility": "public",
       "commit": "1621c0f8e8ea712dcebd478971deba3e1e04642c",
       "path": "crates/trek-agents/src/lib.rs"
+    },
+    {
+      "id": "readme-0483",
+      "kind": "documented",
+      "url": "https://github.com/dokyit/Trek/blob/ad7eb9c2f63781f82308c61e4557151e5a032cd1/README.md",
+      "title": "Trek README at v0.4.83",
+      "locator": "Platforms; Install (macOS, Windows, Linux, iPhone and iPad); Status",
+      "sourceDate": "2026-12-22",
+      "retrievedAt": "2026-12-28",
+      "finding": "Lists macOS 13 or later, Windows 11 x64 and Linux-preview desktop builds. The iPhone and iPad app is on the App Store, free with one computer and not offered in every country. Trek Plus is optional: $4.99 a month or $29.99 a year in the US, each with a one-week trial, or $79.99 once. The desktop app has no paid plan. An Android phone uses the paired web remote until Trek is on Google Play; an iPhone opening it is sent to the app.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "mobile-0483",
+      "kind": "documented",
+      "url": "https://github.com/dokyit/Trek/blob/ad7eb9c2f63781f82308c61e4557151e5a032cd1/docs/MOBILE.md",
+      "title": "Trek mobile documentation at v0.4.83",
+      "locator": "The web remote: site/remote; Who it's for",
+      "sourceDate": "2026-12-22",
+      "retrievedAt": "2026-12-28",
+      "finding": "The web remote is a web app for Android phones and a computer browser. It pairs with a running Trek desktop and talks to it directly. Chrome and Edge on a computer are supported. An iPhone or iPad opening it gets a link to the iPhone app instead.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "app-store",
+      "kind": "documented",
+      "url": "https://apps.apple.com/us/app/trek-coding-agent-inbox/id6844135022",
+      "title": "Trek: Coding Agent Inbox on the App Store (US)",
+      "locator": "Header; description; version history; Information",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-28",
+      "finding": "Public US listing for iPhone and iPad, requiring iOS or iPadOS 26. Version 0.4.82 on the check date. Free with in-app purchases: Trek Plus Monthly $4.99, Yearly $29.99 and Lifetime $79.99. One computer, its threads, and answering approvals, questions and plans stay free.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "release-0483",
+      "kind": "documented",
+      "url": "https://github.com/dokyit/Trek/releases/tag/v0.4.83",
+      "title": "Trek v0.4.83 release",
+      "locator": "Release header",
+      "sourceDate": "2026-12-22",
+      "retrievedAt": "2026-12-28",
+      "finding": "Latest stable release, published 2026-12-22.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
     }
   ],
   "changes": [
@@ -4371,6 +4476,152 @@
         "concurrency-workspace",
         "concurrency-runtime"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "author": "agent:ADE-592",
+      "type": "research-correction",
+      "summary": "GitHub issue 26: Trek for iPhone and iPad is now on the App Store. Rechecked clients, release stage and price at v0.4.83, including the optional Trek Plus plan for the phone app.",
+      "claimIds": [
+        "trek:ACC-01"
+      ],
+      "before": {
+        "support": "partial",
+        "answer": "The scoped desktop release supports macOS 13+ on Apple Silicon/Intel, Windows 11 x64 and Linux preview on named distributions. The iPhone companion requires a source build; phone browser access is a separate remote-control client and has changed since this release.",
+        "checkedAt": "2026-12-10",
+        "nextReviewAt": "2027-04-09",
+        "subanswers": {
+          "desktop_os": "supported",
+          "mobile_apps": "partial",
+          "browser": "unknown",
+          "mobile_browser": "partial",
+          "notifications": "unknown"
+        }
+      },
+      "after": {
+        "support": "partial",
+        "answer": "Trek has desktop builds for macOS 13 or later, Windows 11 x64 and a Linux preview, plus an App Store app for iPhone and iPad on iOS 26. Android phones and computer browsers can use a paired web remote. These remote clients follow and steer agents running on the user computer.",
+        "checkedAt": "2026-12-28",
+        "nextReviewAt": "2027-04-27",
+        "subanswers": {
+          "desktop_os": "supported",
+          "mobile_apps": "supported",
+          "browser": "partial",
+          "mobile_browser": "partial",
+          "notifications": "supported"
+        }
+      },
+      "evidenceIds": [
+        "readme-0483",
+        "app-store",
+        "mobile-0483"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "author": "agent:ADE-592",
+      "type": "research-correction",
+      "summary": "GitHub issue 26: Trek for iPhone and iPad is now on the App Store. Rechecked clients, release stage and price at v0.4.83, including the optional Trek Plus plan for the phone app.",
+      "claimIds": [
+        "trek:OWN-04"
+      ],
+      "before": {
+        "support": "unknown",
+        "answer": "Outside the selected source pass. The recorded sources do not establish this answer.",
+        "checkedAt": "2026-12-10",
+        "nextReviewAt": "2027-04-09",
+        "subanswers": {
+          "currency": "unknown",
+          "interval": "unknown",
+          "trial": "unknown"
+        }
+      },
+      "after": {
+        "support": "partial",
+        "answer": "The desktop app is free with no paid plan. The iPhone and iPad app is free with one computer. Optional Trek Plus costs $4.99 a month, $29.99 a year or $79.99 once in the US. It adds more computers, starting threads from the phone and other phone features.",
+        "checkedAt": "2026-12-28",
+        "nextReviewAt": "2027-02-26",
+        "subanswers": {
+          "currency": "supported",
+          "interval": "supported",
+          "trial": "supported"
+        }
+      },
+      "evidenceIds": [
+        "app-store",
+        "readme-0483"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "author": "agent:ADE-592",
+      "type": "research-correction",
+      "summary": "GitHub issue 26: Trek for iPhone and iPad is now on the App Store. Rechecked clients, release stage and price at v0.4.83, including the optional Trek Plus plan for the phone app.",
+      "claimIds": [
+        "trek:OWN-06"
+      ],
+      "before": {
+        "support": "partial",
+        "answer": "The latest returned non-prerelease is v0.4.78, published 2026-12-06. Desktop downloads are public, Linux is preview, and the iPhone app is source-built; current floating prerelease notes are kept separate.",
+        "checkedAt": "2026-12-10",
+        "nextReviewAt": "2027-02-08",
+        "subanswers": {
+          "release_stage": "supported",
+          "access_restrictions": "partial",
+          "release_activity": "supported"
+        }
+      },
+      "after": {
+        "support": "partial",
+        "answer": "The latest stable release is v0.4.83, published 2026-12-22. Desktop downloads are public, Linux is a preview, and the iPhone and iPad app is on the App Store. Trek describes itself as 0.x with rough edges.",
+        "checkedAt": "2026-12-28",
+        "nextReviewAt": "2027-04-27",
+        "subanswers": {
+          "release_stage": "supported",
+          "access_restrictions": "partial",
+          "release_activity": "supported"
+        }
+      },
+      "evidenceIds": [
+        "readme-0483",
+        "app-store",
+        "release-0483"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "author": "agent:ADE-592",
+      "type": "research-correction",
+      "summary": "GitHub issue 26: Trek for iPhone and iPad is now on the App Store. Rechecked clients, release stage and price at v0.4.83, including the optional Trek Plus plan for the phone app.",
+      "claimIds": [
+        "trek:OWN-08"
+      ],
+      "before": {
+        "support": "partial",
+        "answer": "The stable desktop app is described as free and open source. Provider subscriptions/API usage and any future or prerelease mobile plans are separate and unquantified.",
+        "checkedAt": "2026-12-10",
+        "nextReviewAt": "2027-02-08",
+        "subanswers": {
+          "ongoing_free": "supported",
+          "trial": "unknown",
+          "usage_caps": "unknown"
+        }
+      },
+      "after": {
+        "support": "partial",
+        "answer": "The desktop app is free and open source. The iPhone and iPad app is free with one computer, covering its threads, approvals, questions, plans, notifications and dictation. Agent subscriptions and API usage are separate.",
+        "checkedAt": "2026-12-28",
+        "nextReviewAt": "2027-02-26",
+        "subanswers": {
+          "ongoing_free": "supported",
+          "trial": "supported",
+          "usage_caps": "partial"
+        }
+      },
+      "evidenceIds": [
+        "readme-0483",
+        "app-store"
+      ]
     }
   ],
   "context": {
@@ -4392,12 +4643,14 @@
         {
           "url": "https://trekdesktop.com/",
           "result": "Current official site checked for current identity, download links, client descriptions and original image candidates."
+        },
+        {
+          "url": "https://github.com/dokyit/Trek/releases/tag/v0.4.83",
+          "result": "Checked 2026-12-28 for GitHub issue 26: stable v0.4.83 and its README. App Store distribution confirmed; a Google Play app is mentioned as future."
         }
       ],
       "announced": [],
-      "gaps": [
-        "Trek changes rapidly. This pass deliberately uses the latest returned stable release, not all changes in floating prerelease notes. Phone web policy and Trek Plus require a later version-specific pass before new mappings."
-      ]
+      "gaps": []
     },
     "repositories": [
       {

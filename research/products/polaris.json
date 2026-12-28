@@ -682,7 +682,7 @@
     {
       "id": "polaris:PLAN-01",
       "criterionId": "PLAN-01",
-      "answer": "Users can start a Session from a prompt or assign a post from an organization-wide Board channel to a new Session. Invite-only Slack can initiate Sessions from approved channels; the Linear connector provides access to external issue tools.",
+      "answer": "Users can start a Session from a prompt, a Board post in an organization-wide channel, a mention in an approved Slack channel, or a Linear issue assigned to Polaris. The agent posts updates and its answer on the Linear issue.",
       "support": "partial",
       "availability": "beta",
       "delivery": "native",
@@ -691,7 +691,7 @@
           "web"
         ],
         "version": "Public Polaris service, December 2026",
-        "plan": "Board available in every organization; Assign only in organization-wide channels; Slack closed beta by invitation; Project Bots closed beta",
+        "plan": "Slack and Linear available to every organization; Project Bots closed beta",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -714,18 +714,19 @@
           ]
         },
         "external_import": {
-          "support": "unknown",
-          "answer": "External import remains unestablished in the checked sources for intake and external tracker relationship.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Assigning a Linear issue to Polaris starts a Session with the issue description and comments. This is not a bulk import.",
+          "evidenceIds": [
+            "pl-dec28-linear"
+          ]
         },
         "chat_git_triggers": {
           "support": "partial",
-          "answer": "In the invite-only Slack beta, a mention in an approved channel can start a Session. Check-ins mentions fresh bot Sessions for repo events, but PR and CI updates return to the watching Session. A configured bot webhook can start a separate Session. The guides do not identify specific Git events guaranteed to start new tasks.",
+          "answer": "A mention in an approved Slack channel starts a Session. Pull request and CI updates return to the Session that is watching. Bots, in closed beta, can start separate Sessions.",
           "evidenceIds": [
-            "pl-dec11-slack",
-            "pl-dec11-schedules",
-            "pl-dec11-bot-routing",
-            "pl-dec11-bot-webhook"
+            "pl-dec28-slack",
+            "pl-dec28-evaluate",
+            "pl-dec11-bot-routing"
           ]
         },
         "authoritative_tracker": {
@@ -745,36 +746,46 @@
         },
         "supported_edits": {
           "support": "partial",
-          "answer": "Polaris describes searching and updating issues through connectors; the field-level Linear operations are unspecified.",
+          "answer": "Polaris moves a Backlog, Triage or Todo issue to In Progress and posts to it. Connectors can search and update issues; the fields they can edit are not specified.",
           "evidenceIds": [
+            "pl-dec28-linear",
             "pl-dec11-external"
           ]
         },
         "external_roundtrips": {
-          "support": "unknown",
-          "answer": "External roundtrips remains unestablished in the checked sources for intake and external tracker relationship.",
-          "evidenceIds": []
+          "support": "partial",
+          "answer": "Replies on the Linear issue continue the Session, and updates, questions and the answer post back. Some requests for input must be answered in Polaris.",
+          "evidenceIds": [
+            "pl-dec28-linear"
+          ]
         }
       },
       "limitations": [
-        "The atomic answers identify limits for Chat git triggers, Supported edits.",
-        "The checked sources leave these questions open: External import, Authoritative tracker, Stable ids, Sync, External roundtrips."
+        "Slack needs an admin to connect the workspace and approve channels. The app is not yet in the Slack Marketplace.",
+        "An admin must connect Linear and choose a Project.",
+        "The checked sources leave authoritative tracker, stable IDs and sync open."
       ],
       "unknownReason": "Public sources checked: https://plrs.sh/docs/start-a-session.md, https://plrs.sh/docs/board.md, https://plrs.sh/docs/slack.md, https://plrs.sh/docs/connectors.md, https://plrs.sh/docs/check-ins.md, https://plrs.sh/docs/bots.md, https://plrs.sh/docs/webhook-watches.md. Publish which trackers support issue import versus connector actions, stable identifiers and source of truth, synchronized fields and when users need the original tracker.",
       "evidenceIds": [
         "pl-dec11-start",
         "pl-dec11-board",
-        "pl-dec11-slack",
         "pl-dec11-external",
         "pl-dec11-schedules",
         "pl-dec11-bot-routing",
-        "pl-dec11-bot-webhook"
+        "pl-dec11-bot-webhook",
+        "pl-dec28-linear",
+        "pl-dec28-slack",
+        "pl-dec28-evaluate"
       ],
-      "checkedAt": "2026-12-14",
-      "nextReviewAt": "2027-02-12",
-      "researcher": "agent:polaris-ade-board-recheck",
-      "publication": "public-candidate",
-      "review": null,
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-04-27",
+      "researcher": "agent:ADE-592",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "101841c95c4b8d4cba530eb2b426f345c42a4d4496fa326eaf1ff862e8910a90"
+      },
       "contradictions": []
     },
     {
@@ -976,50 +987,49 @@
         },
         "memory": {
           "support": "supported",
-          "answer": "New Sessions receive indexes of enabled personal and organization memories. Memory starts on in Personal and off in other organizations. Turning off organization memory also disables personal memory there. Agents can open relevant facts and propose shared edits.",
+          "answer": "New Sessions receive indexes of enabled personal and organization memories. Memory starts on in every organization, and Owners and Admins can turn it off. Agents can open relevant facts and propose shared edits.",
           "evidenceIds": [
-            "pl-dec11-memory",
-            "pl-dec11-memory-defaults"
+            "pl-dec28-memory"
           ]
         },
         "scope": {
           "support": "supported",
           "answer": "Organization and personal memory are scoped separately; standing instructions include Project scope, and skills can be personal or Project-wide.",
           "evidenceIds": [
-            "pl-dec11-memory",
             "pl-dec11-instructions",
-            "pl-dec11-skills"
+            "pl-dec11-skills",
+            "pl-dec28-memory"
           ]
         },
         "provenance": {
           "support": "partial",
           "answer": "Memory shows its last update and skill details can show GitHub branch and scripts. Project preview shows instruction layers. Full citation history per memory is unestablished.",
           "evidenceIds": [
-            "pl-dec11-memory",
             "pl-dec11-instructions",
-            "pl-dec11-skills"
+            "pl-dec11-skills",
+            "pl-dec28-memory"
           ]
         },
         "correction": {
           "support": "supported",
           "answer": "Users can edit their own memories; Owners/Admins can edit Organization memory. Agent-proposed shared edits require confirmation.",
           "evidenceIds": [
-            "pl-dec11-memory"
+            "pl-dec28-memory"
           ]
         },
         "deletion": {
           "support": "supported",
           "answer": "Personal and Organization editors can delete memories within their scope.",
           "evidenceIds": [
-            "pl-dec11-memory"
+            "pl-dec28-memory"
           ]
         },
         "freshness": {
           "support": "partial",
           "answer": "Memory exposes update dates and can be turned off for future starts; added skill versions have documented update behavior. A general stale-context check is unestablished.",
           "evidenceIds": [
-            "pl-dec11-memory",
-            "pl-dec11-skills"
+            "pl-dec11-skills",
+            "pl-dec28-memory"
           ]
         },
         "takeover_continuity": {
@@ -1036,14 +1046,17 @@
       "evidenceIds": [
         "pl-dec11-instructions",
         "pl-dec11-skills",
-        "pl-dec11-memory",
-        "pl-dec11-memory-defaults"
+        "pl-dec28-memory"
       ],
-      "checkedAt": "2026-12-13",
-      "nextReviewAt": "2027-04-10",
-      "researcher": "agent:polaris-public-source-pass",
-      "publication": "public-candidate",
-      "review": null,
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-04-27",
+      "researcher": "agent:ADE-592",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "c483c95062692aaa5457e42ab885d6c7d7d07f897e4f19606385018618d03a33"
+      },
       "contradictions": []
     },
     {
@@ -1808,9 +1821,9 @@
       "subanswers": {
         "schedules": {
           "support": "supported",
-          "answer": "Antigravity, Claude Code and Codex support one-off check-ins up to seven days ahead or repeats as often as every five minutes for up to seven days.",
+          "answer": "Antigravity, Claude Code and Codex support one-off check-ins up to seven days ahead, or repeats as often as every five minutes until cancelled.",
           "evidenceIds": [
-            "pl-dec11-schedules"
+            "pl-dec28-check-ins"
           ]
         },
         "events": {
@@ -1826,20 +1839,18 @@
         },
         "recurring_tasks": {
           "support": "supported",
-          "answer": "Session check-ins can repeat for up to seven days. A closed-beta bot’s scheduled trigger starts a separate Session by default and can repeat until archival. Check-ins set by the resulting Session continue that Session.",
+          "answer": "Session check-ins can repeat until cancelled. A closed-beta bot’s scheduled trigger starts a separate Session by default.",
           "evidenceIds": [
-            "pl-dec11-schedules",
-            "pl-dec11-automation",
+            "pl-dec28-check-ins",
             "pl-dec11-bot-routing"
           ]
         },
         "completion_conditions": {
           "support": "partial",
-          "answer": "Session repeats end within seven days. Bot schedules can instead end on archival. Webhook callbacks fire once or report a deadline; listeners continue until cancelled. General workflow completion rules are unestablished.",
+          "answer": "Session repeats run until cancelled or an end date up to seven days ahead. Webhook callbacks fire once or report a deadline; listeners continue until cancelled. General workflow completion rules are unestablished.",
           "evidenceIds": [
-            "pl-dec11-schedules",
-            "pl-dec11-events",
-            "pl-dec11-bot-routing"
+            "pl-dec28-check-ins",
+            "pl-dec11-events"
           ]
         },
         "scheduler_location": {
@@ -1893,19 +1904,24 @@
         "pl-dec11-machines-117-125",
         "pl-dec11-machines-6-11",
         "pl-dec11-bot-routing",
-        "pl-dec11-bot-webhook"
+        "pl-dec11-bot-webhook",
+        "pl-dec28-check-ins"
       ],
-      "checkedAt": "2026-12-13",
-      "nextReviewAt": "2027-04-10",
-      "researcher": "agent:polaris-public-source-pass",
-      "publication": "public-candidate",
-      "review": null,
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-04-27",
+      "researcher": "agent:ADE-592",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "ea4c3f441ab89ec398f5547f5aa746182d802d3fa4d61b47d02ed87782631976"
+      },
       "contradictions": []
     },
     {
       "id": "polaris:COORD-05",
       "criterionId": "COORD-05",
-      "answer": "Users can steer or queue a follow-up, stop work, answer pending decisions and use a later message to continue. Notifications and sidebar statuses surface approval requests, failures and waits. Inbox is on by default and can be turned off.",
+      "answer": "Users can steer or queue a follow-up, stop work, answer pending decisions and use a later message to continue. Notifications and sidebar statuses surface approval requests, failures and waits. Decisions, formerly Inbox, is on by default and can be turned off.",
       "support": "partial",
       "availability": "beta",
       "delivery": "native",
@@ -1958,10 +1974,10 @@
         },
         "notifications": {
           "support": "supported",
-          "answer": "Browser notifications can be enabled for approvals, mentions, waits, failures and completions; Inbox is on by default.",
+          "answer": "Browser notifications can be enabled for approvals, mentions, waits, failures and completions. Decisions, formerly Inbox, is on by default.",
           "evidenceIds": [
-            "pl-dec11-alerts",
-            "pl-dec11-inbox"
+            "pl-dec28-decisions",
+            "pl-dec11-alerts"
           ]
         },
         "pending_decisions": {
@@ -2019,19 +2035,24 @@
         "pl-dec11-admin-takeover-stop",
         "pl-dec11-admin-takeover-away",
         "pl-dec11-steer-delivery",
-        "pl-dec11-talk-to-the-agent-196-213"
+        "pl-dec11-talk-to-the-agent-196-213",
+        "pl-dec28-decisions"
       ],
-      "checkedAt": "2026-12-13",
-      "nextReviewAt": "2027-04-10",
-      "researcher": "agent:polaris-public-source-pass",
-      "publication": "public-candidate",
-      "review": null,
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-04-27",
+      "researcher": "agent:ADE-592",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "26b3616612c72ad9876ff9612c832319336f88e09e1e550f904db89a3f8868ff"
+      },
       "contradictions": []
     },
     {
       "id": "polaris:COORD-06",
       "criterionId": "COORD-06",
-      "answer": "The sidebar groups and filters Sessions by status or repository. The Agents view shows parent/child work and results. Inbox is on by default. A cross-epic dependency or workload view is unestablished.",
+      "answer": "The sidebar groups and filters Sessions by status or repository. The Agents view shows parent/child work and results. Decisions, formerly Inbox, collects waiting items and is on by default. A cross-epic dependency or workload view is unestablished.",
       "support": "partial",
       "availability": "beta",
       "delivery": "native",
@@ -2040,7 +2061,7 @@
           "web"
         ],
         "version": "Public Polaris service, December 2026",
-        "plan": "Board available in every organization; Inbox on by default",
+        "plan": "Board available in every organization; Decisions on by default",
         "os": [],
         "executionModes": [],
         "region": null,
@@ -2066,12 +2087,11 @@
         },
         "attention": {
           "support": "supported",
-          "answer": "Session statuses identify waiting and failed work. Inbox collects action items across Sessions and is on by default unless the user turns it off. When an agent asks the person who posted a Board request a question, the post shows who the agent is waiting for.",
+          "answer": "Session statuses identify waiting and failed work. Decisions, formerly Inbox, collects requests, mentions and failures across Sessions. When an agent asks the person who posted a Board request a question, the post shows who the agent is waiting for.",
           "evidenceIds": [
+            "pl-dec28-decisions",
             "pl-dec11-statuses",
-            "pl-dec11-inbox",
-            "pl-dec11-board-states",
-            "pl-dec11-board"
+            "pl-dec11-board-states"
           ]
         },
         "history": {
@@ -2115,13 +2135,18 @@
         "pl-dec11-inbox",
         "pl-dec11-board-states",
         "pl-dec11-sidebar",
-        "pl-dec11-board"
+        "pl-dec11-board",
+        "pl-dec28-decisions"
       ],
-      "checkedAt": "2026-12-14",
-      "nextReviewAt": "2027-02-12",
-      "researcher": "agent:polaris-ade-board-recheck",
-      "publication": "public-candidate",
-      "review": null,
+      "checkedAt": "2026-12-28",
+      "nextReviewAt": "2027-04-27",
+      "researcher": "agent:ADE-592",
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "534b8dd06318591a42871b56de8b5673762233d08500e8de3e8881876cc388d2"
+      },
       "contradictions": []
     },
     {
@@ -2501,8 +2526,12 @@
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-04-10",
       "researcher": "agent:polaris-public-source-pass",
-      "publication": "public-candidate",
-      "review": null,
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "ca3f8516be3f5377332f04ea0bde0ac26fcacd0746c3a7126a4f907e7c21a46c"
+      },
       "contradictions": []
     },
     {
@@ -3545,8 +3574,12 @@
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-04-10",
       "researcher": "agent:polaris-public-source-pass",
-      "publication": "public-candidate",
-      "review": null,
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "b1de6aef2c9d04746d322927d98035b3e4493c13f3fb4b50d69d762ae01e7294"
+      },
       "contradictions": []
     },
     {
@@ -4470,8 +4503,12 @@
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-04-10",
       "researcher": "agent:polaris-public-source-pass",
-      "publication": "public-candidate",
-      "review": null,
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "a09ba6fec32754732f0ce748c866c0aa61c6d21538b432b9eef5bb67430cb7d7"
+      },
       "contradictions": []
     },
     {
@@ -4980,8 +5017,12 @@
       "checkedAt": "2026-12-13",
       "nextReviewAt": "2027-04-10",
       "researcher": "agent:polaris-public-source-pass",
-      "publication": "public-candidate",
-      "review": null,
+      "publication": "public-reviewed",
+      "review": {
+        "reviewer": "agent:ADE-593",
+        "date": "2026-12-28",
+        "contentHash": "a32968020065f940fa90624e58fecbe4ce4314dd13bcd6f66b44b0c24103e29d"
+      },
       "contradictions": []
     },
     {
@@ -9138,6 +9179,84 @@
       "visibility": "public",
       "commit": null,
       "path": null
+    },
+    {
+      "id": "pl-dec28-evaluate",
+      "kind": "documented",
+      "url": "https://plrs.sh/evaluate.md",
+      "title": "Would Polaris fit your team?",
+      "locator": "Check the team’s constraints first; Can the agent follow up; What would carry over",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-28",
+      "finding": "Slack and Linear are available to every organization. Assigning a Linear issue to Polaris starts a Session, and the agent posts updates and its answer on the issue. Bots remain in closed beta, and Microsoft Teams and standalone Automations are coming soon. Memory starts on in every organization.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "pl-dec28-slack",
+      "kind": "documented",
+      "url": "https://plrs.sh/docs/slack.md",
+      "title": "Polaris Slack guide",
+      "locator": "Introduction; Connect a channel",
+      "sourceDate": "2026-12-22",
+      "retrievedAt": "2026-12-28",
+      "finding": "Mentioning @Polaris in an approved channel starts a Session. An admin connects the workspace and approves channels. The app is not yet in the Slack Marketplace.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "pl-dec28-linear",
+      "kind": "documented",
+      "url": "https://plrs.sh/docs/linear.md",
+      "title": "Polaris Linear guide",
+      "locator": "Connect Linear and choose a Project; Assign an issue; What the agent can read; What appears on the issue",
+      "sourceDate": "2026-12-24",
+      "retrievedAt": "2026-12-28",
+      "finding": "Assigning a Linear issue to Polaris, or mentioning it there, starts a Session. Replies on the issue continue it, and the agent reads the description, comments and related issues. Polaris moves a Backlog, Triage or Todo issue to In Progress and posts updates, questions and the answer there. Some input must be given in Polaris. An admin connects Linear and chooses a Project.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "pl-dec28-decisions",
+      "kind": "documented",
+      "url": "https://plrs.sh/docs/inbox.md",
+      "title": "Polaris Decisions guide",
+      "locator": "Introduction; Turn Decisions off",
+      "sourceDate": "2026-12-23",
+      "retrievedAt": "2026-12-28",
+      "finding": "Decisions, called Inbox until December 2026, collects requests, mentions and failures across Sessions. It is on by default, and a person or an organization can turn it off.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "pl-dec28-memory",
+      "kind": "documented",
+      "url": "https://plrs.sh/docs/memory.md",
+      "title": "Polaris Memory guide",
+      "locator": "Whole guide, including Turn memory off",
+      "sourceDate": null,
+      "retrievedAt": "2026-12-28",
+      "finding": "Memory starts on in every organization, and Owners and Admins can turn it off. New Sessions receive an index of enabled personal and organization memories. Agents propose shared edits for a person to confirm. People edit and delete their own memories, and Owners and Admins edit and delete shared ones. Each memory shows when it was last updated.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
+    },
+    {
+      "id": "pl-dec28-check-ins",
+      "kind": "documented",
+      "url": "https://plrs.sh/docs/check-ins.md",
+      "title": "Polaris scheduled check-ins guide",
+      "locator": "Introduction; How often can the agent check back?",
+      "sourceDate": "2026-12-26",
+      "retrievedAt": "2026-12-28",
+      "finding": "A one-off check-in can be up to seven days ahead. A repeating one can run as often as every five minutes and keep going until cancelled or end by itself up to seven days ahead.",
+      "visibility": "public",
+      "commit": null,
+      "path": null
     }
   ],
   "changes": [
@@ -10096,6 +10215,175 @@
       "after": {
         "scope": "Every organization has a Board. Assign is limited to organization-wide channels. Main agents act with user access, subject to private-channel visibility. Subagents and Pi Sessions cannot use Board tools."
       }
+    },
+    {
+      "date": "2026-12-28",
+      "author": "agent:ADE-592",
+      "type": "research-correction",
+      "summary": "Recheck while merging GitHub PR 23: public docs changed after the contributed pass. Slack and Linear are now open to every organization, Inbox was renamed Decisions, memory starts on everywhere and repeating check-ins can run until cancelled.",
+      "claimIds": [
+        "polaris:PLAN-01"
+      ],
+      "before": {
+        "support": "partial",
+        "answer": "Users can start a Session from a prompt or assign a post from an organization-wide Board channel to a new Session. Invite-only Slack can initiate Sessions from approved channels; the Linear connector provides access to external issue tools.",
+        "checkedAt": "2026-12-14",
+        "nextReviewAt": "2027-02-12",
+        "subanswers": {
+          "external_import": "unknown",
+          "chat_git_triggers": "partial",
+          "supported_edits": "partial",
+          "external_roundtrips": "unknown"
+        }
+      },
+      "after": {
+        "support": "partial",
+        "answer": "Users can start a Session from a prompt, a Board post in an organization-wide channel, a mention in an approved Slack channel, or a Linear issue assigned to Polaris. The agent posts updates and its answer on the Linear issue.",
+        "checkedAt": "2026-12-28",
+        "nextReviewAt": "2027-04-27",
+        "subanswers": {
+          "external_import": "partial",
+          "chat_git_triggers": "partial",
+          "supported_edits": "partial",
+          "external_roundtrips": "partial"
+        }
+      },
+      "evidenceIds": [
+        "pl-dec28-linear",
+        "pl-dec28-slack",
+        "pl-dec28-evaluate",
+        "pl-dec11-bot-routing",
+        "pl-dec11-external"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "author": "agent:ADE-592",
+      "type": "research-correction",
+      "summary": "Recheck while merging GitHub PR 23: public docs changed after the contributed pass. Slack and Linear are now open to every organization, Inbox was renamed Decisions, memory starts on everywhere and repeating check-ins can run until cancelled.",
+      "claimIds": [
+        "polaris:PLAN-04"
+      ],
+      "before": {
+        "support": "partial",
+        "answer": "Repository and standing instructions, imported skills and enabled memory give later Sessions reusable context. Agent proposals to change shared memory require confirmation. Owners and Admins can edit or delete shared memories.",
+        "checkedAt": "2026-12-13",
+        "nextReviewAt": "2027-04-10",
+        "subanswers": {
+          "memory": "supported"
+        }
+      },
+      "after": {
+        "support": "partial",
+        "answer": "Repository and standing instructions, imported skills and enabled memory give later Sessions reusable context. Agent proposals to change shared memory require confirmation. Owners and Admins can edit or delete shared memories.",
+        "checkedAt": "2026-12-28",
+        "nextReviewAt": "2027-04-27",
+        "subanswers": {
+          "memory": "supported"
+        }
+      },
+      "evidenceIds": [
+        "pl-dec28-memory"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "author": "agent:ADE-592",
+      "type": "research-correction",
+      "summary": "Recheck while merging GitHub PR 23: public docs changed after the contributed pass. Slack and Linear are now open to every organization, Inbox was renamed Decisions, memory starts on everywhere and repeating check-ins can run until cancelled.",
+      "claimIds": [
+        "polaris:COORD-04"
+      ],
+      "before": {
+        "support": "partial",
+        "answer": "Scheduled check-ins wake Antigravity, Claude Code or Codex Sessions. Webhooks and PR/CI watches also trigger work. Project Bots are in closed beta; organization-wide Automations are announced, not available.",
+        "checkedAt": "2026-12-13",
+        "nextReviewAt": "2027-04-10",
+        "subanswers": {
+          "schedules": "supported",
+          "recurring_tasks": "supported",
+          "completion_conditions": "partial"
+        }
+      },
+      "after": {
+        "support": "partial",
+        "answer": "Scheduled check-ins wake Antigravity, Claude Code or Codex Sessions. Webhooks and PR/CI watches also trigger work. Project Bots are in closed beta; organization-wide Automations are announced, not available.",
+        "checkedAt": "2026-12-28",
+        "nextReviewAt": "2027-04-27",
+        "subanswers": {
+          "schedules": "supported",
+          "recurring_tasks": "supported",
+          "completion_conditions": "partial"
+        }
+      },
+      "evidenceIds": [
+        "pl-dec28-check-ins",
+        "pl-dec11-bot-routing",
+        "pl-dec11-events"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "author": "agent:ADE-592",
+      "type": "research-correction",
+      "summary": "Recheck while merging GitHub PR 23: public docs changed after the contributed pass. Slack and Linear are now open to every organization, Inbox was renamed Decisions, memory starts on everywhere and repeating check-ins can run until cancelled.",
+      "claimIds": [
+        "polaris:COORD-05"
+      ],
+      "before": {
+        "support": "partial",
+        "answer": "Users can steer or queue a follow-up, stop work, answer pending decisions and use a later message to continue. Notifications and sidebar statuses surface approval requests, failures and waits. Inbox is on by default and can be turned off.",
+        "checkedAt": "2026-12-13",
+        "nextReviewAt": "2027-04-10",
+        "subanswers": {
+          "notifications": "supported"
+        }
+      },
+      "after": {
+        "support": "partial",
+        "answer": "Users can steer or queue a follow-up, stop work, answer pending decisions and use a later message to continue. Notifications and sidebar statuses surface approval requests, failures and waits. Decisions, formerly Inbox, is on by default and can be turned off.",
+        "checkedAt": "2026-12-28",
+        "nextReviewAt": "2027-04-27",
+        "subanswers": {
+          "notifications": "supported"
+        }
+      },
+      "evidenceIds": [
+        "pl-dec28-decisions",
+        "pl-dec11-alerts"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "author": "agent:ADE-592",
+      "type": "research-correction",
+      "summary": "Recheck while merging GitHub PR 23: public docs changed after the contributed pass. Slack and Linear are now open to every organization, Inbox was renamed Decisions, memory starts on everywhere and repeating check-ins can run until cancelled.",
+      "claimIds": [
+        "polaris:COORD-06"
+      ],
+      "before": {
+        "support": "partial",
+        "answer": "The sidebar groups and filters Sessions by status or repository. The Agents view shows parent/child work and results. Inbox is on by default. A cross-epic dependency or workload view is unestablished.",
+        "checkedAt": "2026-12-14",
+        "nextReviewAt": "2027-02-12",
+        "subanswers": {
+          "attention": "supported"
+        }
+      },
+      "after": {
+        "support": "partial",
+        "answer": "The sidebar groups and filters Sessions by status or repository. The Agents view shows parent/child work and results. Decisions, formerly Inbox, collects waiting items and is on by default. A cross-epic dependency or workload view is unestablished.",
+        "checkedAt": "2026-12-28",
+        "nextReviewAt": "2027-04-27",
+        "subanswers": {
+          "attention": "supported"
+        }
+      },
+      "evidenceIds": [
+        "pl-dec28-decisions",
+        "pl-dec11-statuses",
+        "pl-dec11-board-states"
+      ]
     }
   ],
   "context": {
@@ -10177,6 +10465,10 @@
         {
           "url": "https://plrs.sh/docs/board.md",
           "result": "December 14, 2026 Board-only recheck: every organization has a Board. The docs index lists Board channels under Teams and sharing. The roadmap redirected to the changelog, and the public CLI repository had no open issues. Other roadmap findings retain their December 13 check date."
+        },
+        {
+          "url": "https://plrs.sh/evaluate.md",
+          "result": "Checked 2026-12-28 while merging GitHub PR 23: Slack and Linear are open to every organization; Microsoft Teams and standalone Automations are listed as coming soon."
         }
       ],
       "announced": [
